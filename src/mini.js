@@ -271,7 +271,7 @@ function snatch(s){ if(!R.run) return;
 /* The shared mini game screen. */
 function drawField(){ $("fieldArt").innerHTML=R.g.art(); flush(); }
 function openGames(){
-  openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.filter(m=>!m.secret||S.flags["how_"+m.id]).map(m=>{ const st=mgOf(m.id), won=starWon(m);
+  openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.filter(m=>!m.secret).map(m=>{ const st=mgOf(m.id), won=starWon(m);
     return `<div class="mg"><svg viewBox="-44 -40 88 70" aria-hidden="true"><g class="bob">${m.a()}</g></svg><div><b>${m.n}</b><small>${m.d}</small>
       <small class="lv">${won?`${m.star} is yours!`:`Level ${Math.min(st.lvl,LV)} of ${LV}. Win ${m.star} at level ${LV}.`}</small></div>
     <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}</div>`,"Mini games");

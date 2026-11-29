@@ -169,10 +169,10 @@ function goHome(){
     <button type="button" class="chip hol${quest?" quest":""}" id="hHolTop" aria-label="${quest?`Mitchell has a ${hol.holiday} quest! `:""}Holiday ducks: ${holCount().join(" of ")}">${HOLGIFT}<span>${holCount().join("/")}</span><small>holiday</small>${quest?'<i class="dot" aria-hidden="true"></i>':""}</button>
    </div>
    <h2 class="wtitle">Worlds</h2>
-   <div class="worlds wgrid">${WORLDS.map(tile).join("")}${SOON.map(soonTile).join("")}${gooseTile()}${(WORLDS.length+SOON.length+(S.buddy?1:0))%2?`<div class="moretile" aria-hidden="true"><span>${QMARKMINI}</span><b>More worlds coming!</b><small>Mitchell is dreaming them up.</small></div>`:""}</div>
+   <div class="worlds wgrid">${WORLDS.map(tile).join("")}${SOON.map(soonTile).join("")}${(WORLDS.length+SOON.length)%2?`<div class="moretile" aria-hidden="true"><span>${QMARKMINI}</span><b>More worlds coming!</b><small>Mitchell is dreaming them up.</small></div>`:""}</div>
    <div class="extras">
     <button type="button" class="xcard ideas" id="hIdeas">${BULB}<span><b>Idea Box</b><small>Tell Mitchell your duck or world idea</small></span></button>
-    <button type="button" class="xcard friend" id="hFriend"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".55">${buddyArt()}</g>`}</svg><span><b>Invite a friend</b><small>${S.buddy?"You got Error Code Duck!":"Win the Error Code Duck"}</small></span></button>
+    <button type="button" class="xcard friend" id="hFriend"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".55">${buddyArt()}</g>`}</svg><span><b>Invite a friend</b><small>${S.buddy?"You got Error Code Duck!":"Win the Error Code Duck"}</small></span></button>${gooseTile()}
    </div>
    <p class="privfoot"><a href="/privacy/">Privacy</a> · <a href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}@quackersgame</a> · A game by Mitchell</p>
    <nav class="tabs" aria-label="More to do">

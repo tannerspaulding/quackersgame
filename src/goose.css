@@ -42,15 +42,19 @@
 .greward .big{font-family:var(--display);font-size:1.5rem;font-weight:900;margin:0}
 .greward p{margin:0}
 .tier.t-Secret{background:#2B1D7A;color:#FFE066}
-/* The glitchy tile on the worlds page */
-.wcard.glitchy{background:#1B1646;color:#F4F7FB;border-color:var(--ink)}
-.wcard.glitchy small{color:#B9C3F0}
-.wcard.glitchy .thumb>svg{animation:gtile 4.5s steps(1) infinite}
-@keyframes gtile{0%,88%,100%{transform:none;filter:none}90%{transform:translateX(-5px);filter:hue-rotate(90deg)}93%{transform:translate(4px,2px)}96%{transform:translateX(-2px);filter:saturate(2)}}
-.wcard.glitchy .gtag{background:#FF3D7F;font-family:ui-monospace,Menlo,monospace}
-.gname{position:relative;font-family:ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.02em}
-.gname::before,.gname::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
-.gname::before{color:#FF3D7F;animation:gname 4.5s steps(1) infinite}
-.gname::after{color:#2EE6FF;animation:gname 4.5s steps(1) infinite reverse}
+/* The glitchy goose under Invite a friend */
+.gglitch{grid-column:2;justify-self:center;display:flex;flex-direction:column;align-items:center;gap:2px;background:none;border:0;padding:4px 10px;color:var(--ink);cursor:pointer}
+.gglitch svg{width:64px;height:60px;overflow:visible;animation:gjit 3.2s steps(1) infinite}
+.gglitch .gg1,.gglitch .gg2{opacity:0}
+.gglitch .gg1{animation:gsplit1 3.2s steps(1) infinite}
+.gglitch .gg2{animation:gsplit2 3.2s steps(1) infinite}
+@keyframes gjit{0%,80%,100%{transform:none}82%{transform:translate(-3px,1px) skewX(-8deg)}86%{transform:translate(3px,-1px)}90%{transform:translateX(-1px) skewX(6deg)}}
+@keyframes gsplit1{0%,80%,100%{opacity:0;transform:none}82%,90%{opacity:.75;transform:translateX(-4px);filter:hue-rotate(140deg) saturate(3)}}
+@keyframes gsplit2{0%,80%,100%{opacity:0;transform:none}84%,92%{opacity:.75;transform:translateX(4px);filter:hue-rotate(260deg) saturate(3)}}
+.gclick{position:relative;font:900 .85rem ui-monospace,Menlo,Consolas,monospace;letter-spacing:.06em;color:#1B1646}
+.gclick::before,.gclick::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.gclick::before{color:#FF3D7F;animation:gname 3.2s steps(1) infinite}
+.gclick::after{color:#2EE6FF;animation:gname 3.2s steps(1) infinite reverse}
 @keyframes gname{0%,86%,100%{opacity:0;transform:none}88%{opacity:.9;transform:translate(-2px,0);clip-path:inset(0 0 55% 0)}92%{opacity:.9;transform:translate(2px,1px);clip-path:inset(45% 0 0 0)}}
-@media (prefers-reduced-motion:reduce){.ggoose svg,.gduck svg,.gcgoose,.wcard.glitchy .thumb>svg,.gname::before,.gname::after,#field.g-melt>svg,.gcon.hit{animation:none!important}.ggoose{transition:none}#field.g-flip{transform:none}}
+.gglitch:active svg{transform:translateY(2px)}
+@media (prefers-reduced-motion:reduce){.ggoose svg,.gduck svg,.gcgoose,.gglitch svg,.gglitch .gg1,.gglitch .gg2,.gclick::before,.gclick::after,#field.g-melt>svg,.gcon.hit{animation:none!important}.ggoose{transition:none}#field.g-flip{transform:none}}

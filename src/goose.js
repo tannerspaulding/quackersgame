@@ -1,5 +1,5 @@
 /* ---------- Wild Goose Chase: Mitchell's secret mini game ----------
-   Get Error Code Duck (the friend-link duck) and a glitchy "broken world" button shows up on the worlds page.
+   Get Error Code Duck (the friend-link duck) and a glitchy 8-bit goose saying "click me" shows up under Invite a friend.
    Tap it to play. You're the 8-bit Goose. Error Code Ducks march on the main computer console:
    tap them before they reach it. Every level gets glitchier. At level 10 the whole game "crashes"
    with a pretend error screen, closes you out, and the 8-bit Goose escapes into your Special ducks.
@@ -59,7 +59,7 @@ const glitchGap=(L,el)=>L>=10?Math.max(.7,2.2-el*.09):Math.max(1.3,6.5-(L-2)*.6)
 
 MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a:()=>gooseArt(),win:"bob",
  d:"Stop the Error Code Ducks before they reach the main console.",
- hint:"Something glitchy is hiding on the worlds page...",
+ hint:"Something glitchy is hiding near Invite a friend...",
  how:"Error Code Ducks are marching on the main computer! You're the 8-bit Goose. Tap a duck and the goose zaps it before it reaches the console. Careful: the game gets glitchier every level.",
  goal:L=>L>=LV?"Pr0tect the c0ns0le... s0mething feels wr0ng":L>=8?scramble(`Zap ${gooseGoal(L)} Error Code Ducks`):`Zap ${gooseGoal(L)} Error Code Ducks`,
  faster:"The ducks march",
@@ -162,19 +162,8 @@ function gooseReward(pts,wonNow){
    ${pts?`<span class="ppill big">${PP}+${pts}</span>`:""}</div>`,wonNow?"Secret duck!":"Wild Goose Chase");
   if(wonNow) fanfare(); }
 
-/* The glitchy button on the worlds page. It only shows once you have Error Code Duck. */
-function gooseThumb(){ const st=[]; for(let i=0;i<46;i++){ const x=(i*53)%118, y=(i*29)%70; st.push(`<rect x="${141+x}" y="${71+y}" width="${4+i%3*3}" height="3" fill="${["#fff","#9fb6d8","#4FE0FF","#FF6FA6"][i%4]}" opacity="${.35+(i%5)*.12}"/>`); }
-  return `<rect width="400" height="300" fill="#1B1646"/>
-   <g stroke="#4FE0FF" stroke-opacity=".25" stroke-width="2">${Array.from({length:9},(_,i)=>`<path d="M${200+(i-4)*24} 200 L${200+(i-4)*110} 300"/>`).join("")}<path d="M0 214 H400 M0 236 H400 M0 266 H400"/></g>
-   <g shape-rendering="crispEdges"><g transform="translate(-6 0)" opacity=".55"><rect x="126" y="56" width="148" height="104" fill="none" stroke="#FF3D7F" stroke-width="8"/></g>
-   <g transform="translate(6 0)" opacity=".55"><rect x="126" y="56" width="148" height="104" fill="none" stroke="#2EE6FF" stroke-width="8"/></g>
-   <rect x="126" y="56" width="148" height="104" fill="#0B1A33" stroke="#D9DEE6" stroke-width="8"/>${st.join("")}
-   <rect x="182" y="160" width="36" height="16" fill="#BFC7D3"/><rect x="150" y="176" width="100" height="14" fill="#D9DEE6"/>
-   <text x="200" y="124" text-anchor="middle" font-family="ui-monospace,Menlo,monospace" font-weight="900" font-size="34" fill="#FFE066">?!?</text>
-   ${[[40,40,"#FF6FA6"],[330,60,"#4FE0FF"],[60,180,"#FFE066"],[350,170,"#7CFFB2"],[300,30,"#B48CFF"],[90,110,"#4FE0FF"],[20,250,"#FF6FA6"],[370,250,"#FFE066"]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="16" height="16" fill="${c}" opacity=".7"/>`).join("")}
-   <rect x="0" y="132" width="400" height="10" fill="#FF6FA6" opacity=".35"/><rect x="0" y="84" width="400" height="5" fill="#4FE0FF" opacity=".35"/></g>`; }
+/* The glitchy goose under Invite a friend. It only shows once you have Error Code Duck. */
 function gooseTile(){ if(!S.buddy) return "";
-  return `<button type="button" class="wcard wtile glitchy" id="hGoose" aria-label="A glitchy broken world. Something is hiding here."><span class="thumb">${sv("0 0 400 300",gooseThumb(),'preserveAspectRatio="xMidYMid slice" style="pointer-events:none"')}<span class="tag gtag">ERR0R</span></span>
-   <span class="meta"><b class="gname" data-t="W1ld G00se Ch@se">W1ld G00se Ch@se</b><small>${starWon(MG_BY[GOOSE_ID])?"The 8-bit Goose escaped from here":"Something broke in here..."}</small></span></button>`; }
+  return `<button type="button" class="gglitch" id="hGoose" aria-label="A glitchy 8-bit goose. Click me."><svg viewBox="-40 -38 80 74" aria-hidden="true" shape-rendering="crispEdges"><g class="gg1">${gooseArt()}</g><g class="gg2">${gooseArt()}</g><g>${gooseArt()}</g></svg><span class="gclick" data-t="click me">click me</span></button>`; }
 function wireGooseTile(){ const b=$("hGoose"); if(!b) return;
   b.addEventListener("click",()=>{ glitchSound(); openMini(GOOSE_ID); }); }
