@@ -93,8 +93,10 @@ const wFound=w=>wDucks(w).filter(d=>S.found.has(d.id)).length;
 const allDucks=()=>WORLDS.reduce((n,w)=>n+wTotal(w),0);
 /* The next world opens at two thirds of a world's ducks, not all of them. */
 const needFor=w=>Math.ceil(wTotal(w)*2/3);
+/* The world after this one, but never a test world: test worlds are always open for testers and never count as unlocked. */
+const nextOf=w=>{ const n=WORLDS[w.n]; return n&&!n.test?n:null; };
 /* Open every world whose earlier world has enough ducks, so progress saved before a new world was added (or under the old finish-everything rule) still opens it. */
-function syncUnlock(){ let u=Math.max(1,S.unlocked|0); for(const w of WORLDS){ const next=WORLDS[w.n]; if(next&&w.n<=u&&wFound(w)>=needFor(w)) u=Math.max(u,next.n); } u=Math.min(u,WORLDS.length); if(u!==S.unlocked){ S.unlocked=u; save(); } }
+function syncUnlock(){ let u=Math.max(1,S.unlocked|0); for(const w of WORLDS){ const next=nextOf(w); if(next&&w.n<=u&&wFound(w)>=needFor(w)) u=Math.max(u,next.n); } u=Math.min(u,WORLDS.filter(w=>!w.test).length); if(u!==S.unlocked){ S.unlocked=u; save(); } }
 syncUnlock();
 let tt;
 function toast(msg,ms=1900){ const t=$("toast"); t.textContent=msg; ms=Math.max(ms,1400+msg.length*45); /* longer messages stay up long enough to read */ t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),ms); }
@@ -156,9 +158,9 @@ function goHome(){
   const nxt=homeNext();
   const [specGot,specAll]=specCount();
   const pic=w=>sv("0 0 400 300",thumbOf(w),'preserveAspectRatio="xMidYMid slice" style="pointer-events:none"');
-  const tile=w=>{ const f=wFound(w), t=wTotal(w), open=w.n<=S.unlocked, prev=WORLDS[w.n-2], done=open&&f>=t, isNext=w===nxt;
+  const tile=w=>{ const f=wFound(w), t=wTotal(w), open=w.test||w.n<=S.unlocked, prev=WORLDS[w.n-2], done=open&&f>=t, isNext=w===nxt;
     return `<button type="button" class="wcard wtile${open?"":" locked"}${done?" finished":""}${isNext?" next":""}" data-world="${w.id}" aria-label="${w.name}${open?`, ${f} of ${t} ducks found`:", locked"}">
-      <span class="thumb">${pic(w)}${isNext?`<span class="tag nexttag">${PLAYTRI}${f?"Keep going":"Play next"}</span>`:done?`<span class="tag complete">${CHECK}</span>`:""}${open?"":`<span class="lockover" aria-hidden="true">${lockSvg.replace('width="16" height="16"','width="40" height="40"')}</span>`}</span>
+      <span class="thumb">${pic(w)}${w.test?'<span class="tag testtag">Test</span>':""}${isNext?`<span class="tag nexttag">${PLAYTRI}${f?"Keep going":"Play next"}</span>`:done?`<span class="tag complete">${CHECK}</span>`:""}${open?"":`<span class="lockover" aria-hidden="true">${lockSvg.replace('width="16" height="16"','width="40" height="40"')}</span>`}</span>
       <span class="meta"><b>${w.name}</b>${open?`<span class="prog"><span class="bar2"><i style="width:${t?f/t*100:0}%"></i></span><small>${f}/${t}</small></span>`:`<small>Find ${needFor(prev)} ducks in ${prev.name}</small>`}</span></button>`; };
   const soonTile=w=>`<button type="button" class="wcard wtile off" data-soon="${w.id}" aria-label="${w.name}, coming soon"><span class="thumb">${pic(w)}<span class="tag">Soon</span></span><span class="meta"><b>${w.name}</b><small>Coming soon</small></span></button>`;
   $("scrHome").innerHTML=`
@@ -190,7 +192,7 @@ function goHome(){
   $("hIdeas").addEventListener("click",openIdeas);
   $("hFriend").addEventListener("click",openFriend);
   $("scrHome").querySelectorAll("[data-world]").forEach(b=>b.addEventListener("click",()=>{ const w=W[b.dataset.world];
-    if(w.n>S.unlocked){ const p=WORLDS[w.n-2], more=needFor(p)-wFound(p); homeToast(b,`Find ${more} more duck${more===1?"":"s"} in ${p.name}!`); blip(); return; } enterWorld(w.id); }));
+    if(!w.test&&w.n>S.unlocked){ const p=WORLDS[w.n-2], more=needFor(p)-wFound(p); homeToast(b,`Find ${more} more duck${more===1?"":"s"} in ${p.name}!`); blip(); return; } enterWorld(w.id); }));
   $("scrHome").querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>{ homeToast(b,"Mitchell is still building this one!"); blip(); }));
 }
 function openSettings(){
@@ -200,6 +202,7 @@ function openSettings(){
     <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
     <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
     <a class="mbtn insta" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGICON}<span>Follow @quackersgame</span></a>
+    ${testerRow()}
     <button type="button" class="mbtn reset forget" id="hForget">Delete my data</button>
     <div class="lbmsg" id="setMsg" role="status" hidden></div>
     <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
@@ -207,6 +210,7 @@ function openSettings(){
   $("hReset").addEventListener("click",askReset);
   $("hForget").addEventListener("click",askForget);
   $("hShare").addEventListener("click",toggleSharing);
+  bindTesterRow();
 }
 let resetT;
 function askReset(){ const b=$("hReset");
@@ -447,7 +451,7 @@ function popCard(html,buttons){ const el=$("done"); el.classList.remove("fx"); e
   flush(); el.hidden=false; if(el.animate&&!reduce) el.firstElementChild.animate([{transform:"translateY(24px)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"ease-out"});
   const g=el.querySelector(".go"); if(g) g.focus({preventScroll:true}); }
 /* Crossing two thirds opens the next world right away, with a card to go there or keep looking. */
-function checkOpen(w,was,d){ const next=WORLDS[w.n], need=needFor(w), f=wFound(w);
+function checkOpen(w,was,d){ const next=nextOf(w), need=needFor(w), f=wFound(w);
   if(!next||was>=need||f<need||f>=wTotal(w)) return;
   if(S.unlocked<next.n){ S.unlocked=next.n; save(); }
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id||!$("done").hidden) return; fanfare();
@@ -463,7 +467,7 @@ function tapToken(tk){
 }
 const doneShown=new Set();
 function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTotal(w)) return; doneShown.add(w.id);
-  const next=WORLDS[w.n], wasOpen=!next||S.unlocked>=next.n; if(next&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
+  const next=nextOf(w), wasOpen=!next||S.unlocked>=next.n; if(next&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); fxComplete(w,next,wasOpen); },1400);
 }
 function giveHelper(a){
@@ -526,7 +530,7 @@ function openLog(){
   const w=W[S.world];
   let cards=wDucks(w).map(d=>duckCard(d,S.found.has(d.id))).join("");
   HOL.filter(h=>h.world===w.id&&(holOn(h)||S.found.has(h.id))).forEach(h=>cards+=holCard(h));
-  const f=wFound(w), t=wTotal(w), next=WORLDS[w.n];
+  const f=wFound(w), t=wTotal(w), next=nextOf(w);
   const note=f>=t?"Every duck found!":next&&f<needFor(w)?`Find ${needFor(w)-f} more to open ${next.name}.`:`${t-f} more duck${t-f===1?" is":"s are"} still hiding here.`;
   openSheet(`<p class="note">${note}</p><div class="cards">${cards}</div>`, `${w.name} Duck Log: ${f} of ${t}`);
 }

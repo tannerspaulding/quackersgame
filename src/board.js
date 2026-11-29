@@ -1,8 +1,9 @@
 
 /* ---------- Leaderboard + anonymous play stats (QStats from quackers-stats.js, QName from name-check.js) ---------- */
 const LBK="quackers-lbname", LBTOP=25;
-const gameDucks=()=>[...S.found].filter(id=>DUCK[id]);
-const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
+/* Test world ducks never count on the board or in the stats. */
+const gameDucks=()=>[...S.found].filter(id=>DUCK[id]&&!(W[DUCK[id].world]||{}).test);
+const worldsDone=()=>WORLDS.filter(w=>!w.test&&wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }
 if(window.QStats){
   QStats.snap=()=>({ducks:gameDucks().length,worlds:worldsDone(),world_max:S.unlocked,points:S.pts,games:bestLevels(),

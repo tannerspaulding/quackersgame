@@ -93,7 +93,8 @@
     }catch(e){ if(e && e.message !== "resting" && !/^http|^limit/.test(e.message || "")) failed(false); throw e; }
     finally{ if(tm) clearTimeout(tm); }
   }
-  const post = (path, data) => req(path, data || {});
+  /* A device signed in as a tester sends its tester pass with each ping, and the server leaves its plays out of the stats. */
+  const post = (path, data) => { data = data || {}; const tt = path === "/v1/ping" && get("quackers-tester-v1"); return req(path, tt ? Object.assign({ tt }, data) : data); };
   const getj = path => req(path);
   /* Counts background pings per device per day, for health() only. There is no cap. */
   function count(){ const today = new Date().toISOString().slice(0,10); let d; try{ d = JSON.parse(get(DK) || "null"); }catch(e){}
