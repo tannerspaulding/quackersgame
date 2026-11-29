@@ -1,0 +1,56 @@
+/* Wild Goose Chase (secret mini game) */
+#scrEgg.goosey{background:#13103A}
+.gcon{width:24%;z-index:1;pointer-events:none}
+.gcon.hit{animation:gconhit .45s steps(3)}
+@keyframes gconhit{33%{transform:translate(-46%,-50%)}66%{transform:translate(-54%,-48%)}}
+.ggoose{width:11%;z-index:4;pointer-events:none;transition:left .16s ease-out,top .16s ease-out}
+.ggoose svg{animation:gbob .5s steps(2) infinite}
+@keyframes gbob{50%{transform:translateY(-4%)}}
+.gtap{left:50%!important;top:50%!important;width:100%;height:100%;z-index:0;cursor:pointer}
+.gduck{width:11%;z-index:3;cursor:pointer}
+.gduck::before{content:"";position:absolute;inset:-25%}
+.gduck svg{animation:gwaddle .36s steps(2) infinite}
+@keyframes gwaddle{50%{translate:0 -6%;rotate:-6deg}}
+.gduck.zap{pointer-events:none;animation:gzap .35s steps(4) forwards}
+@keyframes gzap{to{opacity:0;transform:translate(-50%,-50%) scale(1.6);filter:blur(1px)}}
+.gblock{z-index:5;pointer-events:none;opacity:.75;mix-blend-mode:screen}
+.gleds{color:#3FD46B;letter-spacing:.08em}.gleds s{color:#173A5E;opacity:.25;text-decoration:none}
+/* The glitches. None of them flash the whole screen. */
+#field.g-scan::after{content:"";position:absolute;inset:0;z-index:5;pointer-events:none;background:repeating-linear-gradient(transparent 0 3px,rgba(79,224,255,.14) 3px 5px)}
+#field.g-split>svg,#field.g-split .mob svg{filter:drop-shadow(3px 0 rgba(255,61,127,.75)) drop-shadow(-3px 0 rgba(46,230,255,.75))}
+#field.g-tear>svg{animation:gtear .5s steps(5)}
+@keyframes gtear{20%{transform:translateX(-8px)}40%{transform:translate(6px,3px)}60%{transform:translateX(-4px) skewX(4deg)}80%{transform:translateX(9px)}}
+#field.g-blink .gduck svg{opacity:.25}
+#field.g-flip{transform:scaleX(-1)}
+#field.g-melt>svg{animation:gtear .5s steps(5) infinite;filter:hue-rotate(60deg) saturate(1.4)}
+#field.g-melt .mob svg{filter:drop-shadow(4px 0 rgba(255,61,127,.8)) drop-shadow(-4px 0 rgba(46,230,255,.8))}
+/* The pretend crash screen: Quackers purple, a pixel goose, and a line saying it's part of the game. */
+#eCover.gcrash{background:#2B1D7A;color:#F4F7FB;font-family:ui-monospace,Menlo,Consolas,monospace;text-align:left;padding:20px}
+.gcbox{max-width:440px;display:flex;flex-direction:column;gap:8px}
+.gcbox p{margin:0;font-size:.92rem;line-height:1.35}
+.gcbox .gcbig{font-size:1.15rem;font-weight:900;color:#FFE066}
+.gcgoose{width:84px;height:78px;animation:gbob .5s steps(2) infinite}
+.gcbar{height:14px;border:3px solid #F4F7FB;padding:2px}
+.gcbar i{display:block;height:100%;width:0;background:repeating-linear-gradient(90deg,#7CFFB2 0 10px,transparent 10px 13px);animation:gcbar 3.3s steps(12) forwards}
+@keyframes gcbar{to{width:100%}}
+.gcbox .gcsmall{font-size:.8rem;opacity:.8}
+.gcbox .gcsafe{margin-top:6px;font-family:var(--display);font-size:.95rem;color:#C9F2D6}
+#scrEgg.g-off{animation:goff .55s ease-in forwards}
+@keyframes goff{60%{transform:scaleY(.02);filter:brightness(2)}100%{transform:scale(0,.02);opacity:0}}
+.greward{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:6px 0 10px}
+.greward svg{width:120px;height:110px}
+.greward .big{font-family:var(--display);font-size:1.5rem;font-weight:900;margin:0}
+.greward p{margin:0}
+.tier.t-Secret{background:#2B1D7A;color:#FFE066}
+/* The glitchy tile on the worlds page */
+.wcard.glitchy{background:#1B1646;color:#F4F7FB;border-color:var(--ink)}
+.wcard.glitchy small{color:#B9C3F0}
+.wcard.glitchy .thumb>svg{animation:gtile 4.5s steps(1) infinite}
+@keyframes gtile{0%,88%,100%{transform:none;filter:none}90%{transform:translateX(-5px);filter:hue-rotate(90deg)}93%{transform:translate(4px,2px)}96%{transform:translateX(-2px);filter:saturate(2)}}
+.wcard.glitchy .gtag{background:#FF3D7F;font-family:ui-monospace,Menlo,monospace}
+.gname{position:relative;font-family:ui-monospace,Menlo,Consolas,monospace!important;letter-spacing:.02em}
+.gname::before,.gname::after{content:attr(data-t);position:absolute;inset:0;opacity:0;pointer-events:none}
+.gname::before{color:#FF3D7F;animation:gname 4.5s steps(1) infinite}
+.gname::after{color:#2EE6FF;animation:gname 4.5s steps(1) infinite reverse}
+@keyframes gname{0%,86%,100%{opacity:0;transform:none}88%{opacity:.9;transform:translate(-2px,0);clip-path:inset(0 0 55% 0)}92%{opacity:.9;transform:translate(2px,1px);clip-path:inset(45% 0 0 0)}}
+@media (prefers-reduced-motion:reduce){.ggoose svg,.gduck svg,.gcgoose,.wcard.glitchy .thumb>svg,.gname::before,.gname::after,#field.g-melt>svg,.gcon.hit{animation:none!important}.ggoose{transition:none}#field.g-flip{transform:none}}

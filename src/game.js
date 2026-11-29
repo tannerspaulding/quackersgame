@@ -169,7 +169,7 @@ function goHome(){
     <button type="button" class="chip hol${quest?" quest":""}" id="hHolTop" aria-label="${quest?`Mitchell has a ${hol.holiday} quest! `:""}Holiday ducks: ${holCount().join(" of ")}">${HOLGIFT}<span>${holCount().join("/")}</span><small>holiday</small>${quest?'<i class="dot" aria-hidden="true"></i>':""}</button>
    </div>
    <h2 class="wtitle">Worlds</h2>
-   <div class="worlds wgrid">${WORLDS.map(tile).join("")}${SOON.map(soonTile).join("")}${(WORLDS.length+SOON.length)%2?`<div class="moretile" aria-hidden="true"><span>${QMARKMINI}</span><b>More worlds coming!</b><small>Mitchell is dreaming them up.</small></div>`:""}</div>
+   <div class="worlds wgrid">${WORLDS.map(tile).join("")}${SOON.map(soonTile).join("")}${gooseTile()}${(WORLDS.length+SOON.length+(S.buddy?1:0))%2?`<div class="moretile" aria-hidden="true"><span>${QMARKMINI}</span><b>More worlds coming!</b><small>Mitchell is dreaming them up.</small></div>`:""}</div>
    <div class="extras">
     <button type="button" class="xcard ideas" id="hIdeas">${BULB}<span><b>Idea Box</b><small>Tell Mitchell your duck or world idea</small></span></button>
     <button type="button" class="xcard friend" id="hFriend"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".55">${buddyArt()}</g>`}</svg><span><b>Invite a friend</b><small>${S.buddy?"You got Error Code Duck!":"Win the Error Code Duck"}</small></span></button>
@@ -189,6 +189,7 @@ function goHome(){
   $("hBoard").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(); });
   $("hIdeas").addEventListener("click",openIdeas);
   $("hFriend").addEventListener("click",openFriend);
+  wireGooseTile();
   $("scrHome").querySelectorAll("[data-world]").forEach(b=>b.addEventListener("click",()=>{ const w=W[b.dataset.world];
     if(w.n>S.unlocked){ const p=WORLDS[w.n-2], more=needFor(p)-wFound(p); homeToast(b,`Find ${more} more duck${more===1?"":"s"} in ${p.name}!`); blip(); return; } enterWorld(w.id); }));
   $("scrHome").querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>{ homeToast(b,"Mitchell is still building this one!"); blip(); }));
