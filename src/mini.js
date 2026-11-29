@@ -319,7 +319,7 @@ function endMini(){ const g=R.g, L=R.L, st=mgOf(g.id); stopMini();
   if(R.crashed&&g.crash){ g.crash({pts,wonNow}); return; } /* Wild Goose Chase level 10 ends with its own pretend crash */
   if(s) fanfare(); else blip("door");
   const c=$("eCover"), next=s>0&&L<LV;
-  c.innerHTML=`<div><div class="big">${wonNow?`You won ${g.star}!`:s?`Level ${L} done!`:"So close!"}</div>
+  c.innerHTML=`<div><div class="big">${wonNow?`You won ${g.star}!`:s?`Level ${L} done!`:(g.lose&&g.lose())||"So close!"}</div>
    ${wonNow?`<svg class="prizeart" viewBox="-44 -46 88 76" aria-hidden="true"><g class="${g.win||"bob"}">${g.a()}</g></svg>`:""}
    <div class="stars">${starRow(s)}</div>
    <p>${g.result(s)}${wonNow?` ${g.star} joins your special ducks.${g.reward?" "+g.reward:""}`:""}</p>

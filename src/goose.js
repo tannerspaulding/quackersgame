@@ -75,7 +75,7 @@ MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a
   <g opacity=".35">${[[40,200,"#FF6FA6"],[350,220,"#4FE0FF"],[90,270,"#FFE066"],[310,276,"#7CFFB2"],[180,30,"#4FE0FF"],[240,48,"#FF6FA6"]].map(([x,y,c])=>`<rect x="${x}" y="${y}" width="10" height="10" fill="${c}"/>`).join("")}</g>
   <ellipse cx="200" cy="206" rx="70" ry="14" fill="#4FE0FF" opacity=".16"/>
   <rect x="150" y="196" width="100" height="6" fill="${I}" opacity=".4"/>`; },
- setup(L){ Object.assign(R,{left:30,spawn:.8,ducks:[],hp:3,gt:glitchGap(L,0),lag:0,hudG:0,melt:0,crashed:false});
+ setup(L){ Object.assign(R,{left:30,spawn:.8,ducks:[],hp:3,gt:glitchGap(L,0),lag:0,hudG:0,melt:0,clear:0,crashed:false});
   $("scrEgg").classList.add("goosey");
   R.con=document.createElement("div"); R.con.className="mob gcon"; R.con.innerHTML=sv("-48 -60 96 102",consoleArt(3)); field.appendChild(R.con); place2(R.con,GSPOT.x,GSPOT.y);
   R.goose=document.createElement("div"); R.goose.className="mob ggoose"; R.goose.innerHTML=sv("-40 -38 80 74",gooseArt()); field.appendChild(R.goose); R.gx=36; R.gy=66; place2(R.goose,R.gx,R.gy);
@@ -89,6 +89,9 @@ MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a
   /* Level 10's meltdown: everything shakes for a moment, then the game "crashes". */
   if(R.melt>0){ R.melt-=dt; for(const d of R.ducks) if(!d.gone&&Math.random()<.3) place2(d.b,d.x+(Math.random()-.5)*4,d.y+(Math.random()-.5)*4);
     if(R.melt<=0){ R.crashed=true; R.over=true; } return; }
+  /* Beat the level: every Error Code Duck left zaps away, then the level ends. */
+  if(R.clear>0){ R.clear-=dt; R.left=Math.max(R.left,.01); if(R.clear<=0) R.over=true; return; }
+  if(!fin&&(R.score>=gooseGoal(L)||(R.left<=0&&R.hp>0&&starsFor(R.score,gooseGoal(L))>0))){ gooseClear(); return; }
   if(fin&&(el>=18||R.score>=14)){ R.melt=1.8; field.classList.add("g-melt"); glitchSound(); tone(200,60,1.2,"square",.07); return; }
   R.gt-=dt; if(R.gt<=0){ const pool=GLITCHES[L-1]; if(pool.length) doGlitch(pool[Math.floor(Math.random()*pool.length)]); R.gt=glitchGap(L,el)*(0.8+Math.random()*.4); }
   R.spawn-=dt;
@@ -104,17 +107,20 @@ MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a
   d.b=mob("gduck","-46 -48 92 80",errorDuck(),"Error Code Duck, tap to zap it",()=>zapDuck(d));
   d.b.querySelector("svg").style.transform=d.x>GSPOT.x?"scaleX(-1)":""; place2(d.b,d.x,d.y); R.ducks.push(d); },
  stars(){ if(R.crashed) return 3; if(R.hp<=0) return 0; return starsFor(R.score,gooseGoal(R.L)); },
- result(s){ return R.hp<=0?`The ducks crashed the console! You zapped ${R.score} first. Try again.`:`You zapped ${R.score} Error Code Duck${R.score===1?"":"s"}.${s<3?` Zap ${gooseGoal(R.L)} for 3 stars.`:""}`; },
+ result(s){ return R.hp<=0?`The Error Code Ducks got to the console. You zapped ${R.score} first. Try again!`:`You zapped ${R.score} Error Code Duck${R.score===1?"":"s"}.${s<3?` Zap ${gooseGoal(R.L)} for 3 stars.`:""}`; },
  stop(){ ["g-scan","g-split","g-tear","g-flip","g-melt","g-blink"].forEach(c=>field.classList.remove(c)); $("scrEgg").classList.remove("goosey","g-off"); clearTimeout(R.titleT); },
- crash:gooseCrash});
+ crash:gooseCrash, lose(){ return R.hp<=0?"Console crashed!":""; }});
 MG_BY[GOOSE_ID]=MINI[MINI.length-1];
 
 /* The goose flies to wherever you tap. */
 function gooseTo(x,y){ x=Math.max(6,Math.min(94,x)); y=Math.max(16,Math.min(92,y));
   R.goose.querySelector("svg").style.transform=x<R.gx?"scaleX(-1)":""; R.gx=x; R.gy=y; place2(R.goose,x,y); }
-function zapDuck(d){ if(!R.run||d.gone||R.melt>0) return; d.gone=true; R.score++;
+function zapDuck(d){ if(!R.run||d.gone||R.melt>0||R.clear>0) return; d.gone=true; R.score++;
   gooseTo(d.x+(d.x<R.gx?6:-6),d.y); tone(880,1760,.06,"square",.07); tone(330,220,.1,"square",.06,.05);
   d.b.classList.add("zap"); setTimeout(()=>d.b.remove(),360); if(R.score%3===0) floatText(d.x,d.y-6,"HONK!"); }
+function gooseClear(){ R.clear=reduce?.8:1.3; R.left=Math.max(R.left,.01);
+  R.ducks.forEach((d,i)=>{ if(d.gone) return; d.gone=true; setTimeout(()=>{ d.b.classList.add("zap"); setTimeout(()=>d.b.remove(),360); tone(700+i*90,1400+i*90,.06,"square",.05); },i*70); });
+  R.ducks=[]; floatText(GSPOT.x,GSPOT.y-22,"ALL CLEAR!"); tone(523,523,.1,"square",.07); tone(784,784,.18,"square",.07,.12); }
 function consoleHit(){ if(R.L>=LV){ R.hp=Math.max(1,R.hp-1); doGlitch("split"); } else R.hp--;
   R.con.innerHTML=sv("-48 -60 96 102",consoleArt(Math.max(0,R.hp))); R.con.classList.remove("hit"); void R.con.offsetWidth; R.con.classList.add("hit");
   glitchSound(); floatText(GSPOT.x,GSPOT.y-18,"ERROR!"); flush(); }
