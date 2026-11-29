@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Quackers Family Build Nights</title>
-<meta name="description" content="A dad and his son are building a video game together with AI. Now we're turning it into free lessons and Family Build Nights where a grown-up and a kid build something together.">
+<title>Family Build Nights</title>
+<meta name="description" content="Free lessons and Family Build Nights where a grown-up and a kid learn to build with AI together. A volunteer project from the dad and son behind the game Quackers.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Quackers Family Build Nights">
+<meta property="og:title" content="Family Build Nights: kids and grown-ups learning to build with AI, together">
 <meta property="og:description" content="Free lessons and build nights where a grown-up and a kid build a piece of a real game together, with AI as a helper.">
 <meta property="og:url" content="https://quackersgame.com/build-nights/">
 <meta property="og:image" content="https://quackersgame.com/build-nights/media/game-worlds.jpg">
@@ -14,163 +14,392 @@
 <link rel="icon" href="/brand/quackers-icon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&family=Grandstander:wght@800;900&family=Patrick+Hand&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&display=swap">
 <style>
-/* Same look as /privacy/: Pond Morning colors, Grandstander headings, Andika body, Patrick Hand notes. */
-:root{--ink:#173A5E;--duck:#FFCB2F;--lily:#3FB86A;--pond:#2387D9;--dim:#4F6E8C;--sky-top:#BFE6FF;--sky-bot:#EAF6FF;--card:#FFFFFF;--text:#173A5E;--muted:#4F6E8C;--line:#173A5E;--chip:#EAF6FF;
-  --display:"Grandstander","Arial Rounded MT Bold",system-ui,sans-serif;--body:"Andika","Trebuchet MS",system-ui,sans-serif;--note:"Patrick Hand","Comic Neue",cursive}
-@media (prefers-color-scheme: dark){:root{--sky-top:#14314F;--sky-bot:#0D1F33;--card:#173352;--text:#EAF4FF;--muted:#9DB7D2;--line:#6F93B8;--chip:#0F2640;color-scheme:dark}}
+:root{
+  --bg:#FBF7EF; --bg-alt:#F3ECDD; --surface:#FFFFFF; --ink:#142B45; --text:#1D2B3A; --muted:#55657A;
+  --line:#E3D9C6; --accent:#F2B630; --accent-ink:#142B45; --teal:#1F7A74; --teal-soft:#E1F0EE; --band:#142B45; --band-text:#F6F1E6;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif; --sans:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --wrap:1080px; --r:18px;
+}
+@media (prefers-color-scheme: dark){:root{
+  --bg:#0F1B2A; --bg-alt:#13233A; --surface:#172A42; --ink:#F3EBDA; --text:#E4E9F0; --muted:#A3B1C2;
+  --line:#2A4160; --accent:#F2B630; --accent-ink:#142B45; --teal:#6CC4BB; --teal-soft:#14343A; --band:#0A1420; --band-text:#F3EBDA; color-scheme:dark}}
 *{box-sizing:border-box}
-html{background:var(--sky-bot)}
-body{margin:0;color:var(--text);font-family:var(--body);font-size:17px;line-height:1.5;background:linear-gradient(var(--sky-top) 0,var(--sky-bot) 520px) no-repeat,var(--sky-bot);
-  padding:16px 16px 48px}
-main{max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:16px}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);font-size:18px;line-height:1.6}
 a{color:inherit}
-:focus-visible{outline:3px solid var(--pond);outline-offset:3px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-family:var(--display);font-weight:900;font-size:1.02rem;color:var(--ink);background:var(--duck);border:3px solid var(--ink);border-radius:14px;padding:8px 16px;box-shadow:0 4px 0 var(--ink);text-decoration:none;min-height:44px;transition:transform .12s}
-.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
-.btn.alt{background:#FFFFFF}
-.back{align-self:flex-start}
-h1{font-family:var(--display);font-weight:900;font-size:clamp(2rem,7vw,2.8rem);line-height:1.05;margin:4px 0 0;text-wrap:balance}
-h2{font-family:var(--display);font-weight:900;font-size:1.35rem;line-height:1.15;margin:0 0 8px;text-wrap:balance}
-h3{font-family:var(--display);font-weight:900;font-size:1.05rem;margin:0}
-p{margin:8px 0 0}
-.card>p:first-child,.card>h2+p{margin-top:0}
-.lede{font-size:1.15rem;margin-top:6px}
-.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.card{background:var(--card);border:3px solid var(--line);border-radius:20px;padding:16px 18px}
-.kid{background:#FFF7D6;color:#173A5E;border-color:#173A5E;box-shadow:0 5px 0 #173A5E}
-.kid h2{color:#173A5E}
-.kid li{font-family:var(--note);font-size:1.22rem;line-height:1.3}
-.free{background:#E3F6E8;color:#173A5E;border-color:#173A5E;box-shadow:0 5px 0 #173A5E}
-.who{font-family:var(--display);font-size:.75rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-ul,ol{margin:8px 0 0;padding-left:22px}
-li{margin:5px 0}
-.story{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;align-items:start}
-@media (min-width:640px){.story{grid-template-columns:minmax(0,1fr) 240px}}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:4px}
+img,video{max-width:100%}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 20px}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.12;margin:0;font-weight:700;text-wrap:balance}
+h1{font-size:clamp(2.3rem,6.4vw,4rem);letter-spacing:-.01em}
+h2{font-size:clamp(1.7rem,4vw,2.4rem)}
+h3{font-size:1.25rem;font-weight:600}
+p{margin:0 0 1em}
+p:last-child{margin-bottom:0}
+.eyebrow{font-family:var(--sans);font-weight:700;font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:var(--teal);margin:0 0 12px}
+.lede{font-size:1.2rem;color:var(--text);max-width:40em}
+.muted{color:var(--muted)}
+
+/* Top bar */
+.top{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:16px;min-height:60px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--serif);font-weight:700;font-size:1.1rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand .dot{width:14px;height:14px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 30%,transparent)}
+.nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav a{font-size:.95rem;text-decoration:none;color:var(--muted);padding:8px 10px;border-radius:10px;white-space:nowrap}
+.nav a:hover{color:var(--ink);background:var(--bg-alt)}
+@media (max-width:760px){.nav{display:none}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--sans);font-weight:700;font-size:1rem;text-decoration:none;border-radius:999px;padding:12px 22px;min-height:48px;border:2px solid var(--ink);color:var(--ink);background:transparent}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.btn:hover{transform:translateY(-1px)}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+
+section{padding:72px 0}
+section.alt{background:var(--bg-alt)}
+.head{max-width:44em;margin-bottom:36px}
+.head p{margin-top:14px}
+
+/* Hero */
+.hero{padding:64px 0 72px}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+@media (min-width:900px){.hero .grid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}}
+.hero h1 em{font-style:normal;background:linear-gradient(transparent 62%,color-mix(in srgb,var(--accent) 55%,transparent) 62%)}
+.quote{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative}
+.quote::before{content:"\201C";position:absolute;top:-18px;left:22px;font-family:var(--serif);font-size:5rem;line-height:1;color:var(--accent)}
+.quote p{font-family:var(--serif);font-size:1.35rem;line-height:1.4;color:var(--ink);font-weight:600}
+.quote .by{font-family:var(--sans);font-size:.95rem;font-weight:400;color:var(--muted);margin-top:14px}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px;padding:0;list-style:none}
+.facts li{font-size:.92rem;font-weight:700;color:var(--teal);background:var(--teal-soft);border-radius:999px;padding:6px 14px}
+
+.herofig{display:flex;flex-direction:column}
+.herofig .photo{display:block;width:100%;height:auto;aspect-ratio:27/16;object-fit:cover;object-position:50% 20%;border-radius:var(--r);box-shadow:0 18px 40px -18px rgba(20,43,69,.45)}
+.herofig .quote{margin:-36px 18px 0;padding:22px 24px}
+.herofig .quote p{font-size:1.15rem}
+.herofig .quote::before{top:-30px;font-size:4.2rem}
+
+/* Feature video */
+.feature{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:center}
+@media (min-width:860px){.feature{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr)}}
+.feature .reel video{max-width:360px}
+.learned{list-style:none;margin:22px 0 0;padding:0;display:grid;gap:12px}
+.learned li{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+.learned b{display:block;font-family:var(--serif);font-weight:600;color:var(--ink);font-size:1.08rem}
+.learned span{color:var(--muted)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--teal-soft);color:var(--teal);padding:1px 6px;border-radius:6px}
+
+/* Story */
+.story{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+@media (min-width:860px){.story{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
+.story .sig{font-family:var(--serif);font-weight:600;color:var(--ink);margin-top:20px}
 .reel{margin:0}
-.reel video{display:block;width:100%;max-width:280px;margin:0 auto;aspect-ratio:9/16;border:3px solid var(--line);border-radius:18px;background:#14314F}
-.reel figcaption,.shots figcaption{font-family:var(--note);font-size:1.05rem;color:var(--muted);text-align:center;margin-top:6px;line-height:1.25}
-.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.reel video{display:block;width:100%;max-width:320px;margin:0 auto;aspect-ratio:9/16;border-radius:var(--r);background:#14314F;box-shadow:0 18px 40px -18px rgba(20,43,69,.45)}
+figcaption{font-size:.9rem;color:var(--muted);text-align:center;margin-top:10px}
+
+/* Cards */
+.cards{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+@media (min-width:700px){.cards.two{grid-template-columns:repeat(2,minmax(0,1fr))}.cards.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px}
+.card h3{margin-bottom:10px}
+.card .k{display:inline-block;font-size:.8rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);margin-bottom:10px}
+.card ul{margin:12px 0 0;padding-left:20px}
+.card li{margin:6px 0}
+
+/* Steps */
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:16px;counter-reset:s}
+@media (min-width:700px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1000px){.steps{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:22px 22px 22px 22px}
+.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--accent);color:var(--accent-ink);font-family:var(--serif);font-weight:700;font-size:1.15rem;margin-bottom:12px}
+.steps h3{margin-bottom:6px}
+.steps p{color:var(--muted);margin:0}
+
+/* Safety band */
+.band{background:var(--band);color:var(--band-text)}
+.band h2,.band h3{color:var(--band-text)}
+.band .eyebrow{color:var(--accent)}
+.rules{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+@media (min-width:760px){.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.rules li{display:grid;grid-template-columns:28px minmax(0,1fr);gap:12px;align-items:start;padding:16px 18px;border:1px solid rgba(246,241,230,.18);border-radius:14px}
+.rules li::before{content:"";width:22px;height:22px;margin-top:3px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23142B45' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+
+/* Free band */
+.free{background:var(--teal-soft);border-radius:24px;padding:40px 28px;text-align:center}
+.free h2{margin-bottom:12px}
+.free p{max-width:38em;margin-left:auto;margin-right:auto}
+
+/* Progress */
+.progress{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
+@media (min-width:860px){.progress{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr)}}
+.status{list-style:none;margin:0;padding:0;border-left:3px solid var(--line);margin-left:10px}
+.status li{position:relative;padding:0 0 22px 26px}
+.status li:last-child{padding-bottom:0}
+.status li::before{content:"";position:absolute;left:-12px;top:4px;width:21px;height:21px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.status li.done::before{background:var(--teal);border-color:var(--teal)}
+.status .tag{display:inline-block;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:2px}
+.status li.done .tag{color:var(--teal)}
+.status h3{font-size:1.12rem;margin-bottom:4px}
+.status p{color:var(--muted);margin:0}
+.shots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .shots figure{margin:0}
-.shots img{display:block;width:100%;height:auto;border:3px solid var(--line);border-radius:16px}
-.steps{list-style:none;padding:0;margin:4px 0 0;display:grid;gap:10px;counter-reset:s}
-.steps li{counter-increment:s;display:grid;grid-template-columns:40px minmax(0,1fr);gap:12px;align-items:start;margin:0}
-.steps li::before{content:counter(s);display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--duck);color:#173A5E;border:3px solid var(--ink);font-family:var(--display);font-weight:900;font-size:1.1rem}
-.steps p{margin:2px 0 0}
-.grid2{display:grid;grid-template-columns:minmax(0,1fr);gap:16px}
-@media (min-width:640px){.grid2{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.tag{display:inline-block;font-family:var(--display);font-weight:900;font-size:.78rem;padding:2px 10px;border-radius:999px;border:2px solid var(--line);background:var(--chip);vertical-align:middle;margin-left:4px}
-.done li::marker{content:"✔  ";color:var(--lily)}
-.next li::marker{content:"→  ";color:var(--muted)}
-.mail{font-weight:700;text-decoration:underline;overflow-wrap:anywhere}
-.contact li{margin:7px 0}
-.small{font-size:.92rem;color:var(--muted)}
-footer{text-align:center;font-family:var(--note);font-size:1.08rem;color:var(--muted);margin-top:6px}
+.shots img{display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line)}
+
+/* Contact */
+.contact .card h3{margin-bottom:8px}
+.contact .card p{color:var(--muted)}
+.contact .card a.more{display:inline-block;margin-top:12px;font-weight:700;color:var(--teal);text-decoration:none}
+.contact .card a.more:hover{text-decoration:underline}
+.mail{font-weight:700;overflow-wrap:anywhere}
+
+footer{border-top:1px solid var(--line);padding:36px 0 48px;font-size:.95rem;color:var(--muted)}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between;align-items:center}
+footer nav{display:flex;flex-wrap:wrap;gap:16px}
+footer a{color:var(--muted)}
 </style>
 </head>
 <body>
-<main>
-<a class="btn back" href="/">&larr; Play Quackers</a>
 
-<header>
-<p class="who">A Quackers project</p>
-<h1>Family Build Nights</h1>
-<p class="lede">A dad and his son are building a real video game together with AI. Now we're turning what we've learned into free lessons and build nights, where a grown-up and a kid sit side by side and build something of their own.</p>
-<div class="cta">
-<a class="btn" href="#contact">Get in touch</a>
-<a class="btn alt" href="/">Play the game</a>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#top"><span class="dot" aria-hidden="true"></span>Family Build Nights</a>
+<nav class="nav" aria-label="On this page">
+<a href="#story">Our story</a>
+<a href="#learning">In action</a>
+<a href="#program">The program</a>
+<a href="#safety">AI safety</a>
+<a href="#progress">Progress</a>
+<a href="#contact">Get involved</a>
+</nav>
 </div>
 </header>
 
-<section class="card" aria-labelledby="h-story">
-<div class="story">
+<main id="top">
+
+<section class="hero">
+<div class="wrap grid">
 <div>
-<h2 id="h-story">How it started</h2>
-<p>A bag of rubber ducks from a party became a favorite thing for Mitchell and his friends. Mitchell, who is 10, turned it into an idea for a game: explore different worlds and find the rubber ducks hiding in them. That game is <b>Quackers</b>.</p>
-<p>His dad, Tanner, isn't a professional game developer. He didn't know how to build a game, so the two of them learned together, using AI tools. Mitchell comes up with the worlds, the characters and the ideas. Together they plan each feature, build it with AI help, test it and fix it.</p>
-<p>Along the way Mitchell learned how a game really works, from the pictures on the screen to the server and database behind it. He also learned that AI is a tool you can direct to make things, not just a box that gives answers. We think every kid deserves that experience, and that it's even better with a grown-up right beside them.</p>
+<p class="eyebrow">A free, volunteer-led program</p>
+<h1>Kids and grown-ups learning to <em>build with AI</em>, together.</h1>
+<p class="lede" style="margin-top:22px">A dad and his son are building a video game together with AI tools, and turning every step into free lessons and Family Build Nights that teach other kids and parents to use AI to make things and solve problems.</p>
+<div class="btns">
+<a class="btn primary" href="#contact">Get involved</a>
+<a class="btn" href="#program">See how it works</a>
+</div>
+<ul class="facts" aria-label="At a glance">
+<li>Free for every family</li>
+<li>No coding experience needed</li>
+<li>A grown-up and a kid, side by side</li>
+</ul>
+</div>
+<div class="herofig">
+<img class="photo" src="media/building-together.jpg" width="1080" height="640" alt="Mitchell, holding a stuffed duck, sits beside his dad at the laptop while they work on the game">
+<figure class="quote">
+<p>Most kids only use AI to get answers. I want to show them, and their parents, that they can use it to make things and solve problems.</p>
+<figcaption class="by" style="text-align:left">Tanner, Mitchell's dad</figcaption>
+</figure>
+</div>
+</div>
+</section>
+
+<section class="alt" id="story">
+<div class="wrap story">
+<div>
+<p class="eyebrow">Our story</p>
+<h2>It started at our kitchen table</h2>
+<div style="margin-top:20px">
+<p>I'm a dad, not a professional game developer. A bag of rubber ducks from a party became a favorite thing for my son Mitchell and his friends, and that turned into a game he wanted to make, where players explore different worlds and find hidden rubber ducks. He called it <a href="/">Quackers</a>.</p>
+<p>I didn't know how to build a game, so I learned alongside him using AI tools. Mitchell comes up with the ideas, the worlds and the characters, and I help him turn them into something real. Along the way he has learned how a game actually works, and that he can describe an idea, plan it, build it with AI help, test it and fix it.</p>
+<p>Watching him go from "can we make this?" to explaining how a server works was the moment I realized other kids deserve the same experience. So we're turning what we've learned into free lessons and Family Build Nights, where a grown-up and a kid sit down and build something together. We do this as father and son, on our own time, and that's what we want to help other families do.</p>
+</div>
+<p class="sig">Tanner and Mitchell</p>
 </div>
 <figure class="reel">
 <video controls playsinline preload="none" poster="media/what-is-quackers-poster.jpg" aria-label="What is Quackers? A 53-second animated video">
 <source src="media/what-is-quackers.mp4" type="video/mp4">
 </video>
-<figcaption>What is Quackers? (53 seconds)</figcaption>
+<figcaption>The game Mitchell invented, in 53 seconds</figcaption>
 </figure>
 </div>
 </section>
 
-<section class="card" aria-labelledby="h-night">
-<h2 id="h-night">What happens at a Family Build Night</h2>
-<p>A grown-up and a kid team up for one evening. You don't need to know how to code, and you don't need to bring anything.</p>
-<ol class="steps">
-<li><div><h3>Meet the game</h3><p>Play Quackers and hunt for a few hidden ducks, so everyone sees what a game made by a kid looks like.</p></div></li>
-<li><div><h3>Dream up a character</h3><p>The kid draws a new duck, helper or world on paper. Their idea leads.</p></div></li>
-<li><div><h3>Plan one tiny thing</h3><p>Say it in one sentence, like "when you tap my duck, it does a flip." Small is the secret.</p></div></li>
-<li><div><h3>Build it with AI help</h3><p>The kid drives and the grown-up co-pilots. Together you ask an AI helper to build it, step by step.</p></div></li>
-<li><div><h3>Test it and fix it</h3><p>Try it, find what's broken and fix it. That's how real games get made.</p></div></li>
-<li><div><h3>Take it home</h3><p>Every family leaves with a printed guide and our free online lessons, so the building can keep going at home.</p></div></li>
-</ol>
-</section>
-
-<div class="grid2">
-<section class="card kid" aria-labelledby="h-rules">
-<h2 id="h-rules">Our rules for using AI safely</h2>
-<ul>
-<li>Build side by side. A grown-up is always right there.</li>
-<li>Ask a grown-up before you share anything personal with an AI, like your full name, address, school or photos.</li>
-<li>Your idea comes first. The AI helps build it, it doesn't pick it.</li>
-<li>Test everything the AI makes. It can be wrong!</li>
-<li>Ask "why does this work?" before moving on.</li>
-<li>Make your own characters, not ones from other games.</li>
+<section id="learning">
+<div class="wrap feature">
+<figure class="reel">
+<video controls playsinline preload="none" poster="media/learning-sql-poster.jpg" aria-label="Learning SQL Together: a one-minute video of Mitchell and his dad working with the game's database">
+<source src="media/learning-sql.mp4" type="video/mp4">
+</video>
+<figcaption>Learning SQL together (1 minute, real footage)</figcaption>
+</figure>
+<div>
+<p class="eyebrow">See it in action</p>
+<h2>A real skill, learned by building</h2>
+<p style="margin-top:18px">This is what a build session looks like at our house. Quackers keeps its players and stats in a real database, and Mitchell's stats dashboard works by asking that database questions. Here, he explains how it works in his own words, and then we check it with real code.</p>
+<ul class="learned">
+<li><b>"The queries are drinking straws"</b><span>Mitchell's own way of describing how a query pulls information out of the database and back into the game.</span></li>
+<li><b>"Columns and rows and categories"</b><span>How data is organized into tables, in his words.</span></li>
+<li><b><code>SELECT COUNT(*) FROM players</code></b><span>A real SQL query. It returned 8, the same number on his dashboard, and he saw exactly how the dashboard gets it.</span></li>
 </ul>
-</section>
-
-<section class="card free" aria-labelledby="h-free">
-<h2 id="h-free">Free, and open to anyone</h2>
-<p>Family Build Nights and our lessons are free. No sign-up fee, no accounts, nothing to buy. Any grown-up and kid can come, whether or not you've ever written a line of code.</p>
-<p>If a family doesn't have a device, we'll work to make sure they can still take part.</p>
-<p>The game itself is free too, with no ads and no in-game purchases. See how we handle kids' data on our <a class="mail" href="/privacy/">privacy page</a>.</p>
-</section>
+<p class="muted" style="margin-top:18px">Nobody planned a lesson on databases. It came from building something he cared about. That's the experience we want every family to have.</p>
 </div>
+</div>
+</section>
 
-<section class="card" aria-labelledby="h-real">
-<h2 id="h-real">What's real so far</h2>
-<ul class="done">
-<li><b>A game you can play right now</b> at <a class="mail" href="/">quackersgame.com</a>, in any web browser, with ten worlds, 90 hidden ducks, mini games, holiday ducks and an Idea Box where players send Mitchell their ideas.</li>
-<li><b>Short animated videos</b> about the game, like the one above. Follow along on Instagram at <a class="mail" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">@quackersgame</a>.</li>
-<li><b>The first free lessons</b>, written from our real build sessions, are underway.</li>
+<section class="alt" id="why">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Why it matters</p>
+<h2>AI can be something families create with</h2>
+</div>
+<div class="cards three">
+<div class="card"><h3>A tool you direct</h3><p>Kids come away seeing AI as a tool they can direct to build something of their own, not just a box that gives answers.</p></div>
+<div class="card"><h3>Grown-ups build too</h3><p>Parents come away confident enough to build alongside their kids, even if they've never written a line of code.</p></div>
+<div class="card"><h3>For every family</h3><p>We especially want to reach families with no coding class or tech background at home. Everything is free and open to anyone.</p></div>
+</div>
+</div>
+</section>
+
+<section id="program">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">The program</p>
+<h2>Two ways to build together</h2>
+<p class="muted">Both are free, and both come straight from real build sessions on a real game.</p>
+</div>
+<div class="cards two">
+<div class="card">
+<span class="k">Online, any time</span>
+<h3>Free lessons</h3>
+<p>Short lessons for a grown-up and a kid to do together. Each one takes one real feature from Quackers and walks through how to plan it, build it with AI and check that it works, including how to use AI safely and when to ask a grown-up.</p>
+<ul>
+<li>A short video with each lesson</li>
+<li>On a free public web page, no account or payment</li>
+<li>Made to do at home, at your own pace</li>
 </ul>
-<ul class="next">
-<li><b>Next:</b> our first Family Build Nights, which we're planning with local libraries and community spaces in the Baltimore area.</li>
+</div>
+<div class="card">
+<span class="k">In person</span>
+<h3>Family Build Nights</h3>
+<p>Free evenings at public libraries and community spaces, where a grown-up and a kid team up to design a character, plan a tiny game feature and build it with AI help.</p>
+<ul>
+<li>No experience or equipment needed</li>
+<li>Loaner devices, so no family is left out</li>
+<li>Every family takes home a printed guide</li>
 </ul>
+</div>
+</div>
+</div>
+</section>
+
+<section class="alt" id="evening">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">At a build night</p>
+<h2>One evening, step by step</h2>
+<p class="muted">Kids get to see a real game a kid invented, then build their own piece of it. It's a playful, low-pressure way to learn AI together.</p>
+</div>
+<ol class="steps">
+<li><h3>Meet the game</h3><p>Play Quackers and hunt for a few hidden ducks, so everyone sees what a game made by a kid looks like.</p></li>
+<li><h3>Dream up a character</h3><p>The kid draws a new duck, helper or world on paper. Their idea leads.</p></li>
+<li><h3>Plan one tiny thing</h3><p>Say it in one sentence, like "when you tap my duck, it does a flip." Small is the secret.</p></li>
+<li><h3>Build it with AI help</h3><p>The kid drives and the grown-up co-pilots. Together they ask an AI helper to build it, step by step.</p></li>
+<li><h3>Test it and fix it</h3><p>Try it, find what's broken and fix it. That's how real games get made.</p></li>
+<li><h3>Keep going at home</h3><p>Families leave with a printed guide and the free online lessons, so the building doesn't stop.</p></li>
+</ol>
+</div>
+</section>
+
+<section class="band" id="safety">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Using AI safely</p>
+<h2>Simple rules we teach every family</h2>
+</div>
+<ul class="rules">
+<li><span>Build side by side. A grown-up is always right there.</span></li>
+<li><span>Ask a grown-up before you share anything personal with an AI, like your full name, address, school or photos.</span></li>
+<li><span>Your idea comes first. The AI helps build it, it doesn't pick it.</span></li>
+<li><span>Test everything the AI makes. It can be wrong.</span></li>
+<li><span>Ask "why does this work?" before moving on.</span></li>
+<li><span>Make your own characters, not ones from other games.</span></li>
+</ul>
+</div>
+</section>
+
+<section id="impact">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Impact</p>
+<h2>How we'll know it's working</h2>
+<p class="muted">The change we want is families who see AI as something to create with together. We'll keep track of:</p>
+</div>
+<div class="cards three">
+<div class="card"><h3>Reach</h3><p>Lessons published, lesson and video views, and families at each build night.</p></div>
+<div class="card"><h3>Finished projects</h3><p>How many kids finish a small project of their own.</p></div>
+<div class="card"><h3>Confidence</h3><p>A few short questions for parents and kids after each build night: what they learned, and whether they feel more confident building with AI.</p></div>
+</div>
+<p class="muted" style="margin-top:24px">We'll use what families tell us to improve the lessons, and share what we learn, free, online.</p>
+</div>
+</section>
+
+<section class="alt" id="progress">
+<div class="wrap progress">
+<div>
+<p class="eyebrow">Where things stand</p>
+<h2 style="margin-bottom:28px">Built at home, heading out into the community</h2>
+<ol class="status">
+<li class="done"><span class="tag">Done</span><h3>A playable game</h3><p>Quackers is live and free at <a class="mail" href="/">quackersgame.com</a>, with ten worlds, 90 hidden ducks, mini games and an Idea Box where players send Mitchell their ideas. Mitchell's friends and classmates play-test it and suggest ideas.</p></li>
+<li class="done"><span class="tag">Done</span><h3>Animated explainer videos</h3><p>Short videos about the game and how it's made, like the one above, shared on Instagram at <a class="mail" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">@quackersgame</a>.</p></li>
+<li class="done"><span class="tag">Underway</span><h3>The first lessons</h3><p>Written from our real build sessions.</p></li>
+<li><span class="tag">Next</span><h3>Publish the first free lessons</h3><p>Each with a short video, on a free public page.</p></li>
+<li><span class="tag">Next</span><h3>The first Family Build Nights</h3><p>Planned with local libraries and community spaces in the Baltimore area.</p></li>
+</ol>
+</div>
 <div class="shots">
-<figure><img src="media/game-worlds.jpg" width="398" height="550" alt="The Quackers home screen, with world cards for The Backyard, Spooky Manor, Under the Sea and Snowy Peaks" loading="lazy"><figcaption>Pick a world</figcaption></figure>
+<figure><img src="media/game-worlds.jpg" width="398" height="550" alt="The Quackers home screen, with world cards for The Backyard, Spooky Manor, Under the Sea and Snowy Peaks" loading="lazy"><figcaption>The Quackers home screen</figcaption></figure>
 <figure><img src="media/game-backyard.jpg" width="430" height="480" alt="A rubber duck in front of The Backyard, the first world in Quackers" loading="lazy"><figcaption>The Backyard, world 1</figcaption></figure>
 </div>
+</div>
 </section>
 
-<section class="card" aria-labelledby="h-lessons" id="lessons">
-<h2 id="h-lessons">Free lessons <span class="tag">Coming soon</span></h2>
-<p>Each lesson takes one real feature from Quackers and walks a grown-up and a kid through it: how to plan it, how to build it with AI, and how to check that it works, with tips on using AI safely and when to ask a grown-up. They'll be posted right here, free, with no account needed.</p>
+<section id="about">
+<div class="wrap">
+<div class="free">
+<p class="eyebrow">Free and open to anyone</p>
+<h2>No fees. No accounts. Nothing to buy.</h2>
+<p style="margin-top:14px">Family Build Nights and the lessons are free for every family. The game is free too, with no ads and no in-game purchases. We're a dad and his son from Maryland, and we run this as volunteers, on our own time.</p>
+</div>
+</div>
 </section>
 
-<section class="card" aria-labelledby="h-who">
-<h2 id="h-who">Who we are</h2>
-<p>We're Tanner and Mitchell, a dad and his son from Maryland. Mitchell invents the game and Tanner helps turn his ideas into something real. We do this as a family, on our own time, and we'd love to help other families do the same.</p>
+<section class="alt contact" id="contact">
+<div class="wrap">
+<div class="head">
+<p class="eyebrow">Get involved</p>
+<h2>Build this with us</h2>
+<p class="muted">Email <a class="mail" href="mailto:tannerspaulding81@gmail.com?subject=Family%20Build%20Nights">tannerspaulding81@gmail.com</a> or message <a class="mail" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">@quackersgame</a> on Instagram.</p>
+</div>
+<div class="cards three">
+<div class="card"><h3>Libraries and community spaces</h3><p>Want to host a Family Build Night? We bring the plan, the guides and the fun. You bring the room.</p><a class="more" href="mailto:tannerspaulding81@gmail.com?subject=Hosting%20a%20Family%20Build%20Night">Talk about hosting &rarr;</a></div>
+<div class="card"><h3>Families</h3><p>Want to come to a build night, or try the lessons at home? Tell us and we'll let you know when they're ready.</p><a class="more" href="mailto:tannerspaulding81@gmail.com?subject=Family%20Build%20Nights%20for%20our%20family">Keep me posted &rarr;</a></div>
+<div class="card"><h3>Funders and partners</h3><p>We're happy to share more about the program, what we've built so far and where we're headed.</p><a class="more" href="mailto:tannerspaulding81@gmail.com?subject=Supporting%20Family%20Build%20Nights">Start a conversation &rarr;</a></div>
+</div>
+</div>
 </section>
 
-<section class="card" aria-labelledby="h-contact" id="contact">
-<h2 id="h-contact">Get in touch</h2>
-<ul class="contact">
-<li><b>Libraries, schools and community spaces:</b> want to host a Family Build Night? We'd love to hear from you.</li>
-<li><b>Families:</b> want to come to a build night, or try the lessons at home? Tell us and we'll let you know when they're ready.</li>
-<li><b>Funders and partners:</b> we're happy to share more about the project and what we've built.</li>
-</ul>
-<p>Email <!-- Contact email: change it here only. --><a class="mail" href="mailto:tannerspaulding81@gmail.com?subject=Quackers%20Family%20Build%20Nights">tannerspaulding81@gmail.com</a>, or message us on Instagram at <a class="mail" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">@quackersgame</a>.</p>
-</section>
-
-<footer>Quackers is a game by Mitchell. Every character is drawn just for Quackers.<br><a class="mail" href="/">Play Quackers</a> · <a class="mail" href="/privacy/">Privacy</a> · <a class="mail" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">@quackersgame</a></footer>
 </main>
+
+<footer>
+<div class="wrap">
+<span>Family Build Nights is a free, volunteer-led project from the family behind Quackers.</span>
+<nav aria-label="More">
+<a href="/">Play Quackers</a>
+<a href="/privacy/">Privacy</a>
+<a href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">Instagram</a>
+</nav>
+</div>
+</footer>
 </body>
 </html>
