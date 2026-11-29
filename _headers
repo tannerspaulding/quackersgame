@@ -1,0 +1,4 @@
+# Cloudflare only serves the dev site, so this file only affects dev.quackersgame.com.
+# GitHub Pages (the live site) ignores it. It keeps search engines from listing the dev site.
+/*
+  X-Robots-Tag: noindex, nofollow

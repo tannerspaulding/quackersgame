@@ -836,6 +836,27 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
     </div>
 </main>
 <script>
+/* Where am I running? The very same code runs on the dev site and the live site.
+   It looks at the web address and picks the matching backend, so test plays on the dev
+   site go to the dev database and never touch the real stats or leaderboard. */
+window.QENV=(function(){
+  const h=location.hostname;
+  const dev=h==="dev.quackersgame.com"||/(^|\.)quackersgame\.pages\.dev$/.test(h);
+  const live=!dev&&/(^|\.)quackersgame\.com$/.test(h);
+  return { dev, live, online:dev||live,
+    api: dev?"https://quackers-api-dev.tannerspaulding81.workers.dev":"https://quackers-api.tannerspaulding81.workers.dev",
+    game: dev?"https://dev.quackersgame.com/":"https://quackersgame.com/" };
+})();
+/* A bright DEV tag on the dev site, so you always know which one you're testing. */
+if(window.QENV.dev){
+  document.title="DEV · "+document.title;
+  const tag=()=>{ if(document.getElementById("devTag")) return; const d=document.createElement("div"); d.id="devTag"; d.textContent="DEV";
+    d.setAttribute("aria-label","This is the dev site, for testing");
+    d.style.cssText="position:fixed;top:8px;left:50%;transform:translateX(-50%);z-index:99999;background:#FF4FA3;color:#fff;font:800 13px/1 Grandstander,system-ui,sans-serif;letter-spacing:2px;padding:6px 12px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none";
+    document.body.appendChild(d); };
+  document.body?tag():document.addEventListener("DOMContentLoaded",tag);
+}
+
 /* Quackers leaderboard name check. Same file runs in the game (instant feedback)
    and in the Worker (the real gate). Returns {ok:true,name} or {ok:false,why,msg}. */
 (function(root){
@@ -950,10 +971,10 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
      QStats.sharing() / QStats.setSharing(on) // turn sending stats off or on (off also hides leaderboard, ideas, friends)
 */
 (function(){
-  const API = "https://quackers-api.tannerspaulding81.workers.dev";
+  const API = window.QENV ? QENV.api : "https://quackers-api.tannerspaulding81.workers.dev";  // dev site uses the dev backend (see env.js)
   const IDK = "quackers-pid", QK = "quackers-stats-q", RK = "quackers-ref", OFFK = "quackers-stats-off", BK = "quackers-stats-wait", DK = "quackers-stats-day";
   const TIMEOUT = 6000, EVERY = 300000;   // give up after 6s; a background ping at most every 5 minutes
-  const GAME = "https://quackersgame.com/";
+  const GAME = window.QENV ? QENV.game : "https://quackersgame.com/";
   const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
   const set = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} };
   const off = () => navigator.doNotTrack === "1" || window.doNotTrack === "1" || get(OFFK) === "1";
@@ -3530,7 +3551,7 @@ async function loadBoard(){
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.
    Only from the real site (or a preview's pretend server), only with stats sharing on, and the server keeps every name unique. */
 let anBusy=false, anAt=0;
-const lbLive=()=>!!window.QPREVIEW||/(^|\.)quackersgame\.com$/.test(location.hostname);
+const lbLive=()=>!!window.QPREVIEW||!!(window.QENV&&QENV.online);
 async function autoName(){
   if(!lbLive()||myName()||anBusy||!window.QStats||!window.QName||!gameDucks().length) return;
   if(QStats.sharing&&!QStats.sharing()) return;
@@ -3540,8 +3561,8 @@ async function autoName(){
       if(!r||r.why!=="taken") break; } }catch(e){}
   anBusy=false; }
 if(window.QStats){ const save1=save; save=function(){ save1(); if(!myName()) setTimeout(autoName,5000); }; setTimeout(autoName,6000); }
-/* Stats only go out from the real site, so previews and tests never send anything. */
-if(window.QStats&&/(^|\.)quackersgame\.com$/.test(location.hostname)) try{ QStats.start(); }catch(e){}
+/* Stats only go out from the live site (to the real database) or the dev site (to the dev database), so previews never send anything. */
+if(window.QStats&&window.QENV&&QENV.online) try{ QStats.start(); }catch(e){}
 
 /* ---------- Idea Box, friend link (Error Code Duck) and privacy (Settings) ---------- */
 const BUDDY={id:"buddy",name:"Error Code Duck"};

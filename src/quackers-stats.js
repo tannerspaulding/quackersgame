@@ -37,10 +37,10 @@
      QStats.sharing() / QStats.setSharing(on) // turn sending stats off or on (off also hides leaderboard, ideas, friends)
 */
 (function(){
-  const API = "https://quackers-api.tannerspaulding81.workers.dev";
+  const API = window.QENV ? QENV.api : "https://quackers-api.tannerspaulding81.workers.dev";  // dev site uses the dev backend (see env.js)
   const IDK = "quackers-pid", QK = "quackers-stats-q", RK = "quackers-ref", OFFK = "quackers-stats-off", BK = "quackers-stats-wait", DK = "quackers-stats-day";
   const TIMEOUT = 6000, EVERY = 300000;   // give up after 6s; a background ping at most every 5 minutes
-  const GAME = "https://quackersgame.com/";
+  const GAME = window.QENV ? QENV.game : "https://quackersgame.com/";
   const get = k => { try{ return localStorage.getItem(k); }catch(e){ return null; } };
   const set = (k, v) => { try{ v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); }catch(e){} };
   const off = () => navigator.doNotTrack === "1" || window.doNotTrack === "1" || get(OFFK) === "1";

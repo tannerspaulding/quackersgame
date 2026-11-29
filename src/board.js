@@ -83,7 +83,7 @@ async function loadBoard(){
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.
    Only from the real site (or a preview's pretend server), only with stats sharing on, and the server keeps every name unique. */
 let anBusy=false, anAt=0;
-const lbLive=()=>!!window.QPREVIEW||/(^|\.)quackersgame\.com$/.test(location.hostname);
+const lbLive=()=>!!window.QPREVIEW||!!(window.QENV&&QENV.online);
 async function autoName(){
   if(!lbLive()||myName()||anBusy||!window.QStats||!window.QName||!gameDucks().length) return;
   if(QStats.sharing&&!QStats.sharing()) return;
@@ -93,5 +93,5 @@ async function autoName(){
       if(!r||r.why!=="taken") break; } }catch(e){}
   anBusy=false; }
 if(window.QStats){ const save1=save; save=function(){ save1(); if(!myName()) setTimeout(autoName,5000); }; setTimeout(autoName,6000); }
-/* Stats only go out from the real site, so previews and tests never send anything. */
-if(window.QStats&&/(^|\.)quackersgame\.com$/.test(location.hostname)) try{ QStats.start(); }catch(e){}
+/* Stats only go out from the live site (to the real database) or the dev site (to the dev database), so previews never send anything. */
+if(window.QStats&&window.QENV&&QENV.online) try{ QStats.start(); }catch(e){}
