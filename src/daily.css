@@ -1,0 +1,20 @@
+/* Duck of the Day: home card and album */
+.dotdcard{position:relative;width:100%;background:#E8F7FF;min-height:70px;padding:8px 12px}
+.dotdcard>svg{width:54px;height:54px;flex:none}
+.dotdcard span{flex:1;min-width:0;display:flex;flex-direction:column}
+.dotdcard b{font-family:var(--display);font-weight:900;font-size:1.05rem;line-height:1.1}
+.dotdcard small{font-size:.88rem;line-height:1.2;color:var(--dim)}
+.dotdcard .ddbadge{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:30px;padding:0 8px;box-sizing:border-box;border:2px solid var(--ink);border-radius:999px;background:#4FB3FF;color:#fff;font-style:normal;font-family:var(--display);font-weight:900;font-size:.95rem;-webkit-text-stroke:.6px var(--ink)}
+.dotdcard .ddbadge svg{width:18px;height:18px}
+.dotdcard.caught{background:#EAF8EE}
+.dotdcard.caught .ddbadge{background:var(--lily)}
+.dotdcard:not(.caught){animation:ddglow 2.2s ease-in-out infinite}
+@keyframes ddglow{50%{box-shadow:0 4px 0 var(--ink),0 0 0 4px #9FDBFF}}
+.dd{display:grid;gap:12px}
+.ddalbum{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.ddslot{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--soft);border-radius:14px;padding:6px 2px;text-align:center;color:var(--dim)}
+.ddslot svg{width:48px;height:48px}
+.ddslot i{display:flex;align-items:center;justify-content:center;width:48px;height:48px;font-style:normal;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--soft)}
+.ddslot small{font-size:.72rem;line-height:1.1;font-family:var(--display);font-weight:800}
+.ddslot.got{border:2px solid var(--ink);background:#FFF8DC;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.dotdcard:not(.caught){animation:none}}
