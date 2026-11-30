@@ -2,14 +2,16 @@
 /* ---------- Leaderboard + anonymous play stats (QStats from quackers-stats.js, QName from name-check.js) ---------- */
 const LBK="quackers-lbname", LBTOP=25;
 const gameDucks=()=>[...S.found].filter(id=>DUCK[id]);
+/* Top Ducks score: world ducks plus special ducks (mini game stars, shop ducks, Error Code Duck, the 8-bit Goose). */
+const boardDucks=()=>gameDucks().length+specCount()[0];
 const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }
 if(window.QStats){
-  QStats.snap=()=>({ducks:gameDucks().length,worlds:worldsDone(),world_max:S.unlocked,points:S.pts,games:bestLevels(),
+  QStats.snap=()=>({ducks:boardDucks(),worlds:worldsDone(),world_max:S.unlocked,points:S.pts,games:bestLevels(),
     found:gameDucks().map(id=>[id,DUCK[id].name,DUCK[id].world])});
   /* Only ping when progress actually changes, not on every save (moving between areas saves too). */
   let sig="";
-  const progSig=()=>[S.found.size,S.unlocked,S.pts,JSON.stringify(bestLevels())].join("|");
+  const progSig=()=>[S.found.size,boardDucks(),S.unlocked,S.pts,JSON.stringify(bestLevels())].join("|");
   const save0=save; save=function(){ save0(); try{ const s=progSig(); if(s!==sig){ sig=s; QStats.changed(); } }catch(e){} };
   sig=progSig();
   const where=(w,s)=>{ try{ QStats.screen(w,s); }catch(e){} };
@@ -35,7 +37,7 @@ function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return 
 function openBoard(){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
-   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins. Ties go to whoever finished more worlds.</small></div></div>
+   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
    <div id="lbBoard" class="lbload">Loading the board...</div>
    <form class="lbcard" id="lbForm" autocomplete="off" novalidate>
     <b id="lbTitle">${nm?"Your board name":"Put your name on the board"}</b>
@@ -75,7 +77,7 @@ async function loadBoard(){
   const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?" <i>(you)</i>":""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
   const shown=rows.slice(0,LBTOP), inList=shown.some(r=>r.me);
   const list=shown.slice(3).map(row).join("");
-  const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${gameDucks().length}<small>ducks</small></span></li>`;
+  const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${boardDucks()}<small>ducks</small></span></li>`;
   el.className="";
   el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?" (you)":""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
   return {mine};
