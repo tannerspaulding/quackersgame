@@ -17,7 +17,8 @@
   {id:"a_koi",name:"Koi Duck",tier:"Rare",area:"pond",c:{body:"#fffaf2",wing:"#ffe2cf",beak:"#ff8a3d"},acc:"koispots",hint:"Floating under a lily pad"},
   {id:"a_tortoise",name:"Tortoise",tier:"Legendary",area:"front",helper:true,art:()=>toyTortoise(true),hint:"Bring the old keys back to the Tortoise"}],
  areas:{
- front:{name:"Front Room",pos:[1,2],bg:["#e6d6b4","#8a5a33"],exits:{left:"china",right:"cutlery",up:"store"},doors:{china:"left",cutlery:"right",store:"up"},draw:F=>`
+ front:{stretchTop:false,stretchBottom:false,name:"Front Room",pos:[1,2],bg:["#e6d6b4","#8a5a33"],exits:{left:"china",right:"cutlery",up:"store"},doors:{china:"left",cutlery:"right",store:"up"},draw:F=>`
+  ${roomUp("#eadcbc",patLeaf(),frameArt(90,-126,60,44,hillPic(60,44))+frameArt(310,-126,44,56,vasePic(44,56))+shelfAt(24,376,-46)+vaseAt(64,-46,"#4f7bd9")+bookStack(122,-46,.7)+vaseAt(284,-46,"#3fb86a",.9)+vaseAt(336,-46,"#d8344f",.8))}${roomDown("#9a6438","#6b4426",bookStack(150,356,.9)+hatBox(246,356))}
   <rect width="400" height="300" fill="${LG("#eadcbc","#d1ba90")}"/>
   <g ${N}>${[0,1,2,3,4,5,6,7,8,9,10].map(i=>[40,92,144].map((y,j)=>`<g transform="translate(${i*40+(j%2?20:0)} ${y})" opacity=".35"><path d="M0 -7 Q5 -2 0 7 Q-5 -2 0 -7 Z" fill="#b89a6a"/><circle cy="-9" r="1.6" fill="#b89a6a"/></g>`).join("")).join("")}
   <rect width="400" height="14" fill="${G("#8a5a33")}"/><rect y="14" width="400" height="4" fill="#6b4426"/>
@@ -45,7 +46,8 @@
   ${act("register","Old cash register",F.register?`<g transform="translate(332 226)"><rect x="-34" y="10" width="68" height="14" rx="2" fill="${G("#a07a32")}" ${O}/><rect x="-30" y="4" width="60" height="8" fill="#5a3a12"/>${[-20,-10,0,10,20].map(x=>`<ellipse cx="${x}" cy="8" rx="4" ry="2" fill="${G("#ffd45c")}"/>`).join("")}<rect x="-8" y="15" width="16" height="4" rx="2" fill="#ffe066"/></g>`:`<g transform="translate(330 226)"><rect x="-32" y="-50" width="64" height="62" fill="transparent"/><rect x="-30" y="-2" width="60" height="10" rx="2" fill="${G("#a07a32")}" ${O2}/><rect x="-7" y="1" width="14" height="4" rx="2" fill="#ffe066"/></g>`)}
   ${place("a_plain",150,262,.42)}
   ${HELP("antique",56,262,.68)}`},
- china:{name:"China Aisle",pos:[0,2],bg:["#f2dcd4","#9a6438"],exits:{right:"front"},doors:{front:"right"},draw:F=>`
+ china:{stretchTop:false,stretchBottom:false,name:"China Aisle",pos:[0,2],bg:["#f2dcd4","#9a6438"],exits:{right:"front"},doors:{front:"right"},draw:F=>`
+  ${roomUp("#f4e0d8",patStripe(),shelfAt(20,380,-70)+[40,76,112,148,184,220,256,292,328,364].map((x,i)=>plateArt(x,-82,13,["#4f7bd9","#d8344f","#3fb86a","#b98ae0"][i%4])).join("")+[70,150,250,330].map((x,i)=>cupArt(x,-150,.9,"#ffffff",["#ff8fb1","#8fd3ff"][i%2])).join("")+shelfAt(40,360,-140))}${roomDown("#9a6438","#6b4426",fragileCrate(170,364)+hatBox(262,352,"#cfdcf5"))}
   <rect width="400" height="300" fill="${LG("#f4e0d8","#dcbcb0")}"/>
   <g ${N}>${[0,1,2,3,4,5,6,7,8,9,10,11,12,13].map(i=>`<rect x="${i*30+10}" y="0" width="10" height="214" fill="#e8c4b8" opacity=".5"/>`).join("")}
   <rect width="400" height="14" fill="${G("#8a5a33")}"/><rect y="14" width="400" height="4" fill="#6b4426"/>
@@ -67,7 +69,8 @@
   ${F.teapot?place("a_tea",338,204,.3,{noShadow:true}):""}
   ${act("teapot","Big teapot",`<g transform="translate(338 236) scale(1.5)">${F.teapot?"":`<circle cy="-14" r="22" fill="transparent"/>`}<path d="M14 -10 Q26 -16 28 -24" stroke="${INK}" stroke-opacity=".3" stroke-width="5.4" fill="none" stroke-linecap="round"/><path d="M14 -10 Q26 -16 28 -24" stroke="#eef2f8" stroke-width="3.6" fill="none" stroke-linecap="round"/><path d="M-14 -16 Q-26 -16 -24 -6 Q-22 0 -14 -4" fill="none" stroke="#dfe6f0" stroke-width="3.4" stroke-linecap="round"/><path d="M-17 -12 Q-17 2 0 3 Q17 2 17 -12 Q17 -22 0 -22 Q-17 -22 -17 -12 Z" fill="${G("#ffffff")}" ${O2}/>${F.teapot?`<path d="M-15 -14 Q0 -24 15 -14" fill="none" stroke="#dfe6f0" stroke-width="2"/>`:""}<path d="M-16 -8 Q0 -2 16 -8" stroke="#d8344f" stroke-width="2.4" fill="none"/>${[-8,0,8].map(x=>`<circle cx="${x}" cy="-4" r="1.6" fill="#ff8fb1"/>`).join("")}<rect x="-9" y="1" width="18" height="3" rx="1.4" fill="${G("#ffffff")}" ${O2}/>
    ${F.teapot?`<g transform="translate(-30 -6) rotate(-30)"><ellipse rx="8" ry="2.6" fill="${G("#ffffff")}" ${O2}/><circle cy="-4" r="2.6" fill="${G("#d8344f")}" ${O2}/></g>`:`<ellipse cy="-21" rx="8" ry="2.6" fill="${G("#ffffff")}" ${O2}/><circle cy="-25" r="2.6" fill="${G("#d8344f")}" ${O2}/>`}</g>`)}`},
- cutlery:{name:"Cutlery Cases",pos:[2,2],bg:["#5b7a63","#9a6438"],exits:{left:"front"},doors:{front:"left"},draw:F=>`
+ cutlery:{stretchTop:false,stretchBottom:false,name:"Cutlery Cases",pos:[2,2],bg:["#5b7a63","#9a6438"],exits:{left:"front"},doors:{front:"left"},draw:F=>`
+  ${roomUp("#5f7f67",patRing(),mirrorArt(200,-110)+sconce(132,-80)+`<g transform="translate(268 -80) scale(-1 1)">${sconce(0,0)}</g>`)}${roomDown("#8a5a33","#5a3520",footStool(190,358)+bookStack(270,354,.7))}
   <rect width="400" height="300" fill="${LG("#5f7f67","#40584a")}"/>
   <g ${N}>${[0,1,2,3,4,5,6,7,8,9].map(i=>[46,108].map((y,j)=>`<g transform="translate(${i*44+(j?22:0)+10} ${y})" opacity=".3"><circle r="5" fill="none" stroke="#d9c08a" stroke-width="1.4"/><circle r="1.6" fill="#d9c08a"/></g>`).join("")).join("")}
   <rect width="400" height="14" fill="${G("#8a5a33")}"/><rect y="14" width="400" height="4" fill="#6b4426"/>${tagAt(240,40,"FINE SILVER","#ffd45c")}
@@ -90,7 +93,8 @@
   ${F.silverbox?`<g ${N} transform="translate(80 268)"><path d="M-34 -6 L-30 -42 H30 L34 -6 Z" fill="${G("#8e2a3a")}" ${O}/><path d="M-26 -10 L-24 -36 H24 L26 -10 Z" fill="#c0567a"/></g>`:""}
   ${F.silverbox?place("a_spoon",80,258,.34,{noShadow:true}):""}
   ${act("silverbox","Velvet spoon box",`<g transform="translate(80 268)">${F.silverbox?"":`<path d="M-36 -18 Q-36 -30 -24 -30 H24 Q36 -30 36 -18 Z" fill="${G("#8e2a3a")}" ${O}/><rect x="-6" y="-24" width="12" height="9" rx="2" fill="${G("#ffd45c")}" ${O2}/>`}<rect x="-36" y="-18" width="72" height="22" rx="3" fill="${G("#7a1f3a")}" ${O}/><path d="M-36 -12 H36" stroke="#ffd45c" stroke-width="1.6" opacity=".8"/>${F.silverbox?`${spoonArt(-22,-14,-20,.7)}${spoonArt(22,-14,20,.7)}`:""}<circle cx="0" cy="-6" r="3" fill="${G("#ffd45c")}" ${O2}/></g>`)}`},
- store:{name:"Back Storeroom",pos:[1,1],bg:["#9a8670","#6b5a46"],exits:{down:"front",up:"garden"},doors:{front:"down",garden:"up"},draw:F=>`
+ store:{stretchTop:false,stretchBottom:false,name:"Back Storeroom",pos:[1,1],bg:["#9a8670","#6b5a46"],exits:{down:"front",up:"garden"},doors:{front:"down",garden:"up"},draw:F=>`
+  ${roomUp("#9a8670",patBrick(),`<path d="M60 -240 V2 M340 -240 V2" stroke="#5a3520" stroke-width="10"/>`+highWindow(200,-120)+shelfAt(80,320,-46)+boxAt(110,-46)+boxAt(150,-46,28,18)+boxAt(260,-46,40,28)+boxAt(296,-46,24,16))}${roomDown("#6b5038","#4a3624",dustBunny(130,350)+dustBunny(282,366,.8)+oldCase(206,370))}
   <rect width="400" height="300" fill="${LG("#9a8670","#6e5d4a")}"/>
   <g ${N}>${[0,1,2,3,4,5,6,7,8,9,10,11].map(r=>[0,1,2,3,4,5,6,7,8,9,10].map(c=>`<rect x="${c*40+(r%2?-20:0)+2}" y="${r*18+20}" width="36" height="14" rx="2" fill="#8a7660" opacity=".35"/>`).join("")).join("")}
   <rect width="400" height="16" fill="${G("#6b4426")}"/><path d="M60 16 V214 M340 16 V214" stroke="#5a3520" stroke-width="10"/>
@@ -111,6 +115,7 @@
   ${F.trunk?place("a_timey",300,238,.4,{noShadow:true}):""}
   ${act("trunk","Old travel trunk",`<g transform="translate(300 248)">${F.trunk?"":`<path d="M-48 0 V-16 Q-48 -30 0 -32 Q48 -30 48 -16 V0 Z" fill="${G("#7a4b26")}" ${O}/><path d="M-48 -14 Q0 -22 48 -14" stroke="#5a3520" stroke-width="2" fill="none"/><rect x="-7" y="-10" width="14" height="14" rx="2" fill="${G("#ffd45c")}" ${O2}/><circle cy="-4" r="2" fill="#5a3520"/>`}<rect x="-48" y="0" width="96" height="40" rx="3" fill="${G("#8a5230")}" ${O}/><path d="M-30 0 V40 M30 0 V40" stroke="#5a3520" stroke-width="5"/>${[[-48,0],[48,0],[-48,40],[48,40]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${G("#ffd45c")}" ${O2}/>`).join("")}<rect x="-20" y="12" width="40" height="14" rx="2" fill="#fff3c4" opacity=".85"/><text y="22" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="7" fill="#8a6238">1890</text></g>`)}`},
  garden:{name:"Statue Garden",pos:[1,0],bg:["#a9dcff","#6fc25a"],exits:{down:"store",right:"pond"},doors:{store:"down",pond:"right"},draw:F=>`
+  ${mUp("fruit")}${mDown("",  "#3f8a32")}
   <rect width="400" height="300" fill="${LG("#9fd6ff","#e6f7ff")}"/>
   <g ${N}><circle cx="330" cy="40" r="20" fill="#ffe066"/><circle cx="330" cy="40" r="30" fill="#ffe066" opacity=".25"/><ellipse cx="160" cy="36" rx="32" ry="10" fill="#fff" opacity=".85"/><ellipse cx="182" cy="30" rx="18" ry="9" fill="#fff" opacity=".85"/>
   <rect y="100" width="400" height="110" fill="${G("#c8745a")}" ${O}/>${[0,1,2,3,4,5].map(r=>[0,1,2,3,4,5,6,7,8,9,10].map(c=>`<rect x="${c*40+(r%2?-20:0)+1}" y="${104+r*17}" width="38" height="15" rx="1.4" fill="none" stroke="#a85a44" stroke-width="1.4" opacity=".6"/>`).join("")).join("")}<rect y="94" width="400" height="10" fill="${G("#b8b0a2")}" ${O2}/>
@@ -128,7 +133,8 @@
   <g ${N}><path d="M14 214 V110 Q14 72 60 72 Q106 72 106 110 V214" fill="none" stroke="${G("#d9cfb8")}" stroke-width="10"/><path d="M14 214 V110 Q14 72 60 72 Q106 72 106 110 V214" fill="none" stroke="#b8b0a2" stroke-width="2"/><rect x="26" y="112" width="68" height="102" fill="#5b7a4a" opacity=".55"/><rect x="34" y="186" width="52" height="8" rx="2" fill="${G("#c9cbcf")}" ${O2}/><path d="M40 194 V214 M80 194 V214" stroke="#b4b7bc" stroke-width="5"/></g>
   ${F.ivy?place("a_ivy",60,178,.4,{noShadow:true}):""}
   ${act("ivy","Curtain of ivy",`<g>${(F.ivy?[[22,30],[90,30]]:[[22,84]]).map(([x0,w])=>Array.from({length:Math.round(w/10)},(_,i)=>{ const x=x0+i*10+5, h=F.ivy?110:96+((i*37)%30); return `<path d="M${x} 80 V${80+h}" stroke="#3f7a2a" stroke-width="1.6"/>${Array.from({length:Math.floor(h/12)},(_,j)=>`<ellipse cx="${x+(j%2?3.6:-3.6)}" cy="${86+j*12}" rx="5.6" ry="4.4" fill="${G(j%3?"#4fae3f":"#3f9d3a")}" ${O2}/>`).join("")}`; }).join("")).join("")}<path d="M16 78 Q60 62 104 78" stroke="#3f9d3a" stroke-width="10" fill="none" stroke-linecap="round"/></g>`)}`},
- pond:{name:"Koi Pond",pos:[2,0],bg:["#a9dcff","#5fbf45"],exits:{left:"garden"},doors:{garden:"left"},draw:F=>`
+ pond:{stretchBottom:false,name:"Koi Pond",pos:[2,0],bg:["#a9dcff","#5fbf45"],exits:{left:"garden"},doors:{garden:"left"},draw:F=>`
+  ${mUp("veggie")}<g ${N}><rect x="-400" y="296" width="1200" height="700" fill="#5fbf45"/></g>${mDown("","#3f8a32")}
   <rect width="400" height="300" fill="${LG("#9fd6ff","#e6f7ff")}"/>
   <g ${N}><ellipse cx="90" cy="40" rx="30" ry="10" fill="#fff" opacity=".85"/><ellipse cx="112" cy="34" rx="18" ry="9" fill="#fff" opacity=".85"/>
   ${[[40,150,46],[120,140,52],[210,146,44],[300,138,50]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${G("#5fae4a")}" ${O2}/>`).join("")}

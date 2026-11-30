@@ -25,6 +25,7 @@
   {id:"fm_bunny",name:"Bunny",tier:"Legendary",area:"gate",helper:true,art:()=>toyBunny(true),hint:"Bring the carrots back to the Bunny"}],
  areas:{
  gate:{name:"Market Gate",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"fruit",right:"veggie",up:"fern"},doors:{fruit:"left",veggie:"right",fern:"up"},draw:F=>`
+  ${mUp("gate")}${mDown("gate")}
   ${mSky()}${sun(338,46)}${cloud(40,58,.7)}${cloud(226,40,.55)}
   <g ${N}>${[[70,"#ff8fb1","#fff6d8"],[150,"#8fd3ff","#ffffff"],[250,"#ffd23f","#ffffff"],[330,"#9be07a","#fff6d8"]].map(([x,a,b])=>`<g transform="translate(${x} 206)"><path d="M-26 0 V-22 H26 V0" fill="#fff6d8" stroke="${INK}" stroke-opacity=".2"/><path d="M-30 -22 L0 -40 L30 -22 Z" fill="${a}" ${O2}/><path d="M-15 -31 L0 -40 L-8 -22 Z M8 -22 L0 -40 L15 -31 Z" fill="${b}" opacity=".8"/></g>`).join("")}</g>
   ${mGround()}${mPath()}
@@ -40,6 +41,7 @@
   <g ${N}>${crate(340,272,62,30)}${carrotBunch(322,240,.9)}${carrotBunch(344,238,.9)}${carrotBunch(364,242,.8)}</g>
   ${HELP("market",262,250,.62)}`},
  fruit:{name:"Fruit Stand",pos:[0,1],bg:["#8fd3ff","#5fae45"],exits:{right:"gate",up:"bakery"},doors:{gate:"right",bakery:"up"},draw:F=>`
+  ${mUp("fruit")}${mDown("fruit")}
   ${mSky()}${cloud(24,44,.6)}${cloud(300,62,.5)}${mGround()}
   ${door("bakery","Go up to the Bakery Booth",signpost(46,190,"BAKERY","up"))}
   ${door("gate","Back to the Market Gate",signpost(372,206,"GATE","right"))}
@@ -56,6 +58,7 @@
   ${SQ("market",300,240,.42)}
   <g ${N}><g transform="translate(300 268)"><path d="M-46 -18 H46 L38 16 H-38 Z" fill="${G("#c9925c")}" ${O}/>${[-8,0,8].map(y=>`<path d="M-44 ${y} H44" stroke="#a0703f" stroke-width="1.6" opacity=".7"/>`).join("")}${[-34,-22,-10,2,14,26].map(x=>`<path d="M${x} -18 V16" stroke="#a0703f" stroke-width="1.2" opacity=".5"/>`).join("")}${spDone("market")?`<g transform="translate(-24 -22)">${strawberryIcon(.8)}</g><g transform="translate(-8 -24)">${orangeIcon(.8)}</g><g transform="translate(8 -24)">${grapesIcon(.7)}</g><g transform="translate(24 -22)">${pearIcon(.8)}</g>`:""}<rect x="-34" y="-2" width="68" height="14" rx="3" fill="#fff6d8" ${O2}/><text y="8.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="9" fill="#a8324a">FRUIT BASKET</text></g></g>`},
  veggie:{name:"Veggie Patch",pos:[2,1],bg:["#8fd3ff","#5fae45"],exits:{left:"gate",up:"honey"},doors:{gate:"left",honey:"up"},draw:F=>`
+  ${mUp("veggie")}${mDown("veggie")}
   ${mSky()}${sun(54,46)}${cloud(260,50,.6)}${mGround()}
   ${door("gate","Back to the Market Gate",signpost(28,206,"GATE","left"))}
   ${door("honey","Go up to Honey and Jam",signpost(356,190,"HONEY","up"))}
@@ -68,6 +71,7 @@
   ${act("lettuce","Heads of lettuce",F.lettuce?`<g ${N}>${lettuceAt(172,188,.8)}${lettuceAt(220,188,.8)}</g>`:`<g><rect x="168" y="152" width="56" height="44" fill="transparent"/>${lettuceAt(182,186)}${lettuceAt(210,186)}${lettuceAt(196,170,1.1)}</g>`)}
   ${QT("fr3",280,286)}`},
  fern:{name:"FernFolklore",pos:[1,0],bg:["#b9a6e8","#6f9a52"],exits:{down:"gate",left:"bakery",right:"honey"},doors:{gate:"down",bakery:"left",honey:"right"},draw:F=>`
+  ${mUp("fern")}${mDown("fern")}
   ${mSky("#c9b8f2","#f2ecff")}<g ${N}>${[[40,40],[120,28],[300,34],[364,60],[200,20]].map(([x,y],i)=>spark(x,y,.5+i%2*.2,"#fff6c9")).join("")}<path d="M352 34 A16 16 0 1 0 366 56 A12 12 0 1 1 352 34 Z" fill="${G("#fff3c4")}" ${O2}/></g>
   ${mGround(206,"#8cbf6a","#5f8f45")}
   ${door("bakery","Go to the Bakery Booth",signpost(28,206,"BAKERY","left"))}
@@ -82,6 +86,7 @@
   ${act("cauldron","Little bubbling pot",`<g><rect x="176" y="146" width="60" height="52" fill="transparent"/>${F.cauldron?`<g transform="translate(234 196) rotate(20)"><ellipse rx="20" ry="4" fill="${G("#4a4a5a")}" ${O2}/><circle cy="-4" r="3" fill="#6a6a7a"/></g>`:""}<g transform="translate(206 196)"><path d="M-24 -26 Q-30 0 -14 4 H14 Q30 0 24 -26 Z" fill="${G("#4a4a5a")}" ${O}/><ellipse cy="-26" rx="26" ry="6" fill="${G("#5a5a6a")}" ${O2}/><ellipse cy="-26" rx="21" ry="4" fill="${G("#9be07a")}"/>${F.cauldron?`${spark(-10,-40,.5,"#c9a6ff")}${spark(12,-46,.45,"#ffe066")}`:`<ellipse cy="-29" rx="20" ry="4" fill="${G("#4a4a5a")}" ${O2}/><circle cy="-33" r="3" fill="#6a6a7a" ${O2}/>${[[-8,-36],[6,-40],[-2,-46]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#c9f2b0" opacity=".85"/>`).join("")}`}<path d="M-14 4 L-18 10 M14 4 L18 10" stroke="#3a3a4a" stroke-width="3" stroke-linecap="round"/></g></g>`)}
   ${door("gate","Back down to the Market Gate",`<g><rect x="168" y="250" width="64" height="40" rx="10" fill="transparent"/>${signpost(200,292,"GATE","down")}</g>`)}`},
  bakery:{name:"Bakery Booth",pos:[0,0],bg:["#ffd9b8","#c9a06b"],exits:{right:"fern",down:"fruit"},doors:{fern:"right",fruit:"down"},draw:F=>`
+  ${mUp("bakery")}${mDown("bakery")}
   ${mSky("#ffd9b8","#fff3e2")}${cloud(40,50,.6)}${cloud(300,36,.5)}
   ${mGround(206,"#9fd17a","#6fae55")}
   ${door("fern","Go to FernFolklore",signpost(366,206,"FERN","right"))}
@@ -94,6 +99,7 @@
   ${act("pie","Cherry pie on a stand",`<g><rect x="172" y="140" width="68" height="58" fill="transparent"/><path d="M206 196 V184 M194 196 H218" stroke="#c9a26b" stroke-width="3.4" stroke-linecap="round"/><ellipse cx="206" cy="184" rx="28" ry="5" fill="${G("#fff6e8")}" ${O2}/>${F.pie?`<path d="M182 182 Q184 176 196 175 L206 182 Z" fill="${G("#e8a25c")}" ${O2}/><path d="M230 182 Q228 176 216 175 L206 182 Z" fill="${G("#e8a25c")}" ${O2}/>`:`<path d="M182 182 Q182 162 206 162 Q230 162 230 182 Z" fill="${G("#e8a25c")}" ${O2}/><path d="M190 176 L200 166 M200 180 L214 164 M212 180 L222 170 M188 172 H224" stroke="#c97a3a" stroke-width="2" stroke-linecap="round"/>${[[196,168],[214,170],[206,164]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3" fill="${G("#e0283f")}"/>`).join("")}`}</g>`)}
   ${door("fruit","Back down to the Fruit Stand",`<g><rect x="164" y="250" width="72" height="40" rx="10" fill="transparent"/>${signpost(200,292,"FRUIT","down")}</g>`)}`},
  honey:{name:"Honey & Jam",pos:[2,0],bg:["#ffe9a8","#8fbf5a"],exits:{left:"fern",down:"veggie"},doors:{fern:"left",veggie:"down"},draw:F=>`
+  ${mUp("honey")}${mDown("honey")}
   ${mSky("#ffe9a8","#fff8e0")}${sun(350,44)}${cloud(60,46,.55)}
   ${mGround(206,"#9fd17a","#6fae55")}
   ${door("fern","Go to FernFolklore",signpost(34,206,"FERN","left"))}
