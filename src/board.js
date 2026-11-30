@@ -1,8 +1,8 @@
 
 /* ---------- Leaderboard + anonymous play stats (QStats from quackers-stats.js, QName from name-check.js) ---------- */
 const LBK="quackers-lbname", LBTOP=25;
-const gameDucks=()=>[...S.found].filter(id=>DUCK[id]);
-/* Top Ducks score: world ducks plus special ducks (mini game stars, shop ducks, Error Code Duck, the 8-bit Goose). */
+const gameDucks=()=>[...S.found].filter(id=>DUCK[id]&&!DUCK[id].special);
+/* Top Ducks score: world ducks plus special ducks (mini game stars, shop ducks, Error Code Duck, the 8-bit Goose, world quest ducks like the Fruit Duck). */
 const boardDucks=()=>gameDucks().length+specCount()[0];
 const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }

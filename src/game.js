@@ -47,7 +47,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
@@ -72,6 +72,14 @@ const tokGot=h=>S.tokens.filter(t=>t in h.tokens).length;
 function T(id,x,y){ if(THUMB) return ""; const h=holHere(); if(!holLive(h)||!(id in h.tokens)||S.tokens.includes(id)) return "";
   return `<g class="token" data-token="${id}" tabindex="0" role="button" aria-label="Something small" transform="translate(${x} ${y})"><circle r="18" fill="transparent"/><g class="bob">${h.icon(.9)}</g></g>`; }
 function H(id,x,y,s){ const h=HOL.find(k=>k.id===id); if(THUMB||!holOn(h)||tokGot(h)<tokAll(h)) return ""; return place(id,x,y,s); }
+/* ---------- World quest ducks (like the Fruit Duck) ---------- */
+/* A world can have one special duck you earn all year: find its hidden items in that world and it comes out. It joins your special ducks, not the world's Duck Log count. */
+const spOf=wid=>{ const w=WORLDS_REF(wid); return w&&w.special; };
+const spHere=()=>{ const sp=S.world&&spOf(S.world); return sp&&!S.found.has(sp.id)?sp:null; };
+const spDone=wid=>{ const sp=spOf(wid); return !!sp&&(S.found.has(sp.id)||tokGot(sp)>=tokAll(sp)); };
+function QT(id,x,y){ if(THUMB) return ""; const sp=spHere(); if(!sp||!(id in sp.tokens)||S.tokens.includes(id)) return "";
+  return `<g class="token" data-token="${id}" tabindex="0" role="button" aria-label="Something small" transform="translate(${x} ${y})"><circle r="18" fill="transparent"/><g class="bob">${sp.icons[id](.9)}</g></g>`; }
+function SQ(wid,x,y,s){ const sp=spOf(wid); if(THUMB||!sp||S.found.has(sp.id)||tokGot(sp)<tokAll(sp)) return ""; return place(sp.id,x,y,s,{noShadow:true}); }
 
 /* ---------- Worlds ---------- */
 const WORLDS=[/*WORLDS*/];
@@ -80,6 +88,8 @@ function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
 const W=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
 const DUCK={}; WORLDS.concat(SOON).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
 HOL.forEach(h=>{ DUCK[h.id]=h; });
+const SPEC=WORLDS.filter(w=>w.special).map(w=>Object.assign(w.special,{world:w.id,special:true}));
+SPEC.forEach(sp=>{ DUCK[sp.id]=sp; });
 const TOGGLE=new Set(["mail","can","birdhouse"]);
 
 /* ---------- UI helpers ---------- */
@@ -248,13 +258,20 @@ function quests(w){ const out=[], hd=helperDuck(w);
       how:`For ${hol.holiday}, ${need} ${hol.items} are hidden around ${w.name}. Tap each one to pick it up. Once you have them all, the ${hol.name} comes out somewhere in this world.`,
       now:got>=need?`You have all ${need} ${hol.items}! Now search for the ${hol.name}.`:`You have ${got} of ${need} ${hol.items}.`,
       say:got>=need?`You found all ${need} ${hol.items}! The ${hol.name} is out there somewhere now. Good luck trying to find him!`:hol.say,clip:got>=need?`${hol.id}-ready`:hol.id}); }
+  const sp=w.special;
+  if(sp&&!S.found.has(sp.id)){ const got=tokGot(sp), need=tokAll(sp), where=w.areas[sp.area].name;
+    out.push({kind:"special",title:`Bring back the ${sp.name}`,art:sp.art(),icon:`<g transform="scale(.72)">${sp.icon(1)}</g>`,got,need,plural:sp.items,ready:got>=need,
+      how:`${need} ${sp.items} are hidden around ${w.name}, one in every spot. Tap each one to pick it up. Once you have them all, the ${sp.name} pops out of the basket at the ${where}. It joins your special ducks!`,
+      now:got>=need?`You have all ${need} ${sp.items}! Go to the ${where} and find the ${sp.name}.`:`You have ${got} of ${need} ${sp.items}.`,
+      clip:`${sp.id}${got>=need?"-ready":""}`,
+      say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
     out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
       how:`Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where} and tap it. Then the ${h.name} joins your Duck Log as the last duck!`,
       now:got>=need?`You have all ${need}! Go to the ${where} and tap the ${h.name}.`:`You have ${got} of ${need} ${h.plural}. Keep finding ducks!`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
       say:got>=need?`You've got all ${need} ${h.plural}! Go give them to the ${h.name} in the ${where}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where}!`}); }
-  return out; }
+  return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
 /* ---------- Mitchell, the quest-giver, and his voice ---------- */
 /* His lines are read out with the device's own built-in voice (free, no recordings). Sound off keeps him quiet. */
 const VOICE={ok:typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined",v:null,unlocked:false};
@@ -471,12 +488,13 @@ function catchDuck(g){
   if(g.animate && !reduce){ const inner=g.querySelector(".bob"); if(inner){ inner.style.animation="none"; inner.animate([{transform:"none",opacity:1},{transform:"translateY(-18px)",opacity:0}],{duration:420,fill:"forwards",easing:"ease-out"}); } }
   const every=wDucks(w).every(x=>S.found.has(x.id));
   let msg=`${d.name} found!`;
-  if(w.helper&&!d.helper){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper;
+  if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper;
     msg=n<need?`${d.name} found! Side quest: +1 ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! Side quest: that's all ${need} ${h.plural}. Bring them to the ${h.name}!`; setTimeout(questPulse,60); }
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
+  else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
   else if(every) msg=`Every ${w.name} duck found!`;
-  toast(msg,every||d.tier==="Holiday"||w.helper?2800:1900);
-  renderHud(false); bumpBadge(); setTimeout(rerender,430); if(d.tier!=="Holiday"){ checkOpen(w,was,d); checkDone(); }
+  toast(msg,every||d.tier==="Holiday"||d.special||w.helper?2800:1900);
+  renderHud(false); bumpBadge(); setTimeout(rerender,430); if(d.tier!=="Holiday"&&!d.special){ checkOpen(w,was,d); checkDone(); }
 }
 function popCard(html,buttons){ const el=$("done"); el.classList.remove("fx"); el.innerHTML=`<div>${html}<span class="row">${buttons}</span></div>`;
   flush(); el.hidden=false; if(el.animate&&!reduce) el.firstElementChild.animate([{transform:"translateY(24px)",opacity:0},{transform:"none",opacity:1}],{duration:380,easing:"ease-out"});
@@ -489,11 +507,11 @@ function checkOpen(w,was,d){ const next=WORLDS[w.n], need=needFor(w), f=wFound(w
     fxUnlock(w,next,d||{name:"A duck",c:YEL},f);
   },1400); }
 function tapToken(tk){
-  const h=holHere(); const id=tk.dataset.token; if(!h||S.tokens.includes(id)) return;
+  const id=tk.dataset.token, h=[holHere(),spHere()].find(q=>q&&(id in q.tokens)); if(!h||S.tokens.includes(id)) return;
   const b=tk.getBoundingClientRect(); burst(stage,b.left+b.width/2,b.top+b.height/2);
   S.tokens.push(id); save(); pop();
   const n=tokGot(h), t=tokAll(h);
-  toast(n<t?`${cap(h.item)} ${n} of ${t}!`:`All ${t} ${h.items}! The ${h.name} is hiding somewhere in ${W[S.world].name}. Go find it!`,n<t?1800:3400);
+  toast(n<t?`${cap(h.item)} ${n} of ${t}!`:h.done||`All ${t} ${h.items}! The ${h.name} is hiding somewhere in ${W[S.world].name}. Go find it!`,n<t?1800:3400);
   rerender(); renderHud(false); bumpBadge();
 }
 const doneShown=new Set();
@@ -557,9 +575,13 @@ function duckCard(d,got){
 function holCard(h){ const got=S.found.has(h.id), on=holOn(h), n=tokGot(h), t=tokAll(h);
   const note=got?"":!on?`Comes back in ${h.month}`:n<t?`Find ${t} ${h.items}: ${n} of ${t}`:`All ${h.items} found. Search ${W[h.world].name}!`;
   return `<div class="card hol ${got?"":"miss"}"><svg viewBox="-46 -52 92 82" aria-hidden="true">${got?h.art():`<g opacity=".35">${h.art()}</g>`}</svg><span class="tier t-Holiday">Holiday</span>${got?`<b>${h.name}</b>`:`<small>${note}</small>`}</div>`; }
+function spCard(sp){ const got=S.found.has(sp.id), n=tokGot(sp), t=tokAll(sp), w=W[sp.world];
+  const note=got?"":n<t?`Find ${t} ${sp.items}: ${n} of ${t}`:`All ${sp.items} found. Look in the ${w.areas[sp.area].name}!`;
+  return `<div class="card ${got?"":"miss"}"><svg viewBox="-40 -52 82 82" aria-hidden="true">${got?sp.art():`<g opacity=".35">${sp.art()}</g>`}</svg><span class="tier t-Special">Special</span>${got?`<b>${sp.name}</b>`:`<small>${note}</small>`}</div>`; }
 function openLog(){
   const w=W[S.world];
   let cards=wDucks(w).map(d=>duckCard(d,S.found.has(d.id))).join("");
+  if(w.special) cards+=spCard(w.special);
   HOL.filter(h=>h.world===w.id&&(holOn(h)||S.found.has(h.id))).forEach(h=>cards+=holCard(h));
   const f=wFound(w), t=wTotal(w), next=WORLDS[w.n];
   const note=f>=t?"Every duck found!":next&&f<needFor(w)?`Find ${needFor(w)-f} more to open ${next.name}.`:`${t-f} more duck${t-f===1?" is":"s are"} still hiding here.`;
@@ -585,6 +607,10 @@ function hint(){
     const here=left.find(d=>d.area===S.area);
     if(here){ useSparkle(here); return; }
     area=left[0].area; toast(`Psst... try the ${w.areas[area].name}.`,2600);
+  } else if(spHere()){ const sp=spHere();
+    const miss=Object.entries(sp.tokens).find(([id])=>!S.tokens.includes(id)); area=miss?miss[1]:sp.area;
+    if(area===S.area){ toast(miss?`A ${sp.item} is somewhere right here!`:`The ${sp.name} is right here somewhere!`,2600); return; }
+    toast(miss?`Psst... a ${sp.item} is in the ${w.areas[area].name}.`:`The ${sp.name} is in the ${w.areas[area].name}.`,2600);
   } else if(holLive(h)){
     const miss=Object.entries(h.tokens).find(([id])=>!S.tokens.includes(id)); area=miss?miss[1]:h.area;
     if(area===S.area){ toast(miss?`A ${h.item} is somewhere right here!`:`The ${h.name} is right here somewhere!`,2600); return; }
