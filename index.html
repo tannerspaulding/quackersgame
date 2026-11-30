@@ -3152,7 +3152,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); if(!svg) return;
   const {w,h}=vp(), s=CAM.s||Math.min(w/400,h/300), vw=w/s, vh=h/s;
   svg.setAttribute("viewBox",`${((400-vw)/2).toFixed(2)} ${((300-vh)/2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
-  svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; }
+  svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
 addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); });
 function show(id,dir){
@@ -3190,18 +3190,51 @@ document.addEventListener("keydown",e=>{
   if(k&&!(e.target.closest&&e.target.closest("input,textarea"))){ e.preventDefault(); go(k); }
 });
 /* Fill a layer with the scene. Past the picture's edges, a row of pixels just inside each edge is stretched
-   out to the screen's edges, so sky, walls, water and ground simply carry on with no seam. */
+   out to the screen's edges, so sky, walls, water and ground simply carry on with no seam.
+   Only the big background shapes get stretched (sky, hills, walls, floors, water, long rails). Anything smaller
+   that touches an edge, like the flower arch or a tree, would smear into stripes or a big block on wide or tall
+   screens, so those just end where they are drawn: a copy of just those things is laid back on top past the
+   edges, so a tree or flower that pokes a little past the edge still shows whole. */
+const EDGE_SKIP=new Set(["defs","clippath","mask","pattern","symbol","marker","lineargradient","radialgradient","filter"]);
+const EDGE_SHAPES="rect,circle,ellipse,path,polygon,polyline,line,use,image,text";
+/* Sideways stretch keeps wide shapes and long thin rails. Up and down keeps full-width bands, tall shapes and long poles. */
+const edgeSide=(w,h)=>w>=160||(w>=60&&h<=14);
+const edgeUpDown=(w,h)=>w>=300||h>=120||(h>=60&&w<=14);
+function edgeCopy(src,id,keep){
+  const c=src.cloneNode(true); c.setAttribute("id",id);
+  const a=[...src.querySelectorAll(EDGE_SHAPES)], b=[...c.querySelectorAll(EDGE_SHAPES)];
+  a.forEach((el,i)=>{ if(!keep[i]) b[i].remove(); });
+  c.querySelectorAll("*").forEach(el=>{ ["id","class","tabindex","role","aria-label","data-door","data-duck","data-act","data-soon"].forEach(n=>el.removeAttribute(n)); });
+  return c; }
 function fillLayer(el,id){ el.innerHTML=sceneSVG(id);
   const a=W[S.world].areas[id], svg=el.querySelector("svg");
   if(svg){ const k=S.world+"-"+id, inner=svg.innerHTML;
-    const strip=(cid,x,y,w,h,tf)=>`<use href="#sc-${k}" clip-path="url(#${cid}-${k})" transform="${tf}"/>`;
+    const strip=(src,cid,tf)=>`<use href="#${src}-${k}" clip-path="url(#${cid}-${k})" transform="${tf}"/>`;
     const clips=`<clipPath id="cT-${k}"><rect x="-1" y="3" width="402" height="1"/></clipPath><clipPath id="cB-${k}"><rect x="-1" y="296" width="402" height="1"/></clipPath><clipPath id="cL-${k}"><rect x="3" y="-1" width="1" height="302"/></clipPath><clipPath id="cR-${k}"><rect x="396" y="-1" width="1" height="302"/></clipPath>`;
-    const ext=(a.stretchTop===false?"":strip("cT",0,0,0,0,"translate(0 4) scale(1 800) translate(0 -4)"))
-      +(a.stretchBottom===false?"":strip("cB",0,0,0,0,"translate(0 296) scale(1 800) translate(0 -296)"))
-      +strip("cL",0,0,0,0,"translate(4 0) scale(800 1) translate(-4 0)")
-      +strip("cR",0,0,0,0,"translate(396 0) scale(800 1) translate(-396 0)");
-    svg.innerHTML=`<defs>${clips}</defs><g id="sc-${k}">${inner}</g><g pointer-events="none" aria-hidden="true">${ext}</g>`; }
+    const ext=(a.stretchTop===false?"":strip("bv","cT","translate(0 4) scale(1 800) translate(0 -4)"))
+      +(a.stretchBottom===false?"":strip("bv","cB","translate(0 296) scale(1 800) translate(0 -296)"))
+      +strip("bh","cL","translate(4 0) scale(800 1) translate(-4 0)")
+      +strip("bh","cR","translate(396 0) scale(800 1) translate(-396 0)");
+    const sides=`<clipPath id="cS-${k}"><rect x="-2000" y="-2000" width="2004" height="4300"/><rect x="396" y="-2000" width="2004" height="4300"/></clipPath>`;
+    const ends=`<clipPath id="cE-${k}">${a.stretchTop===false?"":`<rect x="4" y="-2000" width="392" height="2004"/>`}${a.stretchBottom===false?"":`<rect x="4" y="296" width="392" height="2004"/>`}</clipPath>`;
+    svg.innerHTML=`<defs id="ed-${k}">${clips}${sides}${ends}</defs><g id="sc-${k}">${inner}</g><g pointer-events="none" aria-hidden="true">${ext}<use href="#fh-${k}" clip-path="url(#cS-${k})"/><use href="#fv-${k}" clip-path="url(#cE-${k})"/></g>`;
+    el.edgeKey=k; paint(el); return; }
   paint(el); }
+/* Measure every shape in scene units, then keep only the background ones in the two stretch copies.
+   Shapes can only be measured on screen, so a layer that is not showing yet tries again on its next paint. */
+function edgeFill(el){ const k=el.edgeKey, svg=el.querySelector("svg"); if(!k||!svg) return;
+  const src=svg.querySelector(`#sc-${k}`), defs=svg.querySelector(`#ed-${k}`), sr=svg.getBoundingClientRect(), vb=svg.viewBox.baseVal;
+  const u=vb&&vb.width?sr.width/vb.width:0; if(!src||!defs||!u) return;
+  el.edgeKey=null;
+  const sizes=[...src.querySelectorAll(EDGE_SHAPES)].map(s=>{
+    for(let p=s;p&&p!==src;p=p.parentNode) if(EDGE_SKIP.has((p.localName||"").toLowerCase())) return null;
+    if(s.localName==="text") return [0,0];
+    const r=s.getBoundingClientRect(); return [r.width/u,r.height/u]; });
+  const side=sizes.map(z=>!z||edgeSide(z[0],z[1])), upDown=sizes.map(z=>!z||edgeUpDown(z[0],z[1]));
+  defs.appendChild(edgeCopy(src,`bh-${k}`,side));
+  defs.appendChild(edgeCopy(src,`bv-${k}`,upDown));
+  defs.appendChild(edgeCopy(src,`fh-${k}`,sizes.map((z,i)=>!z||!side[i])));
+  defs.appendChild(edgeCopy(src,`fv-${k}`,sizes.map((z,i)=>!z||!upDown[i]))); }
 function rerender(){ const l=layer(); if(l) fillLayer(l,S.area); }
 function catchDuck(g){
   const id=g.dataset.duck, d=DUCK[id], w=W[S.world]; if(S.found.has(id)) return;
