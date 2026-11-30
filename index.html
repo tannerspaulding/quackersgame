@@ -305,7 +305,8 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .qtxt small{font-family:var(--note);font-size:1rem;line-height:1.2;color:var(--dim)}
 .qbar{display:block;height:10px;border:2px solid var(--ink);border-radius:9px;background:var(--mist);overflow:hidden}
 .qbar i{display:block;height:100%;background:#4cd2a0}
-.qnow{font-family:var(--display);font-weight:800;font-size:.9rem}
+.qrow{display:flex;align-items:center;gap:8px}.qrow .qbar{flex:1;min-width:0}
+.qnow{font-family:var(--display);font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:3px;white-space:nowrap}
 @media (max-width:370px){.badge.quest .qlab{display:none}}
 
 /* Mitchell, the quest-giver */
@@ -470,6 +471,13 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .lbscroll{max-height:min(46vh,330px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 0;margin-top:6px;border-radius:16px;
   mask-image:linear-gradient(#000 92%,transparent);-webkit-mask-image:linear-gradient(#000 92%,transparent)}
 .lbpin{margin-top:8px;padding-top:8px;border-top:2px dashed var(--soft)}
+/* Your name at the top of the board, and a pencil on your own spot: both jump to the name box. */
+.lbyou{display:flex;align-items:center;gap:6px;width:100%;margin:10px 0 2px;padding:7px 12px;border:2.5px solid var(--ink);border-radius:999px;background:#FFF3C4;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
+.lbyou span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbyou b{font-family:var(--display);font-weight:900}
+.lbyou svg,.lbedit svg{width:20px;height:20px;flex:none}
+.lbedit{display:inline-flex;vertical-align:middle;margin-left:3px;padding:2px;border:0;background:none;cursor:pointer;line-height:0}
+.lb .lbedit svg,.lb .step .lbedit svg{width:16px;height:16px;margin:0}
 
 /* Home: world grid + tab bar */
 .home{gap:10px;padding-bottom:112px;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
@@ -3294,20 +3302,17 @@ function quests(w){ const out=[], hd=helperDuck(w);
   const hol=HOL.find(x=>x.world===w.id);
   if(holLive(hol)){ const got=tokGot(hol), need=tokAll(hol);
     out.push({kind:"holiday",title:`${hol.holiday}: find the ${hol.name}`,art:hol.art(),icon:`<g transform="translate(0 -1) scale(.72)">${hol.icon(1)}</g>`,got,need,plural:hol.items,ready:got>=need,
-      how:`For ${hol.holiday}, ${need} ${hol.items} are hidden around ${w.name}. Tap each one to pick it up. Once you have them all, the ${hol.name} comes out somewhere in this world.`,
-      now:got>=need?`You have all ${need} ${hol.items}! Now search for the ${hol.name}.`:`You have ${got} of ${need} ${hol.items}.`,
+      how:got>=need?`You have them all! Now find the ${hol.name}.`:`Find ${need} hidden ${hol.items} to bring out the ${hol.name}!`,
       say:got>=need?`You found all ${need} ${hol.items}! The ${hol.name} is out there somewhere now. Good luck trying to find him!`:hol.say,clip:got>=need?`${hol.id}-ready`:hol.id}); }
   const sp=w.special;
   if(sp&&!S.found.has(sp.id)){ const got=tokGot(sp), need=tokAll(sp), where=w.areas[sp.area].name;
     out.push({kind:"special",title:`Bring back the ${sp.name}`,art:sp.art(),icon:`<g transform="scale(.72)">${sp.icon(1)}</g>`,got,need,plural:sp.items,ready:got>=need,
-      how:`${need} ${sp.items} are hidden around ${w.name}, one in every spot. Tap each one to pick it up. Once you have them all, the ${sp.name} pops out of the basket at the ${where}. It joins your special ducks!`,
-      now:got>=need?`You have all ${need} ${sp.items}! Go to the ${where} and find the ${sp.name}.`:`You have ${got} of ${need} ${sp.items}.`,
+      how:got>=need?`You have them all! Go to the ${where}.`:`Find all ${need} hidden ${sp.items} to bring it back!`,
       clip:`${sp.id}${got>=need?"-ready":""}`,
       say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
     out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
-      how:`Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where} and tap it. Then the ${h.name} joins your Duck Log as the last duck!`,
-      now:got>=need?`You have all ${need}! Go to the ${where} and tap the ${h.name}.`:`You have ${got} of ${need} ${h.plural}. Keep finding ducks!`,
+      how:got>=need?`You have them all! Tap the ${h.name} in the ${where}.`:`Every duck gives you a ${h.token}. Bring the ${h.name} all ${need}!`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
       say:got>=need?`You've got all ${need} ${h.plural}! Go give them to the ${h.name} in the ${where}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
@@ -3368,13 +3373,15 @@ function openHolidayQuest(hol){ const w=W.find?W.find(x=>x.id===hol.world):WORLD
   $("hqGo").addEventListener("click",()=>{ closeSheet(); enterWorld(hol.world); }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
 function openQuests(first){ const w=W[S.world], qs=quests(w);
   if(!qs.length){ openSheet(`<p class="note">No side quests left in ${w.name}. Nice work!</p>`,"Side quests"); return; }
-  const line=qs[0].say;
+  /* Mitchell says one hello and the cards say what to do, so nothing is said twice. A finished quest gets his "go" line. */
+  const rq=qs.find(q=>q.ready), NUM=["","A friend needs","Two friends need","Three friends need"];
+  const line=rq?rq.say:`Hey, it's me, Mitchell! ${NUM[qs.length]||"Some friends need"} your help here.`, clip=rq?rq.clip:`${w.id}-quests`;
   openSheet(`${mitchBox(line)}<div class="qlist">${qs.map(q=>`<div class="qcard${q.ready?" ready":""}">
     <svg class="qart" viewBox="-46 -60 92 92" aria-hidden="true">${q.art}</svg>
     <div class="qtxt"><b>${q.title}</b><small>${q.how}</small>
-    <span class="qbar"><i style="width:${q.need?q.got/q.need*100:0}%"></i></span><span class="qnow">${q.now}</span></div></div>`).join("")}</div>
+    <span class="qrow"><span class="qbar"><i style="width:${q.need?q.got/q.need*100:0}%"></i></span><span class="qnow" aria-label="${q.got} of ${q.need} ${q.plural}"><svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">${q.icon}</svg>${q.got}/${q.need}</span></span></div></div>`).join("")}</div>
     <div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="qGo">${first?"Let's go!":"Back to the hunt"}</button></div>`,"Side quests");
-  $("qGo").addEventListener("click",closeSheet); wireMitch(line,qs[0].clip); }
+  $("qGo").addEventListener("click",closeSheet); wireMitch(line,clip); }
 function questPulse(){ const q=$("questPill"); if(q.hidden) return; q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); }
 function questIntro(w){ const f=S.flags[w.id]=S.flags[w.id]||{}; if(f._quest||!quests(w).length) return;
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id||!$("sheet").hidden||!$("done").hidden) return; f._quest=true; save(); openQuests(true); },2900); }
@@ -3391,8 +3398,14 @@ function renderHud(pop){
   q.hidden=!qs.length; q.classList.toggle("ready",qs.some(x=>x.ready));
   q.innerHTML=`<span class="qlab">Quest</span>`+qs.map(x=>`<svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">${x.icon}</svg>${x.got}/${x.need}`).join(`<i class="sep"></i>`);
   q.setAttribute("aria-label","Side quests: "+qs.map(x=>`${x.got} of ${x.need} ${x.plural}`).join(", "));
-  flush();
+  flush(); fitHud(qs.some(x=>x.kind==="holiday"));
 }
+/* Keep the top row on the screen: the holiday counter hides when the quest pill already shows the holiday quest,
+   and on a narrow phone the all-worlds holiday and special counters step aside (they're still on the home screen). */
+function fitHud(holInQuest){ const hud=document.querySelector("#scrWorld .hud"), hp=$("holPill"), sp=$("specPill"); if(!hud) return;
+  hp.hidden=!!holInQuest; sp.hidden=false;
+  const over=()=>{ const edge=hud.getBoundingClientRect().right-4; return [...hud.children].some(e=>!e.hidden&&e.getBoundingClientRect().right>edge); };
+  if(over()) hp.hidden=true; if(over()) sp.hidden=true; }
 function bumpBadge(){ const b=$("countPill"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
 const DIRS=["left","right","up","down"];
 /* How the arrows look and sit: a (small see-through arrows at the screen edges), b (a d-pad), c (a row of named buttons). */
@@ -3436,7 +3449,7 @@ function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); i
   svg.setAttribute("viewBox",`${((400-vw)/2).toFixed(2)} ${((300-vh)/2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
   svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
-addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); });
+addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
 function show(id,dir){
   const old=layer(); S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
   const el=document.createElement("div"); el.className="layer";
@@ -3706,7 +3719,7 @@ function openHoliday(){ const [n,t]=holCount();
     ${HOLSOON.map(x=>`<div class="hcard soon"><svg viewBox="-48 -56 96 84" aria-hidden="true"><g class="sil">${toyDuck(YEL)}</g><text x="10" y="-12" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="30" fill="#fff">?</text></svg><span class="mon">Coming soon</span><b>${x.holiday} duck</b><small>Mitchell is still dreaming this one up. It will come in ${x.month}.</small></div>`).join("")}</div>`,`Holiday ducks: ${n} of ${t}`);
 }
 /* ---------- Pond Points, the shop and special ducks ---------- */
-/* Pond Points come only from mini games. Each mini game has 5 levels; beating level 5 wins its star character. */
+/* Pond Points come only from mini games. Each mini game has LV (10) levels; beating the last one wins its star character. */
 const LV=10;
 Object.assign(BACK,{cape:()=>`<path d="M-4 -14 Q-42 -6 -40 26 Q-22 30 -6 22 Z" fill="${G("#e8423a")}" ${O}/>`});
 Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -18 Z" fill="#1a1a2e" stroke="${INK}" stroke-width="1.4"/><circle cx="17" cy="-21" r="2.6" fill="#fff"/><path d="M4 -21 L-6 -26 M4 -20 L-6 -16" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>`,
@@ -4076,11 +4089,15 @@ const TROPHY=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a1
 const DICE=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="#fff" stroke="#173A5E" stroke-width="3"/><circle cx="11" cy="11" r="2.4" fill="#173A5E"/><circle cx="21" cy="21" r="2.4" fill="#173A5E"/><circle cx="16" cy="16" r="2.4" fill="#173A5E"/><circle cx="21" cy="11" r="2.4" fill="#173A5E"/><circle cx="11" cy="21" r="2.4" fill="#173A5E"/></svg>`;
 const lbEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const lbDuck=(crown)=>`<svg viewBox="-44 -54 88 86" aria-hidden="true">${toyDuck(YEL,crown?"crown":"")}</svg>`;
+const PENCIL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="#FFCB2F" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 6 L18 10" stroke="#173A5E" stroke-width="2.2"/><path d="M4 20 L5 15 L9 19 Z" fill="#fff" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+const lbYou=nm=>nm?`<span>You're playing as <b>${lbEsc(nm)}</b></span>${PENCIL}`:`<span>Put your name on the board</span>${PENCIL}`;
+const lbEdit=`<button type="button" class="lbedit" aria-label="Change your name">${PENCIL}</button>`;
 function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return ""; } }
 function openBoard(){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
    <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
+   ${mine?`<button type="button" class="lbyou" id="lbYou">${lbYou(nm)}</button>`:""}
    <div id="lbBoard" class="lbload">Loading the board...</div>
    <form class="lbcard" id="lbForm" autocomplete="off" novalidate>
     <b id="lbTitle">${nm?"Your board name":"Put your name on the board"}</b>
@@ -4093,6 +4110,10 @@ function openBoard(){
    </form></div>`,"Leaderboard");
   const say=(ok,t)=>{ const m=$("lbMsg"); if(!m) return; m.hidden=false; m.className="lbmsg "+(ok?"yes":"no"); m.textContent=t; };
   if(!mine) say(false,"Find a duck first, then add your name.");
+  /* The name box sits below the whole board, so your name strip and the pencil on your own spot jump down to it. */
+  const toName=()=>{ const i=$("lbName"); if(!i) return; $("lbForm").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); setTimeout(()=>{ i.focus({preventScroll:true}); i.select(); },reduce?0:350); };
+  if($("lbYou")) $("lbYou").addEventListener("click",toName);
+  $("lbBoard").addEventListener("click",e=>{ if(e.target.closest(".lbedit")) toName(); });
   $("lbName").addEventListener("input",()=>{ $("lbCount").textContent=`${$("lbName").value.length} / 14`; $("lbMsg").hidden=true; });
   $("lbDice").addEventListener("click",()=>{ if(!window.QName) return; $("lbName").value=QName.suggest(); $("lbName").dispatchEvent(new Event("input")); blip(); });
   $("lbForm").addEventListener("submit",async e=>{ e.preventDefault();
@@ -4103,7 +4124,7 @@ function openBoard(){
     if(!$("lbForm")) return; btn.disabled=false;
     if(!r||!r.ok){ say(false,(r&&r.msg)||"That name didn't work. Try another!"); const i=$("lbName"); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); blip(); return; }
     try{ localStorage.setItem(LBK,r.name); }catch(err){}
-    $("lbTitle").textContent="Your board name"; $("lbSave").textContent="Change my name"; quack();
+    $("lbTitle").textContent="Your board name"; $("lbSave").textContent="Change my name"; if($("lbYou")) $("lbYou").innerHTML=lbYou(r.name); quack();
     const b=await loadBoard(); const me=b&&b.mine;
     say(true,`You're on the board as ${r.name}!${me&&me.rank?` You're number ${me.rank}.`:""} Find more ducks to climb.`);
   });
@@ -4117,12 +4138,12 @@ async function loadBoard(){
   const rows=b.rows||[], mine=rows.find(r=>r.me)||b.me||null;
   if(!rows.length){ el.className="lbload"; el.textContent="Nobody is on the board yet. Be the first!"; return {mine}; }
   const top=rows.slice(0,3), order=[[top[1],"p2",2],[top[0],"p1",1],[top[2],"p3",3]];
-  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?" <i>(you)</i>":""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
+  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
   const shown=rows.slice(0,LBTOP), inList=shown.some(r=>r.me);
   const list=shown.slice(3).map(row).join("");
   const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${boardDucks()}<small>ducks</small></span></li>`;
   el.className="";
-  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?" (you)":""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
+  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
   return {mine};
 }
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.

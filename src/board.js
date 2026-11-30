@@ -33,11 +33,15 @@ const TROPHY=`<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h28v14a1
 const DICE=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="#fff" stroke="#173A5E" stroke-width="3"/><circle cx="11" cy="11" r="2.4" fill="#173A5E"/><circle cx="21" cy="21" r="2.4" fill="#173A5E"/><circle cx="16" cy="16" r="2.4" fill="#173A5E"/><circle cx="21" cy="11" r="2.4" fill="#173A5E"/><circle cx="11" cy="21" r="2.4" fill="#173A5E"/></svg>`;
 const lbEsc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const lbDuck=(crown)=>`<svg viewBox="-44 -54 88 86" aria-hidden="true">${toyDuck(YEL,crown?"crown":"")}</svg>`;
+const PENCIL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="#FFCB2F" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 6 L18 10" stroke="#173A5E" stroke-width="2.2"/><path d="M4 20 L5 15 L9 19 Z" fill="#fff" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
+const lbYou=nm=>nm?`<span>You're playing as <b>${lbEsc(nm)}</b></span>${PENCIL}`:`<span>Put your name on the board</span>${PENCIL}`;
+const lbEdit=`<button type="button" class="lbedit" aria-label="Change your name">${PENCIL}</button>`;
 function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return ""; } }
 function openBoard(){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
    <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
+   ${mine?`<button type="button" class="lbyou" id="lbYou">${lbYou(nm)}</button>`:""}
    <div id="lbBoard" class="lbload">Loading the board...</div>
    <form class="lbcard" id="lbForm" autocomplete="off" novalidate>
     <b id="lbTitle">${nm?"Your board name":"Put your name on the board"}</b>
@@ -50,6 +54,10 @@ function openBoard(){
    </form></div>`,"Leaderboard");
   const say=(ok,t)=>{ const m=$("lbMsg"); if(!m) return; m.hidden=false; m.className="lbmsg "+(ok?"yes":"no"); m.textContent=t; };
   if(!mine) say(false,"Find a duck first, then add your name.");
+  /* The name box sits below the whole board, so your name strip and the pencil on your own spot jump down to it. */
+  const toName=()=>{ const i=$("lbName"); if(!i) return; $("lbForm").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); setTimeout(()=>{ i.focus({preventScroll:true}); i.select(); },reduce?0:350); };
+  if($("lbYou")) $("lbYou").addEventListener("click",toName);
+  $("lbBoard").addEventListener("click",e=>{ if(e.target.closest(".lbedit")) toName(); });
   $("lbName").addEventListener("input",()=>{ $("lbCount").textContent=`${$("lbName").value.length} / 14`; $("lbMsg").hidden=true; });
   $("lbDice").addEventListener("click",()=>{ if(!window.QName) return; $("lbName").value=QName.suggest(); $("lbName").dispatchEvent(new Event("input")); blip(); });
   $("lbForm").addEventListener("submit",async e=>{ e.preventDefault();
@@ -60,7 +68,7 @@ function openBoard(){
     if(!$("lbForm")) return; btn.disabled=false;
     if(!r||!r.ok){ say(false,(r&&r.msg)||"That name didn't work. Try another!"); const i=$("lbName"); i.classList.remove("shake"); void i.offsetWidth; i.classList.add("shake"); blip(); return; }
     try{ localStorage.setItem(LBK,r.name); }catch(err){}
-    $("lbTitle").textContent="Your board name"; $("lbSave").textContent="Change my name"; quack();
+    $("lbTitle").textContent="Your board name"; $("lbSave").textContent="Change my name"; if($("lbYou")) $("lbYou").innerHTML=lbYou(r.name); quack();
     const b=await loadBoard(); const me=b&&b.mine;
     say(true,`You're on the board as ${r.name}!${me&&me.rank?` You're number ${me.rank}.`:""} Find more ducks to climb.`);
   });
@@ -74,12 +82,12 @@ async function loadBoard(){
   const rows=b.rows||[], mine=rows.find(r=>r.me)||b.me||null;
   if(!rows.length){ el.className="lbload"; el.textContent="Nobody is on the board yet. Be the first!"; return {mine}; }
   const top=rows.slice(0,3), order=[[top[1],"p2",2],[top[0],"p1",1],[top[2],"p3",3]];
-  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?" <i>(you)</i>":""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
+  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
   const shown=rows.slice(0,LBTOP), inList=shown.some(r=>r.me);
   const list=shown.slice(3).map(row).join("");
   const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${boardDucks()}<small>ducks</small></span></li>`;
   el.className="";
-  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?" (you)":""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
+  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
   return {mine};
 }
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.

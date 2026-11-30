@@ -58,7 +58,8 @@
 .qtxt small{font-family:var(--note);font-size:1rem;line-height:1.2;color:var(--dim)}
 .qbar{display:block;height:10px;border:2px solid var(--ink);border-radius:9px;background:var(--mist);overflow:hidden}
 .qbar i{display:block;height:100%;background:#4cd2a0}
-.qnow{font-family:var(--display);font-weight:800;font-size:.9rem}
+.qrow{display:flex;align-items:center;gap:8px}.qrow .qbar{flex:1;min-width:0}
+.qnow{font-family:var(--display);font-weight:800;font-size:.95rem;display:flex;align-items:center;gap:3px;white-space:nowrap}
 @media (max-width:370px){.badge.quest .qlab{display:none}}
 
 /* Mitchell, the quest-giver */

@@ -255,20 +255,17 @@ function quests(w){ const out=[], hd=helperDuck(w);
   const hol=HOL.find(x=>x.world===w.id);
   if(holLive(hol)){ const got=tokGot(hol), need=tokAll(hol);
     out.push({kind:"holiday",title:`${hol.holiday}: find the ${hol.name}`,art:hol.art(),icon:`<g transform="translate(0 -1) scale(.72)">${hol.icon(1)}</g>`,got,need,plural:hol.items,ready:got>=need,
-      how:`For ${hol.holiday}, ${need} ${hol.items} are hidden around ${w.name}. Tap each one to pick it up. Once you have them all, the ${hol.name} comes out somewhere in this world.`,
-      now:got>=need?`You have all ${need} ${hol.items}! Now search for the ${hol.name}.`:`You have ${got} of ${need} ${hol.items}.`,
+      how:got>=need?`You have them all! Now find the ${hol.name}.`:`Find ${need} hidden ${hol.items} to bring out the ${hol.name}!`,
       say:got>=need?`You found all ${need} ${hol.items}! The ${hol.name} is out there somewhere now. Good luck trying to find him!`:hol.say,clip:got>=need?`${hol.id}-ready`:hol.id}); }
   const sp=w.special;
   if(sp&&!S.found.has(sp.id)){ const got=tokGot(sp), need=tokAll(sp), where=w.areas[sp.area].name;
     out.push({kind:"special",title:`Bring back the ${sp.name}`,art:sp.art(),icon:`<g transform="scale(.72)">${sp.icon(1)}</g>`,got,need,plural:sp.items,ready:got>=need,
-      how:`${need} ${sp.items} are hidden around ${w.name}, one in every spot. Tap each one to pick it up. Once you have them all, the ${sp.name} pops out of the basket at the ${where}. It joins your special ducks!`,
-      now:got>=need?`You have all ${need} ${sp.items}! Go to the ${where} and find the ${sp.name}.`:`You have ${got} of ${need} ${sp.items}.`,
+      how:got>=need?`You have them all! Go to the ${where}.`:`Find all ${need} hidden ${sp.items} to bring it back!`,
       clip:`${sp.id}${got>=need?"-ready":""}`,
       say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
     out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
-      how:`Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where} and tap it. Then the ${h.name} joins your Duck Log as the last duck!`,
-      now:got>=need?`You have all ${need}! Go to the ${where} and tap the ${h.name}.`:`You have ${got} of ${need} ${h.plural}. Keep finding ducks!`,
+      how:got>=need?`You have them all! Tap the ${h.name} in the ${where}.`:`Every duck gives you a ${h.token}. Bring the ${h.name} all ${need}!`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
       say:got>=need?`You've got all ${need} ${h.plural}! Go give them to the ${h.name} in the ${where}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
@@ -329,13 +326,15 @@ function openHolidayQuest(hol){ const w=W.find?W.find(x=>x.id===hol.world):WORLD
   $("hqGo").addEventListener("click",()=>{ closeSheet(); enterWorld(hol.world); }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
 function openQuests(first){ const w=W[S.world], qs=quests(w);
   if(!qs.length){ openSheet(`<p class="note">No side quests left in ${w.name}. Nice work!</p>`,"Side quests"); return; }
-  const line=qs[0].say;
+  /* Mitchell says one hello and the cards say what to do, so nothing is said twice. A finished quest gets his "go" line. */
+  const rq=qs.find(q=>q.ready), NUM=["","A friend needs","Two friends need","Three friends need"];
+  const line=rq?rq.say:`Hey, it's me, Mitchell! ${NUM[qs.length]||"Some friends need"} your help here.`, clip=rq?rq.clip:`${w.id}-quests`;
   openSheet(`${mitchBox(line)}<div class="qlist">${qs.map(q=>`<div class="qcard${q.ready?" ready":""}">
     <svg class="qart" viewBox="-46 -60 92 92" aria-hidden="true">${q.art}</svg>
     <div class="qtxt"><b>${q.title}</b><small>${q.how}</small>
-    <span class="qbar"><i style="width:${q.need?q.got/q.need*100:0}%"></i></span><span class="qnow">${q.now}</span></div></div>`).join("")}</div>
+    <span class="qrow"><span class="qbar"><i style="width:${q.need?q.got/q.need*100:0}%"></i></span><span class="qnow" aria-label="${q.got} of ${q.need} ${q.plural}"><svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">${q.icon}</svg>${q.got}/${q.need}</span></span></div></div>`).join("")}</div>
     <div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="qGo">${first?"Let's go!":"Back to the hunt"}</button></div>`,"Side quests");
-  $("qGo").addEventListener("click",closeSheet); wireMitch(line,qs[0].clip); }
+  $("qGo").addEventListener("click",closeSheet); wireMitch(line,clip); }
 function questPulse(){ const q=$("questPill"); if(q.hidden) return; q.classList.remove("pop"); void q.offsetWidth; q.classList.add("pop"); }
 function questIntro(w){ const f=S.flags[w.id]=S.flags[w.id]||{}; if(f._quest||!quests(w).length) return;
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id||!$("sheet").hidden||!$("done").hidden) return; f._quest=true; save(); openQuests(true); },2900); }
@@ -352,8 +351,14 @@ function renderHud(pop){
   q.hidden=!qs.length; q.classList.toggle("ready",qs.some(x=>x.ready));
   q.innerHTML=`<span class="qlab">Quest</span>`+qs.map(x=>`<svg width="18" height="18" viewBox="-12 -12 24 24" aria-hidden="true">${x.icon}</svg>${x.got}/${x.need}`).join(`<i class="sep"></i>`);
   q.setAttribute("aria-label","Side quests: "+qs.map(x=>`${x.got} of ${x.need} ${x.plural}`).join(", "));
-  flush();
+  flush(); fitHud(qs.some(x=>x.kind==="holiday"));
 }
+/* Keep the top row on the screen: the holiday counter hides when the quest pill already shows the holiday quest,
+   and on a narrow phone the all-worlds holiday and special counters step aside (they're still on the home screen). */
+function fitHud(holInQuest){ const hud=document.querySelector("#scrWorld .hud"), hp=$("holPill"), sp=$("specPill"); if(!hud) return;
+  hp.hidden=!!holInQuest; sp.hidden=false;
+  const over=()=>{ const edge=hud.getBoundingClientRect().right-4; return [...hud.children].some(e=>!e.hidden&&e.getBoundingClientRect().right>edge); };
+  if(over()) hp.hidden=true; if(over()) sp.hidden=true; }
 function bumpBadge(){ const b=$("countPill"); b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop"); }
 const DIRS=["left","right","up","down"];
 /* How the arrows look and sit: a (small see-through arrows at the screen edges), b (a d-pad), c (a row of named buttons). */
@@ -397,7 +402,7 @@ function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); i
   svg.setAttribute("viewBox",`${((400-vw)/2).toFixed(2)} ${((300-vh)/2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
   svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
-addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); });
+addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
 function show(id,dir){
   const old=layer(); S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
   const el=document.createElement("div"); el.className="layer";
