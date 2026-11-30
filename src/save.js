@@ -41,13 +41,16 @@ function mergeSave(b){ if(!b||typeof b!=="object") return;
   if(b.mg&&typeof b.mg==="object") for(const [g,x] of Object.entries(b.mg)){ if(!x||typeof x!=="object") continue;
     const mine=S.mg[g]||(S.mg[g]={lvl:1,stars:{}}); mine.lvl=Math.max(mine.lvl|0,num(x.lvl)); mine.stars=mine.stars||{};
     if(x.stars&&typeof x.stars==="object") for(const [l,s] of Object.entries(x.stars)) mine.stars[l]=Math.max(mine.stars[l]|0,num(s)); }
+  if(b.dd&&typeof b.dd==="object"){ const d=S.dd&&typeof S.dd==="object"?S.dd:(S.dd={}); /* Duck of the Day album: keep every stamp from both */
+    d.g=[...new Set([...(Array.isArray(d.g)?d.g:[]),...(Array.isArray(b.dd.g)?b.dd.g.filter(x=>typeof x==="string"):[])])];
+    if(typeof b.dd.got==="string"&&b.dd.got>(d.got||"")) d.got=b.dd.got; }
   if(b.last&&typeof b.last==="object") S.last=Object.assign({},b.last,S.last||{});
   save();
 }
 
 /* Keep the server's copy fresh once a code exists (a few seconds after progress changes; failures just wait for the next change). */
 let scT=null, scSig="";
-const scProg=()=>[S.found.size,S.tokens.length,S.own.length,S.unlocked,S.pts,S.spark,S.buddy,S.hat,S.color,JSON.stringify(S.mg),JSON.stringify(S.flags)].join("|");
+const scProg=()=>[S.found.size,S.tokens.length,S.own.length,S.unlocked,S.pts,S.spark,S.buddy,S.hat,S.color,JSON.stringify(S.dd&&S.dd.g),JSON.stringify(S.mg),JSON.stringify(S.flags)].join("|");
 function scPush(){ if(!myCode()||!window.QStats) return; const s=scProg(); if(s===scSig) return;
   QStats.saveCode(saveBlob()).then(r=>{ if(r&&r.ok){ scSig=s; if(r.code&&r.code!==myCode()) scSet(SCK,r.code); } }).catch(()=>{}); }
 { const save2=save; save=function(){ save2(); if(myCode()){ clearTimeout(scT); scT=setTimeout(scPush,8000); } }; }
