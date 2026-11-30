@@ -59,7 +59,7 @@ function HELP(wid,x,y,s){ const w=WORLDS_REF(wid), hd=helperDuck(w);
   if(S.found.has(hd.id)) return `<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(true)}</g></g>`;
   const got=tokensFor(w), need=regDucks(w).length;
   return act("helper",`${w.helper.name}: ${got} of ${need} ${w.helper.plural}`,`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="40" fill="transparent"/>${shadow(20)}<g class="bob">${w.helper.art(false)}</g>
-    <g transform="translate(0 -52)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="${got>=need?"#4cd2a0":"#ffffff"}" stroke="${INK}" stroke-width="2.6"/><g transform="translate(-13 0)">${ICONS[w.helper.icon](.62)}</g><text x="11" y="5" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="${INK}">${got}/${need}</text></g></g>`); }
+    <g transform="translate(0 -52)">${got>=need?`<rect x="-34" y="-13" width="68" height="26" rx="13" fill="#4cd2a0" stroke="${INK}" stroke-width="2.6"/><text x="0" y="5" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="${INK}">Tap me!</text>`:`<circle r="14" fill="#ffffff" stroke="${INK}" stroke-width="2.6"/>${ICONS[w.helper.icon](.62)}`}</g></g>`); }
 
 /* ---------- Holiday ducks ---------- */
 const HOL=[{id:"turkey",name:"Turkey Duck",holiday:"Thanksgiving",m:10,month:"November",world:"yard",area:"garden",tier:"Holiday",
@@ -159,7 +159,7 @@ const QMARKMINI=`<svg viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg>`
 const CHECK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let homeNoted=false;
 function homeNote(hol,quest){ /* a small holiday pop-up above the tab bar, once each time the game opens; it fades by itself and a tap opens the quest */
-  if(!hol||homeNoted) return; homeNoted=true;
+  if(!hol||homeNoted||!S.found.size) return; homeNoted=true; /* wait until a new player has found their first duck */
   setTimeout(()=>{ if(S.screen!=="home") return;
     let el=$("homePop"); if(el) el.remove();
     el=document.createElement("button"); el.type="button"; el.id="homePop"; el.className="homepop";
@@ -184,6 +184,7 @@ function goHome(){
   const soonTile=w=>`<button type="button" class="wcard wtile off" data-soon="${w.id}" aria-label="${w.name}, coming soon"><span class="thumb">${pic(w)}<span class="tag">Soon</span></span><span class="meta"><b>${w.name}</b><small>Coming soon</small></span></button>`;
   $("scrHome").innerHTML=`
 
+   ${duckMaster()?`<div class="master" role="img" aria-label="Duck Master: you found every duck in every world"><svg viewBox="-46 -58 92 90" aria-hidden="true">${toyDuck(YEL,"crown")}</svg><b>Duck Master</b></div>`:""}
    <div class="total chips" role="group" aria-label="Your ducks">
     <span class="chip ducks" aria-label="${got} of ${allDucks()} ducks found"><svg viewBox="-36 -44 78 70" aria-hidden="true">${toyDuck(YEL)}</svg><span>${got}/${allDucks()}</span><small>ducks</small></span>
     <button type="button" class="chip spec" id="hSpecTop" aria-label="Special ducks: ${specGot} of ${specAll}">${SPECSTAR}<span>${specGot}/${specAll}</span><small>special</small></button>
@@ -219,6 +220,7 @@ function openSettings(){
   openSheet(`<div class="menu setmenu">
     <button type="button" class="mbtn" id="sSound">${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span></button>
     <button type="button" class="mbtn savecode" id="hSave">${SAVEIC}<span>Save code</span></button>
+    <button type="button" class="mbtn boardname" id="hName">${TROPHY_SM}<span>My board name</span></button>
     <button type="button" class="mbtn reset" id="hReset">Start over</button>
     <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
     <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
@@ -228,6 +230,7 @@ function openSettings(){
     <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
   $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=`${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span>`; });
   $("hSave").addEventListener("click",()=>openSaveCode());
+  $("hName").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(true); });
   $("hReset").addEventListener("click",askReset);
   $("hForget").addEventListener("click",askForget);
   $("hShare").addEventListener("click",toggleSharing);
@@ -540,8 +543,11 @@ function tapToken(tk){
 const doneShown=new Set();
 function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTotal(w)) return; doneShown.add(w.id);
   const next=WORLDS[w.n], wasOpen=!next||S.unlocked>=next.n; if(next&&w.n<=S.unlocked&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
-  setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); fxComplete(w,next,wasOpen); },1400);
+  const master=duckMaster(); /* this was the last unfinished world: the big ending */
+  setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); if(master) setTimeout(fanfare,900); fxComplete(w,next,wasOpen,master); },1400);
 }
+/* Every duck in every world found: the player is a Duck Master. */
+function duckMaster(){ return WORLDS.every(w=>wFound(w)>=wTotal(w)); }
 function giveHelper(a){
   const w=W[S.world], h=w.helper, hd=helperDuck(w); if(!hd||S.found.has(hd.id)) return;
   const got=tokensFor(w), need=regDucks(w).length;

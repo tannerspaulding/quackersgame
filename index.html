@@ -478,6 +478,13 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .lbyou svg,.lbedit svg{width:20px;height:20px;flex:none}
 .lbedit{display:inline-flex;vertical-align:middle;margin-left:3px;padding:2px;border:0;background:none;cursor:pointer;line-height:0}
 .lb .lbedit svg,.lb .step .lbedit svg{width:16px;height:16px;margin:0}
+/* Round 2: your own row stands out, the dice says what it does, worlds under podium names. */
+.lbrow.me{outline:3px solid var(--duck);outline-offset:2px}
+.lbdice{width:64px;grid-template-rows:auto auto;gap:1px;padding:3px 2px}
+.lbdice small{font-family:var(--display);font-weight:800;font-size:.58rem;line-height:1;color:var(--ink);text-align:center}
+.lb .step .wd{font-size:.72rem;color:var(--dim);line-height:1}
+.lb .step .wd.master{color:#b07d00;font-weight:800}
+.lbmaster{font-style:normal}
 
 /* Home: world grid + tab bar */
 .home{gap:10px;padding-bottom:112px;padding-bottom:calc(108px + env(safe-area-inset-bottom,0px))}
@@ -540,6 +547,10 @@ body.onhome .home{padding:76px 0 112px;padding:calc(76px + env(safe-area-inset-t
 .a2hs small{display:block;font-size:.85rem;line-height:1.3;color:var(--ink)}
 .a2hs .a2share{width:18px;height:18px;vertical-align:-3px;background:#fff;border-radius:5px}
 .a2hs .a2x{flex:none;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);font:700 .8rem var(--body);padding:6px 9px;min-height:36px}
+/* Duck Master: shown on the home screen once every duck in every world is found. */
+.master{display:flex;align-items:center;justify-content:center;gap:6px;margin:2px auto 8px;padding:4px 14px 4px 6px;width:max-content;max-width:100%;border:2.5px solid var(--ink);border-radius:999px;background:linear-gradient(90deg,#FFE066,#FFCB2F);box-shadow:0 3px 0 var(--ink)}
+.master svg{width:34px;height:30px;overflow:visible}
+.master b{font-family:var(--display);font-weight:900;font-size:1.05rem;letter-spacing:.02em}
 
 /* Idea Box, friend link, privacy */
 .extras{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:4px}
@@ -1925,14 +1936,14 @@ function fxUnlock(w,next,d,f){
 }
 
 /* ---------- C. World complete ---------- */
-function fxComplete(w,next,wasOpen){
-  const last=!next, ducks=wDucks(w), cols=ducks.length>12?7:Math.min(6,ducks.length);
-  const msg=last?`You found all ${allDucks()} ducks in every world! Mitchell is dreaming up more.`:`Every duck here is in your Duck Log.${wasOpen?"":` ${next.name} is open!`}`;
+function fxComplete(w,next,wasOpen,master){
+  const last=!next||master, ducks=wDucks(w), cols=ducks.length>12?7:Math.min(6,ducks.length);
+  const msg=master?`You found every duck in all ${WORLDS.length} worlds! You're a Duck Master!`:last?`Every duck here is in your Duck Log. Finish every world to become a Duck Master!`:`Every duck here is in your Duck Log.${wasOpen?"":` ${next.name} is open!`}`;
   const tw=[[12,30,0],[84,26,-.6],[20,56,-1.1],[78,52,-.3],[60,18,-1.4]].map(([x,y,dl])=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${dl}s"></span>`).join("");
   const live=fxScene(`<section class="fxw fxdone" aria-live="polite"><div class="fxdim"></div>${tw}<div class="fxcol">
-    <div class="word">${fxWord("QUACKTASTIC!","rainbow")}</div>
+    <div class="word">${fxWord(master?"DUCK MASTER!":"QUACKTASTIC!","rainbow")}</div>
     <div class="hero"><div class="glow"></div><div class="fxrays"></div><div class="shad"></div><div class="pad">${sv("-46 -18 92 36",fxLily())}</div><div class="fxjump">${sv("-46 -58 92 90",toyDuck(YEL,"crown"))}</div></div>
-    <div class="fxpanel"><h3>${fxEsc(w.name)} complete!</h3><p>${fxEsc(msg)}</p>
+    <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>
       <div class="fxpips" style="--cols:${cols}">${ducks.map((d,i)=>`<span class="pip" style="--i:${i}">${sv("-46 -58 92 90",fxDuckArt(d))}</span>`).join("")}</div>
       <div class="fxbtns">${last?`<button class="fxgo" type="button" id="doneHome">Back to worlds</button>`:`<button class="fxgo" type="button" id="doneNext">Go to ${fxEsc(next.name)}</button>`}<button class="fxgo ghost" type="button" id="doneStay">Keep exploring</button></div></div>
   </div><canvas></canvas></section>`);
@@ -1943,6 +1954,8 @@ function fxComplete(w,next,wasOpen){
   (async()=>{
     await fxWait(1100); if(!live()) return;
     fxConfetti(st.querySelector("canvas"),[{x:-.02,y:.62,n:70,angle:-Math.PI/3,spread:.7,speed:13},{x:1.02,y:.62,n:70,angle:-Math.PI*2/3,spread:.7,speed:13},{x:.5,y:-.05,n:50,angle:Math.PI/2,spread:1.4,speed:3,delay:600}]);
+    if(master) for(let i=0;i<3;i++){ await fxWait(1300); if(!live()) return; /* the big ending: more waves of confetti */
+      fxConfetti(st.querySelector("canvas"),[{x:.15+.35*i,y:-.05,n:80,angle:Math.PI/2,spread:1.5,speed:4},{x:-.02,y:.5,n:50,angle:-Math.PI/3,spread:.8,speed:14},{x:1.02,y:.5,n:50,angle:-Math.PI*2/3,spread:.8,speed:14}]); }
     await fxWait(2200); if(!live()) return; st.classList.add("idle"); fxFocus(last?"doneHome":"doneNext");
   })();
 }
@@ -2040,7 +2053,7 @@ function HELP(wid,x,y,s){ const w=WORLDS_REF(wid), hd=helperDuck(w);
   if(S.found.has(hd.id)) return `<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(true)}</g></g>`;
   const got=tokensFor(w), need=regDucks(w).length;
   return act("helper",`${w.helper.name}: ${got} of ${need} ${w.helper.plural}`,`<g transform="translate(${x} ${y}) scale(${s})"><circle cx="0" cy="0" r="40" fill="transparent"/>${shadow(20)}<g class="bob">${w.helper.art(false)}</g>
-    <g transform="translate(0 -52)"><rect x="-30" y="-13" width="60" height="26" rx="13" fill="${got>=need?"#4cd2a0":"#ffffff"}" stroke="${INK}" stroke-width="2.6"/><g transform="translate(-13 0)">${ICONS[w.helper.icon](.62)}</g><text x="11" y="5" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="${INK}">${got}/${need}</text></g></g>`); }
+    <g transform="translate(0 -52)">${got>=need?`<rect x="-34" y="-13" width="68" height="26" rx="13" fill="#4cd2a0" stroke="${INK}" stroke-width="2.6"/><text x="0" y="5" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="${INK}">Tap me!</text>`:`<circle r="14" fill="#ffffff" stroke="${INK}" stroke-width="2.6"/>${ICONS[w.helper.icon](.62)}`}</g></g>`); }
 
 /* ---------- Holiday ducks ---------- */
 const HOL=[{id:"turkey",name:"Turkey Duck",holiday:"Thanksgiving",m:10,month:"November",world:"yard",area:"garden",tier:"Holiday",
@@ -3235,7 +3248,7 @@ const QMARKMINI=`<svg viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg>`
 const CHECK=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5 L10 17 L19 7" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let homeNoted=false;
 function homeNote(hol,quest){ /* a small holiday pop-up above the tab bar, once each time the game opens; it fades by itself and a tap opens the quest */
-  if(!hol||homeNoted) return; homeNoted=true;
+  if(!hol||homeNoted||!S.found.size) return; homeNoted=true; /* wait until a new player has found their first duck */
   setTimeout(()=>{ if(S.screen!=="home") return;
     let el=$("homePop"); if(el) el.remove();
     el=document.createElement("button"); el.type="button"; el.id="homePop"; el.className="homepop";
@@ -3260,6 +3273,7 @@ function goHome(){
   const soonTile=w=>`<button type="button" class="wcard wtile off" data-soon="${w.id}" aria-label="${w.name}, coming soon"><span class="thumb">${pic(w)}<span class="tag">Soon</span></span><span class="meta"><b>${w.name}</b><small>Coming soon</small></span></button>`;
   $("scrHome").innerHTML=`
 
+   ${duckMaster()?`<div class="master" role="img" aria-label="Duck Master: you found every duck in every world"><svg viewBox="-46 -58 92 90" aria-hidden="true">${toyDuck(YEL,"crown")}</svg><b>Duck Master</b></div>`:""}
    <div class="total chips" role="group" aria-label="Your ducks">
     <span class="chip ducks" aria-label="${got} of ${allDucks()} ducks found"><svg viewBox="-36 -44 78 70" aria-hidden="true">${toyDuck(YEL)}</svg><span>${got}/${allDucks()}</span><small>ducks</small></span>
     <button type="button" class="chip spec" id="hSpecTop" aria-label="Special ducks: ${specGot} of ${specAll}">${SPECSTAR}<span>${specGot}/${specAll}</span><small>special</small></button>
@@ -3295,6 +3309,7 @@ function openSettings(){
   openSheet(`<div class="menu setmenu">
     <button type="button" class="mbtn" id="sSound">${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span></button>
     <button type="button" class="mbtn savecode" id="hSave">${SAVEIC}<span>Save code</span></button>
+    <button type="button" class="mbtn boardname" id="hName">${TROPHY_SM}<span>My board name</span></button>
     <button type="button" class="mbtn reset" id="hReset">Start over</button>
     <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
     <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
@@ -3304,6 +3319,7 @@ function openSettings(){
     <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
   $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=`${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span>`; });
   $("hSave").addEventListener("click",()=>openSaveCode());
+  $("hName").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(true); });
   $("hReset").addEventListener("click",askReset);
   $("hForget").addEventListener("click",askForget);
   $("hShare").addEventListener("click",toggleSharing);
@@ -3616,8 +3632,11 @@ function tapToken(tk){
 const doneShown=new Set();
 function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTotal(w)) return; doneShown.add(w.id);
   const next=WORLDS[w.n], wasOpen=!next||S.unlocked>=next.n; if(next&&w.n<=S.unlocked&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
-  setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); fxComplete(w,next,wasOpen); },1400);
+  const master=duckMaster(); /* this was the last unfinished world: the big ending */
+  setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); if(master) setTimeout(fanfare,900); fxComplete(w,next,wasOpen,master); },1400);
 }
+/* Every duck in every world found: the player is a Duck Master. */
+function duckMaster(){ return WORLDS.every(w=>wFound(w)>=wTotal(w)); }
 function giveHelper(a){
   const w=W[S.world], h=w.helper, hd=helperDuck(w); if(!hd||S.found.has(hd.id)) return;
   const got=tokensFor(w), need=regDucks(w).length;
@@ -4139,8 +4158,10 @@ const lbDuck=(crown)=>`<svg viewBox="-44 -54 88 86" aria-hidden="true">${toyDuck
 const PENCIL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="#FFCB2F" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 6 L18 10" stroke="#173A5E" stroke-width="2.2"/><path d="M4 20 L5 15 L9 19 Z" fill="#fff" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 const lbYou=nm=>nm?`<span>You're playing as <b>${lbEsc(nm)}</b></span>${PENCIL}`:`<span>Put your name on the board</span>${PENCIL}`;
 const lbEdit=`<button type="button" class="lbedit" aria-label="Change your name">${PENCIL}</button>`;
+/* Under each podium name: worlds finished, so a tie makes sense. All worlds done = Duck Master. */
+const lbWorlds=p=>typeof p.worlds!=="number"?"":p.worlds>=WORLDS.length?`<span class="wd master">👑 Duck Master</span>`:`<span class="wd">${p.worlds} world${p.worlds===1?"":"s"}</span>`;
 function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return ""; } }
-function openBoard(){
+function openBoard(toNameNow){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
    <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
@@ -4150,7 +4171,7 @@ function openBoard(){
     <b id="lbTitle">${nm?"Your board name":"Put your name on the board"}</b>
     <small>${nm?"We picked a duck name for you. Change it to any fun nickname you like.":"Pick a fun nickname."} Don't use your real name, school or anything about where you live.</small>
     <div class="lbfield"><input id="lbName" name="lbName" aria-label="Leaderboard name" maxlength="14" placeholder="Captain Quack" spellcheck="false" value="${lbEsc(nm)}" aria-describedby="lbMsg">
-     <button class="lbdice" type="button" id="lbDice" aria-label="Make me a duck name">${DICE}</button></div>
+     <button class="lbdice" type="button" id="lbDice" aria-label="Roll a new duck name">${DICE}<small aria-hidden="true">Roll a name</small></button></div>
     <div class="lbcount" id="lbCount">${nm.length} / 14</div>
     <div class="lbmsg" id="lbMsg" role="status" hidden></div>
     <button class="go" type="submit" id="lbSave">${nm?"Change my name":"Save my name"}</button>
@@ -4161,6 +4182,7 @@ function openBoard(){
   const toName=()=>{ const i=$("lbName"); if(!i) return; $("lbForm").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); setTimeout(()=>{ i.focus({preventScroll:true}); i.select(); },reduce?0:350); };
   if($("lbYou")) $("lbYou").addEventListener("click",toName);
   $("lbBoard").addEventListener("click",e=>{ if(e.target.closest(".lbedit")) toName(); });
+  if(toNameNow) setTimeout(toName,150); /* from Settings > My board name */
   $("lbName").addEventListener("input",()=>{ $("lbCount").textContent=`${$("lbName").value.length} / 14`; $("lbMsg").hidden=true; });
   $("lbDice").addEventListener("click",()=>{ if(!window.QName) return; $("lbName").value=QName.suggest(); $("lbName").dispatchEvent(new Event("input")); blip(); });
   $("lbForm").addEventListener("submit",async e=>{ e.preventDefault();
@@ -4185,12 +4207,12 @@ async function loadBoard(){
   const rows=b.rows||[], mine=rows.find(r=>r.me)||b.me||null;
   if(!rows.length){ el.className="lbload"; el.textContent="Nobody is on the board yet. Be the first!"; return {mine}; }
   const top=rows.slice(0,3), order=[[top[1],"p2",2],[top[0],"p1",1],[top[2],"p3",3]];
-  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
+  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}${p.worlds>=WORLDS.length?` <i class="lbmaster" title="Duck Master">👑</i>`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
   const shown=rows.slice(0,LBTOP), inList=shown.some(r=>r.me);
   const list=shown.slice(3).map(row).join("");
   const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${boardDucks()}<small>ducks</small></span></li>`;
   el.className="";
-  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
+  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span>${lbWorlds(p)}<div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
   return {mine};
 }
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.

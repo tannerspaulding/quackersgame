@@ -54,3 +54,10 @@
 .lbyou svg,.lbedit svg{width:20px;height:20px;flex:none}
 .lbedit{display:inline-flex;vertical-align:middle;margin-left:3px;padding:2px;border:0;background:none;cursor:pointer;line-height:0}
 .lb .lbedit svg,.lb .step .lbedit svg{width:16px;height:16px;margin:0}
+/* Round 2: your own row stands out, the dice says what it does, worlds under podium names. */
+.lbrow.me{outline:3px solid var(--duck);outline-offset:2px}
+.lbdice{width:64px;grid-template-rows:auto auto;gap:1px;padding:3px 2px}
+.lbdice small{font-family:var(--display);font-weight:800;font-size:.58rem;line-height:1;color:var(--ink);text-align:center}
+.lb .step .wd{font-size:.72rem;color:var(--dim);line-height:1}
+.lb .step .wd.master{color:#b07d00;font-weight:800}
+.lbmaster{font-style:normal}
