@@ -32,6 +32,11 @@
    address bar, and claims the friend credit by itself after the first duck is found):
      QStats.friend().then(r => ...)           // {ok, code, friends, link}; unlock the bonus duck when friends >= 1
      QStats.shareFriend()                     // opens the share sheet with the player's link (falls back to copying it)
+   Save codes (Nov 30): a short code like DUCK-7KQ2-MOON that brings a player's ducks back on another device.
+     QStats.saveCode(save)                    // {ok, code}: makes this device's code the first time, then keeps its copy fresh
+     QStats.restore(code)                     // {ok, save, pid, name} or {ok:false, msg, why}
+   Saving only happens after the player taps "Make my save code". It works even with stats sharing off, because the
+   player asked for it; Delete my data also deletes the saved copy (the server does that in /v1/forget).
    Privacy:
      QStats.forget()                          // deletes this device's data on the server and starts fresh
      QStats.sharing() / QStats.setSharing(on) // turn sending stats off or on (off also hides leaderboard, ideas, friends)
@@ -162,6 +167,11 @@
       if(id){ try{ r = await post("/v1/forget", { pid:id }); }catch(e){ return { ok:false, msg:"Can't reach the server right now, so nothing was deleted. Try again soon." }; } }
       if(r && r.ok){ set(IDK, null); set(QK, null); set(RK, null); }
       return r && r.ok ? { ok:true } : { ok:false, msg:(r && r.msg) || "That didn't work. Try again soon." }; },
+    async saveCode(save){ const id = pid(); if(!id) return { ok:false, msg:"Can't make a code on this device." };
+      try{ return await post("/v1/save", { pid:id, save }); }catch(e){ return { ok:false, offline:true, msg:"Can't reach the game server right now. Try again soon." }; } },
+    async restore(code){
+      try{ return await getj("/v1/save?code=" + encodeURIComponent(code)); }catch(e){ return { ok:false, offline:true, msg:"Can't reach the game server right now. Try again soon." }; } },
+    usePid(id){ if(typeof id === "string" && /^[a-z0-9]{16,40}$/.test(id)) set(IDK, id); },
     sharing(){ return !off(); },
     setSharing(on){ set(OFFK, on ? null : "1"); if(on) Q.send(); },
     health(){ const w = waitInfo(); let d = null; try{ d = JSON.parse(get(DK) || "null"); }catch(e){} return { resting:resting(), until:w.until || 0, fails:w.n || 0, pingsToday:d && d.day === new Date().toISOString().slice(0,10) ? d.n : 0, queued:queue().length }; },
