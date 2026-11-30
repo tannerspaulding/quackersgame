@@ -47,3 +47,10 @@
 .lbscroll{max-height:min(46vh,330px);overflow-y:auto;overscroll-behavior:contain;padding:2px 4px 6px 0;margin-top:6px;border-radius:16px;
   mask-image:linear-gradient(#000 92%,transparent);-webkit-mask-image:linear-gradient(#000 92%,transparent)}
 .lbpin{margin-top:8px;padding-top:8px;border-top:2px dashed var(--soft)}
+/* Your name at the top of the board, and a pencil on your own spot: both jump to the name box. */
+.lbyou{display:flex;align-items:center;gap:6px;width:100%;margin:10px 0 2px;padding:7px 12px;border:2.5px solid var(--ink);border-radius:999px;background:#FFF3C4;color:var(--ink);font:inherit;font-size:.95rem;text-align:left;cursor:pointer}
+.lbyou span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lbyou b{font-family:var(--display);font-weight:900}
+.lbyou svg,.lbedit svg{width:20px;height:20px;flex:none}
+.lbedit{display:inline-flex;vertical-align:middle;margin-left:3px;padding:2px;border:0;background:none;cursor:pointer;line-height:0}
+.lb .lbedit svg,.lb .step .lbedit svg{width:16px;height:16px;margin:0}

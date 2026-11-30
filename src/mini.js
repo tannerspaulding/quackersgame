@@ -1,5 +1,5 @@
 /* ---------- Pond Points, the shop and special ducks ---------- */
-/* Pond Points come only from mini games. Each mini game has 5 levels; beating level 5 wins its star character. */
+/* Pond Points come only from mini games. Each mini game has LV (10) levels; beating the last one wins its star character. */
 const LV=10;
 Object.assign(BACK,{cape:()=>`<path d="M-4 -14 Q-42 -6 -40 26 Q-22 30 -6 22 Z" fill="${G("#e8423a")}" ${O}/>`});
 Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -18 Z" fill="#1a1a2e" stroke="${INK}" stroke-width="1.4"/><circle cx="17" cy="-21" r="2.6" fill="#fff"/><path d="M4 -21 L-6 -26 M4 -20 L-6 -16" stroke="#1a1a2e" stroke-width="2.4" stroke-linecap="round"/>`,
