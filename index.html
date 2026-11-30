@@ -3194,7 +3194,8 @@ document.addEventListener("keydown",e=>{
    Only the big background shapes get stretched (sky, hills, walls, floors, water, long rails). Anything smaller
    that touches an edge, like the flower arch or a tree, would smear into stripes or a big block on wide or tall
    screens, so those just end where they are drawn: a copy of just those things is laid back on top past the
-   edges, so a tree or flower that pokes a little past the edge still shows whole. */
+   edges, so a tree or flower that pokes a little past the edge still shows whole.
+   That copy starts a little inside the edge so no thin line of sky shows where the two meet. */
 const EDGE_SKIP=new Set(["defs","clippath","mask","pattern","symbol","marker","lineargradient","radialgradient","filter"]);
 const EDGE_SHAPES="rect,circle,ellipse,path,polygon,polyline,line,use,image,text";
 /* Sideways stretch keeps wide shapes and long thin rails. Up and down keeps full-width bands, tall shapes and long poles. */
@@ -3215,8 +3216,8 @@ function fillLayer(el,id){ el.innerHTML=sceneSVG(id);
       +(a.stretchBottom===false?"":strip("bv","cB","translate(0 296) scale(1 800) translate(0 -296)"))
       +strip("bh","cL","translate(4 0) scale(800 1) translate(-4 0)")
       +strip("bh","cR","translate(396 0) scale(800 1) translate(-396 0)");
-    const sides=`<clipPath id="cS-${k}"><rect x="-2000" y="-2000" width="2004" height="4300"/><rect x="396" y="-2000" width="2004" height="4300"/></clipPath>`;
-    const ends=`<clipPath id="cE-${k}">${a.stretchTop===false?"":`<rect x="4" y="-2000" width="392" height="2004"/>`}${a.stretchBottom===false?"":`<rect x="4" y="296" width="392" height="2004"/>`}</clipPath>`;
+    const sides=`<clipPath id="cS-${k}"><rect x="-2000" y="-2000" width="2006" height="4300"/><rect x="394" y="-2000" width="2006" height="4300"/></clipPath>`;
+    const ends=`<clipPath id="cE-${k}">${a.stretchTop===false?"":`<rect x="4" y="-2000" width="392" height="2006"/>`}${a.stretchBottom===false?"":`<rect x="4" y="294" width="392" height="2006"/>`}</clipPath>`;
     svg.innerHTML=`<defs id="ed-${k}">${clips}${sides}${ends}</defs><g id="sc-${k}">${inner}</g><g pointer-events="none" aria-hidden="true">${ext}<use href="#fh-${k}" clip-path="url(#cS-${k})"/><use href="#fv-${k}" clip-path="url(#cE-${k})"/></g>`;
     el.edgeKey=k; paint(el); return; }
   paint(el); }
