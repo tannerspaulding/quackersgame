@@ -22,6 +22,7 @@ function a2hsCard(){
   $("a2x").addEventListener("click",()=>{ const st=a2hsState(); st.n=(st.n|0)+1; st.until=Date.now()+7*864e5;
     try{ localStorage.setItem(A2HS,JSON.stringify(st)); }catch(e){} el.remove(); blip(); });
 }
-{ const home2=goHome; goHome=function(){ const r=home2(); try{ a2hsCard(); }catch(e){} return r; }; }
+/* Watch the home screen itself: the home button calls the first goHome directly, so wrapping goHome would miss it. */
+try{ new MutationObserver(()=>{ try{ if(S.screen==="home") a2hsCard(); }catch(e){} }).observe($("scrHome"),{childList:true}); a2hsCard(); }catch(e){}
 /* Ask the browser to keep this game's saved data. Safari says yes most often for a game opened from the Home Screen. */
 try{ if(navigator.storage&&navigator.storage.persist&&S.found.size) navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }).catch(()=>{}); }catch(e){}
