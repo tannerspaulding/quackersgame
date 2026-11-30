@@ -897,6 +897,27 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .gglitch:active svg{transform:translateY(2px)}
 @media (prefers-reduced-motion:reduce){.ggoose svg,.gduck svg,.gcgoose,.gglitch svg,.gglitch .gg1,.gglitch .gg2,.gclick::before,.gclick::after,#field.g-melt>svg,.gcon.hit{animation:none!important}.ggoose{transition:none}#field.g-flip{transform:none}}
 
+/* Duck of the Day: home card and album */
+.dotdcard{position:relative;width:100%;background:#E8F7FF;min-height:70px;padding:8px 12px}
+.dotdcard>svg{width:54px;height:54px;flex:none}
+.dotdcard span{flex:1;min-width:0;display:flex;flex-direction:column}
+.dotdcard b{font-family:var(--display);font-weight:900;font-size:1.05rem;line-height:1.1}
+.dotdcard small{font-size:.88rem;line-height:1.2;color:var(--dim)}
+.dotdcard .ddbadge{flex:none;display:flex;align-items:center;justify-content:center;min-width:40px;height:30px;padding:0 8px;box-sizing:border-box;border:2px solid var(--ink);border-radius:999px;background:#4FB3FF;color:#fff;font-style:normal;font-family:var(--display);font-weight:900;font-size:.95rem;-webkit-text-stroke:.6px var(--ink)}
+.dotdcard .ddbadge svg{width:18px;height:18px}
+.dotdcard.caught{background:#EAF8EE}
+.dotdcard.caught .ddbadge{background:var(--lily)}
+.dotdcard:not(.caught){animation:ddglow 2.2s ease-in-out infinite}
+@keyframes ddglow{50%{box-shadow:0 4px 0 var(--ink),0 0 0 4px #9FDBFF}}
+.dd{display:grid;gap:12px}
+.ddalbum{display:grid;grid-template-columns:repeat(auto-fill,minmax(70px,1fr));gap:8px}
+.ddslot{display:flex;flex-direction:column;align-items:center;gap:2px;border:2px dashed var(--soft);border-radius:14px;padding:6px 2px;text-align:center;color:var(--dim)}
+.ddslot svg{width:48px;height:48px}
+.ddslot i{display:flex;align-items:center;justify-content:center;width:48px;height:48px;font-style:normal;font-family:var(--display);font-weight:900;font-size:1.6rem;color:var(--soft)}
+.ddslot small{font-size:.72rem;line-height:1.1;font-family:var(--display);font-weight:800}
+.ddslot.got{border:2px solid var(--ink);background:#FFF8DC;color:var(--ink)}
+@media (prefers-reduced-motion:reduce){.dotdcard:not(.caught){animation:none}}
+
 /* Share card: finished-world picture */
 .shc{display:grid;gap:12px}
 .shimg{display:flex;align-items:center;justify-content:center;min-height:200px;border:3px solid var(--ink);border-radius:18px;overflow:hidden;background:var(--mist)}
@@ -2029,9 +2050,9 @@ const NOW_DAY=(()=>{ try{ const q=new URLSearchParams(location.search), d=+q.get
 const MONTH_DAYS=new Date(new Date().getFullYear(),NOW_MONTH+1,0).getDate();
 function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&typeof j==="object") return j; }catch(e){} return {}; }
 const SV=load();
-const S={screen:"home",world:null,area:null,found:new Set(SV.found||[]),flags:SV.flags||{},unlocked:SV.unlocked||1,sound:SV.sound!==false,tokens:SV.tokens||[],best:SV.best||0,last:SV.last||{},seen:new Set(),pts:SV.pts|0,mg:SV.mg||(SV.best?{egg:{lvl:2,stars:{1:SV.best}}}:{}),own:SV.own||[],hat:SV.hat||"",color:SV.color||"",spark:SV.spark|0,buddy:SV.buddy|0,crowAt:0,
+const S={screen:"home",world:null,area:null,found:new Set(SV.found||[]),flags:SV.flags||{},unlocked:SV.unlocked||1,sound:SV.sound!==false,tokens:SV.tokens||[],best:SV.best||0,last:SV.last||{},seen:new Set(),pts:SV.pts|0,mg:SV.mg||(SV.best?{egg:{lvl:2,stars:{1:SV.best}}}:{}),own:SV.own||[],hat:SV.hat||"",color:SV.color||"",spark:SV.spark|0,buddy:SV.buddy|0,dd:SV.dd||{},crowAt:0,
   get F(){ return this.flags[this.world]||(this.flags[this.world]={}); }};
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({found:[...S.found],flags:S.flags,unlocked:S.unlocked,sound:S.sound,tokens:S.tokens,best:S.best,last:S.last,pts:S.pts,mg:S.mg,own:S.own,hat:S.hat,color:S.color,spark:S.spark,buddy:S.buddy})); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({found:[...S.found],flags:S.flags,unlocked:S.unlocked,sound:S.sound,tokens:S.tokens,best:S.best,last:S.last,pts:S.pts,mg:S.mg,own:S.own,hat:S.hat,color:S.color,spark:S.spark,buddy:S.buddy,dd:S.dd})); }catch(e){} }
 
 /* ---------- Sound ---------- */
 let actx;
@@ -3340,7 +3361,7 @@ function openSettings(){
 }
 let resetT;
 function askReset(){ const b=$("hReset");
-  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem("quackers-savecode"); }catch(e){} /* the code keeps the old ducks; starting over never overwrites it */ try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; doneShown.clear(); save(); goHome(); return; }
+  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem("quackers-savecode"); }catch(e){} /* the code keeps the old ducks; starting over never overwrites it */ try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; S.dd={}; doneShown.clear(); save(); goHome(); return; }
   b.dataset.armed="1"; b.textContent="Tap again to erase all your ducks"; b.classList.add("armed");
   clearTimeout(resetT); resetT=setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="Start over"; b.classList.remove("armed"); } },3500);
 }
@@ -4410,7 +4431,7 @@ function askForget(){ const b=$("hForget"), m=$("setMsg");
     if(!r||!r.ok){ b.disabled=false; delete b.dataset.armed; b.classList.remove("armed"); b.textContent="Delete my data";
       m.hidden=false; m.className="lbmsg no"; m.textContent=(r&&r.msg)||"Couldn't reach the game server, so nothing was deleted. Try again soon."; return; }
     [LBK,IDK,"quackers-savecode"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); builtChecked=true;
-    localStorage.removeItem(KEY); S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; doneShown.clear();
+    localStorage.removeItem(KEY); S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; S.dd={}; doneShown.clear();
     m.hidden=false; m.className="lbmsg yes"; m.textContent="Done. Your ducks and game data are deleted from this device and the game server."; b.textContent="Deleted";
     setTimeout(goHome,2600); });
 }
@@ -4674,6 +4695,95 @@ try{ new MutationObserver(()=>{ try{ if(S.screen==="home") a2hsCard(); }catch(e)
 /* Ask the browser to keep this game's saved data. Safari says yes most often for a game opened from the Home Screen. */
 try{ if(navigator.storage&&navigator.storage.persist&&S.found.size) navigator.storage.persisted().then(p=>{ if(!p) navigator.storage.persist(); }).catch(()=>{}); }catch(e){}
 
+/* ---------- Duck of the Day (Nov 30) ----------
+   Every day one visiting duck hides in a world you have already opened. It sits in a spot where you found a duck
+   before, so the hint "where you found the Leaf Duck" makes sense. Catch it for +10 Pond Points and a stamp in the
+   Duck of the Day album. Today's visitor is the same duck for everyone (good for "today's duck is..." posts);
+   where it hides is different for each player. Missing a day costs nothing: no streaks, no countdowns.
+   Saved as S.dd = {d: day it was set up, s: spot duck id, got: day it was caught, g: album keys}.
+   Test another day with ?dotd=2026-12-25. */
+const DOTD=[
+  {k:"beach",name:"Beach Day Duck",c:{body:"#ffe066",wing:"#f2c230",beak:"#ff8a3d"},acc:"shades"},
+  {k:"fancy",name:"Fancy Hat Duck",c:{body:"#b48cff",wing:"#8e6ad8",beak:"#ffcb2f"},acc:"tophat"},
+  {k:"snow",name:"Snow Day Duck",c:{body:"#cdefff",wing:"#9fd4f2",beak:"#ff8a3d"},acc:"earmuff"},
+  {k:"tutu",name:"Twirly Duck",c:{body:"#ffd1e6",wing:"#ff9ec7",beak:"#ff8a3d"},acc:"tutu"},
+  {k:"race",name:"Race Car Duck",c:{body:"#ff5c5c",wing:"#d8344f",beak:"#ffcb2f"},acc:"checker"},
+  {k:"bowtie",name:"Bow Tie Duck",c:{body:"#ffffff",wing:"#dfe8f2",beak:"#ff8a3d"},acc:"bowtie"},
+  {k:"brainy",name:"Brainy Duck",c:{body:"#8fd38f",wing:"#5eae5e",beak:"#ffb03a"},acc:"specs"},
+  {k:"cadet",name:"Space Cadet Duck",c:{body:"#c9d3df",wing:"#9aa8b8",beak:"#ff8a3d"},acc:"antenna"},
+  {k:"dj",name:"DJ Duck",c:{body:"#3a3f58",wing:"#24283d",beak:"#ffcb2f"},acc:"headphones"},
+  {k:"party",name:"Party Duck",c:{rainbow:true,beak:"#ff8a3d"},acc:"spot"},
+  {k:"candy",name:"Candy Duck",c:{body:"#ffb36b",wing:"#f08a3a",beak:"#ff6f3d"},acc:"lollipop"},
+  {k:"pancake",name:"Pancake Duck",c:{body:"#f5d7a1",wing:"#d9b06a",beak:"#ff8a3d"},acc:"chef"},
+  {k:"seadog",name:"Sea Dog Duck",c:{body:"#5fc9c2",wing:"#2fa39b",beak:"#ffcb2f"},acc:"pirate"},
+  {k:"bow",name:"Pink Bow Duck",c:{body:"#ff9ec7",wing:"#f57ab0",beak:"#ff8a3d"},acc:"bow"}];
+const DOTD_PTS=10;
+const ddDate=(()=>{ try{ const q=new URLSearchParams(location.search).get("dotd"); if(/^\d{4}-\d\d-\d\d$/.test(q||"")) return q; }catch(e){}
+  const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; });
+const ddNum=day=>{ const [y,m,d]=day.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,d)/864e5); };
+const ddKind=day=>DOTD[((ddNum(day)*5)%DOTD.length+DOTD.length)%DOTD.length]; /* same visitor for everyone today */
+function ddState(){ if(!S.dd||typeof S.dd!=="object") S.dd={}; if(!Array.isArray(S.dd.g)) S.dd.g=[]; return S.dd; }
+/* Which ducks an area's drawing puts on screen right now (found or not). */
+let ddCap=null;
+function ddDrawn(w,areaId){ const a=w.areas[areaId]; if(!a||!a.draw) return []; ddCap=[];
+  const keep=S.world; try{ S.world=w.id; a.draw(S.flags[w.id]||{}); }catch(e){} S.world=keep; const got=ddCap; ddCap=null; return got; }
+/* A spot is a duck you already found, in an open world, that its area really draws. */
+function ddPick(day,avoid){
+  const cand=[]; WORLDS.filter(w=>w.n<=S.unlocked).forEach(w=>wDucks(w).forEach(d=>{ if(S.found.has(d.id)&&!d.helper&&!d.special&&w.areas[d.area]) cand.push(d); }));
+  if(!cand.length) return "";
+  let r=seeded(ddNum(day)%9973+7), list=cand.slice();
+  for(let i=list.length-1;i>0;i--){ const j=Math.floor(r()*(i+1)); [list[i],list[j]]=[list[j],list[i]]; }
+  if(list.length>1&&avoid) list.sort((a,b)=>(a.id===avoid)-(b.id===avoid));
+  const seen={};
+  for(const d of list){ const k=d.world+" "+d.area; if(!seen[k]) seen[k]=ddDrawn(W[d.world],d.area); if(seen[k].includes(d.id)) return d.id; }
+  return ""; }
+/* Today's Duck of the Day, or null before the first duck is found. */
+function ddToday(){ const st=ddState(), day=ddDate();
+  if(st.d!==day||!st.s||!DUCK[st.s]||!S.found.has(st.s)){ const s=ddPick(day,st.s); if(!s) return null;
+    if(st.d!==day) st.got=""; st.d=day; st.s=s; save(); }
+  const spot=DUCK[st.s], w=W[spot.world];
+  return {day, kind:ddKind(day), spot, w, area:w.areas[spot.area], caught:st.got===day}; }
+const ddArt=k=>toyDuck(k.c,k.acc);
+/* Draw the visitor where the spot duck used to sit. */
+{ const place0=place;
+  place=function(id,x,y,s,o={}){ if(ddCap) ddCap.push(id);
+    else if(!THUMB&&S.screen==="world"&&S.found.has(id)){ const t=ddToday();
+      if(t&&!t.caught&&t.spot.id===id) return `<g class="duck dotd" data-daily="1" tabindex="0" role="button" aria-label="Something hiding" transform="translate(${x} ${y}) scale(${o.flip?-s:s} ${o.upside?-s:s})">
+        <circle cx="2" cy="-4" r="34" fill="transparent"/>${o.noShadow?"":shadow()}<g class="bob">${ddArt(t.kind)}</g></g>`; }
+    return place0(id,x,y,s,o); }; }
+function catchDaily(g){ const t=ddToday(); if(!t||t.caught) return; const st=ddState();
+  const b=g.getBoundingClientRect(); burst(stage,b.left+b.width/2,b.top+b.height/2);
+  st.got=t.day; const fresh=!st.g.includes(t.kind.k); if(fresh) st.g.push(t.kind.k);
+  S.pts+=DOTD_PTS; save(); quack(); setTimeout(fanfare,250); g.style.pointerEvents="none";
+  toast(`You found the Duck of the Day: ${t.kind.name}! +${DOTD_PTS} Pond Points.${fresh?` New stamp in your album (${st.g.length} of ${DOTD.length}).`:""} Another duck visits tomorrow.`,3600);
+  setTimeout(rerender,430); }
+{ const catch0=catchDuck; catchDuck=function(g){ if(g&&g.dataset&&g.dataset.daily){ catchDaily(g); return; } return catch0(g); }; }
+/* A friendly nudge when you walk into the right world. */
+{ const enter0=enterWorld; enterWorld=function(id){ const r=enter0(id); const t=ddToday();
+    if(t&&!t.caught&&t.w.id===id) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(`The Duck of the Day is visiting! Look in ${t.area.name}, where you found the ${t.spot.name}.`,3400); },holHere()?6400:2900);
+    return r; }; }
+/* Album: every visitor you've caught. The ones you haven't met yet are a question mark. */
+function openDaily(){ const t=ddToday(), st=ddState(); if(!t) return;
+  openSheet(`<div class="dd">
+   <div class="lbhello"><svg viewBox="-46 -58 92 90" aria-hidden="true">${ddArt(t.kind)}</svg><div><b>${t.caught?`You found the ${t.kind.name}!`:`Today: ${t.kind.name}`}</b>
+     <small>${t.caught?"A different duck comes to visit tomorrow. Come back any day you like.":`It's hiding in ${t.w.name}, in ${t.area.name}, where you found the ${t.spot.name}.`}</small></div></div>
+   ${t.caught?"":`<button type="button" class="go" id="ddGo">Go to ${t.w.name}</button>`}
+   <h4 class="ibh">Duck of the Day album: ${st.g.length} of ${DOTD.length}</h4>
+   <div class="ddalbum">${DOTD.map(k=>{ const got=st.g.includes(k.k);
+     return `<span class="ddslot${got?" got":""}" role="img" aria-label="${got?k.name:"Not found yet"}">${got?sv("-46 -58 92 90",ddArt(k)):`<i aria-hidden="true">?</i>`}<small>${got?k.name.replace(/ Duck$/,""):"???"}</small></span>`; }).join("")}</div>
+   <small class="ibnote">Each visitor gives ${DOTD_PTS} Pond Points. Missed a day? No problem. Visitors come back around.</small></div>`,"Duck of the Day");
+  const go=$("ddGo"); if(go) go.addEventListener("click",()=>{ closeSheet(); enterWorld(t.w.id); }); }
+function ddCard(){ const t=ddToday(); if(!t) return null;
+  const el=document.createElement("button"); el.type="button"; el.id="hDaily"; el.className="xcard dotdcard"+(t.caught?" caught":"");
+  el.setAttribute("aria-label",t.caught?`Duck of the Day: you found the ${t.kind.name}. Open your album.`:`Duck of the Day: ${t.kind.name} is hiding in ${t.w.name}. Tap to go.`);
+  el.innerHTML=`<svg viewBox="-46 -58 92 90" aria-hidden="true"><g class="${t.caught?"":"bob"}">${ddArt(t.kind)}</g></svg>
+    <span><b>Duck of the Day</b><small>${t.caught?`You found the ${t.kind.name}! See your album.`:`The ${t.kind.name} is hiding in ${t.w.name}.`}</small></span>
+    <em class="ddbadge">${t.caught?CHECK:`+${DOTD_PTS}`}</em>`;
+  el.addEventListener("click",()=>{ if(t.caught) openDaily(); else { blip(); enterWorld(t.w.id); } });
+  return el; }
+{ const home0=goHome; goHome=function(){ const r=home0(); const c=ddCard(), at=$("scrHome").querySelector(".wtitle");
+    if(c&&at){ at.parentNode.insertBefore(c,at); flush(); } return r; }; }
+
 /* ---------- Share card (Nov 30) ----------
    After a world is finished (and from a finished world's Duck Log), one tap makes a picture:
    the world, every duck in it, "I found all 9 ducks in Spooky Manor!" and quackersgame.com.
@@ -4814,13 +4924,16 @@ function mergeSave(b){ if(!b||typeof b!=="object") return;
   if(b.mg&&typeof b.mg==="object") for(const [g,x] of Object.entries(b.mg)){ if(!x||typeof x!=="object") continue;
     const mine=S.mg[g]||(S.mg[g]={lvl:1,stars:{}}); mine.lvl=Math.max(mine.lvl|0,num(x.lvl)); mine.stars=mine.stars||{};
     if(x.stars&&typeof x.stars==="object") for(const [l,s] of Object.entries(x.stars)) mine.stars[l]=Math.max(mine.stars[l]|0,num(s)); }
+  if(b.dd&&typeof b.dd==="object"){ const d=S.dd&&typeof S.dd==="object"?S.dd:(S.dd={}); /* Duck of the Day album: keep every stamp from both */
+    d.g=[...new Set([...(Array.isArray(d.g)?d.g:[]),...(Array.isArray(b.dd.g)?b.dd.g.filter(x=>typeof x==="string"):[])])];
+    if(typeof b.dd.got==="string"&&b.dd.got>(d.got||"")) d.got=b.dd.got; }
   if(b.last&&typeof b.last==="object") S.last=Object.assign({},b.last,S.last||{});
   save();
 }
 
 /* Keep the server's copy fresh once a code exists (a few seconds after progress changes; failures just wait for the next change). */
 let scT=null, scSig="";
-const scProg=()=>[S.found.size,S.tokens.length,S.own.length,S.unlocked,S.pts,S.spark,S.buddy,S.hat,S.color,JSON.stringify(S.mg),JSON.stringify(S.flags)].join("|");
+const scProg=()=>[S.found.size,S.tokens.length,S.own.length,S.unlocked,S.pts,S.spark,S.buddy,S.hat,S.color,JSON.stringify(S.dd&&S.dd.g),JSON.stringify(S.mg),JSON.stringify(S.flags)].join("|");
 function scPush(){ if(!myCode()||!window.QStats) return; const s=scProg(); if(s===scSig) return;
   QStats.saveCode(saveBlob()).then(r=>{ if(r&&r.ok){ scSig=s; if(r.code&&r.code!==myCode()) scSet(SCK,r.code); } }).catch(()=>{}); }
 { const save2=save; save=function(){ save2(); if(myCode()){ clearTimeout(scT); scT=setTimeout(scPush,8000); } }; }
