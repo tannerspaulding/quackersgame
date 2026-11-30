@@ -36,8 +36,10 @@ const lbDuck=(crown)=>`<svg viewBox="-44 -54 88 86" aria-hidden="true">${toyDuck
 const PENCIL=`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20 L5 15 L16 4 L20 8 L9 19 Z" fill="#FFCB2F" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/><path d="M14 6 L18 10" stroke="#173A5E" stroke-width="2.2"/><path d="M4 20 L5 15 L9 19 Z" fill="#fff" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/></svg>`;
 const lbYou=nm=>nm?`<span>You're playing as <b>${lbEsc(nm)}</b></span>${PENCIL}`:`<span>Put your name on the board</span>${PENCIL}`;
 const lbEdit=`<button type="button" class="lbedit" aria-label="Change your name">${PENCIL}</button>`;
+/* Under each podium name: worlds finished, so a tie makes sense. All worlds done = Duck Master. */
+const lbWorlds=p=>typeof p.worlds!=="number"?"":p.worlds>=WORLDS.length?`<span class="wd master">👑 Duck Master</span>`:`<span class="wd">${p.worlds} world${p.worlds===1?"":"s"}</span>`;
 function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return ""; } }
-function openBoard(){
+function openBoard(toNameNow){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
    <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
@@ -47,7 +49,7 @@ function openBoard(){
     <b id="lbTitle">${nm?"Your board name":"Put your name on the board"}</b>
     <small>${nm?"We picked a duck name for you. Change it to any fun nickname you like.":"Pick a fun nickname."} Don't use your real name, school or anything about where you live.</small>
     <div class="lbfield"><input id="lbName" name="lbName" aria-label="Leaderboard name" maxlength="14" placeholder="Captain Quack" spellcheck="false" value="${lbEsc(nm)}" aria-describedby="lbMsg">
-     <button class="lbdice" type="button" id="lbDice" aria-label="Make me a duck name">${DICE}</button></div>
+     <button class="lbdice" type="button" id="lbDice" aria-label="Roll a new duck name">${DICE}<small aria-hidden="true">Roll a name</small></button></div>
     <div class="lbcount" id="lbCount">${nm.length} / 14</div>
     <div class="lbmsg" id="lbMsg" role="status" hidden></div>
     <button class="go" type="submit" id="lbSave">${nm?"Change my name":"Save my name"}</button>
@@ -58,6 +60,7 @@ function openBoard(){
   const toName=()=>{ const i=$("lbName"); if(!i) return; $("lbForm").scrollIntoView({behavior:reduce?"auto":"smooth",block:"center"}); setTimeout(()=>{ i.focus({preventScroll:true}); i.select(); },reduce?0:350); };
   if($("lbYou")) $("lbYou").addEventListener("click",toName);
   $("lbBoard").addEventListener("click",e=>{ if(e.target.closest(".lbedit")) toName(); });
+  if(toNameNow) setTimeout(toName,150); /* from Settings > My board name */
   $("lbName").addEventListener("input",()=>{ $("lbCount").textContent=`${$("lbName").value.length} / 14`; $("lbMsg").hidden=true; });
   $("lbDice").addEventListener("click",()=>{ if(!window.QName) return; $("lbName").value=QName.suggest(); $("lbName").dispatchEvent(new Event("input")); blip(); });
   $("lbForm").addEventListener("submit",async e=>{ e.preventDefault();
@@ -82,12 +85,12 @@ async function loadBoard(){
   const rows=b.rows||[], mine=rows.find(r=>r.me)||b.me||null;
   if(!rows.length){ el.className="lbload"; el.textContent="Nobody is on the board yet. Be the first!"; return {mine}; }
   const top=rows.slice(0,3), order=[[top[1],"p2",2],[top[0],"p1",1],[top[2],"p3",3]];
-  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
+  const row=(p)=>`<li class="lbrow${p.me?" me":""}"><span class="n">${p.rank}</span>${lbDuck(false)}<b>${lbEsc(p.name)}${p.me?` <i>(you)</i>${lbEdit}`:""}${p.worlds>=WORLDS.length?` <i class="lbmaster" title="Duck Master">👑</i>`:""}</b><span class="ct">${p.ducks}<small>ducks</small></span></li>`;
   const shown=rows.slice(0,LBTOP), inList=shown.some(r=>r.me);
   const list=shown.slice(3).map(row).join("");
   const pin=inList?"":mine?row(mine):`<li class="lbrow me"><span class="n">?</span>${lbDuck(false)}<b>Your spot</b><span class="ct">${boardDucks()}<small>ducks</small></span></li>`;
   el.className="";
-  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span><div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
+  el.innerHTML=`<div class="podium">${order.map(([p,c,n])=>p?`<div class="step ${c}">${lbDuck(n===1)}<span class="who">${lbEsc(p.name)}${p.me?` (you)${lbEdit}`:""}</span><span class="dk">${p.ducks} ducks</span>${lbWorlds(p)}<div class="block">${n}</div></div>`:`<div class="step ${c}"></div>`).join("")}<div class="pbase"></div></div>${list?`<ol class="lblist lbscroll" start="4" tabindex="0" aria-label="Top ${LBTOP}">${list}</ol>`:""}${pin?`<ol class="lblist lbpin" aria-label="Your place">${pin}</ol>`:""}`;
   return {mine};
 }
 /* Every player gets a random duck name on the board after their first duck, so nobody has to open Top Ducks to show up.
