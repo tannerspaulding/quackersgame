@@ -122,7 +122,8 @@ function copyText(t){
 async function openFriend(){
   openSheet(`<div class="fr">
    <div class="frtop"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?`<g class="bob">${buddyArt()}</g>`:`<g opacity=".4">${buddyArt()}</g>`}</svg>
-    <div><b>${S.buddy?"You got Error Code Duck!":"Win Error Code Duck"}</b><small>Send your link to a friend. When they find their first duck in Quackers, Error Code Duck joins your Special ducks.</small></div></div>
+    <div><b>${S.buddy?"You got Error Code Duck!":"Win 2 prizes"}</b><small>Send your link to a friend. When they find their first duck in Quackers, you win both prizes.</small></div></div>
+   ${frPrizes()}
    <div class="frlink"><input id="frUrl" type="text" readonly value="Making your link..." aria-label="Your friend link"></div>
    <div class="frbtns"><button type="button" class="go" id="frShare" disabled>${SHAREIC}Share</button><button type="button" class="go ghost" id="frCopy" disabled>${COPYIC}Copy link</button></div>
    <div class="lbmsg" id="frMsg" role="status" hidden></div>
@@ -148,6 +149,11 @@ async function openFriend(){
       .catch(e=>{ if(!sb.isConnected||(e&&e.name==="AbortError")) return; say(false,"The share menu didn't open. Tap Copy link instead."); });
   });
 }
+/* The two invite prizes, shown up front so players know what they're playing for. The game stays a silhouette until it's won. */
+function frPrizes(){ const got=!!S.buddy;
+  return `<div class="frprizes" role="list">
+   <div class="frprize${got?" got":""}" role="listitem"><svg viewBox="-44 -52 88 82" aria-hidden="true">${buddyArt()}</svg><b>Error Code Duck</b><small>${got?"In your Special ducks":"A glitchy special duck"}</small>${got?`<em class="frok">${CHECKIC}</em>`:""}</div>
+   <div class="frprize game${got?" got":""}" role="listitem"><svg viewBox="-40 -38 80 74" aria-hidden="true" shape-rendering="crispEdges"><g class="sil">${gooseArt()}</g></svg><b>${got?"Wild Goose Chase":"A secret mini game"}</b><small>${got?"Tap the glitchy goose on the home screen":"Who could it be?"}</small>${got?`<em class="frok">${CHECKIC}</em>`:""}</div></div>`; }
 const SHAREIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12 H5 V20 H19 V12 H18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const COPYIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 16 V6 Q5 4 7 4 H15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const CHECKIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;

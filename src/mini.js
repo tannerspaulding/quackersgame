@@ -276,7 +276,9 @@ function openGames(){
   openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.filter(m=>!m.secret).map(m=>{ const st=mgOf(m.id), won=starWon(m);
     return `<div class="mg"><svg viewBox="-44 -40 88 70" aria-hidden="true"><g class="bob">${m.a()}</g></svg><div><b>${m.n}</b><small>${m.d}</small>
       <small class="lv">${won?`${m.star} is yours!`:`Level ${Math.min(st.lvl,LV)} of ${LV}. Win ${m.star} at level ${LV}.`}</small></div>
-    <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}</div>`,"Mini games");
+    <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}${typeof gooseOpen==="function"&&!gooseOpen()?`<div class="mg mglock"><svg viewBox="-40 -38 80 74" aria-hidden="true" shape-rendering="crispEdges"><g class="sil">${gooseArt()}</g></svg><div><b>Secret game</b><small>Invite a friend. When they find their first duck, this game unlocks.</small></div>
+    <button type="button" class="play" id="mgInvite">Invite</button></div>`:""}</div>`,"Mini games");
+  if($("mgInvite")) $("mgInvite").addEventListener("click",()=>openFriend());
   $("sheet").querySelectorAll("[data-mini]").forEach(b=>b.addEventListener("click",()=>openMini(b.dataset.mini)));
 }
 function openEgg(){ openMini("egg"); }
