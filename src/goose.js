@@ -76,7 +76,7 @@ MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a
   <ellipse cx="200" cy="206" rx="70" ry="14" fill="#4FE0FF" opacity=".16"/>
   <rect x="150" y="196" width="100" height="6" fill="${I}" opacity=".4"/>`; },
  setup(L){ Object.assign(R,{left:30,spawn:.8,ducks:[],hp:3,gt:glitchGap(L,0),lag:0,hudG:0,melt:0,clear:0,crashed:false});
-  $("scrEgg").classList.add("goosey");
+  $("scrEgg").classList.add("goosey"); $("fieldArt").setAttribute("preserveAspectRatio","xMidYMid slice"); /* the game fills an upright phone, so its backdrop is cropped, not boxed */
   R.con=document.createElement("div"); R.con.className="mob gcon"; R.con.innerHTML=sv("-48 -60 96 102",consoleArt(3)); field.appendChild(R.con); place2(R.con,GSPOT.x,GSPOT.y);
   R.goose=document.createElement("div"); R.goose.className="mob ggoose"; R.goose.innerHTML=sv("-40 -38 80 74",gooseArt()); field.appendChild(R.goose); R.gx=36; R.gy=66; place2(R.goose,R.gx,R.gy);
   const tz=document.createElement("div"); tz.className="mob gtap"; tz.setAttribute("aria-hidden","true"); field.appendChild(tz);
@@ -97,22 +97,26 @@ MINI.push({id:GOOSE_ID,n:"Wild Goose Chase",star:"The 8-bit Goose",secret:true,a
   R.spawn-=dt;
   if(R.spawn<=0){ this.spawn(); if(L>=5&&Math.random()<.12+(L-5)*.05) this.spawn(); R.spawn=Math.max(.55,1.5-(L-1)*.09-el*.015)*(0.8+Math.random()*.4); }
   if(R.lag>0){ R.lag-=dt; return; }
+  const ar=gooseAR();
   for(const d of R.ducks){ if(d.gone) continue;
-    const dx=GSPOT.x-d.x, dy=GSPOT.y-d.y, dist=Math.hypot(dx,dy);
-    if(dist<9){ d.gone=true; d.b.remove(); consoleHit(); if(R.hp<=0){ R.over=true; break; } continue; }
-    d.x+=dx/dist*d.sp*dt; d.y+=dy/dist*d.sp*dt; place2(d.b,d.x,d.y); }
+    const dx=GSPOT.x-d.x, dy=(GSPOT.y-d.y)*ar, dist=Math.hypot(dx,dy);
+    if(dist<8){ d.gone=true; d.b.remove(); consoleHit(); if(R.hp<=0){ R.over=true; break; } continue; }
+    d.x+=dx/dist*d.sp*dt; d.y+=dy/dist*d.sp*dt/ar; place2(d.b,d.x,d.y); }
   R.ducks=R.ducks.filter(d=>!d.gone); },
  spawn(){ const side=Math.floor(Math.random()*3), el=30-R.left;
   const d={x:side===0?-6:side===1?106:12+Math.random()*76,y:side===2?108:22+Math.random()*70,sp:7+(R.L-1)*.9+el*.2};
+  const ar=gooseAR(); d.sp*=Math.hypot(GSPOT.x-d.x,(GSPOT.y-d.y)*ar)/Math.hypot(GSPOT.x-d.x,GSPOT.y-d.y); /* same time to reach the console on any screen shape */
   d.b=mob("gduck","-46 -48 92 80",errorDuck(),"Error Code Duck, tap to zap it",()=>zapDuck(d));
   d.b.querySelector("svg").style.transform=d.x>GSPOT.x?"scaleX(-1)":""; place2(d.b,d.x,d.y); R.ducks.push(d); },
  stars(){ if(R.crashed) return 3; if(R.hp<=0) return 0; return starsFor(R.score,gooseGoal(R.L)); },
  result(s){ return R.hp<=0?`The Error Code Ducks got to the console. You zapped ${R.score} first. Try again!`:`You zapped ${R.score} Error Code Duck${R.score===1?"":"s"}.${s<3?` Zap ${gooseGoal(R.L)} for 3 stars.`:""}`; },
- stop(){ ["g-scan","g-split","g-tear","g-flip","g-melt","g-blink"].forEach(c=>field.classList.remove(c)); $("scrEgg").classList.remove("goosey","g-off"); clearTimeout(R.titleT); },
+ stop(){ $("fieldArt").removeAttribute("preserveAspectRatio"); ["g-scan","g-split","g-tear","g-flip","g-melt","g-blink"].forEach(c=>field.classList.remove(c)); $("scrEgg").classList.remove("goosey","g-off"); clearTimeout(R.titleT); },
  crash:gooseCrash, lose(){ return R.hp<=0?"Console crashed!":""; }});
 MG_BY[GOOSE_ID]=MINI[MINI.length-1];
 
 /* The goose flies to wherever you tap. */
+/* The field is 4:3 on most screens and fills the whole screen on an upright phone. Distances are measured on screen, so ducks walk at the same speed in every direction. */
+function gooseAR(){ const r=field.getBoundingClientRect(); return r.width>0&&r.height>0?r.height/r.width:.75; }
 function gooseTo(x,y){ x=Math.max(6,Math.min(94,x)); y=Math.max(16,Math.min(92,y));
   R.goose.querySelector("svg").style.transform=x<R.gx?"scaleX(-1)":""; R.gx=x; R.gy=y; place2(R.goose,x,y); }
 function zapDuck(d){ if(!R.run||d.gone||R.melt>0||R.clear>0) return; d.gone=true; R.score++;

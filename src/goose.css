@@ -1,5 +1,6 @@
 /* Wild Goose Chase (secret mini game) */
 #scrEgg.goosey{background:#13103A}
+@media (orientation:portrait){#scrEgg.goosey .field{width:100vw;height:100dvh;aspect-ratio:auto}#scrEgg.goosey .ehud{top:max(10px,env(safe-area-inset-top))}}
 .gcon{width:24%;z-index:1;pointer-events:none}
 .gcon.hit{animation:gconhit .45s steps(3)}
 @keyframes gconhit{33%{transform:translate(-46%,-50%)}66%{transform:translate(-54%,-48%)}}
