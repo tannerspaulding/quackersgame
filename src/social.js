@@ -163,7 +163,7 @@ function askForget(){ const b=$("hForget"), m=$("setMsg");
     if(!r||!r.ok){ b.disabled=false; delete b.dataset.armed; b.classList.remove("armed"); b.textContent="Delete my data";
       m.hidden=false; m.className="lbmsg no"; m.textContent=(r&&r.msg)||"Couldn't reach the game server, so nothing was deleted. Try again soon."; return; }
     [LBK,IDK,"quackers-savecode"].forEach(k=>{ try{ localStorage.removeItem(k); }catch(e){} }); builtChecked=true;
-    localStorage.removeItem(KEY); S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; doneShown.clear();
+    localStorage.removeItem(KEY); S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; S.dd={}; doneShown.clear();
     m.hidden=false; m.className="lbmsg yes"; m.textContent="Done. Your ducks and game data are deleted from this device and the game server."; b.textContent="Deleted";
     setTimeout(goHome,2600); });
 }
