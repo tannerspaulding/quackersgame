@@ -1997,6 +1997,9 @@ const coral=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path 
 /* ---------- State and saving ---------- */
 const KEY="quackers-v3";
 const NOW_MONTH=(()=>{ try{ const m=+new URLSearchParams(location.search).get("month"); if(m>=1&&m<=12) return m-1; }catch(e){} return new Date().getMonth(); })();
+/* Today's day of the month. ?month= alone pretends it's the 15th; add ?day=30 to test the end of a holiday. */
+const NOW_DAY=(()=>{ try{ const q=new URLSearchParams(location.search), d=+q.get("day"); if(d>=1&&d<=31) return d; if(q.get("month")) return 15; }catch(e){} return new Date().getDate(); })();
+const MONTH_DAYS=new Date(new Date().getFullYear(),NOW_MONTH+1,0).getDate();
 function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&typeof j==="object") return j; }catch(e){} return {}; }
 const SV=load();
 const S={screen:"home",world:null,area:null,found:new Set(SV.found||[]),flags:SV.flags||{},unlocked:SV.unlocked||1,sound:SV.sound!==false,tokens:SV.tokens||[],best:SV.best||0,last:SV.last||{},seen:new Set(),pts:SV.pts|0,mg:SV.mg||(SV.best?{egg:{lvl:2,stars:{1:SV.best}}}:{}),own:SV.own||[],hat:SV.hat||"",color:SV.color||"",spark:SV.spark|0,buddy:SV.buddy|0,crowAt:0,
@@ -2045,8 +2048,16 @@ const HOL=[{id:"turkey",name:"Turkey Duck",holiday:"Thanksgiving",m:10,month:"No
  {id:"santa",name:"Santa Duck",holiday:"Christmas",m:11,month:"December",world:"snow",area:"peak",tier:"Holiday",
   hint:"Ho ho ho",task:"Find 6 presents in Snowy Peaks, then search for the duck.",say:"Hey, it's Christmas! Collect 6 presents from Snowy Peaks to get the Santa Duck to spawn. Good luck trying to find him!",item:"present",items:"presents",icon:s=>presentIcon(s),tokens:{p1:"igloo",p2:"rink",p3:"rink",p4:"cave",p5:"peak",p6:"igloo"},art:()=>toySanta()}];
 const cap=t=>t[0].toUpperCase()+t.slice(1);
-const holOn=h=>!!h&&h.m===NOW_MONTH;
+/* A holiday quest you already started stays for GRACE extra days into the next month, so nobody loses their tokens at midnight. */
+const GRACE=3;
+const holGrace=h=>!!h&&(h.m+1)%12===NOW_MONTH&&NOW_DAY<=GRACE&&tokGot(h)>0&&!S.found.has(h.id);
+const holOn=h=>!!h&&(h.m===NOW_MONTH||holGrace(h));
 const holLive=h=>holOn(h)&&!S.found.has(h.id);
+/* Days the holiday duck has left (today counts), or 0 when there's no need to say. Only said in the last 3 days. */
+function holLeft(h){ if(!holLive(h)) return 0;
+  const left=h.m===NOW_MONTH?MONTH_DAYS-NOW_DAY+1+(tokGot(h)>0?GRACE:0):GRACE-NOW_DAY+1;
+  return (h.m===NOW_MONTH&&NOW_DAY<=MONTH_DAYS-3)?0:left; }
+const holLeftLine=h=>{ const n=holLeft(h); return n?(n===1?`The ${h.name} leaves after today!`:`The ${h.name} is only here for ${n} more days!`):""; };
 const holHere=()=>HOL.find(h=>h.world===S.world);
 const tokAll=h=>Object.keys(h.tokens).length;
 const tokGot=h=>S.tokens.filter(t=>t in h.tokens).length;
@@ -3229,14 +3240,14 @@ function homeNote(hol,quest){ /* a small holiday pop-up above the tab bar, once 
     let el=$("homePop"); if(el) el.remove();
     el=document.createElement("button"); el.type="button"; el.id="homePop"; el.className="homepop";
     el.innerHTML=(quest?`<svg viewBox="-44 -100 92 164" aria-hidden="true" class="mitch">${toyMitchell(true)}</svg>`:`<svg viewBox="-46 -48 92 76" aria-hidden="true">${hol.art()}</svg>`)+
-      `<span><b>${quest?`Mitchell has a ${hol.holiday} quest!`:`You found the ${hol.name}!`}</b><small>${quest?`Find ${tokAll(hol)} ${hol.items} in ${W[hol.world].name}. Tap to start.`:`It's in your Duck Log for ${W[hol.world].name}.`}</small></span>`;
+      `<span><b>${quest?`Mitchell has a ${hol.holiday} quest!`:`You found the ${hol.name}!`}</b><small>${quest?(holLeftLine(hol)||`Find ${tokAll(hol)} ${hol.items} in ${W[hol.world].name}.`)+" Tap to start.":`It's in your Duck Log for ${W[hol.world].name}.`}</small></span>`;
     el.addEventListener("click",()=>{ el.remove(); if(quest) openHolidayQuest(hol); else openHoliday(); });
     document.body.appendChild(el); requestAnimationFrame(()=>el.classList.add("on"));
     setTimeout(()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(),400); },6500);
     const off=()=>{ if(S.screen!=="home") el.remove(); }; setTimeout(off,7000); },700); }
 function goHome(){
   setScreen("home"); $("title").innerHTML=`<span class="logo" role="img" aria-label="Quackers"><svg class="qmark" viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg><b aria-hidden="true">uackers</b></span>`;
-  const hol=HOL.find(h=>holOn(h));
+  const hol=HOL.find(holGrace)||HOL.find(h=>holOn(h));
   const got=WORLDS.reduce((n,w)=>n+wFound(w),0);
   const quest=!!(hol&&!S.found.has(hol.id)); /* an open holiday quest shows as a dot on the holiday chip */
   const nxt=homeNext();
@@ -3314,7 +3325,8 @@ function enterWorld(id){
   if(fxNewWorld(w)){ S.seen.add(id); fxReveal(w,()=>{ intro(w); questIntro(w); }); }
   else { if(!S.seen.has(id)){ S.seen.add(id); intro(w); } questIntro(w); }
   const h=holHere();
-  if(holLive(h)&&tokGot(h)===0) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(`A ${h.holiday} visitor is in ${w.name}! Find ${tokAll(h)} hidden ${h.items}.`,3400); },2700);
+  if(holLive(h)&&tokGot(h)>0&&holLeft(h)) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(holLeftLine(h),3400); },2700);
+  else if(holLive(h)&&tokGot(h)===0) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(`A ${h.holiday} visitor is in ${w.name}! Find ${tokAll(h)} hidden ${h.items}.`,3400); },2700);
 }
 let introT;
 function intro(w){ const el=$("intro");
@@ -3333,7 +3345,7 @@ function quests(w){ const out=[], hd=helperDuck(w);
   const hol=HOL.find(x=>x.world===w.id);
   if(holLive(hol)){ const got=tokGot(hol), need=tokAll(hol);
     out.push({kind:"holiday",title:`${hol.holiday}: find the ${hol.name}`,art:hol.art(),icon:`<g transform="translate(0 -1) scale(.72)">${hol.icon(1)}</g>`,got,need,plural:hol.items,ready:got>=need,
-      how:got>=need?`You have them all! Now find the ${hol.name}.`:`Find ${need} hidden ${hol.items} to bring out the ${hol.name}!`,
+      how:(got>=need?`You have them all! Now find the ${hol.name}.`:`Find ${need} hidden ${hol.items} to bring out the ${hol.name}!`)+(holLeft(hol)?` ${holLeftLine(hol)}`:""),
       say:got>=need?`You found all ${need} ${hol.items}! The ${hol.name} is out there somewhere now. Good luck trying to find him!`:hol.say,clip:got>=need?`${hol.id}-ready`:hol.id}); }
   const sp=w.special;
   if(sp&&!S.found.has(sp.id)){ const got=tokGot(sp), need=tokAll(sp), where=w.areas[sp.area].name;
@@ -3750,7 +3762,7 @@ const HOLGIFT=`<svg width="22" height="22" viewBox="-13 -14 26 27" aria-hidden="
 function openHoliday(){ const [n,t]=holCount();
   openSheet(`<p class="note">Holiday ducks only visit in their month. Do the holiday task in their world, then search for the duck.</p><div class="hgrid">${HOL.map(h=>{ const got=S.found.has(h.id);
     return `<div class="hcard${holOn(h)&&!got?" now":""}${got?"":" locked"}"><svg viewBox="-48 -56 96 84" aria-hidden="true">${got?`<g class="bob">${h.art()}</g>`:`<g class="sil">${h.art()}</g>`}</svg>
-    <span class="mon">${got?"Found!":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes in ${h.month}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
+    <span class="mon">${got?"Found!":holGrace(h)?"A few more days":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes in ${h.month}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
     ${HOLSOON.map(x=>`<div class="hcard soon"><svg viewBox="-48 -56 96 84" aria-hidden="true"><g class="sil">${toyDuck(YEL)}</g><text x="10" y="-12" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="30" fill="#fff">?</text></svg><span class="mon">Coming soon</span><b>${x.holiday} duck</b><small>Mitchell is still dreaming this one up. It will come in ${x.month}.</small></div>`).join("")}</div>`,`Holiday ducks: ${n} of ${t}`);
 }
 /* ---------- Pond Points, the shop and special ducks ---------- */
