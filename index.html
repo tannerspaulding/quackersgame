@@ -3364,8 +3364,11 @@ function wireMitch(line,id){ const b=$("mHear"); if(b) b.addEventListener("click
       b.insertAdjacentHTML("afterend",`<small class="soundoff" id="mQuiet">Can't hear Mitchell? Check that your phone isn't on silent and the volume is up, then tap again.</small>`); },2500); });
   if(S.sound) setTimeout(()=>say(line,id),350); }
 function openHolidayQuest(hol){ const w=W.find?W.find(x=>x.id===hol.world):WORLDS.find(x=>x.id===hol.world); const q=quests(w)[0]; const line=q?q.say:hol.say, id=q?q.clip:hol.id;
-  openSheet(`${mitchBox(line)}<div class="menu" style="margin-top:12px"><button type="button" class="mbtn games" id="hqGo">Go to ${w.name}</button><button type="button" class="mbtn" id="hqAll">All holiday ducks</button></div>`,`${hol.holiday} quest`);
-  $("hqGo").addEventListener("click",()=>{ closeSheet(); enterWorld(hol.world); }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
+  /* A locked world stays locked: the quest says how to open it instead of walking the player in. */
+  const open=w.n<=S.unlocked, prev=WORLDS[w.n-2], more=prev?Math.max(1,needFor(prev)-wFound(prev)):0;
+  const lockNote=open?"":`<p class="note">${lockSvg} ${w.name} is still locked. ${prev.n<=S.unlocked?`Find ${more} more duck${more===1?"":"s"} in ${prev.name} to open it!`:"Keep finding ducks to open more worlds!"}</p>`;
+  openSheet(`${mitchBox(line)}${lockNote}<div class="menu" style="margin-top:12px">${open?`<button type="button" class="mbtn games" id="hqGo">Go to ${w.name}</button>`:""}<button type="button" class="mbtn" id="hqAll">All holiday ducks</button></div>`,`${hol.holiday} quest`);
+  if(open) $("hqGo").addEventListener("click",()=>{ closeSheet(); enterWorld(hol.world); }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
 function openQuests(first){ const w=W[S.world], qs=quests(w);
   if(!qs.length){ openSheet(`<p class="note">No side quests left in ${w.name}. Nice work!</p>`,"Side quests"); return; }
   const line=qs[0].say;
@@ -3541,6 +3544,7 @@ function popCard(html,buttons){ const el=$("done"); el.classList.remove("fx"); e
 /* Crossing two thirds opens the next world right away, with a card to go there or keep looking. */
 function checkOpen(w,was,d){ const next=WORLDS[w.n], need=needFor(w), f=wFound(w);
   if(!next||was>=need||f<need||f>=wTotal(w)) return;
+  if(w.n>S.unlocked) return; /* only an open world can open the next one, so worlds open in order */
   if(S.unlocked<next.n){ S.unlocked=next.n; save(); }
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id||!$("done").hidden) return; fanfare();
     fxUnlock(w,next,d||{name:"A duck",c:YEL},f);
@@ -3555,7 +3559,7 @@ function tapToken(tk){
 }
 const doneShown=new Set();
 function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTotal(w)) return; doneShown.add(w.id);
-  const next=WORLDS[w.n], wasOpen=!next||S.unlocked>=next.n; if(next&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
+  const next=WORLDS[w.n], wasOpen=!next||S.unlocked>=next.n; if(next&&w.n<=S.unlocked&&S.unlocked<next.n){ S.unlocked=next.n; save(); }
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); fxComplete(w,next,wasOpen); },1400);
 }
 function giveHelper(a){
