@@ -60,11 +60,13 @@ function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i) return;
   openShop(i.boss?"Kingsley joins your special ducks! Long live the king!":i.kind==="duck"?`The ${i.name} joins your special ducks!`:i.kind==="hat"?`Your duck is wearing the ${i.name}!`:i.kind==="color"?`Your duck is ${i.color} now!`:`You have ${S.spark} Duck Sparkle${S.spark>1?"s":""}. Use one with the light bulb in a world.`);
 }
 /* Special ducks are the ones outside the worlds: mini game stars, shop ducks and the friend duck. */
-function specCount(){ return [MINI.filter(starWon).length+SHOP.filter(i=>i.kind==="duck"&&own(i.id)).length+(S.buddy?1:0), MINI.length+Object.keys(SHOPDUCK).length+1]; }
+/* A secret mini game (like Wild Goose Chase) only counts once you can find it. */
+const miniShown=m=>!m.secret||(typeof gooseOpen==="function"&&gooseOpen());
+function specCount(){ return [MINI.filter(m=>miniShown(m)&&starWon(m)).length+SHOP.filter(i=>i.kind==="duck"&&own(i.id)).length+(S.buddy?1:0), MINI.filter(miniShown).length+Object.keys(SHOPDUCK).length+1]; }
 const SPECSTAR=`<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10 L2.9 -3.6 L9.6 -3.1 L4.5 1.4 L6 8.2 L0 4.6 L-6 8.2 L-4.5 1.4 L-9.6 -3.1 L-2.9 -3.6 Z" fill="#FFB8DC" stroke="#173A5E" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="-8" r="1.6" fill="#fff"/></svg>`;
 function openSpecial(){
-  const cards=MINI.map(m=>{ const got=starWon(m);
-    return `<div class="card${got?"":" miss"}"><svg viewBox="-42 -46 86 76" aria-hidden="true">${got?(m.win?`<g class="${m.win}">${m.a()}</g>`:m.a()):`<g opacity=".35">${m.a()}</g>`}</svg><span class="tier t-Legendary">Mini game</span>${got?`<b>${m.star}</b>`:`<small>Win it: beat level ${LV} of ${m.n}</small>`}</div>`; })
+  const cards=MINI.filter(miniShown).map(m=>{ const got=starWon(m);
+    return `<div class="card${got?"":" miss"}"><svg viewBox="-42 -46 86 76" aria-hidden="true">${got?(m.win?`<g class="${m.win}">${m.a()}</g>`:m.a()):`<g opacity=".35">${m.a()}</g>`}</svg><span class="tier ${m.secret?"t-Secret":"t-Legendary"}">${m.secret?"Secret":"Mini game"}</span>${got?`<b>${m.star}</b>`:`<small>${m.hint||`Win it: beat level ${LV} of ${m.n}`}</small>`}</div>`; })
    .concat(SHOP.filter(i=>i.kind==="duck").map(i=>{ const got=own(i.id);
     return `<div class="card${got?"":" miss"}"><svg viewBox="-44 -52 88 82" aria-hidden="true">${got?shopArt(i):`<g opacity=".35">${i.art?i.art():toyDuck(GHOST)}</g>`}</svg><span class="tier t-Rare">Shop</span>${got?`<b>${i.name}</b>`:`<small>${i.boss?"Shop: 1,000 Pond Points":`Shop: ${i.cost} Pond Points`}</small>`}</div>`; }))
    .concat([`<div class="card${S.buddy?"":" miss"}"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".35">${buddyArt()}</g>`}</svg><span class="tier t-Special">Friend</span>${S.buddy?`<b>${BUDDY.name}</b>`:`<small>Invite a friend who finds a duck</small>`}</div>`]).join("");
@@ -76,7 +78,7 @@ function refreshHome(){ if(S.screen==="home") goHome(); }
 /* ---------- Mini games ---------- */
 const R={g:null,L:1,run:false,left:0,last:0,raf:0,back:"home",score:0};
 const field=$("field");
-function stopMini(){ R.run=false; cancelAnimationFrame(R.raf); field.querySelectorAll(".mob").forEach(f=>f.remove()); }
+function stopMini(){ R.run=false; cancelAnimationFrame(R.raf); field.querySelectorAll(".mob").forEach(f=>f.remove()); if(R.g&&R.g.stop) R.g.stop(); }
 const stopEgg=stopMini;
 function mob(cls,vb,inner,label,onTap){ const b=document.createElement("button"); b.type="button"; b.className="mob "+cls; b.setAttribute("aria-label",label); b.innerHTML=sv(vb,inner); flush();
   b.addEventListener("pointerdown",e=>{ e.preventDefault(); onTap(); }); b.addEventListener("click",onTap); field.appendChild(b); return b; }
@@ -86,7 +88,7 @@ const starsFor=(n,T)=>n>=T?3:n>=Math.ceil(T*.7)?2:n>=Math.ceil(T*.4)?1:0;
 const starRow=(n,cls="")=>`<span class="lstars ${cls}" aria-label="${n} of 3 stars">${"★".repeat(n)}${"☆".repeat(3-n)}</span>`;
 
 const STARI=`<g><path d="M0 -14 L4 -4.5 L14 -4.3 L6.2 2.2 L8.8 12 L0 6.4 L-8.8 12 L-6.2 2.2 L-14 -4.3 L-4 -4.5 Z" fill="#F0A500" stroke="#1f2a44" stroke-width="2" stroke-linejoin="round"/></g>`;
-const starRule=g=>`Get 1 star to open the next level. Beat level ${LV} to win ${g.star}!`;
+const starRule=g=>g.starRule||`Get 1 star to open the next level. Beat level ${LV} to win ${g.star}!`;
 const MINI=[
 /* Egg Guard: tap the foxes before they reach the chicken's nest. Stars are the eggs you keep. */
 {id:"egg",n:"Egg Guard",star:"The Chicken",d:"Tap the foxes before they reach the nest.",a:()=>toyChicken(),
@@ -269,7 +271,7 @@ function snatch(s){ if(!R.run) return;
 /* The shared mini game screen. */
 function drawField(){ $("fieldArt").innerHTML=R.g.art(); flush(); }
 function openGames(){
-  openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.map(m=>{ const st=mgOf(m.id), won=starWon(m);
+  openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.filter(m=>!m.secret).map(m=>{ const st=mgOf(m.id), won=starWon(m);
     return `<div class="mg"><svg viewBox="-44 -40 88 70" aria-hidden="true"><g class="bob">${m.a()}</g></svg><div><b>${m.n}</b><small>${m.d}</small>
       <small class="lv">${won?`${m.star} is yours!`:`Level ${Math.min(st.lvl,LV)} of ${LV}. Win ${m.star} at level ${LV}.`}</small></div>
     <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}</div>`,"Mini games");
@@ -313,9 +315,11 @@ function endMini(){ const g=R.g, L=R.L, st=mgOf(g.id); stopMini();
   let pts=s*(4+L)+(first?10:0)+(wonNow?25:0);
   if(s>old) st.stars[L]=s;
   if(s>0&&L>=st.lvl&&L<LV) st.lvl=L+1;
-  S.pts+=pts; save(); if(s) fanfare(); else blip("door");
+  S.pts+=pts; save();
+  if(R.crashed&&g.crash){ g.crash({pts,wonNow}); return; } /* Wild Goose Chase level 10 ends with its own pretend crash */
+  if(s) fanfare(); else blip("door");
   const c=$("eCover"), next=s>0&&L<LV;
-  c.innerHTML=`<div><div class="big">${wonNow?`You won ${g.star}!`:s?`Level ${L} done!`:"So close!"}</div>
+  c.innerHTML=`<div><div class="big">${wonNow?`You won ${g.star}!`:s?`Level ${L} done!`:(g.lose&&g.lose())||"So close!"}</div>
    ${wonNow?`<svg class="prizeart" viewBox="-44 -46 88 76" aria-hidden="true"><g class="${g.win||"bob"}">${g.a()}</g></svg>`:""}
    <div class="stars">${starRow(s)}</div>
    <p>${g.result(s)}${wonNow?` ${g.star} joins your special ducks.${g.reward?" "+g.reward:""}`:""}</p>
