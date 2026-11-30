@@ -91,6 +91,12 @@ section.alt{background:var(--bg-alt)}
 .learned span{color:var(--muted)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.92em;background:var(--teal-soft);color:var(--teal);padding:1px 6px;border-radius:6px}
 
+/* Build night photos */
+.photos{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:48px}
+@media (min-width:640px){.photos{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.photos figure{margin:0}
+.photos img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:var(--r);box-shadow:0 18px 40px -18px rgba(20,43,69,.45)}
+
 /* Story */
 .story{display:grid;grid-template-columns:minmax(0,1fr);gap:40px;align-items:start}
 @media (min-width:860px){.story{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}}
@@ -246,6 +252,10 @@ footer a{color:var(--muted)}
 </ul>
 <p class="muted" style="margin-top:18px">SQL is the same tool I've used through 25 years in data analytics. Nobody planned a lesson on databases. It came from building something he cared about. That's the experience we want every family to have.</p>
 </div>
+</div>
+<div class="wrap photos" aria-label="Photos from our build nights">
+<figure><img src="media/build-night-table.jpg" srcset="media/build-night-table-800.jpg 800w, media/build-night-table.jpg 1200w" sizes="(min-width:1080px) 520px, (min-width:640px) 50vw, 100vw" width="1200" height="900" alt="Mitchell leans in beside his dad at the laptop as they work on Quackers together at the table" loading="lazy"><figcaption>Building with Dad</figcaption></figure>
+<figure><img src="media/build-night-idea.jpg" srcset="media/build-night-idea-800.jpg 800w, media/build-night-idea.jpg 1200w" sizes="(min-width:1080px) 520px, (min-width:640px) 50vw, 100vw" width="1200" height="900" alt="Mitchell points at the laptop screen to show his dad an idea for the game" loading="lazy"><figcaption>Showing Dad my idea</figcaption></figure>
 </div>
 </section>
 
