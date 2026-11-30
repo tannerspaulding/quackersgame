@@ -421,6 +421,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .cover .howto .hic{width:48px;height:48px;flex:none}
 .cover .howto li span{font-size:1rem;line-height:1.3}
 .cover .howto .howstar{margin:0;font-family:var(--note);color:var(--dim)}
+.sitem{position:relative}
+.sitem .snew{position:absolute;top:-9px;left:50%;translate:-50% 0;font-family:var(--display);font-weight:900;font-size:.72rem;color:#fff;background:#F2542D;border:2px solid var(--ink);border-radius:999px;padding:0 8px;line-height:1.5;white-space:nowrap}
+.shopfri{margin:2px 0 0;text-align:center;font-family:var(--note);font-size:1.05rem;color:var(--dim)}
+.tab .dot{position:absolute;top:4px;left:calc(50% - 24px);width:12px;height:12px;border-radius:50%;background:#F2542D;border:2px solid #fff}
 
 /* Leaderboard sheet (design from the leaderboard preview) */
 .bigbtn.board{grid-column:1/-1;background:#FFE7A3}
@@ -661,6 +665,18 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .scsay{margin:0;font-size:.92rem;line-height:1.3;color:var(--ink)}
 .sccard .frbtns{justify-self:stretch}
 #scIn{text-transform:uppercase;letter-spacing:.05em}
+.frprizes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.frprize{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:2px;border:3px dashed var(--ink);border-radius:16px;padding:8px 6px;background:#F4F8FC;color:var(--ink)}
+.frprize svg{width:62px;height:58px}
+.frprize b{font-family:var(--display);font-weight:900;font-size:.95rem;line-height:1.1}
+.frprize small{font-size:.8rem;line-height:1.15;color:var(--dim)}
+.frprize:not(.got) svg{opacity:.55}
+.frprize.game:not(.got) svg{opacity:1}
+.frprize.game:not(.got) .sil,.mg.mglock .sil{filter:brightness(0);opacity:.35}
+.frprize.got{border-style:solid;background:#EAF8EE}
+.frprize .frok{position:absolute;top:-8px;right:-6px;display:flex;width:26px;height:26px;align-items:center;justify-content:center;border:2px solid var(--ink);border-radius:50%;background:var(--lily);color:#fff}
+.frprize .frok svg{width:16px;height:16px;opacity:1}
+.mg.mglock{border-style:dashed}
 
 .monpill{position:absolute;z-index:6;left:50%;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 88px);transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:calc(100% - 24px);padding:6px 8px 6px 10px;border:3px solid #173A5E;border-radius:999px;background:#FF5A5A;color:#fff;font-family:var(--display);font-weight:900;font-size:1rem;line-height:1.1;box-shadow:0 4px 0 #173A5E;pointer-events:none;animation:monpulse 1s ease-in-out infinite}
 .monpill span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -3318,7 +3334,7 @@ function goHome(){
    <div class="worlds wgrid">${WORLDS.map(tile).join("")}${SOON.map(soonTile).join("")}${(WORLDS.length+SOON.length)%2?`<div class="moretile" aria-hidden="true"><span>${QMARKMINI}</span><b>More worlds coming!</b><small>Mitchell is dreaming them up.</small></div>`:""}</div>
    <div class="extras">
     <button type="button" class="xcard ideas" id="hIdeas">${BULB}<span><b>Idea Box</b><small>Tell Mitchell your duck or world idea</small></span></button>
-    <button type="button" class="xcard friend" id="hFriend"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".55">${buddyArt()}</g>`}</svg><span><b>Invite a friend</b><small>${S.buddy?"You got Error Code Duck!":"Win the Error Code Duck"}</small></span></button>${gooseTile()}
+    <button type="button" class="xcard friend" id="hFriend"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?buddyArt():`<g opacity=".55">${buddyArt()}</g>`}</svg><span><b>Invite a friend</b><small>${S.buddy?"You got Error Code Duck!":"Win a duck and a secret game"}</small></span></button>${gooseTile()}
    </div>
    <p class="privfoot"><a href="/privacy/">Privacy</a> · <a href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}@quackersgame</a> · A game by Mitchell</p>
    <nav class="tabs" aria-label="More to do">
@@ -3849,26 +3865,44 @@ const SHOP=[
  {id:"h_chef",kind:"hat",name:"Chef hat",cost:35,acc:"chef"},
  {id:"h_pirate",kind:"hat",name:"Pirate hat",cost:40,acc:"pirate"},
  {id:"h_crown",kind:"hat",name:"Crown",cost:60,acc:"crown"},
- {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20}];
+ {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20},
+ /* Friday drops: each one shows up in the shop on its date (a Friday) and stays for good.
+    Mitchell can swap any of these or add more: give it a "from" date and an acc from art.js / accs.js. */
+ {id:"h_phones",kind:"hat",name:"Headphones",cost:35,acc:"headphones",from:"2026-12-04"},
+ {id:"h_bow",kind:"hat",name:"Big bow",cost:35,acc:"bow",from:"2026-12-11"},
+ {id:"h_antenna",kind:"hat",name:"Space antenna",cost:40,acc:"antenna",from:"2026-12-18"},
+ {id:"h_party",kind:"hat",name:"Party hat",cost:40,acc:"spot",from:"2026-12-25"},
+ {id:"h_specs",kind:"hat",name:"Smart specs",cost:30,acc:"specs",from:"2027-01-01"}];
+/* Today as YYYY-MM-DD on this device. Test a date with ?shopday=2026-12-11. */
+const shopDay=()=>{ try{ const q=new URLSearchParams(location.search).get("shopday"); if(/^\d{4}-\d\d-\d\d$/.test(q||"")) return q; }catch(e){}
+  const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
+const shopLive=i=>!i.from||i.from<=shopDay();
+const daysSince=d=>{ const [a,b,c]=d.split("-").map(Number), [x,y,z]=shopDay().split("-").map(Number); return Math.round((Date.UTC(x,y-1,z)-Date.UTC(a,b-1,c))/864e5); };
+/* "New" for a week after it arrives. The shop tab gets a dot until the player opens the shop (remembered on this device only). */
+const shopNew=i=>!!i.from&&shopLive(i)&&daysSince(i.from)<7;
+const SHOPSEEN="quackers-shopseen";
+const shopUnseen=()=>{ let seen=""; try{ seen=localStorage.getItem(SHOPSEEN)||""; }catch(e){} return SHOP.some(i=>shopNew(i)&&i.from>seen); };
+function shopMarkSeen(){ const n=SHOP.filter(shopNew).map(i=>i.from).sort().pop(); if(n) try{ localStorage.setItem(SHOPSEEN,n); }catch(e){} }
 const SHOPDUCK=Object.fromEntries(SHOP.filter(i=>i.kind==="duck").map(i=>[i.id,i]));
 const own=id=>S.own.includes(id);
 const mgOf=id=>S.mg[id]||(S.mg[id]={lvl:1,stars:{}});
 const starWon=m=>(mgOf(m.id).stars[LV]|0)>0;
 function shopArt(i){ return i.kind==="duck"?(i.art?i.art():toyDuck(i.c,i.acc)):i.kind==="color"?toyDuck(COLORS[i.color],S.hat||""):i.kind==="hat"?toyDuck(YEL,i.acc):`<g transform="translate(2 -4)">${toyDuck(YEL)}</g>${spark(-28,-30,1.1)}${spark(34,-38,.8)}${spark(-34,10,.7)}`; }
 function openShop(msg){
-  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k).map(i=>{
+  shopMarkSeen(); const dot=document.querySelector("#hShop .dot"); if(dot) dot.remove();
+  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
     const got=i.kind!=="hint"&&own(i.id), on=(i.kind==="hat"&&S.hat===i.acc)||(i.kind==="color"&&S.color===i.color), afford=S.pts>=i.cost;
     const lab=i.kind==="hint"?(afford?"Buy":"Need more"):got?(i.kind==="duck"?"Yours!":on?"Take off":"Wear"):afford?"Buy":"Need more";
-    return `<div class="sitem${got?" got":""}${on?" on":""}"><svg viewBox="-42 -50 86 80" aria-hidden="true">${shopArt(i)}</svg><b>${i.name}</b>
+    return `<div class="sitem${got?" got":""}${on?" on":""}">${shopNew(i)?`<span class="snew">New!</span>`:""}<svg viewBox="-42 -50 86 80" aria-hidden="true">${shopArt(i)}</svg><b>${i.name}</b>
       ${i.kind==="hint"?`<small>You have ${S.spark}</small>`:""}<button type="button" class="sbuy" data-shop="${i.id}"${(!got&&!afford)||(got&&i.kind==="duck")?" disabled":""}>${got?"":`${PP}${i.cost} `}${lab}</button></div>`;}).join("")}</div>`;
   openSheet(`<div class="shoptop"><svg viewBox="-40 -52 84 82" aria-hidden="true"><g class="bob">${youDuck()}</g></svg><div><span class="ppill">${PP}${S.pts}</span><small>Earn Pond Points in mini games.</small></div>
     <button type="button" class="go small" id="shGames">Play</button></div>${msg?`<p class="shopmsg">${msg}</p>`:""}
     <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
-    ${sec("duck","Exclusive ducks")}${sec("color","Color your duck")}${sec("hat","Things for your duck")}${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
+    ${sec("duck","Exclusive ducks")}${sec("color","Color your duck")}${sec("hat","Things for your duck")}<p class="shopfri">Something new comes to the shop every Friday.</p>${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
   $("shGames").addEventListener("click",openGames);
   $("sheet").querySelectorAll("[data-shop]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.shop)));
 }
-function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i) return;
+function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
   if(i.kind==="hat"&&own(id)){ S.hat=S.hat===i.acc?"":i.acc; save(); pop(); openShop(S.hat?`Your duck is wearing the ${i.name}.`:"Hat off!"); return; }
   if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${i.color} now.`:"Back to yellow!"); return; }
   if(i.kind==="duck"&&own(id)) return;
@@ -3897,6 +3931,10 @@ function openSpecial(){
   openSheet(`<div class="shoptop"><svg viewBox="-40 -52 84 82" aria-hidden="true"><g class="bob">${youDuck()}</g></svg><div><b>Your duck</b><small>Get hats and colors in the Pond Points shop.</small></div></div><p class="spechow">Win special ducks in mini games, buy them in the shop, invite a friend, or finish a world quest.</p><div class="cards">${cards}</div>`,`Special ducks: ${n} of ${t}`);
 }
 function refreshHome(){ if(S.screen==="home") goHome(); }
+/* A dot on the Shop tab when a Friday drop arrived that this device hasn't seen yet. */
+{ const home0=goHome; goHome=function(){ const r=home0(); const t=$("hShop");
+    if(t&&shopUnseen()&&!t.querySelector(".dot")){ const d=document.createElement("i"); d.className="dot"; d.setAttribute("aria-hidden","true"); t.appendChild(d); t.setAttribute("aria-label","Shop: something new arrived"); }
+    return r; }; }
 
 /* ---------- Mini games ---------- */
 const R={g:null,L:1,run:false,left:0,last:0,raf:0,back:"home",score:0};
@@ -4097,7 +4135,9 @@ function openGames(){
   openSheet(`<p class="note">${PP} You have ${ppText(S.pts)}. Earn more with stars, and beat level ${LV} to win the star character.</p><div class="mgrid">${MINI.filter(m=>!m.secret).map(m=>{ const st=mgOf(m.id), won=starWon(m);
     return `<div class="mg"><svg viewBox="-44 -40 88 70" aria-hidden="true"><g class="bob">${m.a()}</g></svg><div><b>${m.n}</b><small>${m.d}</small>
       <small class="lv">${won?`${m.star} is yours!`:`Level ${Math.min(st.lvl,LV)} of ${LV}. Win ${m.star} at level ${LV}.`}</small></div>
-    <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}</div>`,"Mini games");
+    <button type="button" class="play" data-mini="${m.id}">Play</button></div>`;}).join("")}${typeof gooseOpen==="function"&&!gooseOpen()?`<div class="mg mglock"><svg viewBox="-40 -38 80 74" aria-hidden="true" shape-rendering="crispEdges"><g class="sil">${gooseArt()}</g></svg><div><b>Secret game</b><small>Invite a friend. When they find their first duck, this game unlocks.</small></div>
+    <button type="button" class="play" id="mgInvite">Invite</button></div>`:""}</div>`,"Mini games");
+  if($("mgInvite")) $("mgInvite").addEventListener("click",()=>openFriend());
   $("sheet").querySelectorAll("[data-mini]").forEach(b=>b.addEventListener("click",()=>openMini(b.dataset.mini)));
 }
 function openEgg(){ openMini("egg"); }
@@ -4390,7 +4430,8 @@ function copyText(t){
 async function openFriend(){
   openSheet(`<div class="fr">
    <div class="frtop"><svg viewBox="-44 -52 88 82" aria-hidden="true">${S.buddy?`<g class="bob">${buddyArt()}</g>`:`<g opacity=".4">${buddyArt()}</g>`}</svg>
-    <div><b>${S.buddy?"You got Error Code Duck!":"Win Error Code Duck"}</b><small>Send your link to a friend. When they find their first duck in Quackers, Error Code Duck joins your Special ducks.</small></div></div>
+    <div><b>${S.buddy?"You got Error Code Duck!":"Win 2 prizes"}</b><small>Send your link to a friend. When they find their first duck in Quackers, you win both prizes.</small></div></div>
+   ${frPrizes()}
    <div class="frlink"><input id="frUrl" type="text" readonly value="Making your link..." aria-label="Your friend link"></div>
    <div class="frbtns"><button type="button" class="go" id="frShare" disabled>${SHAREIC}Share</button><button type="button" class="go ghost" id="frCopy" disabled>${COPYIC}Copy link</button></div>
    <div class="lbmsg" id="frMsg" role="status" hidden></div>
@@ -4416,6 +4457,11 @@ async function openFriend(){
       .catch(e=>{ if(!sb.isConnected||(e&&e.name==="AbortError")) return; say(false,"The share menu didn't open. Tap Copy link instead."); });
   });
 }
+/* The two invite prizes, shown up front so players know what they're playing for. The game stays a silhouette until it's won. */
+function frPrizes(){ const got=!!S.buddy;
+  return `<div class="frprizes" role="list">
+   <div class="frprize${got?" got":""}" role="listitem"><svg viewBox="-44 -52 88 82" aria-hidden="true">${buddyArt()}</svg><b>Error Code Duck</b><small>${got?"In your Special ducks":"A glitchy special duck"}</small>${got?`<em class="frok">${CHECKIC}</em>`:""}</div>
+   <div class="frprize game${got?" got":""}" role="listitem"><svg viewBox="-40 -38 80 74" aria-hidden="true" shape-rendering="crispEdges"><g class="sil">${gooseArt()}</g></svg><b>${got?"Wild Goose Chase":"A secret mini game"}</b><small>${got?"Tap the glitchy goose on the home screen":"Who could it be?"}</small>${got?`<em class="frok">${CHECKIC}</em>`:""}</div></div>`; }
 const SHAREIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 V15 M7 8 L12 3 L17 8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M6 12 H5 V20 H19 V12 H18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const COPYIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M5 16 V6 Q5 4 7 4 H15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>`;
 const CHECKIC=`<svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12 L10 17 L19 7" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
