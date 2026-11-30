@@ -207,6 +207,7 @@ function goHome(){
 function openSettings(){
   openSheet(`<div class="menu setmenu">
     <button type="button" class="mbtn" id="sSound">${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span></button>
+    <button type="button" class="mbtn savecode" id="hSave">${SAVEIC}<span>Save code</span></button>
     <button type="button" class="mbtn reset" id="hReset">Start over</button>
     <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
     <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
@@ -215,13 +216,14 @@ function openSettings(){
     <div class="lbmsg" id="setMsg" role="status" hidden></div>
     <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
   $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=`${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span>`; });
+  $("hSave").addEventListener("click",()=>openSaveCode());
   $("hReset").addEventListener("click",askReset);
   $("hForget").addEventListener("click",askForget);
   $("hShare").addEventListener("click",toggleSharing);
 }
 let resetT;
 function askReset(){ const b=$("hReset");
-  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; doneShown.clear(); save(); goHome(); return; }
+  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem("quackers-savecode"); }catch(e){} /* the code keeps the old ducks; starting over never overwrites it */ try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; doneShown.clear(); save(); goHome(); return; }
   b.dataset.armed="1"; b.textContent="Tap again to erase all your ducks"; b.classList.add("armed");
   clearTimeout(resetT); resetT=setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="Start over"; b.classList.remove("armed"); } },3500);
 }

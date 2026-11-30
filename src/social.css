@@ -96,3 +96,14 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .homepop b{display:block;font:900 1rem/1.15 var(--display)}
 .homepop small{font-family:var(--note);font-size:.98rem;color:#7a3c10}
 @media (prefers-reduced-motion:reduce){.homepop{transition:opacity .2s}}
+/* Save codes (save.js) */
+.mbtn.savecode{background:#FFF3C4}
+.sc{display:grid;gap:12px}
+.sccard{display:grid;gap:10px;justify-items:center;text-align:center;border:3px solid var(--ink);border-radius:18px;padding:14px;background:#FFF8DC}
+.sccard .lbhello{text-align:left;justify-self:stretch}
+.sccard>small{font-weight:700;color:var(--dim)}
+.sccode{font-family:var(--display);font-weight:900;font-size:clamp(1.4rem,7vw,2rem);letter-spacing:.06em;color:var(--ink);word-break:break-all;user-select:all}
+.scqr{width:min(200px,60vw);height:auto;border-radius:10px;border:2px solid var(--ink)}
+.scsay{margin:0;font-size:.92rem;line-height:1.3;color:var(--ink)}
+.sccard .frbtns{justify-self:stretch}
+#scIn{text-transform:uppercase;letter-spacing:.05em}

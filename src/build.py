@@ -7,7 +7,7 @@ worlds=",\n".join(x.read_text().rstrip().rstrip(",") for x in [b/"yard.js",b/"ma
 soon=(b/"soon.js").read_text().rstrip().rstrip(",")
 game=(b/"game.js").read_text().replace("/*WORLDS*/",worlds).replace("/*SOON*/",soon).replace("/*MINI*/",(b/"mini.js").read_text()+"\n"+(b/"board.js").read_text()+"\n"+(b/"social.js").read_text()+"\n"+(b/"monster.js").read_text()+"\n"+(b/"goose.js").read_text())
 js=(b/"name-check.js").read_text()+"\n"+(b/"quackers-stats.js").read_text()+"\n"+(b/"art.js").read_text()+"\n"+(b/"accs.js").read_text()+"\n"+(b/"spaceart.js").read_text()+"\n"+(b/"castleart.js").read_text()+"\n"+(b/"gameart.js").read_text()+"\n"+(b/"antiqueart.js").read_text()+"\n"+(b/"marketart.js").read_text()+"\n"+(b/"motion.js").read_text()+"\n"+game
-html=(b/"shell.html").read_text().replace("/*CSS*/",css).replace("/*JS*/",js)
+html=(b/"shell.html").read_text().replace("/*CSS*/",css).replace("/*JS*/",js+"\n"+(b/"qr.js").read_text()+"\n"+(b/"save.js").read_text())
 
 (b.parent/"index.html").write_text(html)
 print(len(html))
