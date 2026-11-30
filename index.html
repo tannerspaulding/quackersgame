@@ -523,11 +523,32 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .tab em svg{width:13px;height:13px}
 .tab em.tabnum{padding:0 6px;background:#E2D8FF}
 .round.gear{background:var(--cloud)}
-.setmenu{grid-template-columns:1fr}
-.setmenu .mbtn{justify-content:center}
-.mbtn.reset{background:var(--cloud)}
-.mbtn.reset.armed{background:#FFD9D2;color:#a3271a}
+/* Settings: grouped rows, switches for on/off, red only for the two erase links */
+.setmenu{display:flex;flex-direction:column;gap:6px}
+.sethead{margin:8px 4px 0;font-family:var(--display);font-weight:900;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.sethead:first-child{margin-top:0}
+.setgroup{border:3px solid var(--ink);border-radius:18px;background:var(--cloud);box-shadow:0 4px 0 var(--ink);overflow:hidden}
+.setrow{display:flex;align-items:center;gap:12px;width:100%;min-height:56px;padding:8px 14px;border:0;background:none;color:var(--ink);text-align:left;text-decoration:none;font-family:var(--display);font-weight:900;font-size:1rem;line-height:1.15}
+.setrow+.setrow{border-top:2px solid var(--mist)}
+.setrow:active{background:#F1F7FD}
+.setrow:focus-visible{outline:3px solid var(--pond);outline-offset:-5px;border-radius:14px}
+.setrow>svg:first-child{width:30px;height:30px;flex:none}
+.setlbl{flex:1;display:flex;flex-direction:column;gap:2px;min-width:0}
+.setlbl small{font-family:var(--body);font-weight:400;font-size:.86rem;color:var(--dim)}
+.setrow .chev{width:20px;height:20px;flex:none;color:var(--soft)}
+.swtxt{font-family:var(--body);font-weight:700;font-size:.86rem;color:var(--dim)}
+.sw{position:relative;flex:none;width:52px;height:32px;border:3px solid var(--ink);border-radius:999px;background:var(--mist);transition:background .18s}
+.sw i{position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;border:2px solid var(--ink);transition:transform .18s var(--squish)}
+.setrow[aria-checked="true"] .sw{background:var(--lily)}
+.setrow[aria-checked="true"] .sw i{transform:translateX(20px)}
+.setdanger{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:10px}
+.setlink{min-height:44px;padding:6px 12px;border:0;border-radius:12px;background:none;color:#a3271a;font-family:var(--body);font-weight:700;font-size:.95rem;text-decoration:underline;text-underline-offset:3px}
+.setlink.armed{background:#FFD9D2;border:2px solid #a3271a;text-decoration:none}
+.setlink:disabled{opacity:.7}
 .setfoot{margin:4px 0 0;text-align:center;font-family:var(--note);font-size:1.05rem;color:var(--dim)}
+.setig{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-family:var(--body);font-weight:700;font-size:.95rem}
+.setig .igmini{width:18px;height:18px}
+@media (prefers-reduced-motion:reduce){.sw,.sw i{transition:none}}
 @media (prefers-reduced-motion:reduce){.wtile.next{animation:none}}
 .moretile{border:3px dashed var(--ink);border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:12px;text-align:center;background:transparent;border-style:dashed;box-shadow:none;color:var(--dim)}
 .moretile svg{width:56px;height:50px;opacity:.75}
@@ -601,18 +622,13 @@ body.onhome .home{padding:76px 0 112px;padding:calc(76px + env(safe-area-inset-t
 .fr .go:disabled{opacity:.6}
 .frcount{margin:0;text-align:center;font-size:1rem}
 .frurl{display:block;font-family:var(--body);font-size:.95rem;overflow-wrap:anywhere;user-select:all}
-.mbtn.privacy{background:#C9F2D6;color:var(--ink);text-decoration:none}
-.mbtn.insta{background:#FFE3EE;color:var(--ink);text-decoration:none}
 .privfoot .igmini{width:1em;height:1em;vertical-align:-.15em;margin-right:3px}
-.mbtn.forget{color:#a3271a}
-.mbtn.forget:disabled{opacity:.7}
 @media (prefers-reduced-motion:reduce){.ibform textarea.shake{animation:none}}
 .ibyou{font-style:normal;font-size:.85rem;color:var(--dim)}
 .ibwait{margin:0;font-family:var(--note);font-size:1.08rem;text-align:center;color:var(--dim)}
 .ibwin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#FFF7D6;border:3px solid var(--ink);border-radius:16px;padding:10px;color:var(--ink)}
 .ibwin>b{flex-basis:100%;font-family:var(--display);font-weight:900}
 .ibwin small{flex-basis:100%;color:var(--dim)}
-.mbtn.share{background:#E2F7E9}
 .frlink input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#F4FBFF;color:var(--ink);font:700 16px var(--body);text-align:center;-webkit-user-select:all;user-select:all}
 .frbtns{display:flex;gap:10px}
 .frbtns .go{flex:1;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0}
@@ -655,7 +671,6 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .homepop small{font-family:var(--note);font-size:.98rem;color:#7a3c10}
 @media (prefers-reduced-motion:reduce){.homepop{transition:opacity .2s}}
 /* Save codes (save.js) */
-.mbtn.savecode{background:#FFF3C4}
 .sc{display:grid;gap:12px}
 .sccard{display:grid;gap:10px;justify-items:center;text-align:center;border:3px solid var(--ink);border-radius:18px;padding:14px;background:#FFF8DC}
 .sccard .lbhello{text-align:left;justify-self:stretch}
@@ -3342,19 +3357,34 @@ function goHome(){
     if(w.n>S.unlocked){ const p=WORLDS[w.n-2], more=needFor(p)-wFound(p); homeToast(b,`Find ${more} more duck${more===1?"":"s"} in ${p.name}!`); blip(); return; } enterWorld(w.id); }));
   $("scrHome").querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>{ homeToast(b,"Mitchell is still building this one!"); blip(); }));
 }
+/* Settings (Nov 30 reorg): three short groups of compact rows. Switches flip a setting, arrows open something.
+   Start over and Delete my data sit apart at the bottom as small red links and keep their tap-twice confirm. */
+const SETCHEV=`<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria-hidden="true"><i></i></span>`;
+function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 function openSettings(){
-  openSheet(`<div class="menu setmenu">
-    <button type="button" class="mbtn" id="sSound">${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span></button>
-    <button type="button" class="mbtn savecode" id="hSave">${SAVEIC}<span>Save code</span></button>
-    <button type="button" class="mbtn boardname" id="hName">${TROPHY_SM}<span>My board name</span></button>
-    <button type="button" class="mbtn reset" id="hReset">Start over</button>
-    <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
-    <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
-    <a class="mbtn insta" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGICON}<span>Follow @quackersgame</span></a>
-    <button type="button" class="mbtn reset forget" id="hForget">Delete my data</button>
+  openSheet(`<div class="setmenu">
+    <h4 class="sethead">My game</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="hSave">${SAVEIC}<span class="setlbl"><b>Save code</b><small>Keep your ducks on a new phone</small></span>${SETCHEV}</button>
+     <button type="button" class="setrow" id="hName">${TROPHY_SM}<span class="setlbl"><b>My board name</b></span>${SETCHEV}</button>
+    </div>
+    <h4 class="sethead">Sound</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="sSound" role="switch" aria-checked="${S.sound}">${soundRow()}</button>
+    </div>
+    <h4 class="sethead">For grown-ups</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="hShare" role="switch" aria-checked="${!!(window.QStats&&QStats.sharing())}">${shareLabel()}</button>
+     <a class="setrow" href="/privacy/">${SHIELD}<span class="setlbl"><b>Privacy: what we keep</b></span>${SETCHEV}</a>
+    </div>
+    <div class="setdanger">
+     <button type="button" class="setlink" id="hReset">Start over</button>
+     <button type="button" class="setlink" id="hForget">Delete my data</button>
+    </div>
     <div class="lbmsg" id="setMsg" role="status" hidden></div>
-    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
-  $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=`${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span>`; });
+    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.<br><a class="setig" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}Follow @quackersgame</a></p></div>`,"Settings");
+  $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=soundRow(); b.setAttribute("aria-checked",S.sound); });
   $("hSave").addEventListener("click",()=>openSaveCode());
   $("hName").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(true); });
   $("hReset").addEventListener("click",askReset);
@@ -4468,10 +4498,11 @@ function askForget(){ const b=$("hForget"), m=$("setMsg");
     setTimeout(goHome,2600); });
 }
 { const home1=goHome; goHome=function(){ const r=home1(); setTimeout(()=>checkFriends(false),800); setTimeout(checkBuilt,1000); return r; }; }
-function shareLabel(){ return `${SHIELD}<span>Share game stats: ${window.QStats&&QStats.sharing()?"on":"off"}</span>`; }
+const STATSIC=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="#E2F7E9" stroke="#173A5E" stroke-width="3"/><path d="M10 22v-5M16 22V11M22 22v-8" stroke="#173A5E" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+function shareLabel(){ return `${STATSIC}<span class="setlbl"><b>Share game stats</b></span>${swOn(window.QStats&&QStats.sharing())}`; }
 function toggleSharing(){ if(!window.QStats) return; const b=$("hShare");
   if(navigator.doNotTrack==="1"||window.doNotTrack==="1"){ const m=$("setMsg"); m.hidden=false; m.className="lbmsg no"; m.textContent="Do Not Track is on in this browser, so stats stay off."; return; }
-  QStats.setSharing(!QStats.sharing()); b.innerHTML=shareLabel(); blip(); }
+  QStats.setSharing(!QStats.sharing()); b.innerHTML=shareLabel(); b.setAttribute("aria-checked",QStats.sharing()); blip(); }
 
 /* ---------- Space monster (Colton's idea, only in worlds with a monster map, like The Spaceship) ----------
    Every so often a silly monster sneaks into another room. Find it and tap it before the timer runs out,

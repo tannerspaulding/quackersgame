@@ -216,19 +216,34 @@ function goHome(){
     if(w.n>S.unlocked){ const p=WORLDS[w.n-2], more=needFor(p)-wFound(p); homeToast(b,`Find ${more} more duck${more===1?"":"s"} in ${p.name}!`); blip(); return; } enterWorld(w.id); }));
   $("scrHome").querySelectorAll("[data-soon]").forEach(b=>b.addEventListener("click",()=>{ homeToast(b,"Mitchell is still building this one!"); blip(); }));
 }
+/* Settings (Nov 30 reorg): three short groups of compact rows. Switches flip a setting, arrows open something.
+   Start over and Delete my data sit apart at the bottom as small red links and keep their tap-twice confirm. */
+const SETCHEV=`<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria-hidden="true"><i></i></span>`;
+function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 function openSettings(){
-  openSheet(`<div class="menu setmenu">
-    <button type="button" class="mbtn" id="sSound">${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span></button>
-    <button type="button" class="mbtn savecode" id="hSave">${SAVEIC}<span>Save code</span></button>
-    <button type="button" class="mbtn boardname" id="hName">${TROPHY_SM}<span>My board name</span></button>
-    <button type="button" class="mbtn reset" id="hReset">Start over</button>
-    <button type="button" class="mbtn share" id="hShare">${shareLabel()}</button>
-    <a class="mbtn privacy" href="/privacy/">${SHIELD}<span>Privacy: what we keep</span></a>
-    <a class="mbtn insta" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGICON}<span>Follow @quackersgame</span></a>
-    <button type="button" class="mbtn reset forget" id="hForget">Delete my data</button>
+  openSheet(`<div class="setmenu">
+    <h4 class="sethead">My game</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="hSave">${SAVEIC}<span class="setlbl"><b>Save code</b><small>Keep your ducks on a new phone</small></span>${SETCHEV}</button>
+     <button type="button" class="setrow" id="hName">${TROPHY_SM}<span class="setlbl"><b>My board name</b></span>${SETCHEV}</button>
+    </div>
+    <h4 class="sethead">Sound</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="sSound" role="switch" aria-checked="${S.sound}">${soundRow()}</button>
+    </div>
+    <h4 class="sethead">For grown-ups</h4>
+    <div class="setgroup">
+     <button type="button" class="setrow" id="hShare" role="switch" aria-checked="${!!(window.QStats&&QStats.sharing())}">${shareLabel()}</button>
+     <a class="setrow" href="/privacy/">${SHIELD}<span class="setlbl"><b>Privacy: what we keep</b></span>${SETCHEV}</a>
+    </div>
+    <div class="setdanger">
+     <button type="button" class="setlink" id="hReset">Start over</button>
+     <button type="button" class="setlink" id="hForget">Delete my data</button>
+    </div>
     <div class="lbmsg" id="setMsg" role="status" hidden></div>
-    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.</p></div>`,"Settings");
-  $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=`${S.sound?SND_ON:SND_OFF}<span>Sound: ${S.sound?"on":"off"}</span>`; });
+    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.<br><a class="setig" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}Follow @quackersgame</a></p></div>`,"Settings");
+  $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=soundRow(); b.setAttribute("aria-checked",S.sound); });
   $("hSave").addEventListener("click",()=>openSaveCode());
   $("hName").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(true); });
   $("hReset").addEventListener("click",askReset);

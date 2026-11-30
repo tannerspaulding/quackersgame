@@ -174,7 +174,8 @@ function askForget(){ const b=$("hForget"), m=$("setMsg");
     setTimeout(goHome,2600); });
 }
 { const home1=goHome; goHome=function(){ const r=home1(); setTimeout(()=>checkFriends(false),800); setTimeout(checkBuilt,1000); return r; }; }
-function shareLabel(){ return `${SHIELD}<span>Share game stats: ${window.QStats&&QStats.sharing()?"on":"off"}</span>`; }
+const STATSIC=`<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="4" y="4" width="24" height="24" rx="6" fill="#E2F7E9" stroke="#173A5E" stroke-width="3"/><path d="M10 22v-5M16 22V11M22 22v-8" stroke="#173A5E" stroke-width="3.4" stroke-linecap="round"/></svg>`;
+function shareLabel(){ return `${STATSIC}<span class="setlbl"><b>Share game stats</b></span>${swOn(window.QStats&&QStats.sharing())}`; }
 function toggleSharing(){ if(!window.QStats) return; const b=$("hShare");
   if(navigator.doNotTrack==="1"||window.doNotTrack==="1"){ const m=$("setMsg"); m.hidden=false; m.className="lbmsg no"; m.textContent="Do Not Track is on in this browser, so stats stay off."; return; }
-  QStats.setSharing(!QStats.sharing()); b.innerHTML=shareLabel(); blip(); }
+  QStats.setSharing(!QStats.sharing()); b.innerHTML=shareLabel(); b.setAttribute("aria-checked",QStats.sharing()); blip(); }

@@ -43,18 +43,13 @@
 .fr .go:disabled{opacity:.6}
 .frcount{margin:0;text-align:center;font-size:1rem}
 .frurl{display:block;font-family:var(--body);font-size:.95rem;overflow-wrap:anywhere;user-select:all}
-.mbtn.privacy{background:#C9F2D6;color:var(--ink);text-decoration:none}
-.mbtn.insta{background:#FFE3EE;color:var(--ink);text-decoration:none}
 .privfoot .igmini{width:1em;height:1em;vertical-align:-.15em;margin-right:3px}
-.mbtn.forget{color:#a3271a}
-.mbtn.forget:disabled{opacity:.7}
 @media (prefers-reduced-motion:reduce){.ibform textarea.shake{animation:none}}
 .ibyou{font-style:normal;font-size:.85rem;color:var(--dim)}
 .ibwait{margin:0;font-family:var(--note);font-size:1.08rem;text-align:center;color:var(--dim)}
 .ibwin{display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:#FFF7D6;border:3px solid var(--ink);border-radius:16px;padding:10px;color:var(--ink)}
 .ibwin>b{flex-basis:100%;font-family:var(--display);font-weight:900}
 .ibwin small{flex-basis:100%;color:var(--dim)}
-.mbtn.share{background:#E2F7E9}
 .frlink input{width:100%;box-sizing:border-box;min-height:48px;padding:10px 12px;border:3px solid var(--ink);border-radius:14px;background:#F4FBFF;color:var(--ink);font:700 16px var(--body);text-align:center;-webkit-user-select:all;user-select:all}
 .frbtns{display:flex;gap:10px}
 .frbtns .go{flex:1;color:var(--ink);display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;margin:0}
@@ -97,7 +92,6 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .homepop small{font-family:var(--note);font-size:.98rem;color:#7a3c10}
 @media (prefers-reduced-motion:reduce){.homepop{transition:opacity .2s}}
 /* Save codes (save.js) */
-.mbtn.savecode{background:#FFF3C4}
 .sc{display:grid;gap:12px}
 .sccard{display:grid;gap:10px;justify-items:center;text-align:center;border:3px solid var(--ink);border-radius:18px;padding:14px;background:#FFF8DC}
 .sccard .lbhello{text-align:left;justify-self:stretch}
