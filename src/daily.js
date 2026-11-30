@@ -16,7 +16,7 @@ const DOTD=[
   {k:"cadet",name:"Space Cadet Duck",c:{body:"#c9d3df",wing:"#9aa8b8",beak:"#ff8a3d"},acc:"antenna"},
   {k:"dj",name:"DJ Duck",c:{body:"#3a3f58",wing:"#24283d",beak:"#ffcb2f"},acc:"headphones"},
   {k:"party",name:"Party Duck",c:{rainbow:true,beak:"#ff8a3d"},acc:"spot"},
-  {k:"cozy",name:"Cozy Scarf Duck",c:{body:"#ffb36b",wing:"#f08a3a",beak:"#ff6f3d"},acc:"scarf"},
+  {k:"candy",name:"Candy Duck",c:{body:"#ffb36b",wing:"#f08a3a",beak:"#ff6f3d"},acc:"lollipop"},
   {k:"pancake",name:"Pancake Duck",c:{body:"#f5d7a1",wing:"#d9b06a",beak:"#ff8a3d"},acc:"chef"},
   {k:"seadog",name:"Sea Dog Duck",c:{body:"#5fc9c2",wing:"#2fa39b",beak:"#ffcb2f"},acc:"pirate"},
   {k:"bow",name:"Pink Bow Duck",c:{body:"#ff9ec7",wing:"#f57ab0",beak:"#ff8a3d"},acc:"bow"}];
