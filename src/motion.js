@@ -109,11 +109,12 @@ function fxComplete(w,next,wasOpen,master){
     <div class="hero"><div class="glow"></div><div class="fxrays"></div><div class="shad"></div><div class="pad">${sv("-46 -18 92 36",fxLily())}</div><div class="fxjump">${sv("-46 -58 92 90",toyDuck(YEL,"crown"))}</div></div>
     <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>
       <div class="fxpips" style="--cols:${cols}">${ducks.map((d,i)=>`<span class="pip" style="--i:${i}">${sv("-46 -58 92 90",fxDuckArt(d))}</span>`).join("")}</div>
-      <div class="fxbtns">${last?`<button class="fxgo" type="button" id="doneHome">Back to worlds</button>`:`<button class="fxgo" type="button" id="doneNext">Go to ${fxEsc(next.name)}</button>`}<button class="fxgo ghost" type="button" id="doneStay">Keep exploring</button></div></div>
+      <div class="fxbtns">${last?`<button class="fxgo" type="button" id="doneHome">Back to worlds</button>`:`<button class="fxgo" type="button" id="doneNext">Go to ${fxEsc(next.name)}</button>`}<button class="fxgo ghost" type="button" id="doneStay">Keep exploring</button></div>${typeof openShareCard==="function"?`<button class="fxshare" type="button" id="doneShare">${SHAREIC}Share my ducks</button>`:""}</div>
   </div><canvas></canvas></section>`);
   const st=$("done").querySelector(".fxdone");
   if(last) $("doneHome").addEventListener("click",()=>{ fxClose(); goHome(); }); else $("doneNext").addEventListener("click",()=>{ fxClose(); enterWorld(next.id); });
   $("doneStay").addEventListener("click",fxClose);
+  if($("doneShare")) $("doneShare").addEventListener("click",()=>{ fxClose(); openShareCard(w,master); });
   st.addEventListener("click",e=>{ if(!e.target.closest("button")) st.classList.add("skip","idle"); });
   (async()=>{
     await fxWait(1100); if(!live()) return;
