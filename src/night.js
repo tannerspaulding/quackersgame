@@ -90,21 +90,33 @@ function nightSkyArt(wid,aid,scene){
     out+=`<g class="nglow">${nightGlow((d.x+gx*s).toFixed(1),(d.y+gy*d.s).toFixed(1),(r*d.s*1.4).toFixed(1),c)}</g>`; });
   return out;
 }
-/* Called after a scene is drawn into its layer: lays the night tint over it and the bright night things over that. */
+/* Called after a scene is drawn into its layer: lays the night tint over it and the bright night things over that.
+   The tint is drawn inside the scene's own picture, not as a separate sheet on top of it. As a separate sheet, Safari on
+   iPhone showed a new place in full daylight for a frame or two while it slid in, before the dark sheet caught up: a bright flash. */
+const NIGHT_TINT={out:[[0,"#202b68"],[.4,"#3f4c98"],[1,"#7680c2"]],in:[[0,"#a49ed0"],[1,"#bcb5dc"]],sea:[[0,"#17246a"],[1,"#2a3d8c"]]};
 function nightLayer(el,aid){
-  el.querySelectorAll(".nightfx,.nightsky").forEach(n=>n.remove());
+  el.querySelectorAll(".nightfx,.nightbg,.nightsky").forEach(n=>n.remove());
   const on=nightOn(), wid=S.world, mode=on?nightMode(wid,aid):"day";
   el.classList.toggle("night",on); el.dataset.night=mode;
   if(!on||mode==="none") return;
-  const fx=document.createElement("div"); fx.className="nightfx nf-"+mode; fx.setAttribute("aria-hidden","true"); el.appendChild(fx);
   const scene=el.querySelector("svg"); if(!scene) return;
-  const art=nightSkyArt(wid,aid,scene); if(!art) return;
-  el.insertAdjacentHTML("beforeend",`<svg class="nightsky" aria-hidden="true" preserveAspectRatio="none">${NIGHT_DEFS}${art}</svg>`);
+  const bg=(W[wid].areas[aid]||{}).bg, gid=`nt-${wid}-${aid}`;
+  /* the colors behind the picture go inside it too, so the tint darkens them the same as before */
+  if(bg) scene.insertAdjacentHTML("afterbegin",`<g class="nightbg" pointer-events="none" aria-hidden="true"><rect fill="${bg[0]}"/><rect fill="${bg[1]}"/></g>`);
+  scene.insertAdjacentHTML("beforeend",`<g class="nightfx" pointer-events="none" aria-hidden="true"><defs><linearGradient id="${gid}" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="0" y2="300">${NIGHT_TINT[mode].map(([o,c])=>`<stop offset="${o}" stop-color="${c}"/>`).join("")}</linearGradient></defs><rect fill="url(#${gid})"/></g>`);
+  const art=nightSkyArt(wid,aid,scene);
+  if(art) el.insertAdjacentHTML("beforeend",`<svg class="nightsky" aria-hidden="true" preserveAspectRatio="none">${NIGHT_DEFS}${art}</svg>`);
   nightPaint(el);
 }
 /* Keep the night things lined up with the scene whenever the scene is sized. */
-function nightPaint(el){ const a=el&&el.querySelector("svg"), b=el&&el.querySelector(".nightsky"); if(!a||!b||a===b) return;
-  b.setAttribute("viewBox",a.getAttribute("viewBox")||"0 0 400 300"); b.style.width=a.style.width; b.style.height=a.style.height; }
+function nightPaint(el){ const a=el&&el.querySelector("svg"); if(!a) return;
+  const v=(a.getAttribute("viewBox")||"0 0 400 300").split(/\s+/).map(Number), box=(r,x,y,w,h)=>{ r.setAttribute("x",x); r.setAttribute("y",y); r.setAttribute("width",w); r.setAttribute("height",h); };
+  const fx=a.querySelector(".nightfx");
+  if(fx){ box(fx.querySelector("rect"),v[0]-1,v[1]-1,v[2]+2,v[3]+2); const g=fx.querySelector("linearGradient"); g.setAttribute("y1",v[1]); g.setAttribute("y2",v[1]+v[3]); }
+  const bg=a.querySelector(".nightbg");
+  if(bg){ const r=bg.querySelectorAll("rect"); box(r[0],v[0]-1,v[1]-1,v[2]+2,v[3]/2+1); box(r[1],v[0]-1,v[1]+v[3]/2,v[2]+2,v[3]/2+1); }
+  const b=el.querySelector(".nightsky"); if(!b) return;
+  b.setAttribute("viewBox",v.join(" ")); b.style.width=a.style.width; b.style.height=a.style.height; }
 /* A short note the first time you step into a world at night, when one of its night ducks is still out there. */
 const nightToldIn=new Set();
 function nightHello(w){ if(!nightOn()||nightToldIn.has(w.id)) return; nightToldIn.add(w.id);
