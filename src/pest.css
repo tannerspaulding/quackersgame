@@ -1,0 +1,45 @@
+/* Pest Control (Dec 1) */
+#scrEgg.pesty{background:#5fb244}
+@media (orientation:portrait){#scrEgg.pesty .field{width:100vw;height:100dvh;aspect-ratio:auto}#scrEgg.pesty .ehud{top:max(10px,env(safe-area-inset-top))}}
+.pchuck{width:17%;max-width:150px;z-index:3;pointer-events:none}
+@media (orientation:portrait){.pchuck{width:24%}.pboss{width:26%!important}.pbug{width:17%!important}}
+.pboss{width:17%;z-index:1;pointer-events:none}
+.pbug{width:11%;z-index:2;cursor:pointer}
+.pbug::before{content:"";position:absolute;inset:-28%}
+.pbug svg{animation:pskit .18s steps(2) infinite}
+@keyframes pskit{50%{translate:0 -4%;rotate:4deg}}
+.pbug.armored svg{filter:drop-shadow(0 0 3px rgba(255,255,255,.9))}
+.pbug.hopping svg{animation:phop .28s ease-out}
+@keyframes phop{50%{translate:0 -30%}}
+.pbug.leave{opacity:.75}
+.pbug.bonked{transition:left .5s ease-out,top .5s ease-out,opacity .5s;opacity:0}
+.pbug.bonked svg{animation:pspin .5s linear}
+@keyframes pspin{to{rotate:540deg}}
+.pkern{width:3.4%;z-index:4;pointer-events:none;transition:left .15s linear,top .15s ease-out}
+.parmor{width:8%;z-index:4;pointer-events:none;animation:parm .6s ease-in forwards}
+@keyframes parm{to{transform:translate(-50%,40%) rotate(160deg);opacity:0}}
+.pegg{display:flex;flex-direction:column;align-items:center;gap:2px}
+.pegg svg{width:54px;height:64px}
+.pegg b{font-family:var(--display);font-weight:900}
+.pegg small{font-family:var(--note);font-size:.95rem;color:var(--dim)}
+.go.pgo{background:#FFE066}
+.pwob{transform-origin:0 24px;animation:pwob 1.6s ease-in-out infinite}
+@keyframes pwob{0%,70%,100%{rotate:0deg}78%{rotate:-8deg}86%{rotate:7deg}94%{rotate:-3deg}}
+.pshake{animation:pshake .35s ease-in-out}
+@keyframes pshake{25%{rotate:-14deg}75%{rotate:12deg}}
+.phatch{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;padding:4px 0 12px}
+.phatch p{margin:0}
+.phsay{font-family:var(--display);font-weight:800;font-size:1.1rem}
+.phegg{background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+.phegg svg{width:150px;height:168px;display:block}
+.phpop svg{width:170px;height:170px;display:block;overflow:visible}
+.phduck{animation:phpop .55s cubic-bezier(.3,1.6,.5,1) both}
+@keyframes phpop{from{transform:translateY(24px) scale(.3);opacity:0}}
+.phpop.t3 svg{filter:drop-shadow(0 0 10px #ffe066)}
+#phOut{display:flex;flex-direction:column;align-items:center;gap:8px}
+#phOut .row{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tier.pt1{background:#EDE3CF}.tier.pt2{background:#C7E6FF}.tier.pt3{background:linear-gradient(90deg,#FFE066,#FFB8DC)}
+.pehead{display:flex;align-items:center;gap:6px}
+.pcoll .note{margin:4px 0 8px}
+.pcoll .pgo,.sheet .pgo{margin:0 0 8px}
+@media (prefers-reduced-motion:reduce){.pbug svg,.pbug.hopping svg,.pbug.bonked svg,.pwob,.pshake,.phduck,.parmor{animation:none!important}.pkern,.pbug.bonked{transition:none}}
