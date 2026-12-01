@@ -171,6 +171,7 @@ function homeNote(hol,quest){ /* a small holiday pop-up above the tab bar, once 
     setTimeout(()=>{ el.classList.remove("on"); setTimeout(()=>el.remove(),400); },6500);
     const off=()=>{ if(S.screen!=="home") el.remove(); }; setTimeout(off,7000); },700); }
 function goHome(){
+  syncUnlock(); /* catch any world whose earlier world already has enough ducks */
   setScreen("home"); $("title").innerHTML=`<span class="logo" role="img" aria-label="Quackers"><svg class="qmark" viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg><b aria-hidden="true">uackers</b></span>`;
   const hol=HOL.find(holGrace)||HOL.find(h=>holOn(h));
   const got=WORLDS.reduce((n,w)=>n+wFound(w),0);

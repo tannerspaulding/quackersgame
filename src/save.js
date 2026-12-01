@@ -45,6 +45,7 @@ function mergeSave(b){ if(!b||typeof b!=="object") return;
     d.g=[...new Set([...(Array.isArray(d.g)?d.g:[]),...(Array.isArray(b.dd.g)?b.dd.g.filter(x=>typeof x==="string"):[])])];
     if(typeof b.dd.got==="string"&&b.dd.got>(d.got||"")) d.got=b.dd.got; }
   if(b.last&&typeof b.last==="object") S.last=Object.assign({},b.last,S.last||{});
+  syncUnlock(); /* ducks that came home can open later worlds right away */
   save();
 }
 
