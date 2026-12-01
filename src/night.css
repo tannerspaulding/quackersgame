@@ -1,9 +1,7 @@
 /* ---------- Day and night (night.js) ---------- */
 .layer.night{isolation:isolate}
-.layer .nightfx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
-.nf-out{background:linear-gradient(#202b68 0%,#3f4c98 40%,#7680c2 100%)}
-.nf-in{background:linear-gradient(#a49ed0,#bcb5dc)}
-.nf-sea{background:linear-gradient(#17246a,#2a3d8c)}
+.layer.night>svg:first-child{isolation:isolate}
+.nightfx rect{mix-blend-mode:multiply}
 .layer .nightsky{position:absolute;left:0;top:0;display:block;pointer-events:none;overflow:visible}
 .nightsky g{transform-box:fill-box;transform-origin:center}
 .ntw{animation:ntw 3.4s ease-in-out infinite}
