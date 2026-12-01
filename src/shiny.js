@@ -79,6 +79,6 @@ const SHSTAR=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="t
 /* Home: a finished world with a shiny out today gets a twinkle on its picture. */
 { const home0=goHome; goHome=function(){ const r=home0();
     $("scrHome").querySelectorAll(".wtile.finished[data-world]").forEach(b=>{ const w=W[b.dataset.world], d=shinyToday(w), th=b.querySelector(".thumb");
-      if(d&&th){ th.insertAdjacentHTML("beforeend",`<span class="shtag" aria-hidden="true">${SHSTAR}</span>`); b.setAttribute("aria-label",b.getAttribute("aria-label")+". Something sparkly is hiding here today!"); } });
+      if(d&&th){ th.insertAdjacentHTML("beforeend",`<span class="shtag" aria-hidden="true"><svg width="22" height="22" viewBox="-11 -11 22 22">${spark(0,0,1.2)}</svg>Shiny!</span>`); b.setAttribute("aria-label",b.getAttribute("aria-label")+". Something sparkly is hiding here today!"); } });
     flush(); return r; }; }
 shF(); flush();

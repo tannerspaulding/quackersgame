@@ -964,16 +964,19 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 
 /* Shiny ducks (Dec 1) */
 .duck.shiny .shglow{animation:shglow 1.6s ease-in-out infinite;transform-origin:0 2px}
-.duck.shiny .shtw path,.shtag svg{animation:shtw 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+.duck.shiny .shtw path,.shtag svg path{animation:shtw 1.3s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
 .duck.shiny .shtw path:nth-child(2){animation-delay:-.4s}.duck.shiny .shtw path:nth-child(3){animation-delay:-.8s}.duck.shiny .shtw path:nth-child(4){animation-delay:-1.1s}
 @keyframes shglow{0%,100%{opacity:.55;transform:scale(.9)}50%{opacity:1;transform:scale(1.08)}}
 @keyframes shtw{0%,100%{opacity:1;scale:1}50%{opacity:.35;scale:.55}}
+.shtag svg path{animation-name:shtw2!important}
+@keyframes shtw2{0%,100%{scale:1}50%{scale:.7}}
 .shhead{display:flex;align-items:center;gap:6px;margin:16px 0 2px;font-family:var(--display);font-weight:900;font-size:1.05rem;color:var(--ink)}
 .shnote{margin:0 0 8px}
 .shcard{background:linear-gradient(160deg,#FFFBE0,#FFE9F4 60%,#E4F3FF)}
 .t-Shiny{background:linear-gradient(90deg,#FFE066,#FF9EC7,#8FD0FF)}
-.wtile .thumb .shtag{position:absolute;top:5px;right:5px;width:30px;height:30px;border-radius:99px;background:#fff;border:2px solid var(--ink);display:flex;align-items:center;justify-content:center}
-@media (prefers-reduced-motion: reduce){.duck.shiny .shglow,.duck.shiny .shtw path,.shtag svg{animation:none}}
+.wtile .thumb .shtag{position:absolute;right:6px;bottom:6px;display:flex;align-items:center;gap:3px;padding:3px 10px 3px 5px;border-radius:99px;background:linear-gradient(90deg,#FFE066,#FF9EC7,#8FD0FF);border:2.5px solid var(--ink);box-shadow:0 2px 0 var(--ink);font-family:var(--display);font-weight:900;font-size:14px;color:var(--ink);line-height:1;animation:shpop 1.6s ease-in-out infinite}
+@keyframes shpop{0%,100%{transform:scale(1)}50%{transform:scale(1.08)}}
+@media (prefers-reduced-motion: reduce){.duck.shiny .shglow,.duck.shiny .shtw path,.shtag svg path,.wtile .thumb .shtag{animation:none}}
 
 </style>
 </head>
@@ -5478,7 +5481,7 @@ const SHSTAR=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="t
 /* Home: a finished world with a shiny out today gets a twinkle on its picture. */
 { const home0=goHome; goHome=function(){ const r=home0();
     $("scrHome").querySelectorAll(".wtile.finished[data-world]").forEach(b=>{ const w=W[b.dataset.world], d=shinyToday(w), th=b.querySelector(".thumb");
-      if(d&&th){ th.insertAdjacentHTML("beforeend",`<span class="shtag" aria-hidden="true">${SHSTAR}</span>`); b.setAttribute("aria-label",b.getAttribute("aria-label")+". Something sparkly is hiding here today!"); } });
+      if(d&&th){ th.insertAdjacentHTML("beforeend",`<span class="shtag" aria-hidden="true"><svg width="22" height="22" viewBox="-11 -11 22 22">${spark(0,0,1.2)}</svg>Shiny!</span>`); b.setAttribute("aria-label",b.getAttribute("aria-label")+". Something sparkly is hiding here today!"); } });
     flush(); return r; }; }
 shF(); flush();
 
