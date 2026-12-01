@@ -223,6 +223,9 @@ function goHome(){
 const SETCHEV=`<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5 L16 12 L9 19" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria-hidden="true"><i></i></span>`;
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
+/* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
+   It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
+const BUILD="/*BUILD*/".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -244,7 +247,7 @@ function openSettings(){
      <button type="button" class="setlink" id="hForget">Delete my data</button>
     </div>
     <div class="lbmsg" id="setMsg" role="status" hidden></div>
-    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.<br><a class="setig" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}Follow @quackersgame</a></p></div>`,"Settings");
+    <p class="setfoot">A game by Mitchell. Every character is drawn just for Quackers.<br><a class="setig" href="https://www.instagram.com/quackersgame/" target="_blank" rel="noopener noreferrer">${IGMINI}Follow @quackersgame</a><br><small class="setver">Version ${BUILD}</small></p></div>`,"Settings");
   $("sSound").addEventListener("click",()=>{ toggleSound(); const b=$("sSound"); b.innerHTML=soundRow(); b.setAttribute("aria-checked",S.sound); });
   $("hSave").addEventListener("click",()=>openSaveCode());
   $("hName").addEventListener("click",()=>{ if(typeof openBoard==="function") openBoard(true); });

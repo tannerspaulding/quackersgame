@@ -54,6 +54,7 @@
 .setlink.armed{background:#FFD9D2;border:2px solid #a3271a;text-decoration:none}
 .setlink:disabled{opacity:.7}
 .setfoot{margin:4px 0 0;text-align:center;font-family:var(--note);font-size:1.05rem;color:var(--dim)}
+.setver{display:inline-block;margin-top:6px;font-size:.8rem;opacity:.75}
 .setig{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:var(--ink);font-family:var(--body);font-weight:700;font-size:.95rem}
 .setig .igmini{width:18px;height:18px}
 @media (prefers-reduced-motion:reduce){.sw,.sw i{transition:none}}
