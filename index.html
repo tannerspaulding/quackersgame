@@ -4076,7 +4076,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Nov 30, 8:56 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Nov 30, 9:08 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -4500,7 +4500,7 @@ function openMap(){
     else cells.push(`<div class="mtile mempty"></div>`);
   }
   openSheet(`<p class="note maphead">You're in <b>World ${w.n}: ${w.name}</b>. These are the places in this world.</p><div class="mapgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.join("")}</div><div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="mapWorlds">See all worlds</button></div>`,`${w.name} map`);
-  $("mapWorlds").addEventListener("click",goHome);
+  $("mapWorlds").addEventListener("click",()=>goHome());
   $("sheet").querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.map; if(k===S.area){closeSheet();return;} show(k,dirTo(k)); }));
 }
 function hint(){
@@ -4542,8 +4542,10 @@ function useSparkle(d){
 }
 $("tabHint").addEventListener("click",hint);
 $("countPill").addEventListener("click",openLog); $("specPill").addEventListener("click",()=>openSpecial()); $("holPill").addEventListener("click",openHoliday); $("questPill").addEventListener("click",()=>openQuests(false));
-$("exitBtn").addEventListener("click",goHome);
-$("homeBtn").addEventListener("click",goHome); $("gearBtn").innerHTML=GEAR; $("gearBtn").addEventListener("click",openSettings);
+/* Home buttons call goHome by name, so they always get the newest one: later files (daily.js, share.js, shiny.js) add to goHome
+   after this line runs, and a button holding the old one skipped their home screen extras, like the Shiny! badge. */
+$("exitBtn").addEventListener("click",()=>goHome());
+$("homeBtn").addEventListener("click",()=>goHome()); $("gearBtn").innerHTML=GEAR; $("gearBtn").addEventListener("click",openSettings);
 const IC={
  log:`<svg viewBox="-36 -44 78 70" aria-hidden="true">${toyDuck(YEL)}</svg>`,
  quest:`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="M6 4 H19 Q22 4 22 7 V21 Q22 23 20 23 H7 Q4 23 4 20 V6 Q4 4 6 4 Z" fill="#FFF3C4" stroke="#173A5E" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10 L10 12 L13 8 M8 17 L10 19 L13 15 M15 11 H19 M15 18 H19" fill="none" stroke="#173A5E" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
@@ -4558,7 +4560,7 @@ function openMenu(){ const w=W[S.world];
    <button type="button" class="mbtn" id="mSound">${S.sound?SND_ON:SND_OFF}Sound: ${S.sound?"on":"off"}</button>
    <button type="button" class="mbtn leave" id="mLeave">Leave ${w.name}</button></div>`,"Paused");
   $("mLog").addEventListener("click",openLog); $("mMap").addEventListener("click",openMap); if($("mQuest")) $("mQuest").addEventListener("click",()=>openQuests(false));
-  $("mGames").addEventListener("click",openGames); $("mLeave").addEventListener("click",goHome);
+  $("mGames").addEventListener("click",openGames); $("mLeave").addEventListener("click",()=>goHome());
   $("mSound").addEventListener("click",()=>{ toggleSound(); openMenu(); });
 }
 $("tabMenu").addEventListener("click",openMenu);
