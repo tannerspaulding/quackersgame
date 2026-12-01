@@ -1830,6 +1830,26 @@ const BOXICON={
 const gameBox=(x,y,c,label,icon)=>`<g transform="translate(${x} ${y})"><rect x="3" y="4" width="100" height="62" rx="6" fill="#4a2a16" opacity=".5"/><rect width="100" height="62" rx="6" fill="${G(c)}" ${O}/><rect x="4" y="4" width="92" height="54" rx="4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/>
   <g transform="translate(50 25)">${icon}</g><text x="50" y="54" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="11.5" letter-spacing=".6" fill="#fff" stroke="${INK}" stroke-width="2.6" paint-order="stroke">${label}</text></g>`;
 
+/* Slides and Ladders on tall screens: more wall above the board and more floor below it, with game bits on both,
+   so a phone held upright is not mostly empty. Wide screens never see these. */
+const gPawn=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="10" rx="11" ry="3.4" fill="#173A5E" opacity=".18"/><path d="M-8 10 Q-8 -2 0 -4 Q8 -2 8 10 Z" fill="${G(c)}" ${O2}/><circle cy="-8" r="6" fill="${G(c)}" ${O2}/></g>`;
+const gCard=(x,y,rot,c)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-13" y="-18" width="26" height="36" rx="4" fill="#fff" ${O2}/><rect x="-9" y="-14" width="18" height="28" rx="2" fill="${c}" opacity=".85"/><circle r="5" fill="#fff" opacity=".9"/></g>`;
+const gPlaque=(x,y,w,c,label)=>`<g transform="translate(${x} ${y})"><path d="M${-w/2+10} -22 V-40 M${w/2-10} -22 V-40" stroke="#7a4b26" stroke-width="2"/><rect x="${-w/2+2}" y="-19" width="${w}" height="40" rx="9" fill="#7a4b26" opacity=".25"/><rect x="${-w/2}" y="-22" width="${w}" height="40" rx="9" fill="${G(c)}" ${O}/><rect x="${-w/2+4}" y="-18" width="${w-8}" height="32" rx="6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/><text y="6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="19" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">${label}</text></g>`;
+const gFrame=(x,y,inner)=>`<g transform="translate(${x} ${y})"><rect x="-27" y="-27" width="58" height="58" rx="5" fill="#7a4b26" opacity=".22"/><rect x="-29" y="-30" width="58" height="58" rx="5" fill="${G("#c98a52")}" ${O}/><rect x="-23" y="-24" width="46" height="46" rx="2" fill="#fff6dc"/>${inner}</g>`;
+const gBunting=y=>`<path d="M-4 ${y} Q100 ${y+22} 200 ${y+4} Q300 ${y+22} 404 ${y}" fill="none" stroke="#7a4b26" stroke-width="2"/>${[16,46,76,106,136,166,236,266,296,326,356,386].map((x,i)=>{ const u=x<200?x/200:(x-200)/200, yy=y+(1-Math.abs(1-2*u))*13+2; return `<path d="M${x-10} ${yy.toFixed(1)} L${x+10} ${yy.toFixed(1)} L${x} ${(yy+18).toFixed(1)} Z" fill="${WHEELC[i%WHEELC.length]}" stroke="#fff" stroke-width="1"/>`; }).join("")}`;
+const slidesUp=()=>`<g ${N}><rect x="-400" y="-900" width="1200" height="902" fill="#ffe9b0"/>
+  ${gBunting(-222)}
+  ${gFrame(84,-136,`<g transform="translate(0 -1) rotate(-10)">${diceIcon(1.3)}</g>`)}${gFrame(318,-136,gPawn(0,2,"#4fb3ff",1.5))}
+  ${gPlaque(98,-46,150,"#ff6fa6","SLIDES")}${gPlaque(318,-46,140,"#ff8a3d","LADDERS")}</g>`;
+const slidesDown=()=>`<g ${N}><rect x="-400" y="308" width="1200" height="700" fill="#4fb3a0"/>
+  <ellipse cx="200" cy="430" rx="150" ry="70" fill="#3f9c8b"/><ellipse cx="200" cy="430" rx="132" ry="58" fill="none" stroke="#9fe0d2" stroke-width="3" stroke-dasharray="10 9" opacity=".7"/>
+  ${gPawn(70,350,"#4fb3ff",1.7)}${gPawn(112,372,"#ffcb2f",1.7)}
+  <g transform="translate(318 352) rotate(16)">${diceIcon(1.6)}</g><g transform="translate(352 386) rotate(-12)">${diceIcon(1.3)}</g>
+  ${gCard(176,424,-22,"#ff6fa6")}${gCard(200,418,-2,"#4fb3ff")}${gCard(224,426,20,"#7fd04e")}
+  <g transform="translate(92 482)"><ellipse cy="5" rx="50" ry="22" fill="#173A5E" opacity=".16"/><g transform="scale(1 .46)"><circle r="46" fill="#fff" ${O}/>${spinWheel(42,6,WHEELC,false)}<circle r="7" fill="#fff" ${O2}/><path d="M0 0 L26 -22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g></g>
+  ${gPawn(300,470,"#7fd04e",1.7)}${gPawn(338,498,"#b48cff",1.7)}
+  <g transform="translate(206 528) rotate(-18)">${diceIcon(1.5)}</g></g>`;
+
 /* ---------- Dusty Antiques: things ducks wear, the Tortoise helper and its old keys ---------- */
 Object.assign(ACC,{
   pocketwatch:()=>`<path d="M6 -4 Q6 4 14 6" fill="none" stroke="#e0a526" stroke-width="1.8" stroke-dasharray="2.4 1.4" stroke-linecap="round"/><g transform="translate(16 9)"><circle r="7.4" fill="${G("#ffd45c")}" ${O2}/><circle r="5.2" fill="#fff8e6"/><path d="M0 0 V-3.6 M0 0 L2.6 1.4" stroke="${INK}" stroke-width="1.3" stroke-linecap="round"/><circle cy="-9" r="2" fill="${G("#ffd45c")}" ${O2}/></g>`,
@@ -3425,16 +3445,17 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${act("spinner","Big spinner",F.spinner?`<g transform="translate(100 120)"><ellipse rx="8" ry="48" fill="${G("#ff6fa6")}" ${O}/><path d="M-6 -30 H6 M-7 0 H7 M-6 30 H6" stroke="#fff" stroke-width="2"/><path d="M-8 -60 L8 -60 L0 -48 Z" fill="${G("#e8423a")}" ${O2}/></g>`:`<g transform="translate(100 120)"><circle r="50" fill="#fff" ${O}/>${spinWheel(47,10,WHEELC,true)}<circle r="9" fill="${G("#ffffff")}" ${O2}/><path d="M0 0 L24 -20" stroke="${INK}" stroke-width="4" stroke-linecap="round"/><path d="M-8 -60 L8 -60 L0 -46 Z" fill="${G("#e8423a")}" ${O2}/></g>`)}
   ${F.car?place("g_car",212,234,.38):""}
   ${act("car","Little car",`<g transform="translate(${F.car?"308 206) scale(.72":"212 238"})"><circle cy="-6" r="30" fill="transparent"/><path d="M-28 4 V-10 Q-28 -16 -20 -16 H-12 L-4 -30 H14 L22 -16 Q30 -16 30 -8 V4 Z" fill="${G("#4fb3ff")}" ${O}/><path d="M-9 -17 L-2 -27 H5 V-17 Z M9 -17 V-27 H13 L19 -17 Z" fill="#e6f7ff"/><circle cx="-16" cy="5" r="7" fill="${G("#2b2b45")}" ${O2}/><circle cx="18" cy="5" r="7" fill="${G("#2b2b45")}" ${O2}/><circle cx="-16" cy="5" r="2.6" fill="#b7c3d4"/><circle cx="18" cy="5" r="2.6" fill="#b7c3d4"/><circle cx="29" cy="-10" r="2.6" fill="#ffe066"/></g>`)}`},
- slides:{name:"Slides and Ladders",pos:[1,2],bg:["#ffe9b0","#4fb3a0"],stretchTop:false,exits:{up:"room"},doors:{room:"up",mansion:"up"},draw:F=>`
+ slides:{name:"Slides and Ladders",pos:[1,2],bg:["#ffe9b0","#4fb3a0"],stretchTop:false,stretchBottom:false,exits:{up:"room"},doors:{room:"up",mansion:"up"},draw:F=>`
+  ${slidesUp()}
   <rect width="400" height="300" fill="${LG("#ffe9b0","#ffd98a")}"/>
   <g ${N}><rect x="12" y="8" width="376" height="232" rx="10" fill="${G("#b45cff")}" ${O}/>
   ${[0,1,2,3,4,5].map(r=>[0,1,2,3,4,5,6,7,8,9].map(c=>{ const b=5-r, n=b*10+(b%2?10-c:c+1), x=20+c*36, y=16+r*36; return `<rect x="${x}" y="${y}" width="36" height="36" fill="${n===60?"#ffe066":["#ffc2e0","#fff3c4","#c9ecff","#d4f5d0","#ffe0c2"][(r+c)%5]}" stroke="#fff" stroke-width="1.4"/><text x="${x+4}" y="${y+11}" font-family="Grandstander,sans-serif" font-weight="900" font-size="9" fill="${INK}" opacity=".5">${n}</text>`; }).join("")).join("")}
   ${ladderArt(110,214,110,106)}${ladderArt(254,214,290,142)}${ladderArt(326,106,326,34)}
   ${[["M146 70 Q160 100 120 120 Q80 140 74 178","#4fb3ff","#9fdcff"],["M290 70 Q310 110 270 130 Q236 150 254 178","#3fb86a","#9be7a6"]].map(([d,a,b])=>`<path d="${d}" fill="none" stroke="${a}" stroke-width="13" stroke-linecap="round"/><path d="${d}" fill="none" stroke="${b}" stroke-width="5" stroke-linecap="round"/>`).join("")}</g>
-  <rect y="238" width="400" height="74" fill="${LG("#7fd6c4","#4fb3a0")}" ${O} ${N}/>
+  <rect y="238" width="400" height="74" fill="${LG("#7fd6c4","#4fb3a0")}" ${O} ${N}/>${slidesDown()}
   ${F.trophy?place("g_winner",38,40,.32,{noShadow:true}):""}
   ${act("trophy","Big gold trophy",`<g transform="translate(${F.trophy?"72 40) rotate(16) scale(.86":"38 40"})"><circle r="20" fill="transparent"/><path d="M-12 -16 H12 Q12 2 0 4 Q-12 2 -12 -16 Z" fill="${G("#ffd45c")}" ${O}/><path d="M-12 -12 Q-20 -12 -18 -4 Q-16 0 -10 -2 M12 -12 Q20 -12 18 -4 Q16 0 10 -2" fill="none" stroke="#e0a526" stroke-width="2.4"/><rect x="-2.4" y="4" width="4.8" height="7" fill="${G("#ffd45c")}" ${O2}/><rect x="-10" y="11" width="20" height="6" rx="2" fill="${G("#c98a52")}" ${O2}/>${spark(-6,-8,.45,"#fff6c9")}</g>`)}
-  ${door("room","Climb the ladder up to the game room",`<g>${ladderArt(201,288,220,-8,32,"#c98a52")}<path d="M201 288 L220 -8" stroke="transparent" stroke-width="40"/></g>`)}
+  ${door("room","Climb the ladder up to the game room",`<g>${ladderArt(201,288,240,-320,32,"#c98a52")}<path d="M201 288 L240 -320" stroke="transparent" stroke-width="40"/></g>`)}
   ${door("mansion","Secret passage to the Mystery Mansion",`<g transform="translate(84 272)"><ellipse rx="34" ry="13" fill="#2b2238"/><path d="M-30 -2 Q-34 -22 -6 -26 L30 -6 Q24 6 -30 -2 Z" fill="${G("#a0703f")}" ${O}/><path d="M-22 -8 L18 -12 M-26 -16 L8 -20" stroke="#7a4b26" stroke-width="2"/><circle cx="2" cy="-12" r="4" fill="none" stroke="#ffd45c" stroke-width="2.4"/><text x="-14" y="-4" font-family="Grandstander,sans-serif" font-weight="900" font-size="11" fill="#ffe066" stroke="${INK}" stroke-width="2" paint-order="stroke">?</text></g>`)}
   <g ${N}><g transform="translate(156 276) rotate(-14)">${diceIcon(1.1)}</g><g transform="translate(250 270)"><path d="M-8 10 Q-8 -2 0 -4 Q8 -2 8 10 Z" fill="${G("#e8423a")}" ${O2}/><circle cy="-8" r="6" fill="${G("#e8423a")}" ${O2}/></g></g>
   ${F.tube?place("g_slide",300,268,.4):""}
@@ -4076,7 +4097,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Nov 30, 9:38 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Nov 30, 10:11 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>

@@ -48,3 +48,23 @@ const BOXICON={
 /* A game box on the shelf. It's a door: tap it to jump into that game. */
 const gameBox=(x,y,c,label,icon)=>`<g transform="translate(${x} ${y})"><rect x="3" y="4" width="100" height="62" rx="6" fill="#4a2a16" opacity=".5"/><rect width="100" height="62" rx="6" fill="${G(c)}" ${O}/><rect x="4" y="4" width="92" height="54" rx="4" fill="none" stroke="#fff" stroke-width="1.6" opacity=".55"/>
   <g transform="translate(50 25)">${icon}</g><text x="50" y="54" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="11.5" letter-spacing=".6" fill="#fff" stroke="${INK}" stroke-width="2.6" paint-order="stroke">${label}</text></g>`;
+
+/* Slides and Ladders on tall screens: more wall above the board and more floor below it, with game bits on both,
+   so a phone held upright is not mostly empty. Wide screens never see these. */
+const gPawn=(x,y,c,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><ellipse cy="10" rx="11" ry="3.4" fill="#173A5E" opacity=".18"/><path d="M-8 10 Q-8 -2 0 -4 Q8 -2 8 10 Z" fill="${G(c)}" ${O2}/><circle cy="-8" r="6" fill="${G(c)}" ${O2}/></g>`;
+const gCard=(x,y,rot,c)=>`<g transform="translate(${x} ${y}) rotate(${rot})"><rect x="-13" y="-18" width="26" height="36" rx="4" fill="#fff" ${O2}/><rect x="-9" y="-14" width="18" height="28" rx="2" fill="${c}" opacity=".85"/><circle r="5" fill="#fff" opacity=".9"/></g>`;
+const gPlaque=(x,y,w,c,label)=>`<g transform="translate(${x} ${y})"><path d="M${-w/2+10} -22 V-40 M${w/2-10} -22 V-40" stroke="#7a4b26" stroke-width="2"/><rect x="${-w/2+2}" y="-19" width="${w}" height="40" rx="9" fill="#7a4b26" opacity=".25"/><rect x="${-w/2}" y="-22" width="${w}" height="40" rx="9" fill="${G(c)}" ${O}/><rect x="${-w/2+4}" y="-18" width="${w-8}" height="32" rx="6" fill="none" stroke="#fff" stroke-width="1.6" opacity=".6"/><text y="6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="19" fill="#fff" stroke="${INK}" stroke-width="3" paint-order="stroke">${label}</text></g>`;
+const gFrame=(x,y,inner)=>`<g transform="translate(${x} ${y})"><rect x="-27" y="-27" width="58" height="58" rx="5" fill="#7a4b26" opacity=".22"/><rect x="-29" y="-30" width="58" height="58" rx="5" fill="${G("#c98a52")}" ${O}/><rect x="-23" y="-24" width="46" height="46" rx="2" fill="#fff6dc"/>${inner}</g>`;
+const gBunting=y=>`<path d="M-4 ${y} Q100 ${y+22} 200 ${y+4} Q300 ${y+22} 404 ${y}" fill="none" stroke="#7a4b26" stroke-width="2"/>${[16,46,76,106,136,166,236,266,296,326,356,386].map((x,i)=>{ const u=x<200?x/200:(x-200)/200, yy=y+(1-Math.abs(1-2*u))*13+2; return `<path d="M${x-10} ${yy.toFixed(1)} L${x+10} ${yy.toFixed(1)} L${x} ${(yy+18).toFixed(1)} Z" fill="${WHEELC[i%WHEELC.length]}" stroke="#fff" stroke-width="1"/>`; }).join("")}`;
+const slidesUp=()=>`<g ${N}><rect x="-400" y="-900" width="1200" height="902" fill="#ffe9b0"/>
+  ${gBunting(-222)}
+  ${gFrame(84,-136,`<g transform="translate(0 -1) rotate(-10)">${diceIcon(1.3)}</g>`)}${gFrame(318,-136,gPawn(0,2,"#4fb3ff",1.5))}
+  ${gPlaque(98,-46,150,"#ff6fa6","SLIDES")}${gPlaque(318,-46,140,"#ff8a3d","LADDERS")}</g>`;
+const slidesDown=()=>`<g ${N}><rect x="-400" y="308" width="1200" height="700" fill="#4fb3a0"/>
+  <ellipse cx="200" cy="430" rx="150" ry="70" fill="#3f9c8b"/><ellipse cx="200" cy="430" rx="132" ry="58" fill="none" stroke="#9fe0d2" stroke-width="3" stroke-dasharray="10 9" opacity=".7"/>
+  ${gPawn(70,350,"#4fb3ff",1.7)}${gPawn(112,372,"#ffcb2f",1.7)}
+  <g transform="translate(318 352) rotate(16)">${diceIcon(1.6)}</g><g transform="translate(352 386) rotate(-12)">${diceIcon(1.3)}</g>
+  ${gCard(176,424,-22,"#ff6fa6")}${gCard(200,418,-2,"#4fb3ff")}${gCard(224,426,20,"#7fd04e")}
+  <g transform="translate(92 482)"><ellipse cy="5" rx="50" ry="22" fill="#173A5E" opacity=".16"/><g transform="scale(1 .46)"><circle r="46" fill="#fff" ${O}/>${spinWheel(42,6,WHEELC,false)}<circle r="7" fill="#fff" ${O2}/><path d="M0 0 L26 -22" stroke="${INK}" stroke-width="5" stroke-linecap="round"/></g></g>
+  ${gPawn(300,470,"#7fd04e",1.7)}${gPawn(338,498,"#b48cff",1.7)}
+  <g transform="translate(206 528) rotate(-18)">${diceIcon(1.5)}</g></g>`;
