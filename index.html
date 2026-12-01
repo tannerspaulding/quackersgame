@@ -1018,8 +1018,6 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .pduck:focus-visible .pflip>circle{stroke:#FFE066;stroke-width:4;fill:rgba(255,255,255,.15)}
 .pdive{transition:transform .6s cubic-bezier(.4,0,.6,1)}
 .pdive.down{transform:translateY(120px)}
-.pdive.hop{animation:phop .5s var(--squish)}
-@keyframes phop{35%{transform:translateY(-22px)}70%{transform:translateY(2px)}}
 .pduck.ondock .pripple{display:none}
 .pduck.ondock [clip-path]{clip-path:none}
 .pname{animation:pname 1.8s ease-out forwards}
@@ -1046,7 +1044,7 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .pdgrid .sitem b{font-size:1rem}
 .pdgrid .sbuy{font-size:.9rem;padding:6px 10px;min-height:36px}
 .pdeco .go.ghost{align-self:center}
-@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pdive.hop,.pname,.pspray,.pwave{animation:none}}
+@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pname,.pspray,.pwave{animation:none}}
 
 /* Pest Control (Dec 1) */
 #scrEgg.pesty{background:#5fb244}
@@ -5866,7 +5864,11 @@ function makePond(svg,L,opt={}){
     const d={e,el:k,x:p.x,y:p.y,v:(12+Math.random()*12)*(L.small?.7:1),face:Math.random()<.5?-1:1,wait:Math.random()*2};
     d.t=next(d); P.swim.push(d); place(d); if(rise) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const dv=k.querySelector(".pdive"); if(dv) dv.classList.remove("down"); })); return d; }
   function place(d,lift=0){ const s=sizeAt(d.y); d.el.setAttribute("transform",`translate(${d.x.toFixed(1)} ${(d.y-lift).toFixed(1)})`); d.el.firstChild.setAttribute("transform",`scale(${(d.face*s).toFixed(3)} ${s.toFixed(3)})`); }
-  function sortAll(){ P.swim.map(d=>({y:d.sy!=null?d.sy:d.y,el:d.el})).concat(props).sort((a,b)=>a.y-b.y).forEach(o=>layer.appendChild(o.el)); }
+  /* Ducks lower on the screen are drawn in front. Only touch the page when the order really changed: moving a duck
+     restarts its animations, and on iPhones that made tapped ducks blink in and out. */
+  function sortAll(){ const want=P.swim.map(d=>({y:d.sy!=null?d.sy:d.y,el:d.el})).concat(props).sort((a,b)=>a.y-b.y).map(o=>o.el), kids=layer.children;
+    if(kids.length===want.length&&want.every((el,i)=>kids[i]===el)) return;
+    want.forEach((el,i)=>{ if(layer.children[i]!==el) layer.insertBefore(el,layer.children[i]||null); }); }
   line.slice(0,max).forEach(e=>add(e,false)); sortAll(); flush();
   /* Now and then a duck swims to the dock, hops up, sits a moment and hops back in. */
   const dock=hasDecor("pd_dock")?dockGeo(L):null;
@@ -5884,6 +5886,7 @@ function makePond(svg,L,opt={}){
     if(!document.hidden&&!reduce){
       for(const d of P.swim){
         if(d.mode==="jump"){ const j=d.j; j.t=Math.min(1,j.t+dt/.55); d.x=lerp(j.fx,j.tx,j.t); d.y=lerp(j.fy,j.ty,j.t); place(d,28*scale*4*j.t*(1-j.t)); if(j.t>=1){ d.mode=null; j.then&&j.then(); } continue; }
+        if(d.hop!=null&&!d.el.classList.contains("ondock")){ d.hop=Math.min(1,d.hop+dt/.45); place(d,22*sizeAt(d.y)*Math.sin(Math.PI*d.hop)); if(d.hop>=1) d.hop=null; }
         if(d.mode==="sit"){ if(d.held) continue; d.sit-=dt; if(d.sit<=0) jump(d,d.x,dock.front+10*dock.s+16*scale+2,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.mode=null; d.t=next(d); try{ pop(); }catch(e){} }); continue; }
         if(d.held) continue;
         if(d.wait>0){ d.wait-=dt; continue; }
@@ -5908,7 +5911,8 @@ function makePond(svg,L,opt={}){
 /* Tap a duck: it quacks, hops and shows its name. */
 function tapDuck(P,k,top){ const d=P.swim.find(x=>x.el===k); if(!d) return;
   pondQuack(d.e); d.held=true; d.wait=0; clearTimeout(d.ht); d.ht=setTimeout(()=>{ d.held=false; },1400);
-  const dv=k.querySelector(".pdive"); if(dv){ dv.classList.remove("hop"); void dv.getBoundingClientRect(); dv.classList.add("hop"); }
+  /* The hop is done by the swim loop (see step), not a CSS animation, so it plays once and can never get stuck. */
+  if(!d.mode) d.hop=0;
   top.querySelectorAll(`[data-for="${d.e.key}"]`).forEach(n=>n.remove());
   const s=parseFloat(k.firstChild.getAttribute("transform").split(" ")[1])||.6, y=d.y-64*s, x=Math.max(70,Math.min(P.svg.viewBox.baseVal.width-70,d.x));
   const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pname"); g.dataset.for=d.e.key; g.setAttribute("pointer-events","none");

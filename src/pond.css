@@ -17,8 +17,6 @@
 .pduck:focus-visible .pflip>circle{stroke:#FFE066;stroke-width:4;fill:rgba(255,255,255,.15)}
 .pdive{transition:transform .6s cubic-bezier(.4,0,.6,1)}
 .pdive.down{transform:translateY(120px)}
-.pdive.hop{animation:phop .5s var(--squish)}
-@keyframes phop{35%{transform:translateY(-22px)}70%{transform:translateY(2px)}}
 .pduck.ondock .pripple{display:none}
 .pduck.ondock [clip-path]{clip-path:none}
 .pname{animation:pname 1.8s ease-out forwards}
@@ -45,4 +43,4 @@
 .pdgrid .sitem b{font-size:1rem}
 .pdgrid .sbuy{font-size:.9rem;padding:6px 10px;min-height:36px}
 .pdeco .go.ghost{align-self:center}
-@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pdive.hop,.pname,.pspray,.pwave{animation:none}}
+@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pname,.pspray,.pwave{animation:none}}
