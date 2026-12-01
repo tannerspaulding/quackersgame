@@ -9,5 +9,9 @@ game=(b/"game.js").read_text().replace("/*WORLDS*/",worlds).replace("/*SOON*/",s
 js=(b/"name-check.js").read_text()+"\n"+(b/"quackers-stats.js").read_text()+"\n"+(b/"art.js").read_text()+"\n"+(b/"accs.js").read_text()+"\n"+(b/"spaceart.js").read_text()+"\n"+(b/"castleart.js").read_text()+"\n"+(b/"gameart.js").read_text()+"\n"+(b/"antiqueart.js").read_text()+"\n"+(b/"marketart.js").read_text()+"\n"+(b/"weatherart.js").read_text()+"\n"+(b/"museumart.js").read_text()+"\n"+(b/"night.js").read_text()+"\n"+(b/"motion.js").read_text()+"\n"+game
 html=(b/"shell.html").read_text().replace("/*CSS*/",css).replace("/*JS*/",js+"\n"+(b/"qr.js").read_text()+"\n"+(b/"save.js").read_text())
 
+# Stamp the build day and time (Eastern) so Settings can show which version a phone is running.
+import datetime,zoneinfo
+t=datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
+html=html.replace("/*BUILD*/",t.strftime("%b ")+str(t.day)+", "+str(t.hour%12 or 12)+t.strftime(":%M %p"))
 (b.parent/"index.html").write_text(html)
 print(len(html))
