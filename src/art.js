@@ -184,7 +184,7 @@ const TOKEN_ICON={fish:fishIcon,ticket:ticketIcon,gear:gearIcon};
 
 /* ---------- Scene pieces ---------- */
 const sky=(a,b)=>`<rect width="400" height="300" fill="${LG(a,b)}"/>`;
-const sun=(x,y)=>`<g ${N}><circle cx="${x}" cy="${y}" r="24" fill="${G("#ffe066")}" ${O}/><ellipse cx="${x-8}" cy="${y-8}" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-30 ${x-8} ${y-8})"/></g>`;
+const sun=(x,y)=>(typeof nightSun==="function"&&nightSun(x,y))||`<g ${N}><circle cx="${x}" cy="${y}" r="24" fill="${G("#ffe066")}" ${O}/><ellipse cx="${x-8}" cy="${y-8}" rx="7" ry="4" fill="#fff" opacity=".7" transform="rotate(-30 ${x-8} ${y-8})"/></g>`;
 const cloud=(x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><path d="M0 0 H62 A13 13 0 0 0 54 -22 A17 17 0 0 0 24 -28 A14 14 0 0 0 2 -14 A8 8 0 0 0 0 0 Z" fill="#ffffff" ${O}/><path d="M10 -5 H52" stroke="#d6ecff" stroke-width="4" stroke-linecap="round"/></g>`;
 const flower=(x,y,c)=>`<g transform="translate(${x} ${y})" ${N}><path d="M0 0 V12" stroke="#3f8a2e" stroke-width="3"/>${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="4" ry="6" fill="${G(c)}" stroke="${INK}" stroke-width="1.8" transform="rotate(${a})"/>`).join("")}<circle r="3.6" fill="${G("#ffcb2f")}" stroke="${INK}" stroke-width="1.8"/></g>`;
 const bushBall=(x,y,r,c="#5fbf45")=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${G(c)}" ${O}/><ellipse cx="${x-r*.35}" cy="${y-r*.4}" rx="${r*.3}" ry="${r*.16}" fill="#fff" opacity=".4" transform="rotate(-25 ${x-r*.35} ${y-r*.4})"/>`;

@@ -101,6 +101,7 @@ const DUCK={}; WORLDS.concat(SOON).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=
 HOL.forEach(h=>{ DUCK[h.id]=h; });
 const SPEC=WORLDS.filter(w=>w.special).map(w=>Object.assign(w.special,{world:w.id,special:true}));
 SPEC.forEach(sp=>{ DUCK[sp.id]=sp; });
+NIGHT_DUCKS.forEach(d=>{ DUCK[d.id]=d; }); /* night-only bonus ducks (night.js) */
 const TOGGLE=new Set(["mail","can","birdhouse"]);
 
 /* ---------- UI helpers ---------- */
@@ -269,13 +270,14 @@ function enterWorld(id){
   const h=holHere();
   if(holLive(h)&&tokGot(h)>0&&holLeft(h)) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(holLeftLine(h),3400); },2700);
   else if(holLive(h)&&tokGot(h)===0) setTimeout(()=>{ if(S.world===id&&S.screen==="world") toast(`A ${h.holiday} visitor is in ${w.name}! Find ${tokAll(h)} hidden ${h.items}.`,3400); },2700);
+  else nightHello(w);
 }
 let introT;
 function intro(w){ const el=$("intro");
   el.innerHTML=`<b>${w.name}</b><span>Tap the arrows to move around</span><svg class="swipe" viewBox="0 0 26 26" aria-hidden="true"><path d="M10 5 L18 13 L10 21" fill="none" stroke="#173A5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
   el.classList.remove("off"); clearTimeout(introT); introT=setTimeout(()=>el.classList.add("off"),2600);
 }
-function sceneSVG(id){ const w=W[S.world]; const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="none" role="img" aria-label="${w.areas[id].name}">${w.areas[id].draw(S.F)}</svg>`; flush(); return svg; }
+function sceneSVG(id){ const w=W[S.world]; const svg=`<svg viewBox="0 0 400 300" preserveAspectRatio="none" role="img" aria-label="${w.areas[id].name}">${w.areas[id].draw(S.F)}${nightDucksIn(S.world,id)}</svg>`; flush(); return svg; }
 function gridOf(w){ const ps=Object.values(w.areas).map(a=>a.pos); return {cols:Math.max(...ps.map(p=>p[0]))+1, rows:Math.max(...ps.map(p=>p[1]))+1}; }
 function miniMap(){
   const w=W[S.world]; const {cols,rows}=gridOf(w);
@@ -435,7 +437,7 @@ const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
 function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); if(!svg) return;
   const {w,h}=vp(), s=CAM.s||Math.min(w/400,h/300), vw=w/s, vh=h/s;
   svg.setAttribute("viewBox",`${((400-vw)/2).toFixed(2)} ${((300-vh)/2).toFixed(2)} ${vw.toFixed(2)} ${vh.toFixed(2)}`);
-  svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); }
+  svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); nightPaint(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
 addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
 function show(id,dir){
@@ -503,8 +505,8 @@ function fillLayer(el,id){ el.innerHTML=sceneSVG(id);
     const sides=`<clipPath id="cS-${k}"><rect x="-2000" y="-2000" width="2006" height="4300"/><rect x="394" y="-2000" width="2006" height="4300"/></clipPath>`;
     const ends=`<clipPath id="cE-${k}">${a.stretchTop===false?"":`<rect x="4" y="-2000" width="392" height="2006"/>`}${a.stretchBottom===false?"":`<rect x="4" y="294" width="392" height="2006"/>`}</clipPath>`;
     svg.innerHTML=`<defs id="ed-${k}">${clips}${sides}${ends}</defs><g id="sc-${k}">${inner}</g><g pointer-events="none" aria-hidden="true">${ext}<use href="#fh-${k}" clip-path="url(#cS-${k})"/><use href="#fv-${k}" clip-path="url(#cE-${k})"/></g>`;
-    el.edgeKey=k; paint(el); return; }
-  paint(el); }
+    el.edgeKey=k; paint(el); nightLayer(el,id); return; }
+  paint(el); nightLayer(el,id); }
 /* Measure every shape in scene units, then keep only the background ones in the two stretch copies.
    Shapes can only be measured on screen, so a layer that is not showing yet tries again on its next paint. */
 function edgeFill(el){ const k=el.edgeKey, svg=el.querySelector("svg"); if(!k||!svg) return;
@@ -532,6 +534,7 @@ function catchDuck(g){
   if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper;
     msg=n<need?`${d.name} found! Side quest: +1 ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! Side quest: that's all ${need} ${h.plural}. Bring them to the ${h.name}!`; setTimeout(questPulse,60); }
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
+  else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
   else if(every) msg=`Every ${w.name} duck found!`;
   toast(msg,every||d.tier==="Holiday"||d.special||w.helper?2800:1900);
@@ -627,6 +630,7 @@ function openLog(){
   const w=W[S.world];
   let cards=wDucks(w).map(d=>duckCard(d,S.found.has(d.id))).join("");
   if(w.special) cards+=spCard(w.special);
+  cards+=nightCards(w);
   HOL.filter(h=>h.world===w.id&&(holOn(h)||S.found.has(h.id))).forEach(h=>cards+=holCard(h));
   const f=wFound(w), t=wTotal(w), next=WORLDS[w.n];
   const note=f>=t?"Every duck found!":next&&f<needFor(w)?`Find ${needFor(w)-f} more to open ${next.name}.`:`${t-f} more duck${t-f===1?" is":"s are"} still hiding here.`;
@@ -656,6 +660,9 @@ function hint(){
     const miss=Object.entries(sp.tokens).find(([id])=>!S.tokens.includes(id)); area=miss?miss[1]:sp.area;
     if(area===S.area){ toast(miss?`A ${sp.item} is somewhere right here!`:`The ${sp.name} is right here somewhere!`,2600); return; }
     toast(miss?`Psst... a ${sp.item} is in the ${w.areas[area].name}.`:`The ${sp.name} is in the ${w.areas[area].name}.`,2600);
+  } else if(nightOn()&&nightDucksOf(w.id).some(d=>!S.found.has(d.id))){ const nd=nightDucksOf(w.id).find(d=>!S.found.has(d.id)); area=nd.area;
+    if(area===S.area){ toast(`The ${nd.name} is right here somewhere!`,2600); return; }
+    toast(`Psst... the ${nd.name} is out in the ${w.areas[area].name}.`,2600);
   } else if(holLive(h)){
     const miss=Object.entries(h.tokens).find(([id])=>!S.tokens.includes(id)); area=miss?miss[1]:h.area;
     if(area===S.area){ toast(miss?`A ${h.item} is somewhere right here!`:`The ${h.name} is right here somewhere!`,2600); return; }

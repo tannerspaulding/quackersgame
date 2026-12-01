@@ -1,0 +1,20 @@
+/* ---------- Day and night (night.js) ---------- */
+.layer.night{isolation:isolate}
+.layer .nightfx{position:absolute;inset:0;pointer-events:none;mix-blend-mode:multiply}
+.nf-out{background:linear-gradient(#202b68 0%,#3f4c98 40%,#7680c2 100%)}
+.nf-in{background:linear-gradient(#a49ed0,#bcb5dc)}
+.nf-sea{background:linear-gradient(#17246a,#2a3d8c)}
+.layer .nightsky{position:absolute;left:0;top:0;display:block;pointer-events:none;overflow:visible}
+.nightsky g{transform-box:fill-box;transform-origin:center}
+.ntw{animation:ntw 3.4s ease-in-out infinite}
+@keyframes ntw{50%{opacity:.3}}
+.nff{animation:nff 5s ease-in-out infinite}
+@keyframes nff{0%,100%{opacity:0;transform:translate(0,0)}25%{opacity:1}50%{opacity:.85;transform:translate(9px,-12px)}75%{opacity:1;transform:translate(-6px,-4px)}}
+.nsp{animation:nsp 6s ease-in-out infinite}
+@keyframes nsp{0%,100%{opacity:.25;transform:translate(0,0)}50%{opacity:1;transform:translate(4px,-14px)}}
+.nglow{animation:nglow 2.4s ease-in-out infinite}
+@keyframes nglow{50%{opacity:.45}}
+.naur{animation:naur 9s ease-in-out infinite}
+@keyframes naur{50%{opacity:.6;transform:translate(0,8px)}}
+.t-Night{background:#C9CFF5}
+@media (prefers-reduced-motion:reduce){.ntw,.nff,.nsp,.nglow,.naur{animation:none}}
