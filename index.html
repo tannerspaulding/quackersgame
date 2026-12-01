@@ -5690,6 +5690,9 @@ shF(); flush();
    Hook for later (shiny ducks, night ducks): push a function onto POND_EXTRA that returns more ducks for the pond,
    like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}]. */
 const POND_EXTRA=[];
+/* Shiny ducks you caught swim too, sparkles and all (read straight from the save, so nothing new is written). */
+if(typeof shinyArt==="function") POND_EXTRA.push(()=>WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id)
+  .map(id=>({key:"sh_"+id,name:"Shiny "+DUCK[id].name,tier:"Shiny",art:()=>shinyArt(DUCK[id],true)})); }));
 const DECOR=[
  {id:"pd_lily",name:"Lily pads",cost:40,say:"Lily pads float in your pond!"},
  {id:"pd_dock",name:"Dock",cost:100,say:"Your ducks have a dock to hang out on!"},
