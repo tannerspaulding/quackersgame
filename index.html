@@ -1020,6 +1020,8 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .pdive.down{transform:translateY(120px)}
 .pdive.hop{animation:phop .5s var(--squish)}
 @keyframes phop{35%{transform:translateY(-22px)}70%{transform:translateY(2px)}}
+.pduck.ondock .pripple{display:none}
+.pduck.ondock [clip-path]{clip-path:none}
 .pname{animation:pname 1.8s ease-out forwards}
 @keyframes pname{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 .pspray{animation:pspray 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -5722,24 +5724,47 @@ function pondQuack(e){ const h=pHash(e.key), b=430+(h%8)*32, t=e.tier;
 function pondLayout(W,H,small){ const top=small?20:Math.max(64,H*.11), bot=small?12:Math.max(26,H*.04), side=small?12:16;
   return {W,H,x0:side,y0:top,x1:W-side,y1:H-bot,small}; }
 const lerp=(a,b,t)=>a+(b-a)*t;
-function lilyAt(x,y,s,flower){ return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})" ${N}><path d="M0 0 L22 -4 A24 13 0 1 1 20 6 Z" fill="${G("#4fbf5a")}" ${O2}/><path d="M0 0 L-14 -6 M0 0 L-10 7 M0 0 L8 9" stroke="#2f8f3e" stroke-width="1.6" opacity=".6"/>${flower?`<g transform="translate(-6 -4)">${[0,72,144,216,288].map(a=>`<ellipse cx="0" cy="-6" rx="3.6" ry="6.5" fill="#ffb3d1" stroke="${INK}" stroke-opacity=".3" transform="rotate(${a})"/>`).join("")}<circle r="3" fill="#ffe066"/></g>`:""}</g>`; }
-function dockArt(L){ const {x0,y0,x1,y1}=L, wh=y1-y0, y=y0+wh*.62, len=(x1-x0)*.34, s=L.small?.55:1, h=26*s;
-  let planks=""; for(let x=0;x<len;x+=13*s) planks+=`<rect x="${(x0-6+x).toFixed(1)}" y="${y.toFixed(1)}" width="${(12*s).toFixed(1)}" height="${h.toFixed(1)}" rx="2" fill="${G(x/13%2<1?"#c98d55":"#b97b45")}" ${O2}/>`;
-  const post=px=>`<rect x="${(px-3*s).toFixed(1)}" y="${(y+h-4).toFixed(1)}" width="${(6*s).toFixed(1)}" height="${(16*s).toFixed(1)}" rx="2" fill="${G("#8a5a33")}" ${O2}/>`;
-  return `<g ${N}>${post(x0+len*.35)}${post(x0+len-6)}<rect x="${x0-8}" y="${(y+h-2).toFixed(1)}" width="${(len+6).toFixed(1)}" height="${(5*s).toFixed(1)}" fill="#173a5e" opacity=".15"/>${planks}<rect x="${x0-6}" y="${(y+h*.42).toFixed(1)}" width="${len.toFixed(1)}" height="${(2*s).toFixed(1)}" fill="#8a5a33" opacity=".35"/></g>`; }
-function fountainArt(L){ const cx=(L.x0+L.x1)/2, cy=lerp(L.y0,L.y1,L.small?.5:.44), s=L.small?.5:1;
+/* A round lily pad with a notch, seen from a little above. flip turns it around, flower adds a pink flower. */
+function lilyAt(x,y,s,flower,flip){ const a=.32, ex=(22*Math.cos(a)).toFixed(1), ey=(13*Math.sin(a)).toFixed(1);
+  const veins=[70,125,180,235,290].map(d=>{ const r=d*Math.PI/180; return `<path d="M0 0 L${(15*Math.cos(r)).toFixed(1)} ${(9*Math.sin(r)).toFixed(1)}" stroke="#2f8f3e" stroke-width="1.3" stroke-linecap="round" opacity=".45"/>`; }).join("");
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip?-s:s} ${s})" ${N}><ellipse cx="1" cy="3.5" rx="23" ry="13" fill="#173a5e" opacity=".13"/>
+    <path d="M0 0 L${ex} ${-ey} A22 13 0 1 0 ${ex} ${ey} Z" fill="${G("#57c463")}" stroke="#2f8f3e" stroke-width="1.6" stroke-linejoin="round"/>${veins}<ellipse cx="-8" cy="-5" rx="7" ry="2.6" fill="#fff" opacity=".22"/>
+    ${flower?`<g transform="translate(-7 -3) scale(${flip?-1:1} 1)"><ellipse cx="0" cy="3" rx="8" ry="3" fill="#173a5e" opacity=".12"/>${[0,72,144,216,288].map(d=>`<ellipse cx="0" cy="-5.5" rx="3.4" ry="6" fill="#ffb3d1" stroke="#e0709b" stroke-width=".8" transform="rotate(${d})"/>`).join("")}<circle r="2.8" fill="#ffe066" stroke="#e0a800" stroke-width=".6"/></g>`:""}</g>`; }
+/* Where each decoration sits. The drawings and the ducks (who swim around them) both use these. */
+function dockGeo(L){ const {x0,y0,x1,y1}=L, s=L.small?.55:1, y=lerp(y0,y1,L.small?.52:.6), len=(x1-x0)*(L.small?.36:.38), d=32*s, face=8*s, sx=x0-14*s;
+  return {s,y,len,d,face,sx,ex:sx+len,front:y+d+face}; }
+function fountGeo(L){ return {cx:(L.x0+L.x1)/2, cy:lerp(L.y0,L.y1,L.small?.5:.44), s:L.small?.5:1}; }
+function houseGeo(L){ const s=L.small?.36:(L.H<520?.86:1); return {s,x:L.x1-(L.small?30:74*s),y:L.y0+(L.small?3:2)}; }
+function lilySpots(L){ const {x0,y0,x1,y1,small}=L, out=[];
+  const spots=small?[[.12,.2,.55,1,0],[.86,.4,.5,0,1],[.58,.84,.48,1,1]]:[[.1,.3,1,1,0],[.86,.3,.85,0,1],[.18,.88,.9,0,0],[.8,.76,1,1,1],[.5,.94,.8,1,0],[.42,.14,.7,0,1]];
+  spots.forEach(([fx,fy,sc,f,fl],i)=>{ const x=lerp(x0+24,x1-24,fx), y=lerp(y0+16,y1-16,fy); out.push({x,y,sc,f,fl});
+    if(!small&&i%2===0) out.push({x:x+(fl?-30:30)*sc,y:y+10*sc,sc:sc*.55,f:0,fl:!fl}); });
+  return out; }
+/* A wooden dock that starts on the left bank and sticks out over the water. */
+function dockArt(L){ const {s,y,len,d,face,sx,ex}=dockGeo(L);
+  let posts=""; [.42,.72,.97].forEach(t=>{ const px=sx+len*t-(t>.9?5*s:0);
+    posts+=`<ellipse cx="${px.toFixed(1)}" cy="${(y+d+face+11*s).toFixed(1)}" rx="${(8*s).toFixed(1)}" ry="${(2.6*s).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/><rect x="${(px-3.5*s).toFixed(1)}" y="${(y+d+face-3).toFixed(1)}" width="${(7*s).toFixed(1)}" height="${(14*s).toFixed(1)}" rx="2" fill="${G("#7a4e2c")}" ${O2}/>`; });
+  let seams=""; for(let x=sx+11*s;x<ex-4*s;x+=11*s) seams+=`<path d="M${x.toFixed(1)} ${(y+2).toFixed(1)} V${(y+d-2).toFixed(1)}" stroke="#7a4e2c" stroke-width="1.3" opacity=".45"/>`;
+  const post=(py)=>`<rect x="${(ex-9*s).toFixed(1)}" y="${(py-6*s).toFixed(1)}" width="${(7*s).toFixed(1)}" height="${(11*s).toFixed(1)}" rx="${(2.5*s).toFixed(1)}" fill="${G("#7a4e2c")}" ${O2}/>`;
+  return `<g ${N}>${posts}<rect x="${sx.toFixed(1)}" y="${(y+d+face-1).toFixed(1)}" width="${(len+3).toFixed(1)}" height="${(5*s).toFixed(1)}" fill="#173a5e" opacity=".16"/>
+    <rect x="${sx.toFixed(1)}" y="${(y+d-2).toFixed(1)}" width="${len.toFixed(1)}" height="${(face+2).toFixed(1)}" rx="2" fill="#8a5a33" ${O2}/>
+    <rect x="${sx.toFixed(1)}" y="${y.toFixed(1)}" width="${len.toFixed(1)}" height="${d.toFixed(1)}" rx="${(3*s).toFixed(1)}" fill="${G("#d29a5f")}" ${O}/>${seams}${post(y+3*s)}${post(y+d-6*s)}</g>`; }
+function fountainArt(L){ const {cx,cy,s}=fountGeo(L);
   return `<g transform="translate(${cx.toFixed(1)} ${cy.toFixed(1)}) scale(${s})" ${N}><ellipse cx="0" cy="10" rx="54" ry="15" fill="#fff" opacity=".35"/><ellipse cx="0" cy="4" rx="44" ry="13" fill="${G("#c9d3df")}" ${O}/><ellipse cx="0" cy="0" rx="36" ry="9" fill="${G("#6fc3ff")}" ${O2}/>
     <rect x="-6" y="-34" width="12" height="34" rx="4" fill="${G("#c9d3df")}" ${O2}/><ellipse cx="0" cy="-34" rx="18" ry="6" fill="${G("#dfe6ee")}" ${O2}/>
     <g class="pspray">${[-1,0,1].map(k=>`<path d="M0 -38 Q${k*16} ${k?-64:-74} ${k*28} -30" fill="none" stroke="#bfe8ff" stroke-width="${k?3:4}" stroke-linecap="round"/>`).join("")}<circle cx="0" cy="-74" r="4" fill="#e6f7ff"/></g></g>`; }
-function houseArt(L){ const s=L.small?.5:1, x=L.x1-(L.small?40:66), y=L.y0+(L.small?4:8);
-  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})" ${N}><path d="M-34 6 L-46 40 H6" fill="none" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/>${[0,1,2,3].map(i=>`<path d="M${-40+i*10} ${12+i*7.5} h8" stroke="#5a3a22" stroke-width="2.4" stroke-linecap="round"/>`).join("")}
-    <rect x="-24" y="-6" width="5" height="18" fill="${G("#8a5a33")}" ${O2}/><rect x="19" y="-6" width="5" height="18" fill="${G("#8a5a33")}" ${O2}/>
-    <rect x="-30" y="-40" width="60" height="38" rx="4" fill="${G("#ffcb2f")}" ${O}/><path d="M-38 -38 L0 -66 L38 -38 Z" fill="${G("#d8344f")}" ${O}/><path d="M-12 -2 V-20 A12 12 0 0 1 12 -20 V-2 Z" fill="#5a3a22"/><circle cx="0" cy="-50" r="5" fill="#fff3c4" stroke="${INK}" stroke-opacity=".3"/>
-    <text x="0" y="-26" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="9" fill="#5a3a22" opacity=".8">QUACK</text></g>`; }
+/* The duck house sits on the grass at the top right, with its QUACK sign up in the roof and a ramp down into the water. */
+function houseArt(L){ const {s,x,y}=houseGeo(L);
+  return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${s})" ${N}><ellipse cx="2" cy="1" rx="40" ry="6" fill="#173a5e" opacity=".16"/>
+    <path d="M-9 -1 L9 -1 L-6 38 L-24 38 Z" fill="${G("#d29a5f")}" ${O2}/>${[.3,.55,.8].map(t=>`<path d="M${(-9-15*t).toFixed(1)} ${(-1+39*t).toFixed(1)} h18" stroke="#7a4e2c" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>`).join("")}<ellipse cx="-15" cy="40" rx="13" ry="3.5" fill="none" stroke="#fff" stroke-opacity=".6" stroke-width="1.5"/>
+    <rect x="-33" y="-4" width="66" height="6" rx="2" fill="${G("#8a5a33")}" ${O2}/>
+    <rect x="-30" y="-40" width="60" height="37" rx="4" fill="${G("#ffcb2f")}" ${O}/><path d="M-11 -3 V-17 A11 11 0 0 1 11 -17 V-3 Z" fill="#5a3a22"/>
+    <path d="M-39 -37 L0 -70 L39 -37 Z" fill="${G("#d8344f")}" ${O}/><rect x="-18" y="-56" width="36" height="12" rx="2.5" fill="#fff3c4" stroke="${INK}" stroke-opacity=".35" stroke-width="1.2"/>
+    <text x="0" y="-46.8" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8.6" fill="#5a3a22">QUACK</text></g>`; }
 function reedsAt(x,y,s,flip){ return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${flip?-s:s} ${s})" ${N}>${[[-8,52],[0,64],[9,46]].map(([dx,h])=>`<path d="M${dx} 0 Q${dx-3} ${-h/2} ${dx+2} ${-h}" stroke="#3f9d3a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`).join("")}<rect x="-2" y="-58" width="6" height="16" rx="3" fill="#8a5a33" transform="rotate(4)"/></g>`; }
 
 /* The still parts: grass, water and the decorations you bought. Ducks swim on top. */
-function pondBack(L){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0, r=Math.min(ww,wh)*(small?.32:.2);
+function pondBack(L,props){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0, r=Math.min(ww,wh)*(small?.32:.2);
   let s=`<rect width="${W}" height="${H}" fill="${G("#8fd46b")}"/>`;
   if(!small){ s+=`<rect width="${W}" height="${(y0*.62).toFixed(1)}" fill="#bfe6ff"/>`;
     const rr=seeded(7); for(let x=-10;x<W+20;x+=34) s+=`<circle cx="${x}" cy="${(y0*.62).toFixed(1)}" r="${(20+rr()*10).toFixed(1)}" fill="${G("#5fbf45")}" ${O2}/>`;
@@ -5750,56 +5775,86 @@ function pondBack(L){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0, r=Mat
   s+=`<rect x="${x0+10}" y="${y0+8}" width="${ww-20}" height="${(wh*.4).toFixed(1)}" rx="${(r*.8).toFixed(1)}" fill="#fff" opacity=".12" ${N}/>`;
   const rw=seeded(11); for(let i=0;i<(small?4:9);i++){ const x=lerp(x0+30,x1-60,rw()), y=lerp(y0+30,y1-20,rw()); s+=`<path class="pwave" d="M${x.toFixed(0)} ${y.toFixed(0)} q8 -5 16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" ${N}/>`; }
   if(!small){ s+=reedsAt(x0+6,y1+2,.9)+reedsAt(x1-4,y1+4,.8,true); }
-  if(hasDecor("pd_lily")){ const spots=small?[[.08,.55,.5,1],[.9,.45,.45,0],[.6,.8,.42,1]]:[[.1,.3,.9,1],[.86,.22,.75,0],[.2,.86,.8,0],[.78,.74,.95,1],[.52,.94,.7,1],[.45,.12,.6,0]];
-    spots.forEach(([fx,fy,sc,f])=>{ s+=lilyAt(lerp(x0+20,x1-20,fx),lerp(y0+14,y1-14,fy),sc,f); }); }
-  if(hasDecor("pd_dock")) s+=dockArt(L);
-  if(hasDecor("pd_fountain")) s+=fountainArt(L);
-  if(hasDecor("pd_house")) s+=houseArt(L);
+  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>{ s+=lilyAt(p.x,p.y,p.sc,p.f,p.fl); });
+  /* Things that stand up out of the water go in with the ducks (props), so a duck behind them swims behind them. */
+  const put=(y,html)=>{ if(props) props.push({y,html}); else s+=html; };
+  if(hasDecor("pd_house")) put(houseGeo(L).y+1,houseArt(L));
+  if(hasDecor("pd_dock")) put(dockGeo(L).front,dockArt(L));
+  if(hasDecor("pd_fountain")){ const f=fountGeo(L); put(f.cy+12*f.s,fountainArt(L)); }
   return s; }
+/* The places ducks can't swim into, padded for a duck's size (sc). Ellipses have e:1. */
+function pondBlocks(L,sc){ const B=[], px=34*sc;
+  if(hasDecor("pd_dock")){ const g=dockGeo(L); B.push({x0:-99,x1:g.ex+px,y0:g.y-16*sc,y1:g.front+10*g.s}); }
+  if(hasDecor("pd_fountain")){ const f=fountGeo(L); B.push({e:1,x:f.cx,y:f.cy+4*f.s,rx:50*f.s+px,ry:16*f.s+14*sc}); }
+  if(hasDecor("pd_house")){ const h=houseGeo(L); B.push({x0:h.x-28*h.s-px,x1:h.x+12*h.s+px,y0:-99,y1:h.y+44*h.s+14*sc}); }
+  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>B.push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
+  return B; }
+function inBlock(B,x,y){ return B.some(b=>b.e?((x-b.x)/b.rx)**2+((y-b.y)/b.ry)**2<1:x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1); }
 
 /* ---------- Swimming ---------- */
 /* A Pond runs ducks around one SVG. It stops by itself when the SVG leaves the page. */
 function makePond(svg,L,opt={}){
   const {x0,y0,x1,y1}=L, scale=opt.scale||.62, roster=pondRoster(), max=Math.min(roster.length,opt.max||12);
-  const area={a:x0+38*scale,b:x1-38*scale,c:y0+52*scale,d:y1-18*scale};
-  const pick=()=>({x:lerp(area.a,area.b,Math.random()),y:lerp(area.c,area.d,Math.random())});
+  const area={a:x0+38*scale,b:x1-38*scale,c:y0+52*scale,d:y1-18*scale}, B=pondBlocks(L,scale);
+  const rnd=()=>({x:lerp(area.a,area.b,Math.random()),y:lerp(area.c,area.d,Math.random())});
+  /* A free spot of water, away from the dock, fountain, duck house and lily pads. */
+  const pick=()=>{ for(let i=0;i<60;i++){ const p=rnd(); if(!inBlock(B,p.x,p.y)) return p; } return rnd(); };
+  const clear=(a,b)=>{ const n=Math.ceil(Math.hypot(b.x-a.x,b.y-a.y)/6); for(let i=1;i<=n;i++) if(inBlock(B,lerp(a.x,b.x,i/n),lerp(a.y,b.y,i/n))) return false; return true; };
+  /* Where to swim next: a free spot it can reach in a straight line without bumping into anything. */
+  const next=d=>{ for(let i=0;i<30;i++){ const p=pick(); if(clear(d,p)) return p; } return {x:d.x,y:d.y}; };
   const back=svg.querySelector(".pback"), layer=svg.querySelector(".pducks"), top=svg.querySelector(".ptop");
+  const props=(L.props||[]).map(pr=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pprop"); g.innerHTML=pr.html; layer.appendChild(g); return {y:pr.y,el:g}; });
   /* Who swims first: your newest ducks, then the rest in a shuffled line that takes turns. */
   const rest=roster.slice(); for(let i=rest.length-1;i>0;i--){ const j=Math.floor(Math.random()*(i+1)); [rest[i],rest[j]]=[rest[j],rest[i]]; }
   const newest=roster.slice(-4).reverse(), line=newest.concat(rest.filter(e=>!newest.includes(e)));
   const P={roster,swim:[],queue:line.slice(max),stopped:false,svg};
-  function sizeAt(y){ return scale*(.84+.28*(y-area.c)/Math.max(1,area.d-area.c)); }
+  function sizeAt(y){ return scale*(.84+.28*(Math.max(area.c,Math.min(area.d,y))-area.c)/Math.max(1,area.d-area.c)); }
   function add(e,rise){ const p=pick(), k=document.createElementNS("http://www.w3.org/2000/svg","g");
     k.setAttribute("class","pduck"); k.dataset.k=e.key;
     if(opt.tap){ k.setAttribute("tabindex","0"); k.setAttribute("role","button"); k.setAttribute("aria-label",e.name); }
-    k.innerHTML=`<g class="pflip"><circle cx="0" cy="-8" r="36" fill="transparent"/><ellipse cx="-2" cy="14" rx="34" ry="6" fill="#173a5e" opacity=".14"/><g clip-path="url(#pclip)"><g class="pdive${rise?" down":""}"><g class="bob" style="animation-delay:-${(Math.random()*2.6).toFixed(2)}s"${e.opacity?` opacity="${e.opacity}"`:""}>${e.art()}</g></g></g><path d="M-30 14 q8 -4 16 0 t16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/></g>`;
+    k.innerHTML=`<g class="pflip"><circle cx="0" cy="-8" r="36" fill="transparent"/><ellipse cx="-2" cy="14" rx="34" ry="6" fill="#173a5e" opacity=".14"/><g clip-path="url(#pclip)"><g class="pdive${rise?" down":""}"><g class="bob" style="animation-delay:-${(Math.random()*2.6).toFixed(2)}s"${e.opacity?` opacity="${e.opacity}"`:""}>${e.art()}</g></g></g><path class="pripple" d="M-30 14 q8 -4 16 0 t16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/></g>`;
     layer.appendChild(k);
-    const d={e,el:k,x:p.x,y:p.y,t:pick(),v:(12+Math.random()*12)*(L.small?.7:1),face:Math.random()<.5?-1:1,wait:Math.random()*2};
-    P.swim.push(d); place(d); if(rise) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const dv=k.querySelector(".pdive"); if(dv) dv.classList.remove("down"); })); return d; }
-  function place(d){ const s=sizeAt(d.y); d.el.setAttribute("transform",`translate(${d.x.toFixed(1)} ${d.y.toFixed(1)})`); d.el.firstChild.setAttribute("transform",`scale(${(d.face*s).toFixed(3)} ${s.toFixed(3)})`); }
-  line.slice(0,max).forEach(e=>add(e,false)); flush();
-  let last=performance.now(), sortT=0, swapT=opt.swap||6.5;
+    const d={e,el:k,x:p.x,y:p.y,v:(12+Math.random()*12)*(L.small?.7:1),face:Math.random()<.5?-1:1,wait:Math.random()*2};
+    d.t=next(d); P.swim.push(d); place(d); if(rise) requestAnimationFrame(()=>requestAnimationFrame(()=>{ const dv=k.querySelector(".pdive"); if(dv) dv.classList.remove("down"); })); return d; }
+  function place(d,lift=0){ const s=sizeAt(d.y); d.el.setAttribute("transform",`translate(${d.x.toFixed(1)} ${(d.y-lift).toFixed(1)})`); d.el.firstChild.setAttribute("transform",`scale(${(d.face*s).toFixed(3)} ${s.toFixed(3)})`); }
+  function sortAll(){ P.swim.map(d=>({y:d.sy!=null?d.sy:d.y,el:d.el})).concat(props).sort((a,b)=>a.y-b.y).forEach(o=>layer.appendChild(o.el)); }
+  line.slice(0,max).forEach(e=>add(e,false)); sortAll(); flush();
+  /* Now and then a duck swims to the dock, hops up, sits a moment and hops back in. */
+  const dock=hasDecor("pd_dock")?dockGeo(L):null;
+  function jump(d,tx,ty,then){ d.mode="jump"; d.j={fx:d.x,fy:d.y,tx,ty,t:0,then}; if(tx!==d.x) d.face=tx>d.x?1:-1; }
+  function hopUp(){ const t0={x:lerp(dock.sx+dock.len*.4,dock.ex-14*dock.s,Math.random()),y:dock.front+10*dock.s+16*scale+2};
+    const can=P.swim.filter(d=>!d.held&&!d.mode).sort((a,b)=>Math.hypot(a.x-t0.x,a.y-t0.y)-Math.hypot(b.x-t0.x,b.y-t0.y));
+    for(const d of can){ const t=t0;
+      if(inBlock(B,t.x,t.y)||!clear(d,t)) continue; d.mode="go"; d.wait=0; d.t=t; d.sy=null; return; } }
+  function onArrive(d){ if(d.mode==="go"){ d.el.classList.add("ondock"); d.sy=dock.front+.5;
+      jump(d,d.x,dock.y+dock.d*.66,()=>{ d.mode="sit"; d.sit=3+Math.random()*3; }); return true; }
+    return false; }
+  let last=performance.now(), sortT=0, swapT=opt.swap||6.5, hopT=dock?4+Math.random()*4:0;
   function step(now){ if(P.stopped) return; if(!svg.isConnected||(opt.alive&&!opt.alive())){ P.stopped=true; return; }
     const dt=Math.min(.05,(now-last)/1000); last=now;
     if(!document.hidden&&!reduce){
-      for(const d of P.swim){ if(d.held) continue;
+      for(const d of P.swim){
+        if(d.mode==="jump"){ const j=d.j; j.t=Math.min(1,j.t+dt/.55); d.x=lerp(j.fx,j.tx,j.t); d.y=lerp(j.fy,j.ty,j.t); place(d,28*scale*4*j.t*(1-j.t)); if(j.t>=1){ d.mode=null; j.then&&j.then(); } continue; }
+        if(d.mode==="sit"){ if(d.held) continue; d.sit-=dt; if(d.sit<=0) jump(d,d.x,dock.front+10*dock.s+16*scale+2,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.mode=null; d.t=next(d); try{ pop(); }catch(e){} }); continue; }
+        if(d.held) continue;
         if(d.wait>0){ d.wait-=dt; continue; }
         const dx=d.t.x-d.x, dy=d.t.y-d.y, dist=Math.hypot(dx,dy);
-        if(dist<3){ d.t=pick(); d.wait=Math.random()<.4?1+Math.random()*2.5:0; continue; }
-        const m=Math.min(dist,d.v*dt); d.x+=dx/dist*m; d.y+=dy/dist*m*.8;
-        if(Math.abs(dx)>2) d.face=dx>0?1:-1; place(d); }
-      sortT-=dt; if(sortT<=0){ sortT=.5; P.swim.slice().sort((a,b)=>a.y-b.y).forEach(d=>layer.appendChild(d.el)); }
+        if(dist<3){ if(onArrive(d)) continue; d.t=next(d); d.wait=Math.random()<.4?1+Math.random()*2.5:0; continue; }
+        const m=Math.min(dist,d.v*(d.mode==="go"?1.8:1)*dt), nx=d.x+dx/dist*m, ny=d.y+dy/dist*m;
+        if(d.mode!=="go"&&inBlock(B,nx,ny)&&!inBlock(B,d.x,d.y)){ d.t=next(d); continue; }
+        d.x=nx; d.y=ny; if(Math.abs(dx)>2) d.face=dx>0?1:-1; place(d); }
+      sortT-=dt; if(sortT<=0){ sortT=.3; sortAll(); }
+      if(dock){ hopT-=dt; if(hopT<=0){ hopT=10+Math.random()*8; if(!P.swim.some(d=>d.mode)) hopUp(); } }
       if(P.queue.length){ swapT-=dt; if(swapT<=0){ swapT=opt.swap||6.5; swap(); } } }
     requestAnimationFrame(step); }
   /* One duck dives under, the next one in line pops up somewhere else. */
-  function swap(){ const can=P.swim.filter(d=>!d.held&&d.e.key!=="you"); if(!can.length) return;
+  function swap(){ const can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"); if(!can.length) return;
     const d=can[Math.floor(Math.random()*can.length)], dv=d.el.querySelector(".pdive"); d.held=true; if(dv) dv.classList.add("down");
-    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.shift(),true); flush(); },650); }
-  if(reduce){ /* no swimming: spread them out where they are */ }
+    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.shift(),true); sortAll(); flush(); },650); }
   requestAnimationFrame(step);
   if(opt.tap) svg.addEventListener("click",ev=>{ const k=ev.target.closest(".pduck"); if(k) tapDuck(P,k,top); });
   if(opt.tap) svg.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.closest(".pduck")){ ev.preventDefault(); tapDuck(P,ev.target.closest(".pduck"),top); } });
-  return P; }
+  P.blocks=B; P.hopNow=()=>{ if(dock) hopUp(); }; return P; }
 
 /* Tap a duck: it quacks, hops and shows its name. */
 function tapDuck(P,k,top){ const d=P.swim.find(x=>x.el===k); if(!d) return;
@@ -5832,7 +5887,7 @@ function drawPond(){ const st=$("pondStage"), svg=$("pondSvg"); if(!st||!svg) re
   const r=st.getBoundingClientRect(), w=Math.max(200,r.width||390), h=Math.max(200,r.height||600);
   const port=h>=w, W=port?400:Math.round(460*w/h), H=port?Math.round(400*h/w):460, L=pondLayout(W,H,false);
   svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","xMidYMid slice");
-  svg.innerHTML=pondFrame(); svg.querySelector(".pback").innerHTML=pondBack(L);
+  svg.innerHTML=pondFrame(); svg.querySelector(".pback").innerHTML=pondBack(L,(L.props=[]));
   const wArea=(L.x1-L.x0)*(L.y1-L.y0), max=Math.max(8,Math.min(port?12:14,Math.round(wArea/15000)));
   pondNow=makePond(svg,L,{tap:true,max,scale:port?.62:.66,alive:()=>!!$("pondScr")});
   const n=pondNow.roster.length, sw=Math.min(n,max);
@@ -5874,7 +5929,7 @@ function pondCard(){ const home=$("scrHome"); if(!home||$("pondCard")) return; c
    <span class="pcrow"><span class="pctxt"><b>Duck Pond</b><small>${n} duck${n===1?"":"s"} swimming${ndec?"":". Decorate with Pond Points!"}</small></span><span class="pcgo">Visit</span></span>`;
   at.before(el); el.addEventListener("click",()=>{ pop(); openPond(); });
   const svg=el.querySelector("svg"), L=pondLayout(400,130,true);
-  svg.querySelector(".pback").innerHTML=pondBack(L);
+  svg.querySelector(".pback").innerHTML=pondBack(L,(L.props=[]));
   if(homePond) homePond.stopped=true;
   homePond=makePond(svg,L,{max:6,scale:.4,swap:5,alive:()=>S.screen==="home"&&!$("pondScr")}); flush(); }
 /* Watch the home screen like the Add to Home Screen card does, so the pond comes back every time home is drawn. */
