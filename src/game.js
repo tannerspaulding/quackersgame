@@ -21,9 +21,9 @@ const NOW_DAY=(()=>{ try{ const q=new URLSearchParams(location.search), d=+q.get
 const MONTH_DAYS=new Date(new Date().getFullYear(),NOW_MONTH+1,0).getDate();
 function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&typeof j==="object") return j; }catch(e){} return {}; }
 const SV=load();
-const S={screen:"home",world:null,area:null,found:new Set(SV.found||[]),flags:SV.flags||{},unlocked:SV.unlocked||1,sound:SV.sound!==false,tokens:SV.tokens||[],best:SV.best||0,last:SV.last||{},seen:new Set(),pts:SV.pts|0,mg:SV.mg||(SV.best?{egg:{lvl:2,stars:{1:SV.best}}}:{}),own:SV.own||[],hat:SV.hat||"",color:SV.color||"",spark:SV.spark|0,buddy:SV.buddy|0,dd:SV.dd||{},crowAt:0,
+const S={screen:"home",world:null,area:null,found:new Set(SV.found||[]),flags:SV.flags||{},unlocked:SV.unlocked||1,sound:SV.sound!==false,tokens:SV.tokens||[],best:SV.best||0,last:SV.last||{},seen:new Set(),pts:SV.pts|0,mg:SV.mg||(SV.best?{egg:{lvl:2,stars:{1:SV.best}}}:{}),own:SV.own||[],hat:SV.hat||"",color:SV.color||"",spark:SV.spark|0,buddy:SV.buddy|0,dd:SV.dd||{},sh:SV.sh&&typeof SV.sh==="object"?SV.sh:{},crowAt:0,
   get F(){ return this.flags[this.world]||(this.flags[this.world]={}); }};
-function save(){ try{ localStorage.setItem(KEY,JSON.stringify({found:[...S.found],flags:S.flags,unlocked:S.unlocked,sound:S.sound,tokens:S.tokens,best:S.best,last:S.last,pts:S.pts,mg:S.mg,own:S.own,hat:S.hat,color:S.color,spark:S.spark,buddy:S.buddy,dd:S.dd})); }catch(e){} }
+function save(){ try{ localStorage.setItem(KEY,JSON.stringify({found:[...S.found],flags:S.flags,unlocked:S.unlocked,sound:S.sound,tokens:S.tokens,best:S.best,last:S.last,pts:S.pts,mg:S.mg,own:S.own,hat:S.hat,color:S.color,spark:S.spark,buddy:S.buddy,dd:S.dd,sh:S.sh})); }catch(e){} }
 
 /* ---------- Sound ---------- */
 let actx;
@@ -257,7 +257,7 @@ function openSettings(){
 }
 let resetT;
 function askReset(){ const b=$("hReset");
-  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem("quackers-savecode"); }catch(e){} /* the code keeps the old ducks; starting over never overwrites it */ try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; S.dd={}; doneShown.clear(); save(); goHome(); return; }
+  if(b.dataset.armed){ localStorage.removeItem(KEY); try{ localStorage.removeItem("quackers-savecode"); }catch(e){} /* the code keeps the old ducks; starting over never overwrites it */ try{ localStorage.removeItem(FX_SEEN); }catch(e){} S.found=new Set(); S.flags={}; S.unlocked=1; S.tokens=[]; S.best=0; S.last={}; S.pts=0; S.mg={}; S.own=[]; S.hat=""; S.color=""; S.spark=0; S.buddy=0; S.dd={}; S.sh={}; doneShown.clear(); save(); goHome(); return; }
   b.dataset.armed="1"; b.textContent="Tap again to erase all your ducks"; b.classList.add("armed");
   clearTimeout(resetT); resetT=setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="Start over"; b.classList.remove("armed"); } },3500);
 }

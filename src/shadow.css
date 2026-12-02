@@ -1,0 +1,31 @@
+/* The secret Shadowscape Duck (shadow.js) */
+/* Portal in the Top ducks sheet: it sits behind the name card, so only its top peeks out. */
+.shport{position:relative;z-index:0;align-self:flex-end;width:84px;height:84px;margin:-4px 16px -62px 0;padding:0;border:0;background:none;cursor:pointer;line-height:0;-webkit-tap-highlight-color:transparent}
+.shport svg{width:100%;height:100%;overflow:visible}
+.shport .shswirl{animation:shspin 7s linear infinite;transform-origin:0 0}
+.shport:active svg{transform:scale(.94)}
+.lb .shport+.lbcard{position:relative;z-index:1}
+@keyframes shspin{to{transform:rotate(360deg)}}
+/* The sky island screen */
+#scrShadow{position:absolute;inset:0;overflow:hidden;background:#140c3d;touch-action:manipulation;user-select:none;-webkit-user-select:none}
+#scrShadow>svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#scrShadow .shback{position:absolute;z-index:2;left:max(10px,env(safe-area-inset-left,0px));top:max(10px,env(safe-area-inset-top,0px))}
+.shfloat{animation:shfloat 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 50%}
+.shfloat.slow{animation-duration:6.5s}
+@keyframes shfloat{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-9px) rotate(1.5deg)}}
+.shfloat.slow{animation-name:shdrift}
+@keyframes shdrift{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.shduck{cursor:pointer;outline:none}
+.shduck:focus-visible .shhop{filter:drop-shadow(0 0 4px #fff)}
+.shduck.hop .shhop{animation:shhop .7s var(--squish,ease-out);transform-box:fill-box;transform-origin:50% 100%}
+@keyframes shhop{0%{transform:scale(1)}25%{transform:scale(1.12,.86)}55%{transform:translateY(-16px) scale(.94,1.1)}100%{transform:none}}
+.shcap{position:absolute;z-index:2;left:50%;bottom:max(16px,env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(360px,calc(100% - 28px));box-sizing:border-box;
+  display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:9px 14px 11px;border:3px solid #1b1147;border-radius:20px;background:#efe6ff;color:#1b1147;box-shadow:0 4px 0 #1b1147}
+.shcap b{font:900 1.12rem/1.15 var(--display)}
+.shcap small{font-family:var(--note);font-size:1.02rem;line-height:1.15;color:#4a3a8a}
+.shcap .go{margin-top:5px;background:#c9b3ff}
+/* Home pop-up after claiming him */
+.homepop.shpop{background:linear-gradient(#efe6ff,#cdb8f5)}
+.homepop.shpop small{color:#4a3a8a}
+.homepop.shpop svg{height:52px}
+@media (prefers-reduced-motion:reduce){.shfloat,.shport .shswirl,.shduck.hop .shhop{animation:none}}
