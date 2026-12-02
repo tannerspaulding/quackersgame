@@ -141,7 +141,7 @@ function fxReveal(w,after){
     <div class="ribbon">New world · World ${w.n}</div>
     <div class="tilebox"><div class="fxrays"></div><div class="tile"><div class="face front">${sv("0 0 400 300",thumbOf(w),'preserveAspectRatio="xMidYMid slice"')}</div><div class="face back">?</div></div>
       <div class="helper">${h?sv("-48 -54 96 90",h.art(false)):sv("-44 -54 88 86",toyDuck(YEL))}</div></div>
-    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${h?`Your helper is the ${fxEsc(h.name)}!`:"Ducks are hiding everywhere!"}</small></div>
+    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${h?`Your helper is the ${fxEsc(h.name)}! Every duck you find gives you a ${fxEsc(h.token)}.`:"Ducks are hiding everywhere!"}</small></div>
     <button class="fxgo" type="button" id="revealGo">Let's go!</button>
   </div><canvas></canvas></section></section>`);
   const rv=$("done").querySelector(".fxreveal"), st=rv.querySelector(".fxw");

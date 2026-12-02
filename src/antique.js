@@ -15,7 +15,7 @@
   {id:"a_statue",name:"Statue Duck",tier:"Tricky",area:"garden",c:{body:"#b9bcc0",wing:"#a3a7ad",beak:"#aeb2b8"},acc:"cracks",hint:"Standing very, very still"},
   {id:"a_ivy",name:"Ivy Duck",tier:"Sneaky",area:"garden",c:{body:"#9be07a",wing:"#6fc25a",beak:"#ff8a3d"},acc:"leafcrown",hint:"Behind the green curtain"},
   {id:"a_koi",name:"Koi Duck",tier:"Rare",area:"pond",c:{body:"#fffaf2",wing:"#ffe2cf",beak:"#ff8a3d"},acc:"koispots",hint:"Floating under a lily pad"},
-  {id:"a_tortoise",name:"Tortoise",tier:"Legendary",area:"front",helper:true,art:()=>toyTortoise(true),hint:"Bring the old keys back to the Tortoise"}],
+  {id:"a_tortoise",name:"Tortoise",tier:"Legendary",area:"front",helper:true,art:()=>toyTortoise(true),hint:"Find every duck here to get all the keys, then tap the Tortoise"}],
  areas:{
  front:{stretchTop:false,stretchBottom:false,name:"Front Room",pos:[1,2],bg:["#e6d6b4","#8a5a33"],exits:{left:"china",right:"cutlery",up:"store"},doors:{china:"left",cutlery:"right",store:"up"},draw:F=>`
   ${roomUp("#eadcbc",patLeaf(),frameArt(90,-126,60,44,hillPic(60,44))+frameArt(310,-126,44,56,vasePic(44,56))+shelfAt(24,376,-46)+vaseAt(64,-46,"#4f7bd9")+bookStack(122,-46,.7)+vaseAt(284,-46,"#3fb86a",.9)+vaseAt(336,-46,"#d8344f",.8))}${roomDown("#9a6438","#6b4426",bookStack(150,356,.9)+hatBox(246,356))}

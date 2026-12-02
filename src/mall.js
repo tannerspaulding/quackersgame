@@ -13,7 +13,7 @@
   {id:"m_teddy",name:"Teddy Duck",tier:"Sneaky",area:"toys",c:{body:"#c89260",wing:"#a0703f",beak:"#ff8a3d"},acc:"teddy",hint:"Hiding with the toys"},
   {id:"m_gumball",name:"Gumball Duck",tier:"Tricky",area:"toys",c:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},acc:"bow",hint:"Costs one coin"},
   {id:"m_lolly",name:"Lollipop Duck",tier:"Rare",area:"toys",c:{body:"#9ff0d0",wing:"#5fd6a8",beak:"#ff8a3d"},acc:"lollipop",hint:"Sweetest duck in the mall"},
-  {id:"m_eagle",name:"Eagle",tier:"Legendary",area:"hall",helper:true,art:()=>toyEagle(true),hint:"Bring the golden feathers back to the Eagle"}],
+  {id:"m_eagle",name:"Eagle",tier:"Legendary",area:"hall",helper:true,art:()=>toyEagle(true),hint:"Find every duck here to get all the golden feathers, then tap the Eagle"}],
  areas:{
  hall:{name:"Mall Hall",pos:[1,1],bg:["#fff3d6","#d9c7a8"],exits:{left:"phone",up:"toys",right:"pizza"},doors:{phone:"left",pizza:"right",toys:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#fff6e2","#f3e2c2")}"/>

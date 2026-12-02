@@ -8,7 +8,7 @@
   {id:"s_skater",name:"Skater Duck",tier:"Sneaky",area:"rink",c:{body:"#ffb8d6",wing:"#ff8fbf",beak:"#ff8a3d"},acc:"earmuff",hint:"Going round and round"},
   {id:"s_crystal",name:"Crystal Duck",tier:"Tricky",area:"cave",c:{body:"#c9f3ff",wing:"#8fe0ff",beak:"#ffb066"},acc:"glow",hint:"Shiny rocks"},
   {id:"s_polar",name:"Polar Duck",tier:"Rare",area:"peak",c:{body:"#fdfeff",wing:"#e8eef5",beak:"#f5c9a0"},acc:"scarf",hint:"White on white"},
-  {id:"s_penguin",name:"Penguin",tier:"Legendary",area:"igloo",helper:true,art:()=>toyPenguin(true),hint:"Bring fish to the fishing hole"}],
+  {id:"s_penguin",name:"Penguin",tier:"Legendary",area:"igloo",helper:true,art:()=>toyPenguin(true),hint:"Find every duck here to get all the fish, then tap the Penguin"}],
  areas:{
  igloo:{name:"Igloo Village",pos:[0,1],bg:["#a9dcff","#e2eefa"],exits:{up:"peak",right:"rink"},draw:F=>`
   ${sky("#a9dcff","#eaf7ff")}${sun(342,44)}

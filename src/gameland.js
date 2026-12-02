@@ -15,7 +15,7 @@
   {id:"g_spin",name:"Lucky Spin Duck",tier:"Tricky",area:"road",c:{rainbow:true,beak:"#ff8a3d"},acc:"propeller",hint:"Round and round it goes"},
   {id:"g_slide",name:"Slide Duck",tier:"Tricky",area:"slides",c:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},acc:"whee",hint:"Wheee!"},
   {id:"g_winner",name:"Champion Duck",tier:"Rare",area:"slides",c:{body:"#ffd45c",wing:"#e0a526",beak:"#ff8a3d"},acc:"gold medal",hint:"Made it to the very top"},
-  {id:"g_raccoon",name:"Raccoon",tier:"Legendary",area:"room",helper:true,art:()=>toyRaccoon(true),hint:"Bring the dice back to the Raccoon"}],
+  {id:"g_raccoon",name:"Raccoon",tier:"Legendary",area:"room",helper:true,art:()=>toyRaccoon(true),hint:"Find every duck here to get all the dice, then tap the Raccoon"}],
  areas:{
  room:{name:"Game Room",pos:[1,1],bg:["#ffe9c7","#c98a52"],exits:{up:"mansion",left:"lane",right:"road",down:"slides"},doors:{mansion:"up",lane:"left",road:"right",slides:"down"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#fff1d8","#ffd9a8")}"/>

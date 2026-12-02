@@ -8,7 +8,7 @@
   {id:"t_magic",name:"Magician Duck",tier:"Tricky",area:"stage",c:YEL,acc:"magic",hint:"Abracadabra"},
   {id:"t_lion",name:"Lion Duck",tier:"Tricky",area:"backstage",c:{body:"#ffc44d",wing:"#f0a020",beak:"#ff8a3d"},acc:"mane",hint:"In with the costumes"},
   {id:"t_spot",name:"Spotlight Duck",tier:"Rare",area:"stage",c:{body:"#ffe27a",wing:"#f5c400",beak:"#ff8a3d"},acc:"spot",hint:"Only in the light"},
-  {id:"t_owl",name:"Usher Owl",tier:"Legendary",area:"seats",helper:true,art:()=>toyOwl(true),hint:"Bring tickets to the aisle"}],
+  {id:"t_owl",name:"Usher Owl",tier:"Legendary",area:"seats",helper:true,art:()=>toyOwl(true),hint:"Find every duck here to get all the tickets, then tap the Usher Owl"}],
  areas:{
  stage:{stretchBottom:false,name:"Main Stage",pos:[1,0],bg:["#3a1446","#1a0a14"],exits:{down:"seats",right:"backstage"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#3a1446","#1d0a24")}"/>

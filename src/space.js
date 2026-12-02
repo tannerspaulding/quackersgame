@@ -14,7 +14,7 @@
   {id:"sp_glow",name:"Glow Duck",tier:"Rare",area:"lab",c:{body:"#9bffea",wing:"#5fd6c8",beak:"#ff8a3d"},acc:"glow",hint:"Locked away for testing"},
   {id:"sp_moon",name:"Moon Duck",tier:"Rare",area:"outside",c:{body:"#d3d8e2",wing:"#a3abbb",beak:"#ffb066"},hint:"Riding a space rock"},
   {id:"sp_comet",name:"Comet Duck",tier:"Rare",area:"outside",c:{body:"#ffe066",wing:"#ff9f43",beak:"#ff8a3d"},acc:"comet",hint:"Zooming past the dish"},
-  {id:"sp_alien",name:"Alien",tier:"Legendary",area:"bridge",helper:true,art:()=>toyAlien(true),hint:"Bring the moon rocks back to the Alien"}],
+  {id:"sp_alien",name:"Alien",tier:"Legendary",area:"bridge",helper:true,art:()=>toyAlien(true),hint:"Find every duck here to get all the moon rocks, then tap the Alien"}],
  areas:{
  bridge:{name:"Bridge",pos:[1,1],bg:["#26325c","#5d6880"],exits:{left:"engine",right:"lab",up:"outside"},doors:{outside:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#2f3d6e","#1f2a52")}"/>

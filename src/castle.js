@@ -14,7 +14,7 @@
   {id:"k_sparkle",name:"Sparkle Fairy Duck",tier:"Rare",area:"garden",c:{body:"#bff6ff",wing:"#7fd6ff",beak:"#ff8a3d"},acc:"fwings wand glow",hint:"Home sweet tiny home"},
   {id:"k_baby",name:"Baby Dragon Duck",tier:"Tricky",area:"cave",c:{body:"#8fe7c8",wing:"#4fc0a0",beak:"#ffb066"},acc:"dwgreen horns spikes",hint:"Not hatched yet"},
   {id:"k_fire",name:"Fire Dragon Duck",tier:"Rare",area:"cave",c:{body:"#ff8a6a",wing:"#e8423a",beak:"#ffb066"},acc:"dwred horns spikes fire",hint:"Guarding the treasure"},
-  {id:"k_unicorn",name:"Unicorn",tier:"Legendary",area:"courtyard",helper:true,art:()=>toyUnicorn(true),hint:"Bring the rainbow gems back to the Unicorn"}],
+  {id:"k_unicorn",name:"Unicorn",tier:"Legendary",area:"courtyard",helper:true,art:()=>toyUnicorn(true),hint:"Find every duck here to get all the rainbow gems, then tap the Unicorn"}],
  areas:{
  courtyard:{name:"Castle Courtyard",pos:[1,1],bg:["#ffd6ec","#5fbf45"],exits:{up:"throne",left:"garden",right:"cave"},doors:{throne:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#ffd6ec","#d9ecff")}"/>

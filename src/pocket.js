@@ -14,7 +14,7 @@
   {id:"pk_flop",name:"Flop Fish Duck",tier:"Tricky",area:"lake",c:{body:"#ff7a3d",wing:"#ffe9b8",beak:"#ffd23f"},acc:"pkfins pkflop",hint:"Blub blub. Something is flopping under the bubbles"},
   {id:"pk_belt",name:"Black Belt Duck",tier:"Tricky",area:"gym",c:{body:"#b9c6d6",wing:"#93a4b8",beak:"#ff8a3d"},acc:"pktails pkbelt",hint:"Practicing kicks behind something heavy"},
   {id:"pk_mind",name:"Spoon Bender Duck",tier:"Rare",area:"gym",c:{body:"#c9a6ff",wing:"#a583ee",beak:"#ff8a3d"},acc:"pkspoon",hint:"Thinking very hard somewhere quiet"},
-  {id:"pk_trainer",name:"Trainer Duck",tier:"Legendary",area:"town",helper:true,art:()=>toyTrainer(true),hint:"Bring the quack balls back to the Trainer Duck"}],
+  {id:"pk_trainer",name:"Trainer Duck",tier:"Legendary",area:"town",helper:true,art:()=>toyTrainer(true),hint:"Find every duck here to get all the quack balls, then tap the Trainer Duck"}],
  areas:{
  town:{name:"Pal Town",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"meadow",right:"lake",up:"peak",down:"gym"},doors:{meadow:"left",lake:"right",peak:"up",gym:"down"},draw:F=>`
   ${pkUp("town")}${pkDown("town")}

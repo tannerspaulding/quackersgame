@@ -2693,7 +2693,7 @@ function fxReveal(w,after){
     <div class="ribbon">New world · World ${w.n}</div>
     <div class="tilebox"><div class="fxrays"></div><div class="tile"><div class="face front">${sv("0 0 400 300",thumbOf(w),'preserveAspectRatio="xMidYMid slice"')}</div><div class="face back">?</div></div>
       <div class="helper">${h?sv("-48 -54 96 90",h.art(false)):sv("-44 -54 88 86",toyDuck(YEL))}</div></div>
-    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${h?`Your helper is the ${fxEsc(h.name)}!`:"Ducks are hiding everywhere!"}</small></div>
+    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${h?`Your helper is the ${fxEsc(h.name)}! Every duck you find gives you a ${fxEsc(h.token)}.`:"Ducks are hiding everywhere!"}</small></div>
     <button class="fxgo" type="button" id="revealGo">Let's go!</button>
   </div><canvas></canvas></section></section>`);
   const rv=$("done").querySelector(".fxreveal"), st=rv.querySelector(".fxw");
@@ -3062,7 +3062,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"s_skater",name:"Skater Duck",tier:"Sneaky",area:"rink",c:{body:"#ffb8d6",wing:"#ff8fbf",beak:"#ff8a3d"},acc:"earmuff",hint:"Going round and round"},
   {id:"s_crystal",name:"Crystal Duck",tier:"Tricky",area:"cave",c:{body:"#c9f3ff",wing:"#8fe0ff",beak:"#ffb066"},acc:"glow",hint:"Shiny rocks"},
   {id:"s_polar",name:"Polar Duck",tier:"Rare",area:"peak",c:{body:"#fdfeff",wing:"#e8eef5",beak:"#f5c9a0"},acc:"scarf",hint:"White on white"},
-  {id:"s_penguin",name:"Penguin",tier:"Legendary",area:"igloo",helper:true,art:()=>toyPenguin(true),hint:"Bring fish to the fishing hole"}],
+  {id:"s_penguin",name:"Penguin",tier:"Legendary",area:"igloo",helper:true,art:()=>toyPenguin(true),hint:"Find every duck here to get all the fish, then tap the Penguin"}],
  areas:{
  igloo:{name:"Igloo Village",pos:[0,1],bg:["#a9dcff","#e2eefa"],exits:{up:"peak",right:"rink"},draw:F=>`
   ${sky("#a9dcff","#eaf7ff")}${sun(342,44)}
@@ -3126,7 +3126,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"t_magic",name:"Magician Duck",tier:"Tricky",area:"stage",c:YEL,acc:"magic",hint:"Abracadabra"},
   {id:"t_lion",name:"Lion Duck",tier:"Tricky",area:"backstage",c:{body:"#ffc44d",wing:"#f0a020",beak:"#ff8a3d"},acc:"mane",hint:"In with the costumes"},
   {id:"t_spot",name:"Spotlight Duck",tier:"Rare",area:"stage",c:{body:"#ffe27a",wing:"#f5c400",beak:"#ff8a3d"},acc:"spot",hint:"Only in the light"},
-  {id:"t_owl",name:"Usher Owl",tier:"Legendary",area:"seats",helper:true,art:()=>toyOwl(true),hint:"Bring tickets to the aisle"}],
+  {id:"t_owl",name:"Usher Owl",tier:"Legendary",area:"seats",helper:true,art:()=>toyOwl(true),hint:"Find every duck here to get all the tickets, then tap the Usher Owl"}],
  areas:{
  stage:{stretchBottom:false,name:"Main Stage",pos:[1,0],bg:["#3a1446","#1a0a14"],exits:{down:"seats",right:"backstage"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#3a1446","#1d0a24")}"/>
@@ -3183,7 +3183,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"c_book",name:"Bookworm Duck",tier:"Tricky",area:"tower",c:{body:"#c8b6ff",wing:"#a48cf0",beak:"#ff8a3d"},acc:"specs",hint:"Reading by the window"},
   {id:"c_washer",name:"Window Washer Duck",tier:"Rare",area:"tower",c:{body:"#ffd9a0",wing:"#f2b866",beak:"#ff8a3d"},acc:"washer",hint:"High up on a building"},
   {id:"c_robot",name:"Robot Duck",tier:"Rare",area:"dump",c:{body:"#c9d3df",wing:"#9aa8ba",beak:"#ffb066"},acc:"antenna",hint:"Made of spare parts"},
-  {id:"c_pigeon",name:"Pigeon",tier:"Legendary",area:"dump",helper:true,art:()=>toyPigeon(true),hint:"Bring scrap parts to the dump"}],
+  {id:"c_pigeon",name:"Pigeon",tier:"Legendary",area:"dump",helper:true,art:()=>toyPigeon(true),hint:"Find every duck here to get all the scrap parts, then tap the Pigeon"}],
  areas:{
  street:{name:"City Street",pos:[1,1],bg:["#8fd3ff","#3e434d"],exits:{left:"cafe",up:"tower",right:"dump"},doors:{cafe:"left",tower:"up"},draw:F=>`
   ${sky("#8fd3ff","#e3f4ff")}${cloud(320,40,.7)}${cloud(70,30,.5)}
@@ -3254,7 +3254,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"m_teddy",name:"Teddy Duck",tier:"Sneaky",area:"toys",c:{body:"#c89260",wing:"#a0703f",beak:"#ff8a3d"},acc:"teddy",hint:"Hiding with the toys"},
   {id:"m_gumball",name:"Gumball Duck",tier:"Tricky",area:"toys",c:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},acc:"bow",hint:"Costs one coin"},
   {id:"m_lolly",name:"Lollipop Duck",tier:"Rare",area:"toys",c:{body:"#9ff0d0",wing:"#5fd6a8",beak:"#ff8a3d"},acc:"lollipop",hint:"Sweetest duck in the mall"},
-  {id:"m_eagle",name:"Eagle",tier:"Legendary",area:"hall",helper:true,art:()=>toyEagle(true),hint:"Bring the golden feathers back to the Eagle"}],
+  {id:"m_eagle",name:"Eagle",tier:"Legendary",area:"hall",helper:true,art:()=>toyEagle(true),hint:"Find every duck here to get all the golden feathers, then tap the Eagle"}],
  areas:{
  hall:{name:"Mall Hall",pos:[1,1],bg:["#fff3d6","#d9c7a8"],exits:{left:"phone",up:"toys",right:"pizza"},doors:{phone:"left",pizza:"right",toys:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#fff6e2","#f3e2c2")}"/>
@@ -3342,7 +3342,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"sp_glow",name:"Glow Duck",tier:"Rare",area:"lab",c:{body:"#9bffea",wing:"#5fd6c8",beak:"#ff8a3d"},acc:"glow",hint:"Locked away for testing"},
   {id:"sp_moon",name:"Moon Duck",tier:"Rare",area:"outside",c:{body:"#d3d8e2",wing:"#a3abbb",beak:"#ffb066"},hint:"Riding a space rock"},
   {id:"sp_comet",name:"Comet Duck",tier:"Rare",area:"outside",c:{body:"#ffe066",wing:"#ff9f43",beak:"#ff8a3d"},acc:"comet",hint:"Zooming past the dish"},
-  {id:"sp_alien",name:"Alien",tier:"Legendary",area:"bridge",helper:true,art:()=>toyAlien(true),hint:"Bring the moon rocks back to the Alien"}],
+  {id:"sp_alien",name:"Alien",tier:"Legendary",area:"bridge",helper:true,art:()=>toyAlien(true),hint:"Find every duck here to get all the moon rocks, then tap the Alien"}],
  areas:{
  bridge:{name:"Bridge",pos:[1,1],bg:["#26325c","#5d6880"],exits:{left:"engine",right:"lab",up:"outside"},doors:{outside:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#2f3d6e","#1f2a52")}"/>
@@ -3421,7 +3421,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"k_sparkle",name:"Sparkle Fairy Duck",tier:"Rare",area:"garden",c:{body:"#bff6ff",wing:"#7fd6ff",beak:"#ff8a3d"},acc:"fwings wand glow",hint:"Home sweet tiny home"},
   {id:"k_baby",name:"Baby Dragon Duck",tier:"Tricky",area:"cave",c:{body:"#8fe7c8",wing:"#4fc0a0",beak:"#ffb066"},acc:"dwgreen horns spikes",hint:"Not hatched yet"},
   {id:"k_fire",name:"Fire Dragon Duck",tier:"Rare",area:"cave",c:{body:"#ff8a6a",wing:"#e8423a",beak:"#ffb066"},acc:"dwred horns spikes fire",hint:"Guarding the treasure"},
-  {id:"k_unicorn",name:"Unicorn",tier:"Legendary",area:"courtyard",helper:true,art:()=>toyUnicorn(true),hint:"Bring the rainbow gems back to the Unicorn"}],
+  {id:"k_unicorn",name:"Unicorn",tier:"Legendary",area:"courtyard",helper:true,art:()=>toyUnicorn(true),hint:"Find every duck here to get all the rainbow gems, then tap the Unicorn"}],
  areas:{
  courtyard:{name:"Castle Courtyard",pos:[1,1],bg:["#ffd6ec","#5fbf45"],exits:{up:"throne",left:"garden",right:"cave"},doors:{throne:"up"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#ffd6ec","#d9ecff")}"/>
@@ -3529,7 +3529,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"g_spin",name:"Lucky Spin Duck",tier:"Tricky",area:"road",c:{rainbow:true,beak:"#ff8a3d"},acc:"propeller",hint:"Round and round it goes"},
   {id:"g_slide",name:"Slide Duck",tier:"Tricky",area:"slides",c:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},acc:"whee",hint:"Wheee!"},
   {id:"g_winner",name:"Champion Duck",tier:"Rare",area:"slides",c:{body:"#ffd45c",wing:"#e0a526",beak:"#ff8a3d"},acc:"gold medal",hint:"Made it to the very top"},
-  {id:"g_raccoon",name:"Raccoon",tier:"Legendary",area:"room",helper:true,art:()=>toyRaccoon(true),hint:"Bring the dice back to the Raccoon"}],
+  {id:"g_raccoon",name:"Raccoon",tier:"Legendary",area:"room",helper:true,art:()=>toyRaccoon(true),hint:"Find every duck here to get all the dice, then tap the Raccoon"}],
  areas:{
  room:{name:"Game Room",pos:[1,1],bg:["#ffe9c7","#c98a52"],exits:{up:"mansion",left:"lane",right:"road",down:"slides"},doors:{mansion:"up",lane:"left",road:"right",slides:"down"},draw:F=>`
   <rect width="400" height="300" fill="${LG("#fff1d8","#ffd9a8")}"/>
@@ -3653,7 +3653,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"a_statue",name:"Statue Duck",tier:"Tricky",area:"garden",c:{body:"#b9bcc0",wing:"#a3a7ad",beak:"#aeb2b8"},acc:"cracks",hint:"Standing very, very still"},
   {id:"a_ivy",name:"Ivy Duck",tier:"Sneaky",area:"garden",c:{body:"#9be07a",wing:"#6fc25a",beak:"#ff8a3d"},acc:"leafcrown",hint:"Behind the green curtain"},
   {id:"a_koi",name:"Koi Duck",tier:"Rare",area:"pond",c:{body:"#fffaf2",wing:"#ffe2cf",beak:"#ff8a3d"},acc:"koispots",hint:"Floating under a lily pad"},
-  {id:"a_tortoise",name:"Tortoise",tier:"Legendary",area:"front",helper:true,art:()=>toyTortoise(true),hint:"Bring the old keys back to the Tortoise"}],
+  {id:"a_tortoise",name:"Tortoise",tier:"Legendary",area:"front",helper:true,art:()=>toyTortoise(true),hint:"Find every duck here to get all the keys, then tap the Tortoise"}],
  areas:{
  front:{stretchTop:false,stretchBottom:false,name:"Front Room",pos:[1,2],bg:["#e6d6b4","#8a5a33"],exits:{left:"china",right:"cutlery",up:"store"},doors:{china:"left",cutlery:"right",store:"up"},draw:F=>`
   ${roomUp("#eadcbc",patLeaf(),frameArt(90,-126,60,44,hillPic(60,44))+frameArt(310,-126,44,56,vasePic(44,56))+shelfAt(24,376,-46)+vaseAt(64,-46,"#4f7bd9")+bookStack(122,-46,.7)+vaseAt(284,-46,"#3fb86a",.9)+vaseAt(336,-46,"#d8344f",.8))}${roomDown("#9a6438","#6b4426",bookStack(150,356,.9)+hatBox(246,356))}
@@ -3815,7 +3815,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"fm_bumble",name:"Bumble Duck",tier:"Rare",area:"honey",c:{body:"#ffd23f",wing:"#f0a500",beak:"#ff8a3d"},acc:"beewings beestripes antenna",hint:"Buzz buzz"},
   {id:"fm_fern",name:"Fern Duck",tier:"Tricky",area:"fern",c:{body:"#a8e48a",wing:"#6fc25a",beak:"#ff8a3d"},acc:"fern",hint:"Behind the dried flowers"},
   {id:"fm_potion",name:"Potion Duck",tier:"Rare",area:"fern",c:{body:"#cdb8ff",wing:"#a68ae6",beak:"#ff8a3d"},acc:"witchhat",hint:"Bubble, bubble"},
-  {id:"fm_bunny",name:"Bunny",tier:"Legendary",area:"gate",helper:true,art:()=>toyBunny(true),hint:"Bring the carrots back to the Bunny"}],
+  {id:"fm_bunny",name:"Bunny",tier:"Legendary",area:"gate",helper:true,art:()=>toyBunny(true),hint:"Find every duck here to get all the carrots, then tap the Bunny"}],
  areas:{
  gate:{name:"Market Gate",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"fruit",right:"veggie",up:"fern"},doors:{fruit:"left",veggie:"right",fern:"up"},draw:F=>`
   ${mUp("gate")}${mDown("gate")}
@@ -3921,7 +3921,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"ws_floatie",name:"Floatie Duck",tier:"Sneaky",area:"tsunami",c:{body:"#ffb3c7",wing:"#ff8fb1",beak:"#ff8a3d"},acc:"floatie",hint:"Somebody built a castle on me"},
   {id:"ws_quake",name:"Quake Duck",tier:"Tricky",area:"quake",c:{body:"#e0b888",wing:"#bf9058",beak:"#ff8a3d"},acc:"hardhat shake",hint:"Down in the wiggly crack"},
   {id:"ws_crystal",name:"Crystal Duck",tier:"Rare",area:"quake",c:{body:"#c9a6ff",wing:"#9f7ae6",beak:"#ff8a3d"},acc:"crystals gemshine",hint:"Those rocks look ready to tumble"},
-  {id:"ws_meteo",name:"Meteorologist Duck",tier:"Legendary",area:"station",helper:true,art:()=>toyMeteo(true),hint:"Bring the weather balloons back to the Meteorologist Duck"}],
+  {id:"ws_meteo",name:"Meteorologist Duck",tier:"Legendary",area:"station",helper:true,art:()=>toyMeteo(true),hint:"Find every duck here to get all the weather balloons, then tap the Meteorologist Duck"}],
  areas:{
  station:{name:"Weather Station",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"tornado",right:"tsunami",up:"volcano",down:"quake"},doors:{tornado:"left",tsunami:"right",volcano:"up",quake:"down"},draw:F=>`
   ${wUp("station")}${wDown("station")}
@@ -4025,7 +4025,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"mu_ptero",name:"Pterodactyl Duck",tier:"Tricky",area:"valley",c:{body:"#f2a65a",wing:"#d9803a",beak:"#ffd23f"},acc:"muwings mucrest",hint:"Up on top of the cliff"},
   {id:"mu_trike",name:"Triceratops Duck",tier:"Sneaky",area:"swamp",c:{body:"#7fb3ff",wing:"#4f8fe0",beak:"#ff8a3d"},acc:"mufrill muhorns",hint:"Inside something hollow"},
   {id:"mu_egg",name:"Baby Dino Duck",tier:"Rare",area:"swamp",c:{body:"#b8f0a0",wing:"#8fd67a",beak:"#ff8a3d"},acc:"mueggbottom mueggtop",hint:"Not hatched yet"},
-  {id:"mu_rex",name:"Skeleton T-Rex",tier:"Legendary",area:"hall",helper:true,art:()=>toySkelRex(true),hint:"Bring the bones back to the Skeleton T-Rex"}],
+  {id:"mu_rex",name:"Skeleton T-Rex",tier:"Legendary",area:"hall",helper:true,art:()=>toySkelRex(true),hint:"Find every duck here to get all the bones, then tap the Skeleton T-Rex"}],
  areas:{
  hall:{stretchTop:false,stretchBottom:false,name:"Great Hall",pos:[1,2],bg:["#f3e8cf","#cdb38a"],exits:{left:"fossils",right:"aquarium",up:"lab"},doors:{fossils:"left",aquarium:"right",lab:"up"},draw:F=>`
   ${muUp("hall")}${muDown("hall")}
@@ -4156,7 +4156,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"pk_flop",name:"Flop Fish Duck",tier:"Tricky",area:"lake",c:{body:"#ff7a3d",wing:"#ffe9b8",beak:"#ffd23f"},acc:"pkfins pkflop",hint:"Blub blub. Something is flopping under the bubbles"},
   {id:"pk_belt",name:"Black Belt Duck",tier:"Tricky",area:"gym",c:{body:"#b9c6d6",wing:"#93a4b8",beak:"#ff8a3d"},acc:"pktails pkbelt",hint:"Practicing kicks behind something heavy"},
   {id:"pk_mind",name:"Spoon Bender Duck",tier:"Rare",area:"gym",c:{body:"#c9a6ff",wing:"#a583ee",beak:"#ff8a3d"},acc:"pkspoon",hint:"Thinking very hard somewhere quiet"},
-  {id:"pk_trainer",name:"Trainer Duck",tier:"Legendary",area:"town",helper:true,art:()=>toyTrainer(true),hint:"Bring the quack balls back to the Trainer Duck"}],
+  {id:"pk_trainer",name:"Trainer Duck",tier:"Legendary",area:"town",helper:true,art:()=>toyTrainer(true),hint:"Find every duck here to get all the quack balls, then tap the Trainer Duck"}],
  areas:{
  town:{name:"Pal Town",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"meadow",right:"lake",up:"peak",down:"gym"},doors:{meadow:"left",lake:"right",peak:"up",gym:"down"},draw:F=>`
   ${pkUp("town")}${pkDown("town")}
@@ -4378,7 +4378,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 1, 8:00 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 2, 3:59 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -4441,7 +4441,9 @@ function miniMap(){
   return `<svg width="${cols*11+2}" height="${rows*11+2}" viewBox="0 0 ${cols*11+2} ${rows*11+2}" aria-hidden="true">${Object.entries(w.areas).map(([k,a])=>`<rect x="${a.pos[0]*11+1}" y="${a.pos[1]*11+1}" width="10" height="10" rx="3" fill="${k===S.area?"#FFCB2F":"#C9F2D6"}" stroke="#173A5E" stroke-width="1.8"/>`).join("")}</svg>`;
 }
 /* ---------- Side quests ---------- */
-/* A world's side quests: its helper (every duck you find gives you a token to bring to it) and this month's holiday duck task. */
+/* "the Game Room", but "The Seats" stays as it is (no "the The Seats"). */
+const theArea=n=>/^the /i.test(n)?n:`the ${n}`;
+/* A world's side quests: its helper (every duck you find gives you a token on its own; get them all, then tap the helper) and this month's holiday duck task. */
 function quests(w){ const out=[], hd=helperDuck(w);
   const hol=HOL.find(x=>x.world===w.id);
   if(holLive(hol)){ const got=tokGot(hol), need=tokAll(hol);
@@ -4456,9 +4458,9 @@ function quests(w){ const out=[], hd=helperDuck(w);
       say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
     out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
-      how:got>=need?`You have them all! Tap the ${h.name} in the ${where}.`:`Every duck gives you a ${h.token}. Bring the ${h.name} all ${need}!`,
+      how:got>=need?`You have them all! Tap the ${h.name} in ${theArea(where)}.`:`Every duck you find gives you a ${h.token}, no hunting needed. Get all ${need}, then tap the ${h.name} in ${theArea(where)}.`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
-      say:got>=need?`You've got all ${need} ${h.plural}! Go give them to the ${h.name} in the ${where}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where}!`}); }
+      say:got>=need?`You've got all ${need} ${h.plural}! Go to ${theArea(where)} and tap the ${h.name}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}, so you don't have to look for them. Get all ${need}, then tap the ${h.name} in ${theArea(where)}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
 /* ---------- Mitchell, the quest-giver, and his voice ---------- */
 /* His lines are read out with the device's own built-in voice (free, no recordings). Sound off keeps him quiet. */
@@ -4688,8 +4690,8 @@ function catchDuck(g){
   if(g.animate && !reduce){ const inner=g.querySelector(".bob"); if(inner){ inner.style.animation="none"; inner.animate([{transform:"none",opacity:1},{transform:"translateY(-18px)",opacity:0}],{duration:420,fill:"forwards",easing:"ease-out"}); } }
   const every=wDucks(w).every(x=>S.found.has(x.id));
   let msg=`${d.name} found!`;
-  if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper;
-    msg=n<need?`${d.name} found! Side quest: +1 ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! Side quest: that's all ${need} ${h.plural}. Bring them to the ${h.name}!`; setTimeout(questPulse,60); }
+  if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper, hd=helperDuck(w), where=hd?w.areas[hd.area].name:"";
+    msg=n<need?`${d.name} found! You got a ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! That's all ${need} ${h.plural}. Now tap the ${h.name}${where?` in ${theArea(where)}`:""}!`; setTimeout(questPulse,60); }
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;

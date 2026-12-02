@@ -10,7 +10,7 @@
   {id:"c_book",name:"Bookworm Duck",tier:"Tricky",area:"tower",c:{body:"#c8b6ff",wing:"#a48cf0",beak:"#ff8a3d"},acc:"specs",hint:"Reading by the window"},
   {id:"c_washer",name:"Window Washer Duck",tier:"Rare",area:"tower",c:{body:"#ffd9a0",wing:"#f2b866",beak:"#ff8a3d"},acc:"washer",hint:"High up on a building"},
   {id:"c_robot",name:"Robot Duck",tier:"Rare",area:"dump",c:{body:"#c9d3df",wing:"#9aa8ba",beak:"#ffb066"},acc:"antenna",hint:"Made of spare parts"},
-  {id:"c_pigeon",name:"Pigeon",tier:"Legendary",area:"dump",helper:true,art:()=>toyPigeon(true),hint:"Bring scrap parts to the dump"}],
+  {id:"c_pigeon",name:"Pigeon",tier:"Legendary",area:"dump",helper:true,art:()=>toyPigeon(true),hint:"Find every duck here to get all the scrap parts, then tap the Pigeon"}],
  areas:{
  street:{name:"City Street",pos:[1,1],bg:["#8fd3ff","#3e434d"],exits:{left:"cafe",up:"tower",right:"dump"},doors:{cafe:"left",tower:"up"},draw:F=>`
   ${sky("#8fd3ff","#e3f4ff")}${cloud(320,40,.7)}${cloud(70,30,.5)}

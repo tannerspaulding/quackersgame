@@ -16,7 +16,7 @@
   {id:"mu_ptero",name:"Pterodactyl Duck",tier:"Tricky",area:"valley",c:{body:"#f2a65a",wing:"#d9803a",beak:"#ffd23f"},acc:"muwings mucrest",hint:"Up on top of the cliff"},
   {id:"mu_trike",name:"Triceratops Duck",tier:"Sneaky",area:"swamp",c:{body:"#7fb3ff",wing:"#4f8fe0",beak:"#ff8a3d"},acc:"mufrill muhorns",hint:"Inside something hollow"},
   {id:"mu_egg",name:"Baby Dino Duck",tier:"Rare",area:"swamp",c:{body:"#b8f0a0",wing:"#8fd67a",beak:"#ff8a3d"},acc:"mueggbottom mueggtop",hint:"Not hatched yet"},
-  {id:"mu_rex",name:"Skeleton T-Rex",tier:"Legendary",area:"hall",helper:true,art:()=>toySkelRex(true),hint:"Bring the bones back to the Skeleton T-Rex"}],
+  {id:"mu_rex",name:"Skeleton T-Rex",tier:"Legendary",area:"hall",helper:true,art:()=>toySkelRex(true),hint:"Find every duck here to get all the bones, then tap the Skeleton T-Rex"}],
  areas:{
  hall:{stretchTop:false,stretchBottom:false,name:"Great Hall",pos:[1,2],bg:["#f3e8cf","#cdb38a"],exits:{left:"fossils",right:"aquarium",up:"lab"},doors:{fossils:"left",aquarium:"right",lab:"up"},draw:F=>`
   ${muUp("hall")}${muDown("hall")}

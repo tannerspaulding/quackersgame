@@ -22,7 +22,7 @@
   {id:"fm_bumble",name:"Bumble Duck",tier:"Rare",area:"honey",c:{body:"#ffd23f",wing:"#f0a500",beak:"#ff8a3d"},acc:"beewings beestripes antenna",hint:"Buzz buzz"},
   {id:"fm_fern",name:"Fern Duck",tier:"Tricky",area:"fern",c:{body:"#a8e48a",wing:"#6fc25a",beak:"#ff8a3d"},acc:"fern",hint:"Behind the dried flowers"},
   {id:"fm_potion",name:"Potion Duck",tier:"Rare",area:"fern",c:{body:"#cdb8ff",wing:"#a68ae6",beak:"#ff8a3d"},acc:"witchhat",hint:"Bubble, bubble"},
-  {id:"fm_bunny",name:"Bunny",tier:"Legendary",area:"gate",helper:true,art:()=>toyBunny(true),hint:"Bring the carrots back to the Bunny"}],
+  {id:"fm_bunny",name:"Bunny",tier:"Legendary",area:"gate",helper:true,art:()=>toyBunny(true),hint:"Find every duck here to get all the carrots, then tap the Bunny"}],
  areas:{
  gate:{name:"Market Gate",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"fruit",right:"veggie",up:"fern"},doors:{fruit:"left",veggie:"right",fern:"up"},draw:F=>`
   ${mUp("gate")}${mDown("gate")}

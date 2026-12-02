@@ -288,7 +288,9 @@ function miniMap(){
   return `<svg width="${cols*11+2}" height="${rows*11+2}" viewBox="0 0 ${cols*11+2} ${rows*11+2}" aria-hidden="true">${Object.entries(w.areas).map(([k,a])=>`<rect x="${a.pos[0]*11+1}" y="${a.pos[1]*11+1}" width="10" height="10" rx="3" fill="${k===S.area?"#FFCB2F":"#C9F2D6"}" stroke="#173A5E" stroke-width="1.8"/>`).join("")}</svg>`;
 }
 /* ---------- Side quests ---------- */
-/* A world's side quests: its helper (every duck you find gives you a token to bring to it) and this month's holiday duck task. */
+/* "the Game Room", but "The Seats" stays as it is (no "the The Seats"). */
+const theArea=n=>/^the /i.test(n)?n:`the ${n}`;
+/* A world's side quests: its helper (every duck you find gives you a token on its own; get them all, then tap the helper) and this month's holiday duck task. */
 function quests(w){ const out=[], hd=helperDuck(w);
   const hol=HOL.find(x=>x.world===w.id);
   if(holLive(hol)){ const got=tokGot(hol), need=tokAll(hol);
@@ -303,9 +305,9 @@ function quests(w){ const out=[], hd=helperDuck(w);
       say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
     out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
-      how:got>=need?`You have them all! Tap the ${h.name} in the ${where}.`:`Every duck gives you a ${h.token}. Bring the ${h.name} all ${need}!`,
+      how:got>=need?`You have them all! Tap the ${h.name} in ${theArea(where)}.`:`Every duck you find gives you a ${h.token}, no hunting needed. Get all ${need}, then tap the ${h.name} in ${theArea(where)}.`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
-      say:got>=need?`You've got all ${need} ${h.plural}! Go give them to the ${h.name} in the ${where}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}. Bring all ${need} ${h.plural} to the ${h.name} in the ${where}!`}); }
+      say:got>=need?`You've got all ${need} ${h.plural}! Go to ${theArea(where)} and tap the ${h.name}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}, so you don't have to look for them. Get all ${need}, then tap the ${h.name} in ${theArea(where)}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
 /* ---------- Mitchell, the quest-giver, and his voice ---------- */
 /* His lines are read out with the device's own built-in voice (free, no recordings). Sound off keeps him quiet. */
@@ -535,8 +537,8 @@ function catchDuck(g){
   if(g.animate && !reduce){ const inner=g.querySelector(".bob"); if(inner){ inner.style.animation="none"; inner.animate([{transform:"none",opacity:1},{transform:"translateY(-18px)",opacity:0}],{duration:420,fill:"forwards",easing:"ease-out"}); } }
   const every=wDucks(w).every(x=>S.found.has(x.id));
   let msg=`${d.name} found!`;
-  if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper;
-    msg=n<need?`${d.name} found! Side quest: +1 ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! Side quest: that's all ${need} ${h.plural}. Bring them to the ${h.name}!`; setTimeout(questPulse,60); }
+  if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper, hd=helperDuck(w), where=hd?w.areas[hd.area].name:"";
+    msg=n<need?`${d.name} found! You got a ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! That's all ${need} ${h.plural}. Now tap the ${h.name}${where?` in ${theArea(where)}`:""}!`; setTimeout(questPulse,60); }
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;

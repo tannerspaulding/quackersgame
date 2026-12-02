@@ -14,7 +14,7 @@
   {id:"ws_floatie",name:"Floatie Duck",tier:"Sneaky",area:"tsunami",c:{body:"#ffb3c7",wing:"#ff8fb1",beak:"#ff8a3d"},acc:"floatie",hint:"Somebody built a castle on me"},
   {id:"ws_quake",name:"Quake Duck",tier:"Tricky",area:"quake",c:{body:"#e0b888",wing:"#bf9058",beak:"#ff8a3d"},acc:"hardhat shake",hint:"Down in the wiggly crack"},
   {id:"ws_crystal",name:"Crystal Duck",tier:"Rare",area:"quake",c:{body:"#c9a6ff",wing:"#9f7ae6",beak:"#ff8a3d"},acc:"crystals gemshine",hint:"Those rocks look ready to tumble"},
-  {id:"ws_meteo",name:"Meteorologist Duck",tier:"Legendary",area:"station",helper:true,art:()=>toyMeteo(true),hint:"Bring the weather balloons back to the Meteorologist Duck"}],
+  {id:"ws_meteo",name:"Meteorologist Duck",tier:"Legendary",area:"station",helper:true,art:()=>toyMeteo(true),hint:"Find every duck here to get all the weather balloons, then tap the Meteorologist Duck"}],
  areas:{
  station:{name:"Weather Station",pos:[1,1],bg:["#8fd3ff","#5fae45"],exits:{left:"tornado",right:"tsunami",up:"volcano",down:"quake"},doors:{tornado:"left",tsunami:"right",volcano:"up",quake:"down"},draw:F=>`
   ${wUp("station")}${wDown("station")}
