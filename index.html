@@ -2415,6 +2415,217 @@ const pkDown=k=>`<g ${N}>${{
  gym:`<rect x="-300" y="300" width="1000" height="800" fill="#e0a868"/>`+[340,400,460,520,580].map(y=>`<path d="M-300 ${y} H700" stroke="#b8784a" stroke-width="2" opacity=".35"/>`).join("")+`<rect x="110" y="330" width="180" height="90" rx="12" fill="${G("#2fb8a6")}" ${O}/><rect x="124" y="342" width="152" height="66" rx="8" fill="none" stroke="#ffffff" stroke-width="2.4" opacity=".7"/>`+pkBall(200,375,1.6)+pkBall(70,470,1.2)+pkBall(330,500,1.2)
 }[k]||""}</g>`;
 
+/* ---------- Quackers Academy: things ducks wear, the Class Hamster helper and its crayons ----------
+   A made-up school. Every name, costume and picture here is our own. */
+Object.assign(ACC,{
+  scstrap:()=>`<path d="M-14 -6 Q-6 6 -2 20" fill="none" stroke="#2f6fd6" stroke-width="4" stroke-linecap="round"/><path d="M-14 -6 Q-6 6 -2 20" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="1"/>`,
+  sccap:()=>`<g transform="translate(12 -30) rotate(-6)"><path d="M-14 0 Q-14 -15 0 -15 Q14 -15 14 0 Z" fill="${G("#ff5c5c")}" ${O2}/><path d="M4 -3 H26 Q26 3 4 3 Z" fill="${G("#e0483a")}" ${O2}/><circle cy="-15" r="2.4" fill="#ffcb2f"/></g>`,
+  scsash:()=>`<path d="M-20 -6 L16 22 L10 26 L-25 -1 Z" fill="${G("#ff9a3d")}" ${O2}/><path d="M-12 1 L-5 6 M2 11 L9 16" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/><g transform="translate(2 4)"><path d="M0 -7 L6 -4 V3 Q0 8 -6 3 V-4 Z" fill="${G("#ffd23f")}" ${O2}/><path d="M-2 0 l2 2 l3 -4" fill="none" stroke="${INK}" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></g>`,
+  scshh:()=>`<path d="M4 -30 Q12 -38 22 -32" fill="none" stroke="#7a54c8" stroke-width="2.4" stroke-linecap="round"/><circle cx="2" cy="-36" r="6" fill="${G("#7a54c8")}" ${O2}/><g transform="translate(40 -16)"><rect x="-4" y="-15" width="8" height="22" rx="4" fill="${G("#ffcb2f")}" ${O2}/><ellipse cy="-15" rx="4" ry="3" fill="${G("#ffe9b8")}" ${O2}/></g><text x="44" y="-38" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="12" fill="#7a54c8">shh!</text>`,
+  scapple:()=>`<g transform="translate(-30 4)"><circle r="9" fill="${G("#ff4a4a")}" ${O2}/><path d="M0 -9 Q1 -14 4 -16" stroke="#6a3d1f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M2 -12 Q9 -17 12 -11 Q6 -9 2 -12 Z" fill="${G("#4fae45")}" ${O2}/><ellipse cx="-3" cy="-3" rx="2.6" ry="1.6" fill="#fff" opacity=".6"/></g>`,
+  scgoggle:()=>`<path d="M-2 -25 Q12 -31 27 -24" fill="none" stroke="#2f6fd6" stroke-width="3"/><rect x="10" y="-28" width="15" height="12" rx="5" fill="#bfe8ff" fill-opacity=".7" stroke="#2f6fd6" stroke-width="2.4"/>`,
+  sccoat:()=>`<path d="M-24 0 Q-6 -10 16 -4 Q26 6 20 16 Q0 26 -22 20 Q-30 10 -24 0 Z" fill="${G("#ffffff")}" ${O2}/><path d="M6 -4 L0 10 L12 18" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="1.4"/><rect x="-14" y="8" width="8" height="7" rx="1.5" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/><path d="M-12 8 v-4 M-9 8 v-5" stroke="#ff5c8a" stroke-width="1.6" stroke-linecap="round"/>`,
+  scread:()=>`<g transform="translate(36 -6) rotate(-8)"><path d="M-14 -12 Q-7 -15 0 -11 Q7 -15 14 -12 V8 Q7 5 0 9 Q-7 5 -14 8 Z" fill="${G("#2fb8a6")}" ${O2}/><path d="M0 -11 V9" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/><path d="M-10 -6 H-4 M-10 -2 H-4 M4 -6 H10 M4 -2 H10" stroke="#ffffff" stroke-width="1.2" opacity=".8"/></g>`,
+  scround:()=>`<circle cx="17" cy="-21" r="6.8" fill="#ffffff" fill-opacity=".25" stroke="#6a3d1f" stroke-width="2.2"/><circle cx="4" cy="-23" r="5.6" fill="#ffffff" fill-opacity=".25" stroke="#6a3d1f" stroke-width="2.2"/><path d="M10 -22 H11 M23.6 -21 H27" stroke="#6a3d1f" stroke-width="2.2"/>`,
+  scnet:()=>`<path d="M-2 -26 Q12 -40 28 -25 Q20 -30 12 -30 Q4 -30 -2 -26 Z" fill="#ffffff" fill-opacity=".55" stroke="#8a94a8" stroke-width="1.4"/><path d="M2 -30 l4 4 M8 -32 l4 4 M14 -32 l4 4 M20 -31 l4 4" stroke="#8a94a8" stroke-width=".9" opacity=".8"/><g transform="translate(-34 6)"><rect x="-12" y="-3" width="24" height="5" rx="2" fill="${G("#c9cfe0")}" ${O2}/><circle cx="-5" cy="-7" r="4" fill="${G("#6fcf6a")}" ${O2}/><circle cx="4" cy="-7" r="4" fill="${G("#ffcb2f")}" ${O2}/></g>`,
+  scslice:()=>`<g transform="translate(-34 -4) rotate(-20)"><path d="M0 -16 L13 12 Q0 17 -13 12 Z" fill="${G("#ffd25c")}" ${O2}/><path d="M-13 12 Q0 17 13 12 L12 9 Q0 14 -12 9 Z" fill="${G("#e0a050")}" ${O2}/><circle cx="-2" cy="2" r="3" fill="#e0483a"/><circle cx="4" cy="-5" r="2.4" fill="#e0483a"/><circle cx="3" cy="8" r="2.4" fill="#e0483a"/></g><path d="M8 -31 Q12 -44 20 -36" fill="${G("#ffffff")}" ${O2}/>`,
+  scswing:()=>`<path d="M-30 -20 q-8 0 -12 -6 M-32 -8 q-8 0 -12 -4" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" opacity=".9"/>`,
+  scwhee:()=>`<path d="M-22 -34 q4 -8 10 -2" fill="none" stroke="#ff9a3d" stroke-width="2.4" stroke-linecap="round"/><text x="34" y="-38" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="12" fill="#ff5c8a">whee!</text>`
+});
+Object.assign(BACK,{
+  scpack:()=>`<rect x="-40" y="-16" width="24" height="30" rx="8" fill="${G("#2f6fd6")}" ${O2}/><rect x="-37" y="-2" width="14" height="11" rx="3" fill="${G("#5fa0ff")}" ${O2}/><path d="M-30 -2 V9" stroke="#ffcb2f" stroke-width="1.6"/>`,
+  scswingseat:()=>`<rect x="-24" y="18" width="50" height="7" rx="3" fill="${G("#ff5c5c")}" ${O2}/>`
+});
+/* The Class Hamster's crayons rolled all over the school. Every duck you find brings one back. */
+function crayonIcon(s=1){ return `<g transform="scale(${s}) rotate(-35)"><rect x="-4.6" y="-9" width="9.2" height="15" rx="1.6" fill="${G("#ff5c5c")}" ${O2}/><path d="M-4.6 -9 L0 -15 L4.6 -9 Z" fill="${G("#ff8f8f")}" ${O2}/><rect x="-4.6" y="-5" width="9.2" height="3" fill="#ffffff" opacity=".6"/><rect x="-4.6" y="1" width="9.2" height="2.4" fill="#ffffff" opacity=".6"/></g>`; }
+const scCrayon=(x,y,c,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})" ${N}><rect x="-3" y="-10" width="6" height="16" rx="1.2" fill="${G(c)}" ${O2}/><path d="M-3 -10 L0 -15 L3 -10 Z" fill="${G(c)}" ${O2}/><rect x="-3" y="-5" width="6" height="2.4" fill="#fff" opacity=".55"/></g>`;
+/* The helper: a duck in a round fuzzy hamster suit, with chubby cheeks full of crayons. */
+function toyHamster(done){
+  return `<circle cx="1" cy="-34" r="7" fill="${G("#e8a868")}" ${O2}/><circle cx="1" cy="-34" r="3.6" fill="#ffb3c7"/><circle cx="25" cy="-32" r="7" fill="${G("#e8a868")}" ${O2}/><circle cx="25" cy="-32" r="3.6" fill="#ffb3c7"/>
+  ${toyDuck({body:"#f2b878",wing:"#e09a58",beak:"#ff8a3d"})}
+  <ellipse cx="-4" cy="10" rx="14" ry="10" fill="#fff1dc"/>
+  <ellipse cx="22" cy="-9" rx="7.6" ry="6" fill="${G("#fff1dc")}" ${O2}/><ellipse cx="4" cy="-10" rx="6" ry="5" fill="${G("#fff1dc")}" ${O2}/>
+  <path d="M30 -14 l7 -1 M30 -11 l7 1" stroke="${INK}" stroke-opacity=".4" stroke-width="1"/>
+  <path d="M-24 2 Q-30 -2 -28 -8" fill="none" stroke="#e09a58" stroke-width="3" stroke-linecap="round"/>
+  ${done?crownAt(12,-38):`<g transform="translate(-32 10)">${crayonIcon(.9)}</g>`}`;
+}
+toyHamster=soften(toyHamster);
+
+/* ---------- Scene pieces ---------- */
+const scLocker=(x,y,c="#5fa0ff",h=96,w=28)=>`<g ${N}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="2" fill="${G(c)}" ${O2}/>${[10,16,22].map(d=>`<path d="M${x+6} ${y+d} H${x+w-6}" stroke="${INK}" stroke-opacity=".3" stroke-width="1.4"/>`).join("")}<rect x="${x+w-8}" y="${y+h/2-6}" width="3" height="12" rx="1.5" fill="#8a94a8"/></g>`;
+const scWindow=(x,y,w=70,h=56)=>`<g ${N}><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" fill="${G("#fff6d8")}" ${O}/><rect x="${x+5}" y="${y+5}" width="${w-10}" height="${h-10}" rx="2" fill="${LG("#8fd3ff","#d6f1ff")}"/><path d="M${x+w/2} ${y+5} V${y+h-5} M${x+5} ${y+h/2} H${x+w-5}" stroke="#fff6d8" stroke-width="4"/></g>`;
+const scClock=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><circle r="15" fill="${G("#ffffff")}" ${O}/><path d="M0 0 V-10 M0 0 L7 3" stroke="${INK}" stroke-width="2.2" stroke-linecap="round"/><circle r="2" fill="${INK}"/></g>`;
+const scBanner=(x,y,w,txt,c="#ff5c5c",fs=12)=>`<g ${N}><path d="M${x} ${y} H${x+w} L${x+w-8} ${y+12} L${x+w} ${y+24} H${x} L${x+8} ${y+12} Z" fill="${G(c)}" ${O}/><text x="${x+w/2}" y="${y+16.4}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="${fs}" letter-spacing=".6" fill="#ffffff">${txt}</text></g>`;
+const scShelf=(x,y,w,h,cols)=>{ const r0=seeded(Math.abs(x*7+y)+11), r=()=>Math.abs(r0())%1; let o="", bx=x+3; while(bx<x+w-6){ const bw=8+Math.floor(r()*6), bh=h-4-Math.floor(r()*10), c=cols[Math.floor(r()*cols.length)]; o+=`<rect x="${bx}" y="${y+h-bh}" width="${bw}" height="${bh}" rx="1.4" fill="${G(c)}" ${O2}/><path d="M${bx+2} ${y+h-bh+5} H${bx+bw-2}" stroke="#fff" stroke-width="1" opacity=".5"/>`; bx+=bw+1; } return `<g ${N}>${o}<rect x="${x-2}" y="${y+h}" width="${w+4}" height="5" rx="1.4" fill="${G("#a8713f")}" ${O2}/></g>`; };
+const scTree=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><rect x="-6" y="-34" width="12" height="36" rx="3" fill="${G("#8a5a33")}" ${O2}/>${bushBall(0,-52,28,"#4fae45")}${bushBall(-20,-38,16,"#5fbf45")}${bushBall(20,-40,17,"#5fbf45")}</g>`;
+const scUp=k=>`<g ${N}>${{
+ hall:`<rect x="-300" y="-900" width="1000" height="900" fill="#ffe9b8"/>`+[-140,-300].map(y=>scBanner(110,y,180,y===-140?"GO DUCKS!":"READ, QUACK, LEARN","#2f6fd6",13)).join("")+[[40,-80],[340,-90],[70,-230],[320,-240]].map(([x,y])=>scCrayon(x,y,"#ff9a3d",30,1.6)).join(""),
+ classroom:`<rect x="-300" y="-900" width="1000" height="900" fill="#d8f0e4"/>`+[[60,-90,"#ff5c5c"],[200,-110,"#2f6fd6"],[340,-90,"#ffcb2f"],[130,-230,"#6fcf6a"],[280,-240,"#ff8fb8"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><path d="M-24 -18 H24 V18 H-24 Z" fill="#ffffff" stroke="${INK}" stroke-opacity=".3" stroke-width="1.8"/><circle cx="-6" cy="-2" r="8" fill="${c}" opacity=".7"/><path d="M-18 12 L-4 0 L6 8 L18 -6" fill="none" stroke="${c}" stroke-width="2.4"/></g>`).join(""),
+ library:`<rect x="-300" y="-900" width="1000" height="900" fill="#f3e2c4"/>`+[-60,-170,-280].map(y=>scShelf(-40,y-46,480,46,["#ff5c5c","#2f6fd6","#ffcb2f","#6fcf6a","#c9a6ff","#ff9a3d"])).join(""),
+ lunch:`<rect x="-300" y="-900" width="1000" height="900" fill="#fff3d6"/>`+scBanner(130,-110,140,"PIZZA DAY!","#ff9a3d",13)+[[60,-200],[340,-220],[200,-280]].map(([x,y])=>`<g transform="translate(${x} ${y})"><circle r="20" fill="#ffd25c" stroke="${INK}" stroke-opacity=".3" stroke-width="1.8"/><circle cx="-6" cy="-4" r="4" fill="#e0483a"/><circle cx="6" cy="5" r="4" fill="#e0483a"/><circle cx="5" cy="-8" r="3" fill="#e0483a"/></g>`).join(""),
+ playground:cloud(40,-80,.6)+cloud(250,-160,.7)+cloud(120,-260,.5)+`<g fill="none" stroke="#173A5E" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M300 -70 q6 -7 12 0 q6 -7 12 0"/><path d="M90 -150 q5 -6 10 0 q5 -6 10 0"/></g>`
+}[k]||""}</g>`;
+const scDown=k=>`<g ${N}>${{
+ hall:`<rect x="-300" y="300" width="1000" height="800" fill="#d9c7a8"/>`+[340,400,460,520,580].map((y,i)=>`<path d="M-300 ${y} H700" stroke="#b8a07a" stroke-width="2" opacity=".4"/>`).join("")+[[80,360],[300,420],[160,500]].map(([x,y])=>scCrayon(x,y,["#2f6fd6","#6fcf6a","#ff8fb8"][x%3],70,1.2)).join(""),
+ classroom:`<rect x="-300" y="300" width="1000" height="800" fill="#c9a77e"/>`+[330,370,410,450,490,530].map(y=>`<path d="M-300 ${y} H700" stroke="#a8875e" stroke-width="2" opacity=".4"/>`).join("")+`<rect x="100" y="360" width="200" height="110" rx="10" fill="#ff8fb8" opacity=".55"/><rect x="112" y="372" width="176" height="86" rx="6" fill="none" stroke="#ffffff" stroke-width="3" opacity=".7"/>`,
+ library:`<rect x="-300" y="300" width="1000" height="800" fill="#b25a4a"/>`+`<ellipse cx="200" cy="420" rx="160" ry="60" fill="#e0a050" opacity=".6"/><ellipse cx="200" cy="420" rx="120" ry="40" fill="none" stroke="#ffffff" stroke-width="3" opacity=".5"/>`,
+ lunch:`<rect x="-300" y="300" width="1000" height="800" fill="#e6eef6"/>`+Array.from({length:10},(_,r)=>Array.from({length:12},(_,c)=>(r+c)%2?`<rect x="${-300+c*84}" y="${300+r*60}" width="84" height="60" fill="#c9d6e6"/>`:"").join("")).join(""),
+ playground:`<rect x="-300" y="300" width="1000" height="800" fill="#e8c98e"/>`+[[70,350,6],[300,380,7],[170,440,5],[260,500,6],[90,520,7]].map(([x,y,r])=>wPebble(x,y,r,"#c9a66a")).join("")+[[50,420],[320,450],[200,560]].map(([x,y])=>wTuft(x,y)).join("")
+}[k]||""}</g>`;
+
+/* ---------- Badgers Get Sporty: things ducks wear, the Coach Badger helper and its whistles ----------
+   A made-up sports complex. Every name, costume and picture here is our own. */
+const spWhistle=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M-6 -3 H6 Q10 -3 10 2 Q10 7 4 7 H-2 Q-6 7 -6 3 Z" fill="${G("#c9cfe0")}" ${O2}/><rect x="-11" y="-3" width="6" height="5" rx="1" fill="${G("#c9cfe0")}" ${O2}/><circle cx="4" cy="2" r="2" fill="#8a94a8"/></g>`;
+Object.assign(ACC,{
+  spbun:()=>`<path d="M-30 6 Q-30 22 -6 24 Q20 24 24 10 Q12 16 -4 15 Q-22 14 -30 6 Z" fill="${G("#e8a868")}" ${O2}/><path d="M-22 12 q4 -4 8 0 t8 0 t8 0 t8 0" fill="none" stroke="#ffd23f" stroke-width="2.6" stroke-linecap="round"/>`,
+  spref:()=>`<path d="M-24 0 Q-4 -9 18 -3 Q26 6 20 15 Q0 25 -22 19 Q-30 10 -24 0 Z" fill="${G("#ffffff")}" ${O2}/><g fill="#2b2b2b" opacity=".85"><path d="M-17 -2 L-14 21 L-9 22 L-12 -4 Z"/><path d="M-5 -6 L-3 23 L2 23 L0 -6 Z"/><path d="M7 -5 L9 21 L13 19 L12 -4 Z"/></g><path d="M14 -3 Q8 4 6 10" fill="none" stroke="#2b2b2b" stroke-width="1.4"/>${spWhistle(10,12,.8)}`,
+  spgloves:()=>`<g transform="translate(-32 2)"><path d="M-8 -10 Q-10 -18 -4 -18 Q0 -22 4 -17 Q10 -18 9 -10 Q12 -2 6 6 H-6 Q-12 -2 -8 -10 Z" fill="${G("#3fb86a")}" ${O2}/><rect x="-6" y="4" width="12" height="5" rx="2" fill="${G("#ffffff")}" ${O2}/></g><g transform="translate(36 8)"><path d="M-8 -10 Q-10 -18 -4 -18 Q0 -22 4 -17 Q10 -18 9 -10 Q12 -2 6 6 H-6 Q-12 -2 -8 -10 Z" fill="${G("#3fb86a")}" ${O2}/></g>`,
+  spband:()=>`<path d="M-2 -25 Q12 -32 27 -24 L27 -19 Q12 -27 -3 -20 Z" fill="${G("#ff5c5c")}" ${O2}/><path d="M-3 -22 L-10 -14 M-3 -21 L-12 -18" stroke="#ff5c5c" stroke-width="2.4" stroke-linecap="round"/>`,
+  sppoms:()=>`${[[-34,4,"#ff5c8a"],[40,-6,"#2f6fd6"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,40,80,120,160,200,240,280,320].map(a=>`<path d="M0 0 L${(Math.cos(a/57.3)*13).toFixed(1)} ${(Math.sin(a/57.3)*13).toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/>`).join("")}<circle r="6" fill="${c}"/></g>`).join("")}<path d="M-2 -25 Q12 -32 27 -24" fill="none" stroke="#ffcb2f" stroke-width="3"/><g transform="translate(4 -33)"><path d="M0 0 L-8 -5 V5 Z M0 0 L8 -5 V5 Z" fill="${G("#ffcb2f")}" ${O2}/></g>`,
+  spjersey:()=>`<path d="M-24 0 Q-4 -9 18 -3 Q26 6 20 15 Q0 25 -22 19 Q-30 10 -24 0 Z" fill="${G("#7a54c8")}" ${O2}/><text x="-2" y="16" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="13" fill="#ffcb2f">23</text>`,
+  spball:()=>`<g transform="translate(-34 -4)"><circle r="11" fill="${G("#ff8a3d")}" ${O2}/><path d="M-11 0 H11 M0 -11 V11 M-8 -8 Q-2 0 -8 8 M8 -8 Q2 0 8 8" fill="none" stroke="#6a3d1f" stroke-width="1.3"/></g>`,
+  spseams:()=>`<g fill="none" stroke="#6a3d1f" stroke-width="1.8" opacity=".8"><path d="M-26 6 H22"/><path d="M-2 -10 Q-8 6 -2 22"/><path d="M-18 -6 Q-10 6 -18 18"/><path d="M14 -6 Q8 6 14 18"/><path d="M-3 -32 Q2 -17 -3 -2"/><path d="M4 -17 H27"/></g>`,
+  spvisor:()=>`<path d="M-2 -25 Q12 -32 27 -24 L27 -21 Q12 -28 -2 -22 Z" fill="${G("#ffffff")}" ${O2}/><path d="M10 -26 Q30 -30 40 -20 Q28 -22 12 -21 Z" fill="${G("#e0483a")}" ${O2}/>`,
+  spfloat:()=>`<g transform="translate(-34 8) rotate(-12)"><rect x="-6" y="-16" width="12" height="32" rx="6" fill="${G("#ff5c5c")}" ${O2}/><path d="M-6 -6 H6 M-6 6 H6" stroke="#ffffff" stroke-width="3"/></g>${spWhistle(8,12,.7)}`,
+  spcap:()=>`<path d="M-3 -21 Q2 -38 14 -34 Q24 -34 27 -22 Q14 -30 -3 -21 Z" fill="${G("#2fb8a6")}" ${O2}/><circle cx="6" cy="-30" r="2" fill="#fff" opacity=".6"/>`,
+  spdrops:()=>`<g fill="#6fc3ff" stroke="${INK}" stroke-opacity=".25" stroke-width=".8">${[[-38,-20,4],[44,-30,3.4],[-30,24,3],[46,12,4],[-44,0,2.6],[30,-44,2.8]].map(([x,y,r])=>`<path d="M${x} ${y-r*1.6} Q${x+r} ${y} ${x} ${y+r} Q${x-r} ${y} ${x} ${y-r*1.6} Z"/>`).join("")}</g>`,
+  spsock:()=>`<g transform="translate(10 -32) rotate(12)"><path d="M-8 4 V-14 H6 V-2 Q16 -2 16 6 Q16 12 8 12 H-2 Q-8 12 -8 4 Z" fill="${G("#ffffff")}" ${O2}/><path d="M-8 -10 H6 M-8 -6 H6" stroke="#ff5c5c" stroke-width="2"/></g>`,
+  spstink:()=>`<g fill="none" stroke="#8fd16a" stroke-width="2.6" stroke-linecap="round" opacity=".9"><path d="M-30 -10 q-6 -6 0 -12 t0 -12"/><path d="M40 -10 q-6 -6 0 -12 t0 -12"/><path d="M-20 -38 q-6 -6 0 -12"/></g>`,
+  sptrophy:()=>`<path d="M-14 24 H14 L10 32 H-10 Z" fill="${G("#a8713f")}" ${O2}/><path d="M-28 -2 Q-44 -6 -40 10 Q-36 18 -26 14" fill="none" stroke="#e0a800" stroke-width="3.4"/><path d="M28 8 Q44 6 40 20 Q36 26 24 20" fill="none" stroke="#e0a800" stroke-width="3.4"/>${spark(-30,-30,.45,"#fff6a8")}${spark(36,-34,.4,"#fff6a8")}`,
+  sptrophyshine:()=>`<ellipse cx="-12" cy="-2" rx="8" ry="3" fill="#ffffff" opacity=".6" transform="rotate(-20 -12 -2)"/>`
+});
+Object.assign(BACK,{
+  spbunback:()=>`<path d="M-34 4 Q-34 -12 -8 -12 Q22 -12 28 2 Q12 -4 -6 -4 Q-24 -4 -34 4 Z" fill="${G("#e8a868")}" ${O2}/><rect x="-32" y="-4" width="58" height="12" rx="6" fill="${G("#d9583a")}" ${O2}/>`
+});
+/* Coach Badger's whistles scattered all over the complex. Every duck you find brings one back. */
+function whistleIcon(s=1){ return `<g transform="scale(${s})"><path d="M-8 -5 H5 Q11 -5 11 1 Q11 8 4 8 H-3 Q-8 8 -8 3 Z" fill="${G("#c9cfe0")}" ${O2}/><rect x="-14" y="-5" width="7" height="6" rx="1.4" fill="${G("#c9cfe0")}" ${O2}/><circle cx="3" cy="1.4" r="2.6" fill="#8a94a8"/><path d="M-8 -5 Q-10 -12 -4 -14" fill="none" stroke="#ff5c5c" stroke-width="1.8" stroke-linecap="round"/></g>`; }
+/* The helper: a duck in a badger hoodie with a white stripe down its face, a coach's cap and a whistle. */
+function toyBadger(done){
+  return `<path d="M-2 -30 Q-6 -40 2 -40 Q6 -34 4 -30 Z M22 -32 Q26 -42 32 -36 Q30 -30 26 -28 Z" fill="${G("#4a4a52")}" ${O2}/>
+  ${toyDuck({body:"#8a8f9e",wing:"#6f7484",beak:"#ff8a3d"})}
+  <path d="M6 -32 Q12 -34 16 -32 L18 -10 Q12 -6 6 -10 Z" fill="#ffffff" opacity=".95"/>
+  <path d="M-3 -24 Q0 -32 6 -32 L6 -12 Q0 -14 -3 -20 Z" fill="#2b2b2b" opacity=".75"/><path d="M16 -32 Q24 -30 26 -22 L20 -16 Z" fill="#2b2b2b" opacity=".75"/>
+  <circle cx="17" cy="-21" r="4.6" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/>
+  <path d="M-24 2 Q-6 -8 16 -3 Q24 6 18 15 Q0 24 -22 18 Q-30 10 -24 2 Z" fill="${G("#4a4a52")}" ${O2}/><text x="-4" y="14" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="9" fill="#ffffff">COACH</text>
+  <path d="M14 -3 Q8 4 4 8" fill="none" stroke="#ff5c5c" stroke-width="1.6"/>${spWhistle(6,10,.7)}
+  ${done?crownAt(12,-38):`<g transform="translate(-6 -38) rotate(-6)"><path d="M-12 0 Q-12 -13 4 -13 Q18 -13 18 0 Z" fill="${G("#ff5c5c")}" ${O2}/><path d="M10 -2 H30 Q30 3 10 3 Z" fill="${G("#e0483a")}" ${O2}/><text x="3" y="-3" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#ffffff">B</text></g><g transform="translate(-34 10)">${whistleIcon(.9)}</g>`}`;
+}
+toyBadger=soften(toyBadger);
+
+/* ---------- Scene pieces ---------- */
+const spBall=(x,y,r=12,c="#ff8a3d")=>`<g transform="translate(${x} ${y})" ${N}><circle r="${r}" fill="${G(c)}" ${O2}/><path d="M${-r} 0 H${r} M0 ${-r} V${r} M${-r*.7} ${-r*.7} Q${-r*.15} 0 ${-r*.7} ${r*.7} M${r*.7} ${-r*.7} Q${r*.15} 0 ${r*.7} ${r*.7}" fill="none" stroke="#6a3d1f" stroke-width="1.2" opacity=".8"/><ellipse cx="${-r*.35}" cy="${-r*.45}" rx="${r*.3}" ry="${r*.15}" fill="#fff" opacity=".35"/></g>`;
+const spSoccer=(x,y,r=10)=>`<g transform="translate(${x} ${y})" ${N}><circle r="${r}" fill="${G("#ffffff")}" ${O2}/><path d="M0 ${-r*.45} L${r*.43} ${-r*.14} L${r*.27} ${r*.36} H${-r*.27} L${-r*.43} ${-r*.14} Z" fill="#2b2b2b"/></g>`;
+const spPennants=(x,y,n,gap,cols)=>`<g ${N}><path d="M${x} ${y} H${x+n*gap}" stroke="${INK}" stroke-opacity=".4" stroke-width="1.6"/>${Array.from({length:n},(_,i)=>`<path d="M${x+i*gap+3} ${y} h${gap-6} l${-(gap-6)/2} 14 Z" fill="${cols[i%cols.length]}" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/>`).join("")}</g>`;
+const spBleach=(x,y,w,rows=3)=>`<g ${N}>${Array.from({length:rows},(_,i)=>`<rect x="${x+i*6}" y="${y+i*16}" width="${w-i*12}" height="8" rx="2" fill="${G(["#2f6fd6","#5fa0ff","#2f6fd6","#5fa0ff"][i])}" ${O2}/><rect x="${x+i*6}" y="${y+i*16+8}" width="${w-i*12}" height="8" fill="#8a94a8" opacity=".6"/>`).reverse().join("")}</g>`;
+const spUp=k=>`<g ${N}>${{
+ gate:cloud(40,-80,.6)+cloud(250,-170,.7)+spPennants(-40,-50,12,40,["#ff5c5c","#ffcb2f","#2f6fd6","#3fb86a"])+[[100,-140],[320,-120],[210,-250]].map(([x,y])=>spSoccer(x,y,14)).join(""),
+ soccer:cloud(60,-90,.6)+cloud(260,-170,.7)+[[90,-150],[330,-60]].map(([x,y])=>spSoccer(x,y,12)).join(""),
+ court:`<rect x="-300" y="-900" width="1000" height="900" fill="#e6ecf2"/>`+spPennants(-40,-60,12,40,["#7a54c8","#ffcb2f"])+spPennants(-20,-170,12,40,["#ff5c5c","#2f6fd6"])+[[70,-110],[330,-110],[200,-250]].map(([x,y])=>spBall(x,y,18)).join(""),
+ pool:cloud(40,-80,.6)+cloud(250,-160,.7)+`<g fill="none" stroke="#173A5E" stroke-opacity=".5" stroke-width="2" stroke-linecap="round"><path d="M120 -60 q6 -7 12 0 q6 -7 12 0"/><path d="M300 -130 q5 -6 10 0 q5 -6 10 0"/></g>`,
+ locker:`<rect x="-300" y="-900" width="1000" height="900" fill="#dfe8f0"/>`+[-110,-260].map(y=>`<g>${Array.from({length:16},(_,i)=>scLocker(-200+i*30,y-40,i%2?"#2f6fd6":"#5fa0ff",80,28)).join("")}</g>`).join("")
+}[k]||""}</g>`;
+const spDown=k=>`<g ${N}>${{
+ gate:`<rect x="-300" y="300" width="1000" height="800" fill="#d9cfc0"/>`+[340,400,460,520].map(y=>`<path d="M-300 ${y} H700" stroke="#bfb3a0" stroke-width="2" opacity=".5"/>`).join("")+[[80,360],[300,430]].map(([x,y])=>spWhistle(x,y,1.4)).join(""),
+ soccer:Array.from({length:8},(_,i)=>`<rect x="-300" y="${300+i*80}" width="1000" height="40" fill="#4f9a3f" opacity=".35"/>`).join("")+`<path d="M-300 420 H700" stroke="#ffffff" stroke-width="4" opacity=".8"/><circle cx="200" cy="420" r="60" fill="none" stroke="#ffffff" stroke-width="4" opacity=".8"/>`,
+ court:`<rect x="-300" y="300" width="1000" height="800" fill="#e0a868"/>`+[340,400,460,520,580].map(y=>`<path d="M-300 ${y} H700" stroke="#b8784a" stroke-width="2" opacity=".35"/>`).join("")+`<path d="M-300 440 H700" stroke="#ffffff" stroke-width="4" opacity=".7"/><circle cx="200" cy="440" r="50" fill="none" stroke="#ffffff" stroke-width="4" opacity=".7"/>`,
+ pool:`<rect x="-300" y="300" width="1000" height="800" fill="#f3e2c4"/>`+Array.from({length:6},(_,r)=>Array.from({length:14},(_,c)=>`<rect x="${-300+c*80+(r%2)*40}" y="${300+r*50}" width="78" height="48" fill="none" stroke="#e0c9a0" stroke-width="2"/>`).join("")).join(""),
+ locker:`<rect x="-300" y="300" width="1000" height="800" fill="#b9c6d6"/>`+Array.from({length:10},(_,r)=>Array.from({length:14},(_,c)=>(r+c)%2?`<rect x="${-300+c*72}" y="${300+r*50}" width="72" height="50" fill="#a6b5c8"/>`:"").join("")).join("")
+}[k]||""}</g>`;
+
+/* ---------- The Courtyard: the field-day space between Quackers Academy and Badgers Get Sporty ----------
+   Mitchell's first connected worlds. A locked gate sits at the far end of the school playground and at the far side
+   of the soccer field. It opens once both worlds have every duck in their Duck Log (helper included), worked out from
+   the ducks you have found, so nothing new is saved. Inside are mash-up ducks, each made from two or more ducks of the
+   two worlds. They count toward your total and Duck Master, never toward opening the next world.
+   The Courtyard is not a world tile: you walk in through either gate, and walking out the other side takes you into the
+   other world. */
+const CY_PAIR=["school","sports"];
+function cyBeat(id){ const w=typeof W!=="undefined"&&W[id]; return !!w&&wFound(w)>=wTotal(w); }
+function cyOpen(){ return CY_PAIR.every(cyBeat); }
+const cyOther=id=>CY_PAIR.find(x=>x!==id);
+/* The locked gate's line, from either side. */
+function cyLocked(id){ const me=W[id], other=W[cyOther(id)]; return `This gate is locked! Beat ${me.name} and its connecting world, ${other.name}, to open it.`; }
+/* A line for the every-duck-found card of either world. */
+function cyLine(w){ if(!w||!CY_PAIR.includes(w.id)) return "";
+  if(cyOpen()) return `A new area has appeared! The Courtyard now connects ${W[CY_PAIR[0]].name} and ${W[CY_PAIR[1]].name}. Head to the gate to explore it.`;
+  return `Something is waiting behind the gate. Beat ${W[cyOther(w.id)].name} too to open it!`; }
+
+Object.assign(ACC,{
+  cyspin:()=>`<path d="M-26 -4 L-30 -26" stroke="${INK}" stroke-opacity=".35" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(-30 -32)"><ellipse rx="16" ry="5" fill="${G("#ffd25c")}" ${O2}/><ellipse rx="12" ry="3.4" fill="#ffb347"/><circle cx="-5" cy="-.6" r="1.8" fill="#e0483a"/><circle cx="4" cy=".6" r="1.8" fill="#e0483a"/><circle cx="9" cy="-1" r="1.4" fill="#e0483a"/></g><path d="M-48 -38 q4 -6 10 -6 M-12 -26 q-4 6 -10 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>`,
+  cychamp:()=>`<path d="M2 -6 L-2 14 M20 -4 L24 14" stroke="#2f6fd6" stroke-width="3"/><g transform="translate(11 16)"><circle r="7" fill="${G("#ffd45c")}" ${O2}/><text y="3.4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="9" fill="#a8713f">1</text></g>`
+});
+/* The Hambadger Champion: hamster ears and cheeks, a badger stripe, a gold medal, and a trophy held up high. */
+function toyChampion(){
+  return `<circle cx="1" cy="-34" r="6.4" fill="${G("#e8a868")}" ${O2}/><circle cx="1" cy="-34" r="3.2" fill="#ffb3c7"/><circle cx="25" cy="-32" r="6.4" fill="${G("#e8a868")}" ${O2}/><circle cx="25" cy="-32" r="3.2" fill="#ffb3c7"/>
+  ${toyDuck({body:"#d9b088",wing:"#8a8f9e",beak:"#ff8a3d"},"cychamp")}
+  <path d="M6 -32 Q12 -34 16 -32 L17 -14 Q12 -10 7 -14 Z" fill="#ffffff" opacity=".9"/>
+  <ellipse cx="22" cy="-9" rx="7" ry="5.4" fill="${G("#fff1dc")}" ${O2}/>
+  <circle cx="17" cy="-21" r="4.4" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.6" fill="#fff"/>
+  <g transform="translate(-34 -22) rotate(-14)"><rect x="-8" y="16" width="16" height="6" rx="1.4" fill="${G("#a8713f")}" ${O2}/><path d="M-3 16 V10 H3 V16 Z" fill="${G("#e0a800")}" ${O2}/><path d="M-10 -8 Q-10 10 0 10 Q10 10 10 -8 Z" fill="${G("#ffd45c")}" ${O2}/><path d="M-10 -5 q-7 1 -3 9 M10 -5 q7 1 3 9" fill="none" stroke="#e0a800" stroke-width="2.2"/></g>
+  ${crownAt(12,-37)}${spark(-50,-36,.5,"#fff6a8")}${spark(42,-40,.45,"#fff6a8")}`;
+}
+toyChampion=soften(toyChampion);
+
+/* The gate on each side. Locked: a padlock and chain, with shapes you can't quite make out on the other side.
+   Open: the padlock is gone and the gate stands open; the first time you see it open, it swings open. */
+function cyGate(wid,side){
+  const x=side==="right"?346:2, open=!THUMB&&cyOpen(), cx=x+26;
+  const peek=`<g opacity="${open?.9:.35}"><path d="M${x+10} 196 V150 M${x+42} 196 V150 M${x+10} 166 H${x+42}" stroke="${open?"#ffffff":"#5a7a6a"}" stroke-width="3"/><rect x="${x+16}" y="176" width="20" height="20" fill="${open?"#ffcb2f":"#5a7a6a"}"/><circle cx="${x+26}" cy="140" r="7" fill="${open?"#ff5c8a":"#5a7a6a"}"/></g>`;
+  const pillars=`<rect x="${x-2}" y="96" width="10" height="110" rx="2" fill="${G("#c45a3c")}" ${O2}/><rect x="${x+44}" y="96" width="10" height="110" rx="2" fill="${G("#c45a3c")}" ${O2}/><rect x="${x-4}" y="90" width="14" height="8" rx="2" fill="${G("#e0785a")}" ${O2}/><rect x="${x+42}" y="90" width="14" height="8" rx="2" fill="${G("#e0785a")}" ${O2}/>`;
+  const leaf=(lx,dir)=>`<g><rect x="${lx}" y="112" width="18" height="90" fill="none"/>${[0,6,12,18].map(d=>`<path d="M${lx+d} 112 V202" stroke="#3b4a6a" stroke-width="2.4"/>`).join("")}<path d="M${lx} 116 H${lx+18} M${lx} 158 H${lx+18} M${lx} 198 H${lx+18}" stroke="#3b4a6a" stroke-width="3"/></g>`;
+  const back=`<rect x="${x+8}" y="104" width="36" height="98" fill="${open?LG("#c9f2a6","#8fd16a"):"#1f3a2a"}" opacity="${open?1:.55}"/>`;
+  const swing=open&&!(S.flags[wid]||{})._cyswing;
+  if(swing&&!reduce) setTimeout(()=>{ (S.flags[wid]=S.flags[wid]||{})._cyswing=1; save(); },60);
+  const anim=(from,to,ox)=>swing&&!reduce?`<animateTransform attributeName="transform" type="scale" values="${from};${to}" dur="1.1s" begin=".5s" fill="freeze" additive="sum"/>`:"";
+  const leaves=open
+    ?`<g transform="translate(${x+8} 0)"><g transform="scale(${swing&&!reduce?1:.28} 1)">${anim("1 1",".28 1")}${leaf(0)}</g></g><g transform="translate(${x+44} 0)"><g transform="scale(${swing&&!reduce?-1:-.28} 1)">${anim("1 1",".28 1")}${leaf(0)}</g></g>`
+    :`${leaf(x+8)}${leaf(x+26)}`;
+  const lock=open?"":`<g><path d="M${cx-14} 150 Q${cx} 160 ${cx+14} 150" fill="none" stroke="#8a94a8" stroke-width="3" stroke-dasharray="4 2"/><rect x="${cx-8}" y="152" width="16" height="14" rx="3" fill="${G("#ffcb2f")}" ${O2}/><path d="M${cx-5} 152 V147 Q${cx} 140 ${cx+5} 147 V152" fill="none" stroke="#8a94a8" stroke-width="2.6"/><circle cx="${cx}" cy="159" r="1.8" fill="${INK}"/></g>`;
+  const sign=`<g transform="translate(${cx} 82)"><rect x="-30" y="-10" width="60" height="18" rx="4" fill="${G("#fff6d8")}" ${O2}/><text y="3.4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8.6" fill="#2f4a8a">${open?"COURTYARD":"? ? ?"}</text></g>`;
+  const art=`<g><rect x="${x-6}" y="70" width="64" height="136" fill="transparent"/>${back}${peek}${leaves}${pillars}${lock}${sign}</g>`;
+  return open?door("courtyard:yard","Go through the gate to the Courtyard",art):act("cygate","A locked gate",art);
+}
+
+const COURTYARD={id:"courtyard",name:"The Courtyard",start:"yard",courtyard:true,
+ ducks:[
+  {id:"cy_pizzadunk",name:"Pizza Dunk Duck",tier:"Sneaky",area:"yard",c:{body:"#ffb36b",wing:"#a583ee",beak:"#ffd23f"},acc:"spjersey spband cyspin",hint:"Spinning a pizza by the four-square court"},
+  {id:"cy_bookguard",name:"Bookworm Lifeguard Duck",tier:"Tricky",area:"yard",c:{body:"#c9e6ff",wing:"#ffe0a0",beak:"#ff8a3d"},acc:"spvisor scround scread",hint:"Reading on top of the tall lookout chair"},
+  {id:"cy_splash",name:"Science Splash Duck",tier:"Tricky",area:"yard",c:{body:"#9fe0b0",wing:"#4fa6ee",beak:"#ff8a3d"},acc:"spcap sccoat scgoggle spdrops",hint:"Behind the bubbling water balloon volcano"},
+  {id:"cy_hallref",name:"Hall Ref Duck",tier:"Rare",area:"yard",c:{body:"#ffffff",wing:"#dfe6ef",beak:"#ff8a3d"},acc:"spref scsash",hint:"Blowing a whistle at the hopscotch line"},
+  {id:"cy_champ",name:"Hambadger Champion Duck",tier:"Legendary",area:"yard",art:()=>toyChampion(),hint:"Find the other four Courtyard ducks, then look on the winner's podium"}],
+ hide:{cy_pizzadunk:"cybin",cy_hallref:"cychalk"},
+ areas:{
+ yard:{name:"The Courtyard",pos:[0,0],bg:["#8fd3ff","#8fd16a"],exits:{left:"school:playground",right:"sports:soccer"},doors:{"school:playground":"left","sports:soccer":"right"},draw:F=>`
+  <g ${N}>${cloud(40,-80,.6)+cloud(260,-160,.7)+spPennants(-40,-40,12,40,["#ff5c5c","#ffcb2f","#2f6fd6","#3fb86a"])}${[[70,360],[320,380],[200,450],[110,520],[300,540]].map(([x,y])=>wTuft(x,y)).join("")}${flower(150,400,"#ff8fb1")}${flower(260,470,"#ffffff")}</g>
+  ${wSky("#8fd3ff","#e2f6ff")}${sun(352,46)}${cloud(90,40,.45)}${cloud(270,56,.4)}
+  ${spPennants(-7,14,10,42,["#ff5c5c","#ffcb2f","#2f6fd6","#3fb86a"])}
+  <g ${N}><rect x="150" y="26" width="100" height="22" rx="6" fill="${G("#fff6d8")}" ${O2}/><text x="200" y="41.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="12" letter-spacing=".6" fill="#ff5c5c">FIELD DAY!</text></g>
+  ${wGround(198,"#a8e07a","#8fd16a")}
+  <g ${N}><path d="M58 288 L76 214 H112 L130 288 Z" fill="none"/>${[[64,262,"1"],[94,262,"2"],[72,238,"3"],[98,238,"4"],[80,216,"5"]].map(([x,y,t])=>`<rect x="${x}" y="${y}" width="${t==="5"?24:26}" height="${t==="5"?20:22}" fill="none" stroke="#ffffff" stroke-width="2.6" opacity=".9"/><text x="${x+12}" y="${y+16}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="11" fill="#ffffff" opacity=".9">${t}</text>`).join("")}
+   <path d="M60 288 H124" stroke="#ff8fb8" stroke-width="3" stroke-linecap="round"/></g>
+  <g ${N}><path d="M140 290 L156 236 H232 L246 290 Z" fill="#ffffff" fill-opacity=".18" stroke="#ffffff" stroke-width="2.6"/><path d="M148 263 H239 M194 236 L193 290" stroke="#ffffff" stroke-width="2.6"/><text x="170" y="256" font-family="Grandstander,sans-serif" font-weight="900" font-size="11" fill="#ffffff">A</text><text x="212" y="256" font-family="Grandstander,sans-serif" font-weight="900" font-size="11" fill="#ffffff">B</text>${spBall(214,276,8,"#ff5c5c")}</g>
+  ${F.cybin?place("cy_pizzadunk",154,214,.34):""}
+  ${act("cybin","A bin of bouncy balls",F.cybin?`<g ${N}><rect x="164" y="214" width="34" height="22" rx="3" fill="${G("#2f6fd6")}" ${O}/>${spBall(130,250,7,"#ff5c5c")}${spBall(256,240,7,"#3fb86a")}${spBall(118,226,7,"#ffcb2f")}</g>`:`<g><rect x="140" y="182" width="64" height="56" fill="transparent"/><rect x="146" y="206" width="52" height="30" rx="3" fill="${G("#2f6fd6")}" ${O}/>${spBall(156,202,8,"#ff5c5c")}${spBall(172,198,8,"#3fb86a")}${spBall(188,202,8,"#ffcb2f")}${spBall(164,190,8,"#ff8fb8")}${spBall(182,188,8,"#ff5c5c")}<path d="M150 216 H194" stroke="#ffffff" stroke-width="2" opacity=".6"/></g>`)}
+  <g ${N}><path d="M84 200 L100 84 M128 200 L112 84" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><path d="M84 200 L100 84 M128 200 L112 84" stroke="${INK}" stroke-opacity=".25" stroke-width="1"/><path d="M92 160 H120 M96 124 H116" stroke="#ffffff" stroke-width="4"/><rect x="94" y="80" width="26" height="7" rx="3" fill="${G("#e0483a")}" ${O2}/><path d="M92 62 Q107 46 122 62 Z" fill="${G("#2fb8a6")}" ${O2}/><path d="M98 62 V80 M116 62 V80" stroke="#2fb8a6" stroke-width="2.4"/></g>
+  ${place("cy_bookguard",108,68,.28)}
+    ${F.cychalk?place("cy_hallref",60,272,.3):""}
+  ${act("cychalk","A bucket of sidewalk chalk",F.cychalk?`<g ${N}><g transform="translate(22 284) rotate(-80)"><path d="M-12 -14 H12 L9 10 H-9 Z" fill="${G("#ffcb2f")}" ${O2}/></g>${scCrayon(40,290,"#ff8fb8",80,.8)}${scCrayon(58,294,"#5fa0ff",100,.8)}</g>`:`<g transform="translate(2 32)"><rect x="26" y="220" width="40" height="44" fill="transparent"/><path d="M30 238 H58 L54 266 H34 Z" fill="${G("#ffcb2f")}" ${O}/><path d="M30 238 Q44 230 58 238" fill="none" stroke="#e0a800" stroke-width="2.4"/>${["#ff8fb8","#5fa0ff","#ffffff","#6fcf6a"].map((c,i)=>`<rect x="${34+i*6}" y="${228-(i%2)*4}" width="5" height="12" rx="2" fill="${c}" stroke="${INK}" stroke-opacity=".3" stroke-width=".8"/>`).join("")}<path d="M34 250 h20" stroke="#ffffff" stroke-width="2" opacity=".6"/></g>`)}
+  ${place("cy_splash",201,182,.3)}
+  <g ${N}><path d="M196 200 L214 150 H236 L254 200 Z" fill="${G("#8a5a33")}" ${O}/>${[[204,190,"#ff5c8a"],[218,186,"#5fa0ff"],[232,190,"#ffcb2f"],[246,192,"#6fcf6a"],[212,172,"#c9a6ff"],[228,170,"#ff9a3d"],[222,156,"#5fa0ff"]].map(([x,y,c])=>`<ellipse cx="${x}" cy="${y}" rx="7" ry="8" fill="${c}" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/><path d="M${x} ${y+8} l-2 3 h4 Z" fill="${c}"/>`).join("")}
+   <path d="M214 150 Q206 130 216 124 Q222 112 232 122 Q244 126 236 150 Z" fill="#9fe7ff" stroke="#4fa6ee" stroke-width="1.6"/>${[[210,118],[240,114],[226,104]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#d6f6ff" stroke="#4fa6ee" stroke-width="1.2"/>`).join("")}</g>
+  <g ${N}><rect x="262" y="176" width="28" height="24" fill="${G("#c9cfe0")}" ${O}/><rect x="290" y="160" width="30" height="40" fill="${G("#ffd45c")}" ${O}/><rect x="320" y="184" width="26" height="16" fill="${G("#e8a868")}" ${O}/>
+   <text x="305" y="186" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="16" fill="#a8713f">1</text><text x="276" y="194" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="12" fill="#5b6b80">2</text><text x="333" y="196" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="10" fill="#8a5a33">3</text></g>
+  ${["cy_pizzadunk","cy_bookguard","cy_splash","cy_hallref"].every(id=>S.found.has(id))?place("cy_champ",306,140,.4):""}
+  <g ${N}><path d="M322 200 V96 M372 200 V96 M322 150 H372" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><path d="M322 200 V96 M372 200 V96 M322 150 H372" stroke="${INK}" stroke-opacity=".2" stroke-width="1"/></g>
+  <g ${N}><path d="M262 296 L282 214" stroke="#ffffff" stroke-width="5"/><path d="M262 296 L282 214" stroke="#2b2b2b" stroke-width="5" stroke-dasharray="5 5"/><path d="M236 252 Q258 246 280 254" fill="none" stroke="#ff5c5c" stroke-width="3"/><path d="M234 244 V262 M290 250 V268" stroke="#8a94a8" stroke-width="3"/>${tagAt(292,284,"FINISH","#ff5c5c")}</g>
+  ${door("school:playground","Back through the gate to Quackers Academy",`<g><rect x="0" y="92" width="34" height="114" fill="transparent"/><rect x="0" y="96" width="8" height="110" fill="${G("#c45a3c")}" ${O2}/><path d="M8 112 L22 120 V200 L8 202" fill="#3b4a6a" opacity=".35"/>${wSign(40,262,"SCHOOL","left")}</g>`)}
+  ${door("sports:soccer","Through the gate to Badgers Get Sporty",`<g><rect x="366" y="92" width="34" height="114" fill="transparent"/><rect x="392" y="96" width="8" height="110" fill="${G("#c45a3c")}" ${O2}/><path d="M392 112 L378 120 V200 L392 202" fill="#3b4a6a" opacity=".35"/>${wSign(352,262,"SPORTS","right")}</g>`)}`}},
+ msg:{cybin:"Boing boing! The balls bounce everywhere.",cychalk:"You tip over the chalk bucket. Tweet!"}};
+/* The Courtyard's own ducks show at the bottom of both worlds' Duck Logs. */
+function cyLogRow(){ const C=COURTYARD, f=wFound(C), t=wTotal(C), open=cyOpen();
+  const note=open?(f>=t?"Every Courtyard duck found!":`The gate is open. ${t-f} Courtyard duck${t-f===1?" is":"s are"} still hiding.`):`Behind the locked gate. Beat ${W[CY_PAIR[0]].name} and ${W[CY_PAIR[1]].name} to open it.`;
+  return `<p class="note cynote"><b>The Courtyard: ${f} of ${t}</b><br>${note}</p><div class="cards">${wDucks(C).map(d=>duckCard(d,S.found.has(d.id))).join("")}</div>`; }
+
 /* ---------- Day and night ----------
    From 7 PM to 7 AM (the player's own clock) the worlds switch to night: a dark blue night tint over each scene,
    the sun turns into the moon, stars come out in the sky, fireflies in the grass and glowing specks under the sea.
@@ -2443,7 +2654,10 @@ const NIGHT_LOOK={
  market:{nomoon:{fern:1},bakery:"out",fern:"out",fruit:"out",gate:"out",honey:"out",veggie:"out",ff:{gate:3,veggie:3}},
  weather:{quake:"out",station:"out",tornado:"out",tsunami:"out",volcano:"out",ff:{station:3}},
  museum:{cave:"out",swamp:"out",valley:"out",ff:{swamp:6,valley:4}},
- pocket:{town:"out",peak:"out",meadow:"out",lake:"out",ff:{meadow:7,lake:4,town:3}}
+ pocket:{town:"out",peak:"out",meadow:"out",lake:"out",ff:{meadow:7,lake:4,town:3}},
+ school:{playground:"out",ff:{playground:4}},
+ sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
+ courtyard:{yard:"out",ff:{yard:5}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
    runs off the top of the picture, how far down the left and right edges the sky goes, and a moon spot.
@@ -2454,7 +2668,13 @@ Object.assign(NIGHT_SKY,{
  "pocket.town":{s:[[100,30],[150,60],[200,24],[300,30],[340,90],[380,50],[230,70],[20,100],[310,120],[270,96],[130,12],[360,14]],t:1,L:204,R:204,m:[300,40]},
  "pocket.peak":{s:[[20,30],[110,60],[130,20],[300,30],[340,80],[380,40],[20,120],[90,110],[330,20],[280,60],[380,130],[200,14]],t:1,L:200,R:190,m:[340,40]},
  "pocket.meadow":{s:[[110,30],[150,90],[230,30],[300,50],[340,110],[380,40],[20,110],[270,100],[130,130],[200,110],[330,20],[250,70]],t:1,L:180,R:180,m:[330,40]},
- "pocket.lake":{s:[[20,30],[60,80],[200,24],[250,60],[280,90],[380,90],[20,110],[100,100],[230,100],[180,70],[380,16],[70,20]],t:1,L:140,R:140,m:[60,40]}});
+ "pocket.lake":{s:[[20,30],[60,80],[200,24],[250,60],[280,90],[380,90],[20,110],[100,100],[230,100],[180,70],[380,16],[70,20]],t:1,L:140,R:140,m:[60,40]},
+ /* Quackers Academy, Badgers Get Sporty and the Courtyard: open sky picked by hand. */
+ "school.playground":{s:[[30,30],[90,60],[150,24],[210,70],[260,30],[300,90],[380,60],[20,100],[120,110],[230,120],[180,50],[60,140]],t:1,L:180,R:150,m:[340,40]},
+ "sports.gate":{s:[[110,24],[160,60],[220,30],[260,80],[330,24],[380,70],[20,110],[90,80],[300,110],[200,100],[370,130],[30,140]],t:1,L:150,R:150,m:[48,40]},
+ "sports.soccer":{s:[[20,24],[80,60],[140,30],[260,24],[320,60],[380,30],[40,100],[110,110],[300,100],[360,110],[230,70],[180,100]],t:1,L:150,R:150,m:[200,36]},
+ "sports.pool":{s:[[130,24],[190,60],[250,24],[300,70],[360,30],[380,90],[20,110],[110,90],[220,100],[330,120],[160,110],[30,140]],t:1,L:150,R:150,m:[60,44]},
+ "courtyard.yard":{s:[[40,64],[80,90],[140,70],[270,80],[310,60],[360,90],[20,120],[170,110],[250,110],[380,130],[60,130],[130,140]],t:1,L:150,R:150,m:[352,46]}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 
@@ -2655,11 +2875,12 @@ function fxUnlock(w,next,d,f){
 function fxComplete(w,next,wasOpen,master){
   const last=!next||master, ducks=wDucks(w), cols=ducks.length>12?7:Math.min(6,ducks.length);
   const msg=master?`You found every duck in all ${WORLDS.length} worlds! You're a Duck Master!`:last?`Every duck here is in your Duck Log. Finish every world to become a Duck Master!`:`Every duck here is in your Duck Log.${wasOpen?"":` ${next.name} is open!`}`;
+  const msg2=!master&&typeof cyLine==="function"?cyLine(w):"";
   const tw=[[12,30,0],[84,26,-.6],[20,56,-1.1],[78,52,-.3],[60,18,-1.4]].map(([x,y,dl])=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${dl}s"></span>`).join("");
   const live=fxScene(`<section class="fxw fxdone" aria-live="polite"><div class="fxdim"></div>${tw}<div class="fxcol">
     <div class="word">${fxWord(master?"DUCK MASTER!":"QUACKTASTIC!","rainbow")}</div>
     <div class="hero"><div class="glow"></div><div class="fxrays"></div><div class="shad"></div><div class="pad">${sv("-46 -18 92 36",fxLily())}</div><div class="fxjump">${sv("-46 -58 92 90",toyDuck(YEL,"crown"))}</div></div>
-    <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>
+    <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>${msg2?`<p>${fxEsc(msg2)}</p>`:""}
       <div class="fxpips" style="--cols:${cols}">${ducks.map((d,i)=>`<span class="pip" style="--i:${i}">${sv("-46 -58 92 90",fxDuckArt(d))}</span>`).join("")}</div>
       <div class="fxbtns">${last?`<button class="fxgo" type="button" id="doneHome">Back to worlds</button>`:`<button class="fxgo" type="button" id="doneNext">Go to ${fxEsc(next.name)}</button>`}<button class="fxgo ghost" type="button" id="doneStay">Keep exploring</button></div>${typeof openShareCard==="function"?`<button class="fxshare" type="button" id="doneShare">${SHAREIC}Share my ducks</button>`:""}</div>
   </div><canvas></canvas></section>`);
@@ -2761,7 +2982,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
@@ -4246,11 +4467,258 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   <rect x="72" y="118" width="24" height="8" rx="3" fill="${G("#5b6b80")}" ${O2} ${N}/>
   ${act("pklocker","Tall gym locker",`<g><rect x="296" y="134" width="56" height="112" rx="5" fill="${G("#5b6b80")}" ${O}/>${F.pklocker?`<rect x="301" y="139" width="46" height="102" rx="3" fill="#2b3447"/><path d="M352 136 L372 146 V252 L352 244 Z" fill="${G("#7fc4ff")}" ${O}/>`:`<rect x="301" y="139" width="46" height="102" rx="3" fill="${G("#7fc4ff")}" ${O2}/><path d="M310 150 H338 M310 157 H338 M310 164 H338" stroke="${INK}" stroke-opacity=".35" stroke-width="2" stroke-linecap="round"/><rect x="336" y="188" width="5" height="14" rx="2" fill="${G("#fff6d8")}" ${O2}/><g transform="translate(322 216)">${spark(0,0,.7,"#f0d9ff")}</g>`}</g>`)}
   ${F.pklocker?place("pk_mind",324,222,.36,{noShadow:true}):""}`}},
- msg:{pkbag:"Zzzip! The backpack flops open.",pkgrass:"Rustle rustle! The tall grass parts.",pkleaves:"Whoosh! The leaves fly everywhere. Somebody keeps on snoring.",pkbud:"La la la! The big flower opens up.",pkfire:"Clunk! The firewood rolls away.",pkcave:"Click! A little lantern lights up the cave.",pkripple:"Splash! Flop flop flop!",pkrock:"Heave! The mossy rock rolls over.",pkpunch:"Hi-ya! The punching bag swings out of the way.",pklocker:"Creeeak! The locker door swings open by itself."}}];
+ msg:{pkbag:"Zzzip! The backpack flops open.",pkgrass:"Rustle rustle! The tall grass parts.",pkleaves:"Whoosh! The leaves fly everywhere. Somebody keeps on snoring.",pkbud:"La la la! The big flower opens up.",pkfire:"Clunk! The firewood rolls away.",pkcave:"Click! A little lantern lights up the cave.",pkripple:"Splash! Flop flop flop!",pkrock:"Heave! The mossy rock rolls over.",pkpunch:"Hi-ya! The punching bag swings out of the way.",pklocker:"Creeeak! The locker door swings open by itself."}},
+{id:"school",n:16,name:"Quackers Academy",start:"hall",bridge:"courtyard",
+ idea:"A made-up school with a front hall full of cubbies, a classroom, a library, a lunchroom and a playground. The Class Hamster's crayons rolled all over the school, and every duck you find brings one back. A locked gate at the far end of the playground leads to the Courtyard.",
+ helper:{name:"Class Hamster",token:"crayon",plural:"crayons",icon:"crayon",art:toyHamster,reward:"It draws you a gold star with every crayon at once!"},
+ hide:{sc_backpack:"sccubby",sc_monitor:"sccase",sc_pet:"scdesk",sc_science:"scvolcano",sc_bookworm:"scbooks",sc_shhh:"scnook",sc_pizza:"scpizza"},
+ ducks:[
+  {id:"sc_plain",name:"Yellow Duck",tier:"Easy",area:"hall",c:YEL,hint:"Waiting by the cubbies"},
+  {id:"sc_backpack",name:"Backpack Duck",tier:"Sneaky",area:"hall",c:{body:"#ffe08a",wing:"#f5c84f",beak:"#ff8a3d"},acc:"scpack scstrap sccap",hint:"Zipped up inside a cubby"},
+  {id:"sc_monitor",name:"Hall Monitor Duck",tier:"Rare",area:"hall",c:{body:"#ffffff",wing:"#dfe6ef",beak:"#ff8a3d"},acc:"scsash",hint:"Standing guard behind something shiny"},
+  {id:"sc_pet",name:"Teacher's Pet Duck",tier:"Sneaky",area:"classroom",c:{body:"#ffc2dc",wing:"#ff9dc6",beak:"#ff8a3d"},acc:"bow scapple",hint:"Under the teacher's desk"},
+  {id:"sc_science",name:"Science Fair Duck",tier:"Tricky",area:"classroom",c:{body:"#9fe0b0",wing:"#6fcf8a",beak:"#ff8a3d"},acc:"sccoat scgoggle",hint:"Something is bubbling. Look behind it"},
+  {id:"sc_bookworm",name:"Bookworm Duck",tier:"Sneaky",area:"library",c:{body:"#c9e6ff",wing:"#9fcbf2",beak:"#ff8a3d"},acc:"scround scread",hint:"Squeezed between the library books"},
+  {id:"sc_shhh",name:"Shhh Duck",tier:"Rare",area:"library",c:{body:"#c9a6ff",wing:"#a583ee",beak:"#ff8a3d"},acc:"scshh",hint:"Shh! Reading in a cozy nook"},
+  {id:"sc_lunchline",name:"Lunch Line Duck",tier:"Tricky",area:"lunch",c:{body:"#fff1cf",wing:"#ffe0a0",beak:"#ff8a3d"},acc:"scnet",hint:"Serving lunch, with a hairnet on"},
+  {id:"sc_pizza",name:"Pizza Day Duck",tier:"Rare",area:"lunch",c:{body:"#ffb36b",wing:"#ff8a3d",beak:"#ffd23f"},acc:"scslice",hint:"Something smells cheesy in here"},
+  {id:"sc_swing",name:"Swing Duck",tier:"Tricky",area:"playground",c:{body:"#7fc4ff",wing:"#4fa6ee",beak:"#ff8a3d"},acc:"scswingseat scswing",hint:"Swinging way up high"},
+  {id:"sc_slide",name:"Slide Duck",tier:"Sneaky",area:"playground",c:{body:"#ffd93b",wing:"#ff9a3d",beak:"#ff5c5c"},acc:"scwhee",hint:"Halfway down the twisty slide"},
+  {id:"sc_hamster",name:"Hamster Duck",tier:"Legendary",area:"classroom",helper:true,art:()=>toyHamster(true),hint:"Find every duck here to get all the crayons, then tap the Class Hamster"}],
+ areas:{
+ hall:{name:"Front Hall",pos:[1,1],bg:["#ffe9b8","#d9c7a8"],exits:{left:"classroom",right:"playground",up:"library",down:"lunch"},doors:{classroom:"left",playground:"right",library:"up",lunch:"down"},draw:F=>`
+  ${scUp("hall")}${scDown("hall")}
+  <rect width="400" height="210" fill="${LG("#fff6e0","#ffe9b8")}" ${N}/>
+  <rect y="204" width="400" height="106" fill="${LG("#e8d6b8","#d9c7a8")}" ${O} ${N}/>
+  <rect y="194" width="400" height="12" fill="${G("#2f6fd6")}" ${O2} ${N}/>
+  ${scBanner(108,12,184,"QUACKERS ACADEMY","#2f6fd6",14)}${scClock(250,64,.8)}
+  <g ${N}><rect x="16" y="88" width="128" height="108" rx="4" fill="${G("#c98a4f")}" ${O}/>
+   ${[[22,94],[62,94],[22,142],[62,142],[102,142]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="36" height="44" rx="2" fill="${G("#8a5a33")}" ${O2}/>${i===1||i===4?"":`<rect x="${x+8}" y="${y+14}" width="20" height="28" rx="6" fill="${G(["#ff5c5c","#6fcf6a","#ff8fb8","#ffcb2f","#c9a6ff"][i])}" ${O2}/><path d="M${x+12} ${y+14} Q${x+18} ${y+6} ${x+24} ${y+14}" fill="none" stroke="${INK}" stroke-opacity=".4" stroke-width="1.6"/>`}`).join("")}
+   <rect x="102" y="94" width="36" height="44" rx="2" fill="${G("#8a5a33")}" ${O2}/>
+   ${tagAt(80,84,"CUBBIES","#8a5a33")}</g>
+  ${F.sccubby?place("sc_backpack",121,128,.34,{noShadow:true}):""}
+  ${act("sccubby","A backpack zipped up tight",F.sccubby?`<g ${N}><path d="M104 137 Q103 128 110 127 H132 Q139 128 138 137 Z" fill="${G("#3fb86a")}" opacity=".9" ${O2}/></g>`:`<g><rect x="102" y="94" width="36" height="44" fill="transparent"/><path d="M106 136 Q103 106 120 102 Q137 106 134 136 Z" fill="${G("#3fb86a")}" ${O}/><path d="M110 112 Q120 108 130 112" fill="none" stroke="#ffcb2f" stroke-width="2.4" stroke-dasharray="2 2"/><circle cx="130" cy="112" r="2.4" fill="#ffcb2f" ${O2}/><rect x="112" y="120" width="16" height="10" rx="3" fill="${G("#6fdc94")}" ${O2}/></g>`)}
+  ${door("library","Go up to the Library",`<g><rect x="164" y="98" width="72" height="98" rx="6" fill="${G("#8a5a33")}" ${O}/><rect x="170" y="104" width="29" height="92" rx="3" fill="${G("#ffb36b")}" ${O2}/><rect x="201" y="104" width="29" height="92" rx="3" fill="${G("#ffb36b")}" ${O2}/><rect x="175" y="110" width="19" height="26" rx="3" fill="${G("#bfe8ff")}" ${O2}/><rect x="206" y="110" width="19" height="26" rx="3" fill="${G("#bfe8ff")}" ${O2}/><circle cx="195" cy="154" r="2.4" fill="#8a5a33"/><circle cx="205" cy="154" r="2.4" fill="#8a5a33"/>${tagAt(200,180,"Library ↑")}</g>`)}
+  ${F.sccase?place("sc_monitor",339,186,.42):""}
+  ${act("sccase","The trophy case",`<g transform="translate(${F.sccase?-22:0} 0)"><rect x="268" y="80" width="78" height="118" rx="5" fill="${G("#a8713f")}" ${O}/><rect x="274" y="86" width="66" height="104" rx="3" fill="#d6f1ff" opacity=".75"/>
+   <path d="M274 122 H340 M274 158 H340" stroke="#a8713f" stroke-width="3"/>
+   ${[[288,120],[318,120],[300,156],[326,156],[292,188],[318,188]].map(([x,y],i)=>`<g transform="translate(${x} ${y}) scale(${i%2?.8:1})"><rect x="-7" y="-4" width="14" height="4" rx="1" fill="${G("#a8713f")}" ${O2}/><path d="M-6 -4 Q-7 -18 -9 -22 H9 Q7 -18 6 -4 Z" fill="${G("#ffd45c")}" ${O2}/><path d="M-9 -20 q-6 2 -2 8 M9 -20 q6 2 2 8" fill="none" stroke="#e0a800" stroke-width="2"/></g>`).join("")}
+   <path d="M280 92 L292 104 M284 140 L298 152" stroke="#ffffff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>`)}
+  ${place("sc_plain",138,246,.42)}
+  ${door("classroom","Go to the Classroom",wSign(56,262,"CLASSROOM","left"))}
+  ${door("playground","Go out to the Playground",wSign(338,262,"PLAYGROUND","right"))}
+  ${door("lunch","Go down to the Lunchroom",wSign(200,296,"LUNCH","down"))}`},
+ classroom:{name:"Classroom",pos:[0,1],bg:["#d8f0e4","#c9a77e"],exits:{right:"hall"},doors:{hall:"right"},draw:F=>`
+  ${scUp("classroom")}${scDown("classroom")}
+  <rect width="400" height="210" fill="${LG("#eefaf2","#d8f0e4")}" ${N}/>
+  <rect y="204" width="400" height="106" fill="${LG("#d9b98e","#c9a77e")}" ${O} ${N}/>
+  <rect y="194" width="400" height="12" fill="${G("#3fb86a")}" ${O2} ${N}/>
+  <g ${N}><rect x="0" y="6" width="400" height="16" fill="#ffffff" opacity=".7"/>${"ABCDEFGHIJKLMNOPQ".split("").map((c,i)=>`<text x="${12+i*23}" y="18.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="11" fill="${["#ff5c5c","#2f6fd6","#3fb86a","#ff9a3d"][i%4]}">${c}</text>`).join("")}
+   <rect x="120" y="32" width="170" height="86" rx="5" fill="${G("#a8713f")}" ${O}/><rect x="126" y="38" width="158" height="74" rx="3" fill="#2f6a4f"/>
+   <text x="205" y="68" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="16" fill="#ffffff" opacity=".9">2 + 2 = QUACK</text>
+   <path d="M150 88 q10 -8 20 0 t20 0 M212 90 H268" stroke="#ffffff" stroke-width="2" fill="none" opacity=".6" stroke-linecap="round"/><rect x="230" y="108" width="16" height="4" rx="1.4" fill="#ffffff"/>
+   ${scWindow(310,34,72,60)}
+   <rect x="16" y="54" width="84" height="40" rx="3" fill="${G("#ffffff")}" ${O2}/>${tagAt(58,70,"SCIENCE","#3fb86a")}${tagAt(58,86,"FAIR","#ff5c5c")}</g>
+  <g ${N}><rect x="18" y="168" width="96" height="8" rx="2" fill="${G("#a8713f")}" ${O2}/><rect x="24" y="176" width="6" height="30" fill="${G("#8a5a33")}" ${O2}/><rect x="102" y="176" width="6" height="30" fill="${G("#8a5a33")}" ${O2}/>
+   <path d="M24 168 V112 H108 V168" fill="${G("#ffffff")}" ${O2}/><path d="M52 112 V168 M80 112 V168" stroke="${INK}" stroke-opacity=".2" stroke-width="1.4"/><circle cx="38" cy="132" r="6" fill="#ffcb2f" opacity=".7"/><path d="M60 140 h14 M60 148 h12 M88 130 h12 M88 138 h10" stroke="#2f6fd6" stroke-width="2" opacity=".6"/></g>
+  ${F.scvolcano?place("sc_science",92,146,.36):""}
+  ${act("scvolcano","A baking soda volcano",`<g><rect x="36" y="110" width="70" height="60" fill="transparent"/><path d="M42 168 L62 128 H80 L98 168 Z" fill="${G("#a8713f")}" ${O}/><path d="M62 128 H80 L76 136 Q71 132 66 136 Z" fill="${G("#e0483a")}" ${O2}/>
+   ${F.scvolcano?`<g ${N}><path d="M60 130 Q52 106 64 100 Q66 88 78 94 Q90 90 88 104 Q96 112 82 132 Z" fill="#ffffff" stroke="${INK}" stroke-opacity=".25" stroke-width="1.4"/><path d="M62 130 Q56 146 52 160 M80 132 Q88 146 92 160" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/><circle cx="56" cy="96" r="4" fill="#ff8fb8" opacity=".8"/><circle cx="84" cy="88" r="3" fill="#ff8fb8" opacity=".8"/></g>`:`<g ${N}><circle cx="68" cy="122" r="3" fill="#ff8f8f"/><circle cx="74" cy="116" r="2.4" fill="#ff8f8f"/></g>`}</g>`)}
+  <g ${N}><rect x="264" y="168" width="50" height="38" fill="#6a4630"/></g>
+  <g ${N}><rect x="226" y="156" width="134" height="12" rx="3" fill="${G("#a8713f")}" ${O}/><rect x="230" y="168" width="34" height="38" fill="${G("#8a5a33")}" ${O2}/><rect x="314" y="168" width="40" height="38" fill="${G("#8a5a33")}" ${O2}/><path d="M236 180 h22 M236 192 h22 M320 180 h28 M320 192 h28" stroke="#ffcb2f" stroke-width="2"/>
+   <g transform="translate(250 150)"><circle r="7" fill="${G("#ff4a4a")}" ${O2}/><path d="M0 -7 q1 -4 3 -5" stroke="#6a3d1f" stroke-width="1.6" fill="none"/></g>
+   <rect x="320" y="140" width="28" height="16" rx="2" fill="${G("#ffffff")}" ${O2}/><rect x="316" y="146" width="30" height="10" rx="2" fill="${G("#fff6d8")}" ${O2}/>${scCrayon(290,150,"#2f6fd6",80,.8)}</g>
+  ${F.scdesk?place("sc_pet",288,196,.34,{noShadow:true}):""}
+  ${act("scdesk","The teacher's chair",`<g transform="translate(${F.scdesk?62:0} 0)"><rect x="262" y="158" width="52" height="60" fill="transparent"/><rect x="270" y="150" width="34" height="36" rx="6" fill="${G("#2f6fd6")}" ${O}/><rect x="266" y="184" width="42" height="10" rx="4" fill="${G("#5fa0ff")}" ${O2}/><path d="M287 194 V212 M276 214 H298" stroke="${INK}" stroke-opacity=".5" stroke-width="3" stroke-linecap="round"/><circle cx="276" cy="216" r="3" fill="${INK}" opacity=".6"/><circle cx="298" cy="216" r="3" fill="${INK}" opacity=".6"/></g>`)}
+  <g ${N}>${[[70,270]].map(([x,y])=>`<rect x="${x-34}" y="${y-30}" width="68" height="8" rx="2" fill="${G("#ffcb2f")}" ${O2}/><rect x="${x-30}" y="${y-22}" width="4" height="24" fill="${G("#8a94a8")}"/><rect x="${x+26}" y="${y-22}" width="4" height="24" fill="${G("#8a94a8")}"/>`).join("")}</g>
+  <g ${N}><rect x="118" y="214" width="66" height="42" rx="5" fill="#e6f7ff" fill-opacity=".7" stroke="${INK}" stroke-opacity=".35" stroke-width="1.8"/><path d="M118 226 H184" stroke="${INK}" stroke-opacity=".2" stroke-width="1.4"/><circle cx="164" cy="242" r="11" fill="none" stroke="#8a94a8" stroke-width="2.6"/><path d="M164 231 V253 M153 242 H175" stroke="#8a94a8" stroke-width="1.4"/><rect x="118" y="250" width="66" height="8" rx="2" fill="#f3e2b8"/></g>
+  ${HELP("school",236,250,.56)}
+  ${door("hall","Back to the Front Hall",wSign(352,262,"HALL","right"))}`},
+ library:{name:"Library",pos:[1,0],bg:["#f3e2c4","#b25a4a"],exits:{down:"hall"},doors:{hall:"down"},draw:F=>`
+  ${scUp("library")}${scDown("library")}
+  <rect width="400" height="210" fill="${LG("#fbefd8","#f3e2c4")}" ${N}/>
+  <rect y="204" width="400" height="106" fill="${LG("#c46a58","#b25a4a")}" ${O} ${N}/>
+  <rect y="196" width="400" height="10" fill="${G("#8a5a33")}" ${O2} ${N}/>
+  <g ${N}><rect x="12" y="30" width="128" height="168" rx="4" fill="${G("#a8713f")}" ${O}/>
+   ${scShelf(18,40,116,40,["#ff5c5c","#2f6fd6","#ffcb2f","#6fcf6a","#c9a6ff"])}${scShelf(18,124,116,40,["#ff9a3d","#2fb8a6","#ff8fb8","#5fa0ff"])}
+   <rect x="18" y="86" width="116" height="38" fill="#6a4630"/><rect x="16" y="124" width="120" height="5" rx="1.4" fill="${G("#a8713f")}" ${O2}/>
+   ${scShelf(18,86,30,34,["#6fcf6a","#ffcb2f"])}${scShelf(80,86,54,34,["#2f6fd6","#ff5c5c","#c9a6ff"])}
+   <rect x="262" y="30" width="128" height="168" rx="4" fill="${G("#a8713f")}" ${O}/>
+   ${scShelf(268,40,116,40,["#2fb8a6","#ff5c5c","#ffcb2f","#c9a6ff"])}${scShelf(268,86,116,38,["#6fcf6a","#ff9a3d","#5fa0ff","#ff8fb8"])}${scShelf(268,130,116,40,["#ffcb2f","#2f6fd6","#ff5c5c"])}
+   <rect x="160" y="22" width="84" height="26" rx="5" fill="${G("#ffffff")}" ${O2}/><text x="202" y="39.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="10" letter-spacing=".5" fill="#7a54c8">QUIET PLEASE</text></g>
+  ${F.scbooks?place("sc_bookworm",64,116,.3,{noShadow:true}):""}
+  ${act("scbooks","A row of books that looks a little crooked",F.scbooks?`<g ${N}><rect x="104" y="196" width="34" height="9" rx="1.4" fill="${G("#ff5c5c")}" ${O2}/></g>`:`<g><rect x="44" y="84" width="40" height="40" fill="transparent"/>${[["#ff5c5c",50,-6],["#2fb8a6",59,-3],["#ffcb2f",68,0],["#c9a6ff",76,4]].map(([c,x,r])=>`<rect x="${x}" y="90" width="9" height="34" rx="1.4" fill="${G(c)}" ${O2} transform="rotate(${r} ${x+4} 124)"/>`).join("")}</g>`)}
+  <g ${N}><path d="M152 204 L206 108 L260 204 Z" fill="${G("#ff8fb8")}" ${O}/><path d="M206 108 L190 204 M206 108 L222 204" stroke="#ffffff" stroke-width="1.6" opacity=".5"/>
+   <path d="M150 116 Q206 130 262 116" fill="none" stroke="${INK}" stroke-opacity=".35" stroke-width="1.4"/>${[160,176,192,208,224,240,254].map((x,i)=>`<circle cx="${x}" cy="${120+Math.sin(i/6*Math.PI)*8}" r="3" fill="${["#ffe066","#7dffcf","#ff8fb8","#bff6ff"][i%4]}" stroke="${INK}" stroke-opacity=".3" stroke-width="1"/>`).join("")}</g>
+  ${F.scnook?`<g ${N}><path d="M178 204 L206 140 L234 204 Z" fill="#6a3d5a"/><ellipse cx="206" cy="200" rx="26" ry="8" fill="#ffcb2f" opacity=".7"/></g>`:""}
+  ${F.scnook?place("sc_shhh",204,184,.38):""}
+  ${act("scnook","A cozy blanket fort",F.scnook?`<g ${N}><path d="M206 108 L178 204 L160 204 Z" fill="${G("#ff6fa6")}" ${O2}/><path d="M206 108 L234 204 L252 204 Z" fill="${G("#ff6fa6")}" ${O2}/></g>`:`<g><path d="M206 116 L176 204 H236 Z" fill="${G("#ff6fa6")}" ${O2}/><path d="M206 120 Q204 160 206 204" stroke="${INK}" stroke-opacity=".3" stroke-width="1.6" fill="none"/><g transform="translate(206 176)"><circle r="5" fill="#ffe066" opacity=".6"/></g></g>`)}
+  <g ${N}><ellipse cx="320" cy="236" rx="34" ry="18" fill="${G("#ff9a3d")}" ${O}/><ellipse cx="312" cy="226" rx="12" ry="5" fill="#fff" opacity=".35"/>
+   <ellipse cx="96" cy="250" rx="30" ry="16" fill="${G("#5fa0ff")}" ${O}/><ellipse cx="88" cy="241" rx="10" ry="4" fill="#fff" opacity=".35"/>
+   <g transform="translate(318 214) rotate(-10)"><path d="M-14 -8 Q-7 -11 0 -7 Q7 -11 14 -8 V6 Q7 3 0 7 Q-7 3 -14 6 Z" fill="${G("#ffcb2f")}" ${O2}/></g></g>
+  ${door("hall","Back down to the Front Hall",wSign(200,296,"HALL","down"))}`},
+ lunch:{name:"Lunchroom",pos:[1,2],bg:["#fff3d6","#e6eef6"],exits:{up:"hall"},doors:{hall:"up"},draw:F=>`
+  ${scUp("lunch")}${scDown("lunch")}
+  <rect width="400" height="210" fill="${LG("#fff8e6","#fff3d6")}" ${N}/>
+  <rect y="204" width="400" height="106" fill="#e6eef6" ${O} ${N}/>
+  <g ${N}>${Array.from({length:6},(_,c)=>Array.from({length:3},(_,r)=>(r+c)%2?`<rect x="${c*68}" y="${206+r*36}" width="68" height="36" fill="#c9d6e6"/>`:"").join("")).join("")}</g>
+  ${scBanner(130,10,140,"PIZZA DAY!","#ff9a3d",13)}
+  <g ${N}>${scWindow(16,30,60,50)}${scWindow(324,30,60,50)}
+   <rect x="92" y="56" width="216" height="64" rx="4" fill="${G("#dfe6ef")}" ${O}/><rect x="98" y="62" width="204" height="52" rx="3" fill="#b9c6d6"/>
+   <path d="M118 80 h40 M118 92 h30 M176 80 h40 M176 92 h36 M234 80 h46 M234 92 h30" stroke="#ffffff" stroke-width="3" opacity=".7" stroke-linecap="round"/>${tagAt(200,74,"TODAY:","#2f4a8a")}</g>
+  ${place("sc_lunchline",252,132,.3,{noShadow:true})}
+  <g ${N}><rect x="84" y="140" width="232" height="58" rx="4" fill="${G("#b9c6d6")}" ${O}/><rect x="84" y="136" width="232" height="10" rx="3" fill="${G("#dfe6ef")}" ${O2}/>
+   ${[[104,"#6fcf6a"],[146,"#fff1cf"],[188,"#ffd23f"],[230,"#ff9a3d"],[272,"#e0483a"]].map(([x,c])=>`<rect x="${x}" y="138" width="34" height="9" rx="2" fill="#8a94a8"/><ellipse cx="${x+17}" cy="138" rx="14" ry="4" fill="${c}" ${O2}/>`).join("")}
+   <rect x="84" y="104" width="232" height="6" rx="2" fill="#d6f1ff" opacity=".5" stroke="${INK}" stroke-opacity=".2"/><path d="M92 110 V136 M308 110 V136" stroke="#8a94a8" stroke-width="3"/>
+   <path d="M84 168 H316" stroke="#8a94a8" stroke-width="4"/><path d="M84 176 H316" stroke="#dfe6ef" stroke-width="2" opacity=".6"/>
+   ${[110,160,210].map(x=>`<rect x="${x}" y="158" width="38" height="8" rx="2" fill="${G("#ff8f8f")}" ${O2}/>`).join("")}</g>
+  <g ${N}><rect x="30" y="238" width="340" height="12" rx="4" fill="${G("#5fa0ff")}" ${O}/><rect x="44" y="250" width="8" height="34" fill="${G("#8a94a8")}"/><rect x="348" y="250" width="8" height="34" fill="${G("#8a94a8")}"/>
+   <rect x="20" y="276" width="360" height="8" rx="3" fill="${G("#2f6fd6")}" ${O2}/>
+   <g transform="translate(84 232)"><rect x="-22" y="-6" width="44" height="8" rx="2" fill="${G("#ff8f8f")}" ${O2}/><rect x="-16" y="-14" width="10" height="10" rx="1" fill="${G("#ffffff")}" ${O2}/><path d="M-16 -14 L-11 -19 L-6 -14 Z" fill="${G("#5fa0ff")}" ${O2}/><ellipse cx="8" cy="-8" rx="9" ry="4" fill="#6fcf6a"/></g>
+   <g transform="translate(184 232)"><rect x="-22" y="-6" width="44" height="8" rx="2" fill="${G("#ff8f8f")}" ${O2}/><rect x="-16" y="-14" width="10" height="10" rx="1" fill="${G("#ffffff")}" ${O2}/><path d="M-16 -14 L-11 -19 L-6 -14 Z" fill="${G("#ff8fb8")}" ${O2}/><ellipse cx="8" cy="-8" rx="9" ry="4" fill="#ffd23f"/></g></g>
+  ${F.scpizza?`<g ${N}><path d="M264 232 L272 192 H320 L328 232 Z" fill="${G("#e8c98e")}" ${O}/><path d="M276 200 H316" stroke="#c9a66a" stroke-width="2"/><circle cx="296" cy="228" r="0"/></g>`:""}
+  ${F.scpizza?place("sc_pizza",296,226,.36,{noShadow:true}):""}
+  ${act("scpizza","A big pizza box",F.scpizza?`<g ${N}><rect x="262" y="230" width="68" height="10" rx="2" fill="${G("#f3e2b8")}" ${O2}/><path d="M270 230 Q296 222 322 230" fill="none" stroke="#ffd25c" stroke-width="4"/></g>`:`<g><rect x="256" y="200" width="80" height="44" fill="transparent"/><rect x="262" y="220" width="68" height="18" rx="2" fill="${G("#f3e2b8")}" ${O}/><rect x="262" y="214" width="68" height="8" rx="2" fill="${G("#e8c98e")}" ${O2}/>${tagAt(296,232,"PIZZA","#e0483a")}<path d="M284 210 q4 -6 0 -12 M298 210 q4 -6 0 -12 M312 210 q4 -6 0 -12" fill="none" stroke="#c9b9a8" stroke-width="2" stroke-linecap="round"/></g>`)}
+  ${door("hall","Back up to the Front Hall",wSign(56,224,"HALL","up"))}`},
+ playground:{name:"Playground",pos:[2,1],bg:["#8fd3ff","#e8c98e"],get exits(){ return cyOpen()?{left:"hall",right:"courtyard:yard"}:{left:"hall"}; },doors:{hall:"left","courtyard:yard":"right"},draw:F=>`
+  ${scUp("playground")}${scDown("playground")}
+  ${wSky("#8fd3ff","#e2f6ff")}${sun(340,40)}${cloud(150,46,.5)}
+  <g ${N}><rect x="-10" y="60" width="54" height="150" fill="${G("#e0785a")}" ${O}/>${[76,96,116,136,156,176].map((y,i)=>`<path d="M-10 ${y} H44" stroke="#c45a3c" stroke-width="1.6" opacity=".6"/>`).join("")}<rect x="-10" y="52" width="58" height="10" rx="2" fill="${G("#c45a3c")}" ${O2}/></g>
+  ${wGround(196,"#8fd16a","#5fae45")}
+  <path d="M60 206 Q200 196 330 206 L350 300 H40 Z" fill="${LG("#f3d9a8","#e8c98e")}" ${N}/>
+  <g ${N}><path d="M64 204 L84 58 L104 204 M130 204 L150 58 L170 204" fill="none" stroke="${G("#ff5c5c")}" stroke-width="7" stroke-linecap="round"/><rect x="80" y="52" width="76" height="9" rx="4" fill="${G("#e0483a")}" ${O2}/>
+   <path d="M98 61 V168 M114 61 V168" stroke="#8a94a8" stroke-width="2"/><rect x="92" y="166" width="28" height="6" rx="3" fill="${G("#2f6fd6")}" ${O2}/></g>
+  <g>${(()=>{ const SWING=`<path d="M128 61 L128 158 M146 61 L146 158" stroke="#8a94a8" stroke-width="2" ${N}/>${place("sc_swing",136,152,.3,{noShadow:true})}`; return reduce?`<g transform="rotate(-34 136 60)">${SWING}</g>`:`<g><animateTransform attributeName="transform" type="rotate" values="-34 136 60;14 136 60;-34 136 60" dur="4.4s" repeatCount="indefinite" calcMode="spline" keySplines=".45 0 .55 1;.45 0 .55 1"/>${SWING}</g>`; })()}</g>
+  <g ${N}><rect x="208" y="100" width="7" height="104" fill="${G("#8a94a8")}" ${O2}/><rect x="252" y="100" width="7" height="104" fill="${G("#8a94a8")}" ${O2}/>
+   <path d="M204 100 H264 L258 92 H210 Z" fill="${G("#ffcb2f")}" ${O}/><path d="M204 80 L234 60 L264 80 Z" fill="${G("#2fb8a6")}" ${O}/><rect x="208" y="80" width="51" height="4" fill="#2fb8a6"/>
+   ${[118,134,150,166,182].map(y=>`<path d="M208 ${y} H215" stroke="#ffffff" stroke-width="2"/>`).join("")}
+   <path d="M260 102 Q318 104 300 140 Q284 168 330 176 Q352 182 352 204" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="22" stroke-linecap="round"/>
+   <path d="M260 102 Q318 104 300 140 Q284 168 330 176 Q352 182 352 204" fill="none" stroke="#ff9a3d" stroke-width="19" stroke-linecap="round"/>
+   <path d="M262 98 Q314 100 297 138 Q281 166 330 172" fill="none" stroke="#ffd23f" stroke-width="4" opacity=".8" stroke-linecap="round"/></g>
+  ${place("sc_slide",292,146,.3,{noShadow:true})}
+  <g ${N}><path d="M276 142 Q286 162 312 166" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="26" stroke-linecap="round"/><path d="M276 142 Q286 162 312 166" fill="none" stroke="#ff7a2e" stroke-width="23" stroke-linecap="round"/><path d="M280 140 Q290 156 312 160" fill="none" stroke="#ffb36b" stroke-width="4" opacity=".7" stroke-linecap="round"/></g>
+  ${cyGate("school","right")}
+  ${door("hall","Back inside to the Front Hall",wSign(56,262,"HALL","left"))}
+  <g ${N}>${wTuft(190,232)}${wTuft(30,290)}${flower(170,282,"#ffffff")}${flower(240,290,"#ff8fb1")}</g>`}
+ },
+ msg:{sccubby:"Zzzip! Something was packed in with the pencils.",sccase:"You peek behind the trophy case. Somebody is standing guard!",scdesk:"You roll the teacher's chair away.",scvolcano:"FOOOSH! The volcano bubbles over!",scbooks:"You pull out a book. Someone is reading back there!",scnook:"You lift the blanket. Shh! Somebody is reading by flashlight.",scpizza:"You open the pizza box. Extra cheese!"}},
+{id:"sports",n:17,name:"Badgers Get Sporty",start:"gate",bridge:"courtyard",
+ idea:"A made-up sports complex with a snack stand at the front gate, a soccer field, a basketball court, a swimming pool and a locker room. Coach Badger's whistles went flying all over the place, and every duck you find brings one back. A locked gate at the far side of the soccer field faces the school and leads to the Courtyard.",
+ helper:{name:"Coach Badger",token:"whistle",plural:"whistles",icon:"whistle",art:toyBadger,reward:"It blows every whistle at once: TWEEEET! Game on!"},
+ hide:{sp_hotdog:"spsnack",sp_cheer:"sppile",sp_cannon:"spsplash",sp_sock:"spbag"},
+ ducks:[
+  {id:"sp_plain",name:"Yellow Duck",tier:"Easy",area:"gate",c:YEL,hint:"Waiting by the ticket booth"},
+  {id:"sp_hotdog",name:"Hot Dog Duck",tier:"Sneaky",area:"gate",c:{body:"#ff7a5c",wing:"#e05a3c",beak:"#ffd23f"},acc:"spbunback spbun",hint:"Keeping warm at the snack stand"},
+  {id:"sp_ref",name:"Referee Duck",tier:"Tricky",area:"soccer",c:{body:"#ffe08a",wing:"#f5c84f",beak:"#ff8a3d"},acc:"spref",hint:"Peeking out from behind the scoreboard"},
+  {id:"sp_goalie",name:"Goalie Duck",tier:"Tricky",area:"soccer",c:{body:"#9fe0b0",wing:"#6fcf8a",beak:"#ff8a3d"},acc:"spband spgloves",hint:"All tangled up in the soccer net"},
+  {id:"sp_cheer",name:"Cheer Duck",tier:"Sneaky",area:"soccer",c:{body:"#ffc2dc",wing:"#ff9dc6",beak:"#ff8a3d"},acc:"sppoms",hint:"Hiding in a pile of pom-poms on the bleachers"},
+  {id:"sp_dunk",name:"Slam Dunk Duck",tier:"Rare",area:"court",c:{body:"#c9a6ff",wing:"#a583ee",beak:"#ff8a3d"},acc:"spjersey spband",hint:"Hanging on the hoop"},
+  {id:"sp_rack",name:"Ball Rack Duck",tier:"Sneaky",area:"court",c:{body:"#ff8a3d",wing:"#e06a20",beak:"#ffd23f"},acc:"spseams",hint:"Mixed in with the basketballs"},
+  {id:"sp_life",name:"Lifeguard Duck",tier:"Tricky",area:"pool",c:{body:"#fff1cf",wing:"#ffe0a0",beak:"#ff8a3d"},acc:"spvisor spfloat",hint:"Watching the pool from way up high"},
+  {id:"sp_cannon",name:"Cannonball Duck",tier:"Rare",area:"pool",c:{body:"#7fc4ff",wing:"#4fa6ee",beak:"#ff8a3d"},acc:"spcap spdrops",hint:"SPLOOSH! Right in the middle of a splash"},
+  {id:"sp_sock",name:"Stinky Sock Duck",tier:"Sneaky",area:"locker",c:{body:"#d6e6a0",wing:"#b8cc78",beak:"#ff8a3d"},acc:"spsock spstink",hint:"Something smells in a gym bag"},
+  {id:"sp_trophy",name:"Trophy Duck",tier:"Rare",area:"locker",c:{body:"#ffd45c",wing:"#e0a800",beak:"#ffb03a"},acc:"sptrophy sptrophyshine",hint:"Shining with the trophies"},
+  {id:"sp_badger",name:"Badger Duck",tier:"Legendary",area:"gate",helper:true,art:()=>toyBadger(true),hint:"Find every duck here to get all the whistles, then tap Coach Badger"}],
+ areas:{
+ gate:{name:"Front Gate",pos:[1,1],bg:["#8fd3ff","#d9cfc0"],exits:{left:"soccer",right:"pool",up:"court",down:"locker"},doors:{soccer:"left",pool:"right",court:"up",locker:"down"},draw:F=>`
+  ${spUp("gate")}${spDown("gate")}
+  ${wSky("#8fd3ff","#e2f6ff")}${sun(48,40)}${cloud(300,40,.5)}
+  <g ${N}><rect x="100" y="70" width="200" height="130" rx="6" fill="${G("#dfe6ef")}" ${O}/><path d="M100 96 H300" stroke="#b9c6d6" stroke-width="3"/>${[120,150,250,280].map(x=>`<rect x="${x-10}" y="108" width="20" height="26" rx="3" fill="${G("#bfe8ff")}" ${O2}/>`).join("")}</g>
+  ${wGround(198,"#e8e0d0","#d9cfc0")}
+  <g ${N}><rect x="142" y="40" width="12" height="160" rx="3" fill="${G("#2f6fd6")}" ${O}/><rect x="246" y="40" width="12" height="160" rx="3" fill="${G("#2f6fd6")}" ${O}/>
+   <rect x="104" y="18" width="192" height="34" rx="8" fill="${G("#ffcb2f")}" ${O}/><text x="200" y="40.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="14.4" letter-spacing=".4" fill="#2f4a8a">BADGERS GET SPORTY</text>
+   ${spSoccer(122,18,9)}${spBall(278,18,9)}</g>
+  ${door("court","Go up to the Basketball Court",`<g><rect x="166" y="104" width="68" height="94" rx="6" fill="${G("#7a54c8")}" ${O}/><rect x="172" y="110" width="27" height="88" rx="3" fill="${G("#a583ee")}" ${O2}/><rect x="201" y="110" width="27" height="88" rx="3" fill="${G("#a583ee")}" ${O2}/><circle cx="195" cy="156" r="2.4" fill="#4a2f8a"/><circle cx="205" cy="156" r="2.4" fill="#4a2f8a"/>${tagAt(200,132,"Court ↑")}</g>`)}
+  <g ${N}><rect x="18" y="110" width="74" height="90" rx="4" fill="${G("#ff5c5c")}" ${O}/><path d="M12 110 L55 86 L98 110 Z" fill="${G("#ffffff")}" ${O}/><rect x="28" y="124" width="54" height="34" rx="4" fill="${G("#bfe8ff")}" ${O2}/><rect x="22" y="160" width="66" height="8" rx="2" fill="${G("#e0483a")}" ${O2}/>${tagAt(55,184,"TICKETS")}</g>
+  ${place("sp_plain",124,250,.42)}
+  <g ${N}><rect x="300" y="112" width="88" height="88" rx="4" fill="${G("#fff6d8")}" ${O}/>
+   <path d="M292 112 H396 L392 96 H296 Z" fill="${G("#ff5c5c")}" ${O}/>${[0,1,2,3,4].map(i=>`<path d="M${296+i*20} 112 l10 0 l-2 -16 h-8 Z" fill="#ffffff" opacity=".8"/>`).join("")}
+   <rect x="304" y="148" width="80" height="10" rx="2" fill="${G("#e0a868")}" ${O2}/>${tagAt(344,180,"SNACKS","#e0483a")}
+   <rect x="352" y="124" width="26" height="22" rx="3" fill="${G("#ffcb2f")}" ${O2}/><path d="M356 130 h18 M356 136 h14" stroke="#e0483a" stroke-width="2"/></g>
+  ${F.spsnack?place("sp_hotdog",326,134,.3,{noShadow:true}):""}
+  ${act("spsnack","The hot dog warmer",F.spsnack?`<g ${N}><rect x="308" y="140" width="38" height="10" rx="3" fill="#ffd8a8" opacity=".8"/><path d="M308 122 L312 104 H342 L346 122" fill="#d6f1ff" fill-opacity=".6" stroke="${INK}" stroke-opacity=".3" stroke-width="1.4"/></g>`:`<g><rect x="304" y="114" width="46" height="36" fill="transparent"/><rect x="308" y="122" width="38" height="26" rx="4" fill="#d6f1ff" fill-opacity=".75" stroke="${INK}" stroke-opacity=".35" stroke-width="1.8"/>${[0,1,2].map(i=>`<rect x="${312+i*11}" y="138" width="9" height="6" rx="3" fill="#ff7a5c"/>`).join("")}<path d="M312 128 q2 -4 0 -8 M326 128 q2 -4 0 -8" stroke="#ffffff" stroke-width="1.6" fill="none"/></g>`)}
+  ${HELP("sports",200,246,.6)}
+  ${door("soccer","Go to the Soccer Field",wSign(56,284,"SOCCER","left"))}
+  ${door("pool","Go to the Swimming Pool",wSign(344,284,"POOL","right"))}
+  ${door("locker","Go down to the Locker Room",wSign(282,300,"LOCKERS","down"))}`},
+ soccer:{name:"Soccer Field",pos:[0,1],bg:["#8fd3ff","#4f9a3f"],get exits(){ return cyOpen()?{right:"gate",left:"courtyard:yard"}:{right:"gate"}; },doors:{gate:"right","courtyard:yard":"left"},draw:F=>`
+  ${spUp("soccer")}${spDown("soccer")}
+  ${wSky("#8fd3ff","#e2f6ff")}${cloud(200,40,.5)}
+  ${spBleach(214,58,180,4)}
+  <g ${N}>${[[236,58,"#ff5c5c"],[268,58,"#ffcb2f"],[340,58,"#3fb86a"],[300,74,"#2f6fd6"],[364,74,"#ff8fb8"],[250,90,"#ffcb2f"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="6" fill="${c}" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/>`).join("")}</g>
+  ${F.sppile?place("sp_cheer",316,80,.3,{noShadow:true}):""}
+  ${act("sppile","A pile of pom-poms",F.sppile?`<g ${N}>${[[296,92,"#ff5c8a"],[336,94,"#2f6fd6"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="7" fill="${c}" opacity=".9"/>`).join("")}</g>`:`<g><rect x="290" y="56" width="54" height="44" fill="transparent"/>${[[304,86,"#ff5c8a"],[318,80,"#2f6fd6"],[330,88,"#ffcb2f"],[312,94,"#ffcb2f"],[326,74,"#ff5c8a"],[296,94,"#2f6fd6"],[336,96,"#ff5c8a"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})">${[0,60,120,180,240,300].map(a=>`<path d="M0 0 L${(Math.cos(a/57.3)*9).toFixed(1)} ${(Math.sin(a/57.3)*9).toFixed(1)}" stroke="${c}" stroke-width="4" stroke-linecap="round"/>`).join("")}<circle r="4" fill="${c}"/></g>`).join("")}</g>`)}
+  ${wGround(150,"#7fcf5f","#4f9a3f")}
+  <g ${N}>${[0,1,2,3].map(i=>`<rect x="0" y="${162+i*36}" width="400" height="18" fill="#ffffff" opacity=".08"/>`).join("")}<path d="M0 262 Q200 250 400 262" fill="none" stroke="#ffffff" stroke-width="3" opacity=".8"/></g>
+  ${place("sp_ref",124,92,.34,{noShadow:true})}
+  <g ${N}><rect x="106" y="80" width="6" height="74" fill="${G("#8a94a8")}" ${O2}/><rect x="176" y="80" width="6" height="74" fill="${G("#8a94a8")}" ${O2}/>
+   <rect x="96" y="30" width="96" height="58" rx="5" fill="${G("#2b3a55")}" ${O}/><text x="120" y="46" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#ffffff">DUCKS</text><text x="168" y="46" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#ffffff">BADGERS</text>
+   <rect x="106" y="52" width="28" height="22" rx="3" fill="#1a1a1a"/><rect x="154" y="52" width="28" height="22" rx="3" fill="#1a1a1a"/><text x="120" y="69" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#ffcb2f">3</text><text x="168" y="69" text-anchor="middle" font-family="monospace" font-weight="900" font-size="16" fill="#ffcb2f">3</text></g>
+  <g ${N}><path d="M222 204 V128 H332 V204" fill="#ffffff" fill-opacity=".25" stroke="#ffffff" stroke-width="6" stroke-linejoin="round"/><path d="M222 128 L234 138 H320 L332 128" fill="none" stroke="#ffffff" stroke-width="3" opacity=".7"/></g>
+  ${place("sp_goalie",286,184,.38)}
+  <g ${N} stroke="#ffffff" stroke-width="1.4" opacity=".85">${[236,248,260,272,284,296,308,320].map(x=>`<path d="M${x} 134 V204"/>`).join("")}${[142,154,166,178,190].map(y=>`<path d="M226 ${y} H328"/>`).join("")}</g>
+  <g ${N}><path d="M218 204 V124 H336 V204" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="7"/><path d="M218 204 V124 H336 V204" fill="none" stroke="#ffffff" stroke-width="5"/></g>
+  <g ${N}>${spSoccer(186,232,10)}${wTuft(90,250,"#3f8a2e")}${wTuft(370,240,"#3f8a2e")}</g>
+  ${cyGate("sports","left")}
+  ${door("gate","Back to the Front Gate",wSign(344,280,"GATE","right"))}`},
+ court:{name:"Basketball Court",pos:[1,0],bg:["#e6ecf2","#e0a868"],exits:{down:"gate"},doors:{gate:"down"},draw:F=>`
+  ${spUp("court")}${spDown("court")}
+  <rect width="400" height="210" fill="${LG("#f3f6fa","#e6ecf2")}" ${N}/>
+  <rect y="200" width="400" height="110" fill="${LG("#f0c088","#e0a868")}" ${O} ${N}/>
+  <g ${N}>${[220,240,260,280].map(y=>`<path d="M0 ${y} H400" stroke="#b8784a" stroke-width="1.6" opacity=".35"/>`).join("")}
+   <path d="M130 300 L150 226 H250 L270 300" fill="#7a54c8" fill-opacity=".3" stroke="#ffffff" stroke-width="3"/><ellipse cx="200" cy="226" rx="50" ry="12" fill="none" stroke="#ffffff" stroke-width="3"/><path d="M40 300 Q200 170 360 300" fill="none" stroke="#ffffff" stroke-width="3" opacity=".8"/></g>
+  ${spPennants(-7,8,10,42,["#7a54c8","#ffcb2f"])}
+  <g ${N}><rect x="18" y="36" width="70" height="40" rx="4" fill="${G("#2b3a55")}" ${O}/><text x="53" y="52" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#ffffff">HOME   GUEST</text><text x="38" y="70" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#ff5c5c">88</text><text x="68" y="70" text-anchor="middle" font-family="monospace" font-weight="900" font-size="13" fill="#ff5c5c">87</text>
+   <rect x="196" y="110" width="8" height="90" fill="${G("#8a94a8")}" ${O2}/><rect x="146" y="30" width="108" height="72" rx="4" fill="${G("#ffffff")}" ${O}/><rect x="182" y="58" width="36" height="28" fill="none" stroke="#e0483a" stroke-width="3"/><rect x="194" y="100" width="12" height="12" fill="${G("#8a94a8")}" ${O2}/></g>
+  ${place("sp_dunk",205,94,.3,{noShadow:true})}
+  <g ${N}><ellipse cx="200" cy="100" rx="20" ry="5" fill="none" stroke="#ff5c3d" stroke-width="3.6"/><path d="M182 101 L188 126 H212 L218 101 M190 102 L195 126 M200 104 V126 M210 102 L205 126 M184 110 H216 M187 118 H213" fill="none" stroke="#ffffff" stroke-width="1.6" opacity=".95"/></g>
+  <g ${N}><rect x="22" y="134" width="120" height="8" rx="3" fill="${G("#8a94a8")}" ${O2}/><rect x="22" y="170" width="120" height="8" rx="3" fill="${G("#8a94a8")}" ${O2}/><rect x="24" y="134" width="6" height="74" fill="${G("#5b6b80")}"/><rect x="134" y="134" width="6" height="74" fill="${G("#5b6b80")}"/>
+   ${[42,66,90,114].map(x=>spBall(x,122,11)).join("")}${[42,90,114].map(x=>spBall(x,158,11)).join("")}${[52,80,108].map(x=>spBall(x,196,11)).join("")}</g>
+  ${place("sp_rack",66,160,.22,{noShadow:true})}
+  <g ${N}>${spBall(312,230,13)}${spBall(250,272,12,"#ff9a3d")}<rect x="300" y="150" width="80" height="54" rx="4" fill="${G("#5fa0ff")}" ${O}/><rect x="300" y="166" width="80" height="6" fill="#2f6fd6" opacity=".6"/><rect x="300" y="184" width="80" height="6" fill="#2f6fd6" opacity=".6"/></g>
+  ${door("gate","Back down to the Front Gate",wSign(200,296,"GATE","down"))}`},
+ pool:{name:"Swimming Pool",pos:[2,1],bg:["#8fd3ff","#f3e2c4"],exits:{left:"gate"},doors:{gate:"left"},draw:F=>`
+  ${spUp("pool")}${spDown("pool")}
+  ${wSky("#8fd3ff","#e2f6ff")}${sun(60,44)}${cloud(170,36,.5)}
+  <g ${N}>${[0,1,2,3,4,5].map(i=>`<rect x="${-10+i*70}" y="120" width="60" height="40" rx="3" fill="${G(i%2?"#ffffff":"#ff9a3d")}" opacity=".9" ${O2}/>`).join("")}<path d="M-10 118 H410" stroke="#e0483a" stroke-width="3"/></g>
+  ${wGround(156,"#f8ecd2","#f3e2c4")}
+  <g ${N}><rect x="70" y="182" width="320" height="104" rx="8" fill="${LG("#6fd2ff","#2f9fe0")}" ${O}/>
+   ${[208,234,260].map(y=>`<path d="M74 ${y} H386" stroke="#ffffff" stroke-width="2.4" stroke-dasharray="8 6" opacity=".8"/>`).join("")}
+   <path d="M90 196 q10 -6 20 0 t20 0 M220 250 q10 -6 20 0 t20 0 M300 214 q10 -6 20 0 t20 0" fill="none" stroke="#ffffff" stroke-width="2" opacity=".6"/>
+   <path d="M80 172 V200 M96 172 V200" stroke="#c9cfe0" stroke-width="4" stroke-linecap="round"/><path d="M80 180 H96 M80 190 H96" stroke="#c9cfe0" stroke-width="3"/>
+   <rect x="96" y="150" width="70" height="8" rx="3" fill="${G("#2fb8a6")}" ${O2}/><rect x="96" y="156" width="10" height="20" fill="${G("#8a94a8")}"/></g>
+  <g ${N}><path d="M324 176 L336 62 M372 176 L360 62" stroke="${G("#ffffff")}" stroke-width="7" stroke-linecap="round"/><path d="M324 176 L336 62 M372 176 L360 62" stroke="${INK}" stroke-opacity=".25" stroke-width="1"/><path d="M330 120 H366 M327 150 H369" stroke="#ffffff" stroke-width="4"/><rect x="328" y="66" width="40" height="8" rx="3" fill="${G("#e0483a")}" ${O2}/><path d="M334 66 V48 M362 66 V48" stroke="#e0483a" stroke-width="3"/><path d="M330 46 Q348 30 366 46 Z" fill="${G("#ffcb2f")}" ${O2}/></g>
+  ${place("sp_life",348,52,.3)}
+  ${F.spsplash?place("sp_cannon",230,196,.4,{noShadow:true}):""}
+  ${act("spsplash","A giant splash",F.spsplash?`<g ${N}><ellipse cx="230" cy="226" rx="44" ry="10" fill="#ffffff" opacity=".85"/>${[[-36,-6],[-20,-14],[20,-14],[36,-6]].map(([x,y])=>`<path d="M${230+x} 226 Q${230+x*1.2} ${206+y} ${230+x*1.4} ${200+y}" stroke="#ffffff" stroke-width="5" fill="none" stroke-linecap="round"/>`).join("")}</g>`:`<g><rect x="186" y="150" width="88" height="86" fill="transparent"/><path d="M196 230 Q190 196 206 184 Q206 160 222 168 Q228 146 240 166 Q256 158 254 184 Q270 196 264 230 Z" fill="#ffffff" stroke="#9fd8ff" stroke-width="2.4"/><path d="M212 226 Q210 204 222 196 M248 226 Q250 204 238 196" fill="none" stroke="#9fd8ff" stroke-width="2"/>${[[196,172],[262,170],[230,152],[206,158]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="4" fill="#ffffff" stroke="#9fd8ff" stroke-width="1.6"/>`).join("")}</g>`)}
+  <g ${N}><g transform="translate(150 232)"><circle r="14" fill="none" stroke="#ff5c5c" stroke-width="7"/><circle r="14" fill="none" stroke="#ffffff" stroke-width="7" stroke-dasharray="11 11"/></g>${wTuft(30,180,"#7fbf5f")}</g>
+  ${door("gate","Back to the Front Gate",wSign(40,268,"GATE","left"))}`},
+ locker:{name:"Locker Room",pos:[1,2],bg:["#dfe8f0","#b9c6d6"],exits:{up:"gate"},doors:{gate:"up"},draw:F=>`
+  ${spUp("locker")}${spDown("locker")}
+  <rect width="400" height="210" fill="${LG("#eef3f8","#dfe8f0")}" ${N}/>
+  <rect y="200" width="400" height="110" fill="#b9c6d6" ${O} ${N}/>
+  <g ${N}>${Array.from({length:6},(_,c)=>Array.from({length:3},(_,r)=>(r+c)%2?`<rect x="${c*68}" y="${202+r*36}" width="68" height="36" fill="#a6b5c8"/>`:"").join("")).join("")}</g>
+  <g ${N}>${Array.from({length:7},(_,i)=>scLocker(10+i*30,58,i%2?"#2f6fd6":"#5fa0ff",140,28)).join("")}<rect x="8" y="48" width="214" height="12" rx="3" fill="${G("#8a94a8")}" ${O2}/>
+   <rect x="66" y="118" width="18" height="12" rx="2" fill="#ffffff" opacity=".8"/><text x="75" y="127.6" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#2f4a8a">17</text>
+   <rect x="30" y="226" width="200" height="12" rx="4" fill="${G("#c98a4f")}" ${O}/><rect x="44" y="238" width="8" height="30" fill="${G("#8a94a8")}"/><rect x="208" y="238" width="8" height="30" fill="${G("#8a94a8")}"/>
+   <g transform="translate(70 222)"><rect x="-16" y="-6" width="32" height="6" rx="2" fill="#ffffff"/><rect x="-16" y="-10" width="32" height="5" rx="2" fill="#ff8fb8"/></g></g>
+  ${F.spbag?place("sp_sock",156,206,.34,{noShadow:true}):""}
+  ${act("spbag","A gym bag",F.spbag?`<g ${N}><path d="M126 226 Q124 212 134 210 H178 Q188 212 186 226 Z" fill="${G("#3fb86a")}" ${O2}/></g>`:`<g><rect x="120" y="186" width="72" height="44" fill="transparent"/><path d="M126 226 Q120 196 140 192 H172 Q192 196 186 226 Z" fill="${G("#3fb86a")}" ${O}/><path d="M144 192 Q156 176 168 192" fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="3"/><path d="M132 204 H180" stroke="#ffcb2f" stroke-width="2.4" stroke-dasharray="2 2"/><g fill="none" stroke="#8fd16a" stroke-width="2.2" stroke-linecap="round" opacity=".8"><path d="M134 186 q-4 -5 0 -10 t0 -10"/><path d="M178 186 q-4 -5 0 -10 t0 -10"/></g></g>`)}
+  <g ${N}><rect x="248" y="56" width="132" height="144" rx="6" fill="${G("#a8713f")}" ${O}/><rect x="256" y="64" width="116" height="128" rx="3" fill="#d6f1ff" opacity=".7"/>
+   <path d="M256 112 H372 M256 156 H372" stroke="#a8713f" stroke-width="4"/>${tagAt(314,52,"TROPHIES","#a8713f")}
+   ${[[276,108,1],[342,108,1.1],[278,152,.9],[306,152,1],[350,152,.9],[284,190,1.1],[350,190,1]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><rect x="-8" y="-5" width="16" height="5" rx="1" fill="${G("#a8713f")}" ${O2}/><path d="M-6 -5 Q-8 -22 -11 -28 H11 Q8 -22 6 -5 Z" fill="${G("#ffd45c")}" ${O2}/><path d="M-11 -26 q-7 2 -2 10 M11 -26 q7 2 2 10" fill="none" stroke="#e0a800" stroke-width="2.2"/></g>`).join("")}</g>
+  ${place("sp_trophy",312,96,.3,{noShadow:true})}
+  <g ${N}><path d="M262 70 L276 84 M262 120 L280 138 M340 160 L356 176" stroke="#ffffff" stroke-width="3" opacity=".7" stroke-linecap="round"/></g>
+  ${door("gate","Back up to the Front Gate",wSign(344,262,"GATE","up"))}`}
+ },
+ msg:{spsnack:"You lift the lid of the hot dog warmer. Toasty!",sppile:"You shake the pom-poms. Go, team, go!",spsplash:"SPLOOSH! Someone did a cannonball!",spbag:"You unzip the gym bag. Phew! What a smell!"}}];
 const SOON=[];
 function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
-const W=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
-const DUCK={}; WORLDS.concat(SOON).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
+/* The Courtyard (courtyard.js) sits between two worlds: no home tile and no place in the unlock order, but its ducks count. */
+const BRIDGES=[COURTYARD];
+const ALLW=WORLDS.concat(BRIDGES);
+const W=Object.fromEntries(ALLW.map(w=>[w.id,w]));
+const DUCK={}; WORLDS.concat(SOON,BRIDGES).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
 HOL.forEach(h=>{ DUCK[h.id]=h; });
 const SPEC=WORLDS.filter(w=>w.special).map(w=>Object.assign(w.special,{world:w.id,special:true}));
 SPEC.forEach(sp=>{ DUCK[sp.id]=sp; });
@@ -4265,7 +4733,7 @@ const CHEV={left:"M16 5 L8 13 L16 21",right:"M10 5 L18 13 L10 21",up:"M5 16 L13 
 const wDucks=w=>w.ducks||[];
 const wTotal=w=>wDucks(w).length;
 const wFound=w=>wDucks(w).filter(d=>S.found.has(d.id)).length;
-const allDucks=()=>WORLDS.reduce((n,w)=>n+wTotal(w),0);
+const allDucks=()=>ALLW.reduce((n,w)=>n+wTotal(w),0);
 /* The next world opens at two thirds of a world's ducks, not all of them. */
 const needFor=w=>Math.ceil(wTotal(w)*2/3);
 /* Open every world whose earlier world has enough ducks, so progress saved before a new world was added (or under the old finish-everything rule) still opens it. */
@@ -4327,7 +4795,7 @@ function goHome(){
   syncUnlock(); /* catch any world whose earlier world already has enough ducks */
   setScreen("home"); $("title").innerHTML=`<span class="logo" role="img" aria-label="Quackers"><svg class="qmark" viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg><b aria-hidden="true">uackers</b></span>`;
   const hol=HOL.find(holGrace)||HOL.find(h=>holOn(h));
-  const got=WORLDS.reduce((n,w)=>n+wFound(w),0);
+  const got=ALLW.reduce((n,w)=>n+wFound(w),0);
   const quest=!!(hol&&!S.found.has(hol.id)); /* an open holiday quest shows as a dot on the holiday chip */
   const nxt=homeNext();
   const [specGot,specAll]=specCount();
@@ -4378,7 +4846,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 4, 7:31 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 4, 7:38 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -4570,9 +5038,9 @@ function renderEdges(peek){
   for(const dir of (NAV==="c"?["left","up","down","right"]:DIRS)){
     const to=a.exits[dir];
     if(!to){ if(NAV==="b"){ const g=document.createElement("span"); g.className=`edge off e-${dir}`; g.setAttribute("aria-hidden","true"); stage.insertBefore(g,$("toast")); } continue; }
-    const name=w.areas[to].name;
+    const name=placeName(to);
     const b=document.createElement("button"); b.type="button"; b.className=`edge e-${dir}`;
-    b.dataset.go=to; b.setAttribute("aria-label",`Go to the ${name}`);
+    b.dataset.go=to; b.setAttribute("aria-label",`Go to ${String(to).includes(":")?name:theArea(name)}`);
     const ch=`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="${CHEV[dir]}" fill="none" stroke="#173A5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     b.innerHTML=`${ch}<span>${name}</span>`;
     if(bar) bar.appendChild(b); else stage.insertBefore(b,$("toast"));
@@ -4599,13 +5067,19 @@ function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); i
   svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); nightPaint(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
 addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
+/* A place in another world is written "world:area" (the Courtyard's gates). */
+const xPlace=to=>{ const i=String(to).indexOf(":"); return i<0?{w:S.world,a:to}:{w:to.slice(0,i),a:to.slice(i+1)}; };
+const placeName=to=>{ const p=xPlace(to); return p.w===S.world?W[S.world].areas[p.a].name:W[p.w].name; };
 function show(id,dir){
-  const old=layer(), prev=S.area; S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
+  const xp=xPlace(id), crossed=xp.w!==S.world;
+  if(crossed){ S.world=xp.w; id=xp.a; $("title").textContent=W[S.world].name; }
+  const old=layer(), prev=crossed?null:S.area; S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
   const el=document.createElement("div"); el.className="layer";
   if(a.bg) el.style.background=`linear-gradient(${a.bg[0]} 50%,${a.bg[1]} 50%)`;
   stage.insertBefore(el,stage.querySelector(".hud"));
   aim(dir); fillLayer(el,id);
   renderHud(!!dir); renderEdges(true); closeSheet();
+  if(crossed){ const w=W[S.world]; intro(w); if(!S.seen.has(w.id)) S.seen.add(w.id); questIntro(w); }
   if(dir) blip("door");
   if(dir&&a.arrive&&a.arrive[prev]) toast(a.arrive[prev],2600); /* e.g. the Dino Museum time machine */
   if(old){
@@ -4620,6 +5094,7 @@ function show(id,dir){
 function go(dir){ const a=W[S.world].areas[S.area]; if(a.exits[dir]){ show(a.exits[dir],dir); return true; } return false; }
 function dirTo(to){ const a=W[S.world].areas[S.area]; if(a.doors&&a.doors[to]) return a.doors[to];
   const e=Object.entries(a.exits).find(([,v])=>v===to); if(e) return e[0];
+  if(String(to).includes(":")) return "right";
   const p=a.pos, q=W[S.world].areas[to].pos, dx=q[0]-p[0], dy=q[1]-p[1]; return Math.abs(dx)>=Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"); }
 /* No pinch or double-tap zoom anywhere, in a tab or the home-screen app: iOS ignores user-scalable=no, so stop the gestures themselves. */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -4681,7 +5156,7 @@ function edgeFill(el){ const k=el.edgeKey, svg=el.querySelector("svg"); if(!k||!
   defs.appendChild(edgeCopy(src,`bv-${k}`,upDown));
   defs.appendChild(edgeCopy(src,`fh-${k}`,sizes.map((z,i)=>!z||!side[i])));
   defs.appendChild(edgeCopy(src,`fv-${k}`,sizes.map((z,i)=>!z||!upDown[i]))); }
-function rerender(){ const l=layer(); if(l) fillLayer(l,S.area); }
+function rerender(){ const l=layer(); if(l) fillLayer(l,S.area); if(S.screen==="world") renderEdges(); }
 function catchDuck(g){
   const id=g.dataset.duck, d=DUCK[id], w=W[S.world]; if(S.found.has(id)) return;
   const was=wFound(w);
@@ -4695,7 +5170,7 @@ function catchDuck(g){
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
-  else if(every) msg=`Every ${w.name} duck found!`;
+  else if(every) msg=w.id==="courtyard"?"Every Courtyard duck found!":`Every ${w.name} duck found!`;
   toast(msg,every||d.tier==="Holiday"||d.special||w.helper?2800:1900);
   renderHud(false); bumpBadge(); setTimeout(rerender,430); if(d.tier!=="Holiday"&&!d.special){ checkOpen(w,was,d); checkDone(); }
 }
@@ -4725,7 +5200,7 @@ function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTot
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); if(master) setTimeout(fanfare,900); fxComplete(w,next,wasOpen,master); },1400);
 }
 /* Every duck in every world found: the player is a Duck Master. */
-function duckMaster(){ return WORLDS.every(w=>wFound(w)>=wTotal(w)); }
+function duckMaster(){ return ALLW.every(w=>wFound(w)>=wTotal(w)); }
 function giveHelper(a){
   const w=W[S.world], h=w.helper, hd=helperDuck(w); if(!hd||S.found.has(hd.id)) return;
   const got=tokensFor(w), need=regDucks(w).length;
@@ -4737,6 +5212,7 @@ function giveHelper(a){
 }
 function doAct(k,a){
   if(k==="helper"){ giveHelper(a); return; }
+  if(k==="cygate"){ toast(cyLocked(S.world),3600); blip(); return; } /* the Courtyard gate: locked until both worlds are beaten */
   const w=W[S.world], F=S.F, m=(w.msg||{})[k];
   if(k==="chest"){ if(!F.key){ toast("Locked tight. A key must be hiding somewhere dark."); blip(); return; } F.chest=1; toast("The key fits. The chest pops open!"); }
   else if(Array.isArray(m)){ F[k]=!F[k]; toast(F[k]?m[0]:m[1]); }
@@ -4793,7 +5269,7 @@ function openLog(){
   HOL.filter(h=>h.world===w.id&&(holOn(h)||S.found.has(h.id))).forEach(h=>cards+=holCard(h));
   const f=wFound(w), t=wTotal(w), next=WORLDS[w.n];
   const note=f>=t?"Every duck found!":next&&f<needFor(w)?`Find ${needFor(w)-f} more to open ${next.name}.`:`${t-f} more duck${t-f===1?" is":"s are"} still hiding here.`;
-  openSheet(`<p class="note">${note}</p><div class="cards">${cards}</div>`, `${w.name} Duck Log: ${f} of ${t}`);
+  openSheet(`<p class="note">${note}</p><div class="cards">${cards}</div>${w.bridge?cyLogRow(w):""}`, `${w.name} Duck Log: ${f} of ${t}`);
 }
 function openMap(){
   const w=W[S.world]; const {cols,rows}=gridOf(w); const cells=[];
@@ -4803,7 +5279,7 @@ function openMap(){
       cells.push(`<button type="button" class="mtile ${k===S.area?"here":""}" data-map="${k}">${w.areas[k].name}<small>${k===S.area?"You are here":left?`${left} duck${left>1?"s":""} left`:"All found"}</small></button>`); }
     else cells.push(`<div class="mtile mempty"></div>`);
   }
-  openSheet(`<p class="note maphead">You're in <b>World ${w.n}: ${w.name}</b>. These are the places in this world.</p><div class="mapgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.join("")}</div><div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="mapWorlds">See all worlds</button></div>`,`${w.name} map`);
+  openSheet(`<p class="note maphead">You're in <b>${w.n?`World ${w.n}: `:""}${w.name}</b>. These are the places in this world.</p><div class="mapgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.join("")}</div><div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="mapWorlds">See all worlds</button></div>`,`${w.name} map`);
   $("mapWorlds").addEventListener("click",()=>goHome());
   $("sheet").querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.map; if(k===S.area){closeSheet();return;} show(k,dirTo(k)); }));
 }

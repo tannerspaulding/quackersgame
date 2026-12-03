@@ -50,7 +50,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
@@ -96,8 +96,11 @@ function SQ(wid,x,y,s){ const sp=spOf(wid); if(THUMB||!sp||S.found.has(sp.id)||t
 const WORLDS=[/*WORLDS*/];
 const SOON=[/*SOON*/];
 function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
-const W=Object.fromEntries(WORLDS.map(w=>[w.id,w]));
-const DUCK={}; WORLDS.concat(SOON).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
+/* The Courtyard (courtyard.js) sits between two worlds: no home tile and no place in the unlock order, but its ducks count. */
+const BRIDGES=[COURTYARD];
+const ALLW=WORLDS.concat(BRIDGES);
+const W=Object.fromEntries(ALLW.map(w=>[w.id,w]));
+const DUCK={}; WORLDS.concat(SOON,BRIDGES).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
 HOL.forEach(h=>{ DUCK[h.id]=h; });
 const SPEC=WORLDS.filter(w=>w.special).map(w=>Object.assign(w.special,{world:w.id,special:true}));
 SPEC.forEach(sp=>{ DUCK[sp.id]=sp; });
@@ -112,7 +115,7 @@ const CHEV={left:"M16 5 L8 13 L16 21",right:"M10 5 L18 13 L10 21",up:"M5 16 L13 
 const wDucks=w=>w.ducks||[];
 const wTotal=w=>wDucks(w).length;
 const wFound=w=>wDucks(w).filter(d=>S.found.has(d.id)).length;
-const allDucks=()=>WORLDS.reduce((n,w)=>n+wTotal(w),0);
+const allDucks=()=>ALLW.reduce((n,w)=>n+wTotal(w),0);
 /* The next world opens at two thirds of a world's ducks, not all of them. */
 const needFor=w=>Math.ceil(wTotal(w)*2/3);
 /* Open every world whose earlier world has enough ducks, so progress saved before a new world was added (or under the old finish-everything rule) still opens it. */
@@ -174,7 +177,7 @@ function goHome(){
   syncUnlock(); /* catch any world whose earlier world already has enough ducks */
   setScreen("home"); $("title").innerHTML=`<span class="logo" role="img" aria-label="Quackers"><svg class="qmark" viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg><b aria-hidden="true">uackers</b></span>`;
   const hol=HOL.find(holGrace)||HOL.find(h=>holOn(h));
-  const got=WORLDS.reduce((n,w)=>n+wFound(w),0);
+  const got=ALLW.reduce((n,w)=>n+wFound(w),0);
   const quest=!!(hol&&!S.found.has(hol.id)); /* an open holiday quest shows as a dot on the holiday chip */
   const nxt=homeNext();
   const [specGot,specAll]=specCount();
@@ -417,9 +420,9 @@ function renderEdges(peek){
   for(const dir of (NAV==="c"?["left","up","down","right"]:DIRS)){
     const to=a.exits[dir];
     if(!to){ if(NAV==="b"){ const g=document.createElement("span"); g.className=`edge off e-${dir}`; g.setAttribute("aria-hidden","true"); stage.insertBefore(g,$("toast")); } continue; }
-    const name=w.areas[to].name;
+    const name=placeName(to);
     const b=document.createElement("button"); b.type="button"; b.className=`edge e-${dir}`;
-    b.dataset.go=to; b.setAttribute("aria-label",`Go to the ${name}`);
+    b.dataset.go=to; b.setAttribute("aria-label",`Go to ${String(to).includes(":")?name:theArea(name)}`);
     const ch=`<svg viewBox="0 0 26 26" aria-hidden="true"><path d="${CHEV[dir]}" fill="none" stroke="#173A5E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
     b.innerHTML=`${ch}<span>${name}</span>`;
     if(bar) bar.appendChild(b); else stage.insertBefore(b,$("toast"));
@@ -446,13 +449,19 @@ function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); i
   svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); nightPaint(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
 addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
+/* A place in another world is written "world:area" (the Courtyard's gates). */
+const xPlace=to=>{ const i=String(to).indexOf(":"); return i<0?{w:S.world,a:to}:{w:to.slice(0,i),a:to.slice(i+1)}; };
+const placeName=to=>{ const p=xPlace(to); return p.w===S.world?W[S.world].areas[p.a].name:W[p.w].name; };
 function show(id,dir){
-  const old=layer(), prev=S.area; S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
+  const xp=xPlace(id), crossed=xp.w!==S.world;
+  if(crossed){ S.world=xp.w; id=xp.a; $("title").textContent=W[S.world].name; }
+  const old=layer(), prev=crossed?null:S.area; S.area=id; S.last[S.world]=id; save(); const a=W[S.world].areas[id];
   const el=document.createElement("div"); el.className="layer";
   if(a.bg) el.style.background=`linear-gradient(${a.bg[0]} 50%,${a.bg[1]} 50%)`;
   stage.insertBefore(el,stage.querySelector(".hud"));
   aim(dir); fillLayer(el,id);
   renderHud(!!dir); renderEdges(true); closeSheet();
+  if(crossed){ const w=W[S.world]; intro(w); if(!S.seen.has(w.id)) S.seen.add(w.id); questIntro(w); }
   if(dir) blip("door");
   if(dir&&a.arrive&&a.arrive[prev]) toast(a.arrive[prev],2600); /* e.g. the Dino Museum time machine */
   if(old){
@@ -467,6 +476,7 @@ function show(id,dir){
 function go(dir){ const a=W[S.world].areas[S.area]; if(a.exits[dir]){ show(a.exits[dir],dir); return true; } return false; }
 function dirTo(to){ const a=W[S.world].areas[S.area]; if(a.doors&&a.doors[to]) return a.doors[to];
   const e=Object.entries(a.exits).find(([,v])=>v===to); if(e) return e[0];
+  if(String(to).includes(":")) return "right";
   const p=a.pos, q=W[S.world].areas[to].pos, dx=q[0]-p[0], dy=q[1]-p[1]; return Math.abs(dx)>=Math.abs(dy)?(dx>0?"right":"left"):(dy>0?"down":"up"); }
 /* No pinch or double-tap zoom anywhere, in a tab or the home-screen app: iOS ignores user-scalable=no, so stop the gestures themselves. */
 ["gesturestart","gesturechange","gestureend"].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
@@ -528,7 +538,7 @@ function edgeFill(el){ const k=el.edgeKey, svg=el.querySelector("svg"); if(!k||!
   defs.appendChild(edgeCopy(src,`bv-${k}`,upDown));
   defs.appendChild(edgeCopy(src,`fh-${k}`,sizes.map((z,i)=>!z||!side[i])));
   defs.appendChild(edgeCopy(src,`fv-${k}`,sizes.map((z,i)=>!z||!upDown[i]))); }
-function rerender(){ const l=layer(); if(l) fillLayer(l,S.area); }
+function rerender(){ const l=layer(); if(l) fillLayer(l,S.area); if(S.screen==="world") renderEdges(); }
 function catchDuck(g){
   const id=g.dataset.duck, d=DUCK[id], w=W[S.world]; if(S.found.has(id)) return;
   const was=wFound(w);
@@ -542,7 +552,7 @@ function catchDuck(g){
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
-  else if(every) msg=`Every ${w.name} duck found!`;
+  else if(every) msg=w.id==="courtyard"?"Every Courtyard duck found!":`Every ${w.name} duck found!`;
   toast(msg,every||d.tier==="Holiday"||d.special||w.helper?2800:1900);
   renderHud(false); bumpBadge(); setTimeout(rerender,430); if(d.tier!=="Holiday"&&!d.special){ checkOpen(w,was,d); checkDone(); }
 }
@@ -572,7 +582,7 @@ function checkDone(){ const w=W[S.world]; if(doneShown.has(w.id)||wFound(w)<wTot
   setTimeout(()=>{ if(S.screen!=="world"||S.world!==w.id) return; fanfare(); if(master) setTimeout(fanfare,900); fxComplete(w,next,wasOpen,master); },1400);
 }
 /* Every duck in every world found: the player is a Duck Master. */
-function duckMaster(){ return WORLDS.every(w=>wFound(w)>=wTotal(w)); }
+function duckMaster(){ return ALLW.every(w=>wFound(w)>=wTotal(w)); }
 function giveHelper(a){
   const w=W[S.world], h=w.helper, hd=helperDuck(w); if(!hd||S.found.has(hd.id)) return;
   const got=tokensFor(w), need=regDucks(w).length;
@@ -584,6 +594,7 @@ function giveHelper(a){
 }
 function doAct(k,a){
   if(k==="helper"){ giveHelper(a); return; }
+  if(k==="cygate"){ toast(cyLocked(S.world),3600); blip(); return; } /* the Courtyard gate: locked until both worlds are beaten */
   const w=W[S.world], F=S.F, m=(w.msg||{})[k];
   if(k==="chest"){ if(!F.key){ toast("Locked tight. A key must be hiding somewhere dark."); blip(); return; } F.chest=1; toast("The key fits. The chest pops open!"); }
   else if(Array.isArray(m)){ F[k]=!F[k]; toast(F[k]?m[0]:m[1]); }
@@ -640,7 +651,7 @@ function openLog(){
   HOL.filter(h=>h.world===w.id&&(holOn(h)||S.found.has(h.id))).forEach(h=>cards+=holCard(h));
   const f=wFound(w), t=wTotal(w), next=WORLDS[w.n];
   const note=f>=t?"Every duck found!":next&&f<needFor(w)?`Find ${needFor(w)-f} more to open ${next.name}.`:`${t-f} more duck${t-f===1?" is":"s are"} still hiding here.`;
-  openSheet(`<p class="note">${note}</p><div class="cards">${cards}</div>`, `${w.name} Duck Log: ${f} of ${t}`);
+  openSheet(`<p class="note">${note}</p><div class="cards">${cards}</div>${w.bridge?cyLogRow(w):""}`, `${w.name} Duck Log: ${f} of ${t}`);
 }
 function openMap(){
   const w=W[S.world]; const {cols,rows}=gridOf(w); const cells=[];
@@ -650,7 +661,7 @@ function openMap(){
       cells.push(`<button type="button" class="mtile ${k===S.area?"here":""}" data-map="${k}">${w.areas[k].name}<small>${k===S.area?"You are here":left?`${left} duck${left>1?"s":""} left`:"All found"}</small></button>`); }
     else cells.push(`<div class="mtile mempty"></div>`);
   }
-  openSheet(`<p class="note maphead">You're in <b>World ${w.n}: ${w.name}</b>. These are the places in this world.</p><div class="mapgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.join("")}</div><div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="mapWorlds">See all worlds</button></div>`,`${w.name} map`);
+  openSheet(`<p class="note maphead">You're in <b>${w.n?`World ${w.n}: `:""}${w.name}</b>. These are the places in this world.</p><div class="mapgrid" style="grid-template-columns:repeat(${cols},minmax(0,1fr))">${cells.join("")}</div><div class="menu" style="margin-top:12px"><button type="button" class="mbtn leave" id="mapWorlds">See all worlds</button></div>`,`${w.name} map`);
   $("mapWorlds").addEventListener("click",()=>goHome());
   $("sheet").querySelectorAll("[data-map]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.map; if(k===S.area){closeSheet();return;} show(k,dirTo(k)); }));
 }

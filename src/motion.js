@@ -103,11 +103,12 @@ function fxUnlock(w,next,d,f){
 function fxComplete(w,next,wasOpen,master){
   const last=!next||master, ducks=wDucks(w), cols=ducks.length>12?7:Math.min(6,ducks.length);
   const msg=master?`You found every duck in all ${WORLDS.length} worlds! You're a Duck Master!`:last?`Every duck here is in your Duck Log. Finish every world to become a Duck Master!`:`Every duck here is in your Duck Log.${wasOpen?"":` ${next.name} is open!`}`;
+  const msg2=!master&&typeof cyLine==="function"?cyLine(w):"";
   const tw=[[12,30,0],[84,26,-.6],[20,56,-1.1],[78,52,-.3],[60,18,-1.4]].map(([x,y,dl])=>`<span class="tw" style="left:${x}%;top:${y}%;animation-delay:${dl}s"></span>`).join("");
   const live=fxScene(`<section class="fxw fxdone" aria-live="polite"><div class="fxdim"></div>${tw}<div class="fxcol">
     <div class="word">${fxWord(master?"DUCK MASTER!":"QUACKTASTIC!","rainbow")}</div>
     <div class="hero"><div class="glow"></div><div class="fxrays"></div><div class="shad"></div><div class="pad">${sv("-46 -18 92 36",fxLily())}</div><div class="fxjump">${sv("-46 -58 92 90",toyDuck(YEL,"crown"))}</div></div>
-    <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>
+    <div class="fxpanel"><h3>${master?"All worlds complete!":`${fxEsc(w.name)} complete!`}</h3><p>${fxEsc(msg)}</p>${msg2?`<p>${fxEsc(msg2)}</p>`:""}
       <div class="fxpips" style="--cols:${cols}">${ducks.map((d,i)=>`<span class="pip" style="--i:${i}">${sv("-46 -58 92 90",fxDuckArt(d))}</span>`).join("")}</div>
       <div class="fxbtns">${last?`<button class="fxgo" type="button" id="doneHome">Back to worlds</button>`:`<button class="fxgo" type="button" id="doneNext">Go to ${fxEsc(next.name)}</button>`}<button class="fxgo ghost" type="button" id="doneStay">Keep exploring</button></div>${typeof openShareCard==="function"?`<button class="fxshare" type="button" id="doneShare">${SHAREIC}Share my ducks</button>`:""}</div>
   </div><canvas></canvas></section>`);

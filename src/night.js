@@ -26,7 +26,10 @@ const NIGHT_LOOK={
  market:{nomoon:{fern:1},bakery:"out",fern:"out",fruit:"out",gate:"out",honey:"out",veggie:"out",ff:{gate:3,veggie:3}},
  weather:{quake:"out",station:"out",tornado:"out",tsunami:"out",volcano:"out",ff:{station:3}},
  museum:{cave:"out",swamp:"out",valley:"out",ff:{swamp:6,valley:4}},
- pocket:{town:"out",peak:"out",meadow:"out",lake:"out",ff:{meadow:7,lake:4,town:3}}
+ pocket:{town:"out",peak:"out",meadow:"out",lake:"out",ff:{meadow:7,lake:4,town:3}},
+ school:{playground:"out",ff:{playground:4}},
+ sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
+ courtyard:{yard:"out",ff:{yard:5}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
    runs off the top of the picture, how far down the left and right edges the sky goes, and a moon spot.
@@ -37,7 +40,13 @@ Object.assign(NIGHT_SKY,{
  "pocket.town":{s:[[100,30],[150,60],[200,24],[300,30],[340,90],[380,50],[230,70],[20,100],[310,120],[270,96],[130,12],[360,14]],t:1,L:204,R:204,m:[300,40]},
  "pocket.peak":{s:[[20,30],[110,60],[130,20],[300,30],[340,80],[380,40],[20,120],[90,110],[330,20],[280,60],[380,130],[200,14]],t:1,L:200,R:190,m:[340,40]},
  "pocket.meadow":{s:[[110,30],[150,90],[230,30],[300,50],[340,110],[380,40],[20,110],[270,100],[130,130],[200,110],[330,20],[250,70]],t:1,L:180,R:180,m:[330,40]},
- "pocket.lake":{s:[[20,30],[60,80],[200,24],[250,60],[280,90],[380,90],[20,110],[100,100],[230,100],[180,70],[380,16],[70,20]],t:1,L:140,R:140,m:[60,40]}});
+ "pocket.lake":{s:[[20,30],[60,80],[200,24],[250,60],[280,90],[380,90],[20,110],[100,100],[230,100],[180,70],[380,16],[70,20]],t:1,L:140,R:140,m:[60,40]},
+ /* Quackers Academy, Badgers Get Sporty and the Courtyard: open sky picked by hand. */
+ "school.playground":{s:[[30,30],[90,60],[150,24],[210,70],[260,30],[300,90],[380,60],[20,100],[120,110],[230,120],[180,50],[60,140]],t:1,L:180,R:150,m:[340,40]},
+ "sports.gate":{s:[[110,24],[160,60],[220,30],[260,80],[330,24],[380,70],[20,110],[90,80],[300,110],[200,100],[370,130],[30,140]],t:1,L:150,R:150,m:[48,40]},
+ "sports.soccer":{s:[[20,24],[80,60],[140,30],[260,24],[320,60],[380,30],[40,100],[110,110],[300,100],[360,110],[230,70],[180,100]],t:1,L:150,R:150,m:[200,36]},
+ "sports.pool":{s:[[130,24],[190,60],[250,24],[300,70],[360,30],[380,90],[20,110],[110,90],[220,100],[330,120],[160,110],[30,140]],t:1,L:150,R:150,m:[60,44]},
+ "courtyard.yard":{s:[[40,64],[80,90],[140,70],[270,80],[310,60],[360,90],[20,120],[170,110],[250,110],[380,130],[60,130],[130,140]],t:1,L:150,R:150,m:[352,46]}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 
