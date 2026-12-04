@@ -26,6 +26,8 @@ const ddDate=(()=>{ try{ const q=new URLSearchParams(location.search).get("dotd"
 const ddNum=day=>{ const [y,m,d]=day.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,d)/864e5); };
 const ddKind=day=>DOTD[((ddNum(day)*5)%DOTD.length+DOTD.length)%DOTD.length]; /* same visitor for everyone today */
 function ddState(){ if(!S.dd||typeof S.dd!=="object") S.dd={}; if(!Array.isArray(S.dd.g)) S.dd.g=[]; return S.dd; }
+/* Top Ducks: each Duck of the Day album stamp counts once (read only). */
+BOARD_EXTRA.push(()=>{ const g=(S.dd&&Array.isArray(S.dd.g))?S.dd.g:[]; return DOTD.filter(k=>g.includes(k.k)).length; });
 /* Which ducks an area's drawing puts on screen right now (found or not). */
 let ddCap=null;
 function ddDrawn(w,areaId){ const a=w.areas[areaId]; if(!a||!a.draw) return []; ddCap=[];

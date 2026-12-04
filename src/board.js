@@ -2,8 +2,13 @@
 /* ---------- Leaderboard + anonymous play stats (QStats from quackers-stats.js, QName from name-check.js) ---------- */
 const LBK="quackers-lbname", LBTOP=25;
 const gameDucks=()=>[...S.found].filter(id=>DUCK[id]&&!DUCK[id].special);
-/* Top Ducks score: world ducks plus special ducks (mini game stars, shop ducks, Error Code Duck, the 8-bit Goose, world quest ducks like the Fruit Duck). */
-const boardDucks=()=>gameDucks().length+specCount()[0];
+/* Top Ducks score: every duck counts once. World ducks (helpers and holiday ducks too), special ducks (mini game stars, shop ducks,
+   Error Code Duck, the 8-bit Goose, world quest ducks like the Fruit Duck, the shadow duck), night ducks, and whatever later
+   parts add to BOARD_EXTRA: shiny ducks (shiny.js), Pest Control egg ducks (pest.js), Duck of the Day album stamps (daily.js).
+   Night ducks stay out of world totals, unlocks and helper tokens, so nobody has to wait for dark to open a world. */
+const BOARD_EXTRA=[];
+const nightGot=()=>NIGHT_DUCKS.filter(d=>S.found.has(d.id)).length;
+const boardDucks=()=>gameDucks().length+specCount()[0]+nightGot()+BOARD_EXTRA.reduce((n,f)=>{ try{ return n+(f()||0); }catch(e){ return n; } },0);
 const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }
 if(window.QStats){
@@ -42,7 +47,7 @@ function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return 
 function openBoard(toNameNow){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
-   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
+   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and every duck counts: special, shiny, night, egg and Duck of the Day ducks too. Ties go to whoever finished more worlds.</small></div></div>
    ${mine?`<button type="button" class="lbyou" id="lbYou">${lbYou(nm)}</button>`:""}
    <div id="lbBoard" class="lbload">Loading the board...</div>
    <form class="lbcard" id="lbForm" autocomplete="off" novalidate>

@@ -15,6 +15,8 @@ const shState=wid=>{ const f=S.flags[wid]||(S.flags[wid]={}); if(!Array.isArray(
 /* Ducks that can come back shiny: a world's own ducks (not its helper, special or holiday duck). */
 const shinyPool=w=>regDucks(w).filter(d=>w.areas[d.area]);
 const shinyGot=wid=>shState(wid)._sh.filter(id=>DUCK[id]&&DUCK[id].world===wid);
+/* Top Ducks: each shiny duck counts once (read only, so counting never changes the save). */
+BOARD_EXTRA.push(()=>new Set(WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id); })).size);
 const shinyAll=()=>WORLDS.reduce((n,w)=>n+shinyGot(w.id).length,0);
 const shinyOpen=w=>w.n<=S.unlocked&&wTotal(w)>0&&wFound(w)>=wTotal(w);
 /* Today's shiny in world w, or null. Rolled once a day and kept. */

@@ -4378,7 +4378,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 2, 3:59 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 3, 8:10 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -5243,8 +5243,13 @@ function endMini(){ const g=R.g, L=R.L, st=mgOf(g.id); stopMini();
 /* ---------- Leaderboard + anonymous play stats (QStats from quackers-stats.js, QName from name-check.js) ---------- */
 const LBK="quackers-lbname", LBTOP=25;
 const gameDucks=()=>[...S.found].filter(id=>DUCK[id]&&!DUCK[id].special);
-/* Top Ducks score: world ducks plus special ducks (mini game stars, shop ducks, Error Code Duck, the 8-bit Goose, world quest ducks like the Fruit Duck). */
-const boardDucks=()=>gameDucks().length+specCount()[0];
+/* Top Ducks score: every duck counts once. World ducks (helpers and holiday ducks too), special ducks (mini game stars, shop ducks,
+   Error Code Duck, the 8-bit Goose, world quest ducks like the Fruit Duck, the shadow duck), night ducks, and whatever later
+   parts add to BOARD_EXTRA: shiny ducks (shiny.js), Pest Control egg ducks (pest.js), Duck of the Day album stamps (daily.js).
+   Night ducks stay out of world totals, unlocks and helper tokens, so nobody has to wait for dark to open a world. */
+const BOARD_EXTRA=[];
+const nightGot=()=>NIGHT_DUCKS.filter(d=>S.found.has(d.id)).length;
+const boardDucks=()=>gameDucks().length+specCount()[0]+nightGot()+BOARD_EXTRA.reduce((n,f)=>{ try{ return n+(f()||0); }catch(e){ return n; } },0);
 const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }
 if(window.QStats){
@@ -5283,7 +5288,7 @@ function myName(){ try{ return localStorage.getItem(LBK)||""; }catch(e){ return 
 function openBoard(toNameNow){
   const mine=gameDucks().length, nm=myName();
   openSheet(`<div class="lb">
-   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and special ducks count too. Ties go to whoever finished more worlds.</small></div></div>
+   <div class="lbhello">${TROPHY}<div><b>Top Duck Finders</b><small>Most ducks found wins, and every duck counts: special, shiny, night, egg and Duck of the Day ducks too. Ties go to whoever finished more worlds.</small></div></div>
    ${mine?`<button type="button" class="lbyou" id="lbYou">${lbYou(nm)}</button>`:""}
    <div id="lbBoard" class="lbload">Loading the board...</div>
    <form class="lbcard" id="lbForm" autocomplete="off" novalidate>
@@ -5814,6 +5819,8 @@ const ddDate=(()=>{ try{ const q=new URLSearchParams(location.search).get("dotd"
 const ddNum=day=>{ const [y,m,d]=day.split("-").map(Number); return Math.floor(Date.UTC(y,m-1,d)/864e5); };
 const ddKind=day=>DOTD[((ddNum(day)*5)%DOTD.length+DOTD.length)%DOTD.length]; /* same visitor for everyone today */
 function ddState(){ if(!S.dd||typeof S.dd!=="object") S.dd={}; if(!Array.isArray(S.dd.g)) S.dd.g=[]; return S.dd; }
+/* Top Ducks: each Duck of the Day album stamp counts once (read only). */
+BOARD_EXTRA.push(()=>{ const g=(S.dd&&Array.isArray(S.dd.g))?S.dd.g:[]; return DOTD.filter(k=>g.includes(k.k)).length; });
 /* Which ducks an area's drawing puts on screen right now (found or not). */
 let ddCap=null;
 function ddDrawn(w,areaId){ const a=w.areas[areaId]; if(!a||!a.draw) return []; ddCap=[];
@@ -5975,6 +5982,8 @@ const shState=wid=>{ const f=S.flags[wid]||(S.flags[wid]={}); if(!Array.isArray(
 /* Ducks that can come back shiny: a world's own ducks (not its helper, special or holiday duck). */
 const shinyPool=w=>regDucks(w).filter(d=>w.areas[d.area]);
 const shinyGot=wid=>shState(wid)._sh.filter(id=>DUCK[id]&&DUCK[id].world===wid);
+/* Top Ducks: each shiny duck counts once (read only, so counting never changes the save). */
+BOARD_EXTRA.push(()=>new Set(WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id); })).size);
 const shinyAll=()=>WORLDS.reduce((n,w)=>n+shinyGot(w.id).length,0);
 const shinyOpen=w=>w.n<=S.unlocked&&wTotal(w)>0&&wFound(w)>=wTotal(w);
 /* Today's shiny in world w, or null. Rolled once a day and kept. */
@@ -6422,6 +6431,7 @@ const eggArt=d=>toyDuck(d.c,d.acc);
 const pestF=()=>{ const f=S.flags.pest&&typeof S.flags.pest==="object"?S.flags.pest:(S.flags.pest={}); f.e=Math.max(0,f.e|0); return f; };
 const eggCount=()=>pestF().e;
 const eggGot=()=>EGGDUCKS.filter(d=>S.own.includes(d.id));
+BOARD_EXTRA.push(()=>eggGot().length); /* Top Ducks: each egg duck counts once */
 const eggIcon2=(s=1)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${mysteryEgg(0)}</svg>`;
 function rollEggDuck(){ const tot=EGGDUCKS.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
   for(const d of EGGDUCKS){ r-=EGGW[d.t]; if(r<0) return d; } return EGGDUCKS[0]; }

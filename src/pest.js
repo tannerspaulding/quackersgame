@@ -112,6 +112,7 @@ const eggArt=d=>toyDuck(d.c,d.acc);
 const pestF=()=>{ const f=S.flags.pest&&typeof S.flags.pest==="object"?S.flags.pest:(S.flags.pest={}); f.e=Math.max(0,f.e|0); return f; };
 const eggCount=()=>pestF().e;
 const eggGot=()=>EGGDUCKS.filter(d=>S.own.includes(d.id));
+BOARD_EXTRA.push(()=>eggGot().length); /* Top Ducks: each egg duck counts once */
 const eggIcon2=(s=1)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${mysteryEgg(0)}</svg>`;
 function rollEggDuck(){ const tot=EGGDUCKS.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
   for(const d of EGGDUCKS){ r-=EGGW[d.t]; if(r<0) return d; } return EGGDUCKS[0]; }
