@@ -80,3 +80,7 @@
 .app:not(.playing) .scrim{position:fixed}
 .app:not(.playing) .sheet{position:fixed;left:0;right:0;margin:0 auto;width:min(520px,100%);max-height:85vh;max-height:85dvh}
 .soundoff{font-family:var(--note);font-size:.95rem;color:var(--dim)}
+/* Flock Party: the real ducks sway a little in place (the rubber ducks bounce, which is one way to spot them). */
+.flsway{animation:flsway 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.flsway{animation:none}}

@@ -327,6 +327,10 @@ html,body{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adju
 .app:not(.playing) .scrim{position:fixed}
 .app:not(.playing) .sheet{position:fixed;left:0;right:0;margin:0 auto;width:min(520px,100%);max-height:85vh;max-height:85dvh}
 .soundoff{font-family:var(--note);font-size:.95rem;color:var(--dim)}
+/* Flock Party: the real ducks sway a little in place (the rubber ducks bounce, which is one way to spot them). */
+.flsway{animation:flsway 4.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes flsway{0%,100%{transform:rotate(-2deg)}50%{transform:rotate(2deg)}}
+@media (prefers-reduced-motion:reduce){.flsway{animation:none}}
 
 /* Mini games, Pond Points shop, special ducks */
 .mob{position:absolute;z-index:2;transform:translate(-50%,-50%);border:0;background:transparent;padding:0;touch-action:manipulation;-webkit-tap-highlight-color:transparent}
@@ -2650,6 +2654,149 @@ const skTree=(x,y,s=1,c="#5fbf45")=>`<g transform="translate(${x} ${y}) scale(${
 const skBalloon=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><path d="M-26 0 Q-30 -40 0 -44 Q30 -40 26 0 Q14 20 6 26 H-6 Q-14 20 -26 0 Z" fill="${G("#ff8fb8")}" ${O}/><path d="M-10 -42 Q-16 -10 -6 26 M10 -42 Q16 -10 6 26" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="1.4"/><path d="M-6 26 L-8 36 M6 26 L8 36" stroke="${INK}" stroke-width="1.2"/><rect x="-9" y="36" width="18" height="12" rx="2" fill="${G("#c89260")}" ${O2}/></g>`;
 const skPlane=(x,y,r=0,s=1)=>`<g transform="translate(${x} ${y}) rotate(${r}) scale(${s})"><path d="M-30 0 L34 -6 L-16 10 Z" fill="${G("#ffffff")}" ${O}/><path d="M-16 10 L-10 2 L34 -6" fill="${G("#e3edf7")}" ${O2}/><path d="M-30 0 L-10 2" stroke="${INK}" stroke-opacity=".3" stroke-width="1.2"/></g>`;
 
+/* ---------- Flock Party: real ducks, with rubber ducks hiding in the crowd ----------
+   A spot-the-rubber-duck world. The real ducks are scenery: they can't be tapped, they sway a little instead of
+   bouncing, and they have long flat bills and small heads, so a sharp eye can still tell the rubber ducks apart.
+   Every name, costume and picture here is our own. */
+
+/* Real duck colors. Drakes have the green heads; hens are speckled brown. */
+const RDP={
+ drake:{body:"#c9cdd3",wing:"#a3a9b2",head:"#1f7a4a",chest:"#7a3b22",bill:"#e8c33a",tail:"#2b2b2b",spec:"#3a5fd0",collar:1,curl:1},
+ hen:{body:"#b08456",wing:"#8a6238",head:"#a07a4e",chest:"#a8794a",bill:"#e08a2e",spec:"#3a5fd0",stripe:"#5a3d22",speckle:"#6a4a2a"},
+ wood:{body:"#d9b98a",wing:"#4a4060",head:"#2f6a58",crest:"#6a3a8a",chest:"#8a3e2a",bill:"#e8553a",tail:"#3a3048",white:1,ring:"#e8553a"},
+ pekin:{body:"#f6f3ea",wing:"#ebe5d6",head:"#f8f5ee",chest:"#f3efe4",bill:"#f39a3a"},
+ teal:{body:"#b9b2a6",wing:"#9a9284",head:"#8a3e2a",chest:"#e6d6b8",bill:"#4a4a4a",spec:"#2f9a5a",patch:"#1f7a4a",speckle:"#8a7a5a"},
+ black:{body:"#5a4634",wing:"#4a3828",head:"#6e5a44",chest:"#5e4a36",bill:"#c8b040",spec:"#5a4ad0",stripe:"#3a2a1a"}
+};
+/* One real duck, facing right, about the size of a rubber duck at the same scale. swim: floating, no legs. */
+function realDuck(k,swim){
+  const p=RDP[k]||RDP.hen, leg=k==="pekin"?"#f39a3a":"#f08a2e";
+  return `${swim?`<ellipse cx="-2" cy="17" rx="36" ry="5" fill="#ffffff" opacity=".3"/>`:`<path d="M-4 14 V24 M8 14 V24" stroke="${leg}" stroke-width="3" stroke-linecap="round"/><path d="M-11 25.5 L-4 22.5 L1 25.5 Z M1 25.5 L8 22.5 L13 25.5 Z" fill="${leg}"/>`}
+  <path d="M-22 -2 Q-36 -12 -42 -9 Q-36 4 -22 12 Z" fill="${G(p.tail||p.body)}" ${O2}/>
+  ${p.curl?`<path d="M-31 -5 q-3 -9 3 -10 q4 0 1.6 4" fill="none" stroke="#2b2b2b" stroke-width="2" stroke-linecap="round"/>`:""}
+  <ellipse cx="-2" cy="6" rx="28" ry="13" fill="${G(p.body)}" ${O}/>
+  <path d="M8 -4 Q28 -6 27 8 Q24 18 10 18 Q15 6 8 -4 Z" fill="${G(p.chest)}" ${O2}/>
+  <path d="M-27 2 Q-10 -9 14 -2 Q12 10 -6 12 Q-23 12 -27 2 Z" fill="${G(p.wing)}" ${O2}/>
+  ${p.spec?`<path d="M-19 4 Q-11 2 -4 4 L-6 8.4 Q-12 7.4 -19 8.4 Z" fill="${p.spec}"/><path d="M-19 3.4 Q-11 1.4 -4 3.4 M-19 9 Q-12 8 -6 9" stroke="#ffffff" stroke-width=".9" fill="none" opacity=".8"/>`:""}
+  ${p.speckle?`<g fill="${p.speckle}" opacity=".55">${[[-14,-2],[-4,-4],[4,-1],[-10,12],[2,14],[-20,8],[16,10],[20,2]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="1.6" ry="1"/>`).join("")}</g>`:""}
+  ${p.white?`<path d="M10 -3 Q14 8 12 16" stroke="#ffffff" stroke-width="2" fill="none"/>`:""}
+  <path d="M10 0 Q12 -14 16 -22 L28 -20 Q24 -10 24 2 Z" fill="${G(p.head)}"/>
+  ${p.collar?`<path d="M12 -6 Q19 -3 25 -6" stroke="#ffffff" stroke-width="2.6" fill="none"/>`:""}
+  ${p.crest?`<path d="M11 -26 Q8 -35 22 -33 Q30 -32 30 -27 Q20 -30 14 -22 Z" fill="${G(p.crest)}"/>`:""}
+  <ellipse cx="21" cy="-24" rx="10.5" ry="8.5" fill="${G(p.head)}" ${O2}/>
+  ${p.patch?`<path d="M18 -26 Q26 -28 30 -24 Q24 -21 17 -21 Z" fill="${p.patch}"/>`:""}
+  ${p.white?`<path d="M14 -29 Q22 -31 29 -28 M13 -21 Q17 -16 23 -17" stroke="#ffffff" stroke-width="1.6" fill="none"/>`:""}
+  ${p.stripe?`<path d="M13 -25 L31 -25" stroke="${p.stripe}" stroke-width="1.6" opacity=".7"/>`:""}
+  ${p.ring?`<circle cx="24" cy="-26" r="3" fill="${p.ring}"/>`:""}
+  <circle cx="24" cy="-26" r="2" fill="#1a1a1a"/><circle cx="24.7" cy="-26.7" r=".7" fill="#ffffff"/>
+  <path d="M29 -26 Q41 -27 44 -21 Q42 -18 30 -20 Z" fill="${G(p.bill)}" ${O2}/><circle cx="41.6" cy="-22.4" r=".9" fill="#2b2b2b" opacity=".5"/>`;
+}
+/* A real duckling: fuzzy and yellow with a brown back, a short dark bill and a dark eye stripe. */
+function realDuckling(){
+  return `<path d="M-2 13 V20 M5 13 V20" stroke="#e08a2e" stroke-width="2.4" stroke-linecap="round"/><path d="M-6 21 L-2 18.6 L1 21 Z M1 21 L5 18.6 L8 21 Z" fill="#e08a2e"/>
+  <path d="M-12 0 Q-20 -4 -22 -2 Q-18 6 -12 8 Z" fill="${G("#ffe27a")}"/>
+  <ellipse cx="0" cy="5" rx="14" ry="10" fill="${G("#ffe27a")}" ${O}/>
+  <path d="M-12 -1 Q-2 -8 8 -2 Q6 4 -4 4 Q-11 4 -12 -1 Z" fill="#b98a3e" opacity=".85"/>
+  <circle cx="10" cy="-8" r="7.6" fill="${G("#ffe27a")}" ${O2}/>
+  <path d="M4 -14 Q10 -17 16 -13 Q10 -12 4 -10 Z" fill="#b98a3e" opacity=".85"/>
+  <path d="M6 -9 L18 -9" stroke="#6a4a2a" stroke-width="1.2" opacity=".6"/>
+  <circle cx="13" cy="-9.5" r="1.4" fill="#1a1a1a"/>
+  <path d="M16.6 -9 Q23 -9 24 -6 Q22 -4 16.6 -5 Z" fill="${G("#6a5a3a")}"/>
+  <path d="M-4 -6 q-2 -4 1 -6 M0 -6 q0 -4 3 -5" stroke="#ffe27a" stroke-width="1.4" fill="none"/>`;
+}
+/* A real duck flying, wings up or down. */
+function flyDuck(k,up){
+  const p=RDP[k]||RDP.drake;
+  return `${up?"":`<path d="M-4 -2 Q4 -24 20 -30 Q16 -12 10 -2 Z" fill="${G(p.wing)}" opacity=".8"/>`}
+  <path d="M-18 -2 L-32 -8 L-30 4 L-18 4 Z" fill="${G(p.tail||p.body)}"/>
+  <ellipse cx="0" cy="1" rx="22" ry="7.6" fill="${G(p.body)}" ${O}/>
+  <path d="M12 -4 Q24 -6 26 2 Q22 8 12 6 Z" fill="${G(p.chest)}"/>
+  <path d="M16 -3 Q24 -7 30 -5 L32 1 Q24 2 18 4 Z" fill="${G(p.head)}"/>
+  ${p.collar?`<path d="M22 -5 Q24 0 22 4" stroke="#ffffff" stroke-width="2" fill="none"/>`:""}
+  <ellipse cx="33" cy="-3" rx="7" ry="5.4" fill="${G(p.head)}" ${O2}/>
+  <circle cx="35" cy="-4.6" r="1.3" fill="#1a1a1a"/>
+  <path d="M39 -5 Q48 -5 50 -1 Q47 1 39 0 Z" fill="${G(p.bill)}"/>
+  ${up?`<path d="M-6 -2 Q0 -32 18 -40 Q16 -18 10 -2 Z" fill="${G(p.wing)}" ${O2}/>${p.spec?`<path d="M2 -10 Q6 -20 12 -26 L13 -18 Q8 -14 6 -8 Z" fill="${p.spec}"/>`:""}`:`<path d="M-6 3 Q0 22 16 30 Q15 14 10 4 Z" fill="${G(p.wing)}" ${O2}/>${p.spec?`<path d="M2 10 Q6 18 12 22 L12 15 Q8 12 6 8 Z" fill="${p.spec}"/>`:""}`}`;
+}
+realDuck=soften(realDuck); realDuckling=soften(realDuckling); flyDuck=soften(flyDuck);
+/* Real ducks in a scene. s is scale; f flips them to face left. They sway gently and can't be tapped. */
+let flSway=0;
+const flWrap=(x,y,s,f,inner)=>{ flSway=(flSway+.73)%4.2; return `<g transform="translate(${x} ${y}) scale(${f?-s:s} ${s})" ${N}><g class="flsway" style="animation-delay:-${flSway.toFixed(2)}s">${inner}</g></g>`; };
+const rd=(x,y,s,k,f,swim)=>flWrap(x,y,s,f,realDuck(k,swim));
+const rdl=(x,y,s,f)=>flWrap(x,y,s,f,realDuckling());
+const rfly=(x,y,s,k,up,f)=>flWrap(x,y,s,f,flyDuck(k,up));
+/* A list of ducks: [x, y, scale, kind, flip]. swim makes them float. */
+const rdMany=(list,swim)=>list.map(([x,y,s,k,f])=>rd(x,y,s,k,f,swim)).join("");
+/* A V of flying ducks, leader at x,y heading right. */
+const rdVee=(x,y,s,n,gap=52,kinds=["drake","hen"])=>Array.from({length:n},(_,i)=>{ const r=Math.ceil(i/2), side=i%2?-1:1;
+  return rfly(x-r*gap*s*1.6,y+side*r*gap*s*.62,s,kinds[i%kinds.length],(i+r)%2===0); }).join("");
+
+/* ---------- What the rubber ducks wear ---------- */
+Object.assign(ACC,{
+  flcrumbs:()=>`${[[-34,18,-10],[38,14,14],[-26,-30,20],[40,-20,-8],[-40,-6,6]].map(([x,y,r])=>`<g transform="translate(${x} ${y}) rotate(${r})"><rect x="-5" y="-3.4" width="10" height="6.8" rx="2.6" fill="${G("#e8c48a")}" ${O2}/><rect x="-3" y="-1.6" width="6" height="3.2" rx="1.2" fill="#fff6d8"/></g>`).join("")}`,
+  flcattail:()=>`<g transform="translate(12 -32) rotate(14)"><path d="M0 0 V-26" stroke="#5a8a3a" stroke-width="2.4" stroke-linecap="round"/><ellipse cx="0" cy="-18" rx="4.2" ry="9" fill="${G("#7a4a28")}" ${O2}/><path d="M-1 4 Q-8 -8 -12 -14 M1 4 Q8 -6 12 -10" stroke="#6faa4a" stroke-width="2" fill="none" stroke-linecap="round"/></g>`,
+  flaviator:()=>`<path d="M-4 -21 Q0 -36 13 -35 Q26 -34 28 -21 Q14 -29 -4 -21 Z" fill="${G("#7a4a28")}" ${O2}/><ellipse cx="2" cy="-16" rx="4.4" ry="6.4" fill="${G("#7a4a28")}" ${O2}/><path d="M-2 -28 Q12 -32 28 -27" stroke="#5a3d22" stroke-width="2" fill="none"/><circle cx="11" cy="-31" r="4.4" fill="${G("#bfe8ff")}" ${O2}/><circle cx="21" cy="-30" r="4.4" fill="${G("#bfe8ff")}" ${O2}/><path d="M-2 0 Q12 6 26 -2 L28 2 Q12 10 -4 4 Z" fill="${G("#ff5c5c")}" ${O2}/><path d="M-4 2 Q-20 0 -34 8 L-30 12 Q-18 6 -4 6 Z" fill="${G("#ff5c5c")}" ${O2}/>`,
+  flfuzz:()=>`<path d="M8 -31 q-2 -7 2 -9 M12 -32 q1 -7 5 -7 M15 -31 q4 -5 8 -3" stroke="#ffd04a" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  flnapkin:()=>`<path d="M2 -3 Q14 4 26 -4 L24 14 Q14 20 6 12 Z" fill="#ffffff" ${O2}/><g fill="#ff5c5c" opacity=".75">${[[6,0],[14,4],[22,0],[10,8],[18,10]].map(([x,y])=>`<rect x="${x}" y="${y}" width="4" height="4"/>`).join("")}</g><g transform="translate(-34 8) rotate(-10)"><path d="M-10 4 L0 -8 L10 4 Z" fill="${G("#f3d29a")}" ${O2}/><path d="M-9 2 H9" stroke="#6fcf5a" stroke-width="2.4"/></g>`,
+  flstraw:()=>`<path d="M30 -12 L48 -20 M34 -11 L46 -12" stroke="#e8c860" stroke-width="1.8" stroke-linecap="round"/>`,
+  flhaybits:()=>`<g stroke="#e8c860" stroke-width="2" stroke-linecap="round">${[[-20,-4,-30,-10],[4,-34,10,-42],[16,-36,24,-40],[-14,16,-24,20],[10,10,20,14],[-30,-14,-36,-22]].map(([a,b,c,d])=>`<path d="M${a} ${b} L${c} ${d}"/>`).join("")}</g>`
+});
+Object.assign(BACK,{
+  flwings:()=>`<path d="M-8 -2 Q-26 -34 -44 -36 Q-34 -22 -38 -12 Q-24 -12 -10 6 Z" fill="${G("#f0a500")}" ${O2}/><path d="M-30 -26 Q-24 -16 -18 -10" stroke="#ffcb2f" stroke-width="1.6" fill="none"/>`,
+  flballoons:()=>`<g fill="none" stroke="${INK}" stroke-opacity=".45" stroke-width="1.2"><path d="M6 -30 Q-6 -52 -20 -70"/><path d="M8 -30 Q6 -56 2 -82"/><path d="M10 -30 Q18 -50 24 -68"/></g>${[[-20,-80,"#ff5c8a"],[2,-94,"#4fb3ff"],[25,-78,"#7fd04e"]].map(([x,y,c])=>`<g transform="translate(${x} ${y})"><ellipse rx="11" ry="13" fill="${G(c)}" ${O2}/><path d="M-2 12 L0 15 L2 12 Z" fill="${c}"/><ellipse cx="-4" cy="-5" rx="3" ry="4.4" fill="#ffffff" opacity=".45"/></g>`).join("")}`
+});
+/* Rubber ducks painted like real ones: a toy shape (big round head, short beak, pink cheeks) in real-duck colors. */
+const toyPaint=(c,head,extra="",overHead="")=>`${toyDuck(c)}${extra}
+  <circle cx="12" cy="-17" r="15.5" fill="${G(head)}" ${O}/>${overHead}
+  <ellipse cx="5" cy="-27" rx="5.5" ry="3" fill="#fff" opacity=".5" transform="rotate(-32 5 -27)"/>
+  <ellipse cx="21" cy="-11" rx="3.8" ry="2.3" fill="#ff8fb1" opacity=".75"/>
+  <ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>
+  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>`;
+function toyMallard(){
+  return toyPaint({body:"#c9cdd3",wing:"#8f6a4a",beak:"#e8c33a"},"#1f7a4a",
+   `<path d="M6 -2 Q26 -4 24 10 Q18 20 6 19 Q12 8 6 -2 Z" fill="${G("#7a3b22")}" ${O2}/><path d="M-30 -18 q-4 -8 2 -9 q4 0 2 4" fill="none" stroke="#2b2b2b" stroke-width="2.2" stroke-linecap="round"/><path d="M-4 -2 Q12 4 26 -3" stroke="#ffffff" stroke-width="3" fill="none"/>`);
+}
+function toyWoodie(){
+  return toyPaint({body:"#d9b98a",wing:"#4a4060",beak:"#e8553a"},"#2f6a58",
+   `<path d="M6 -2 Q26 -4 24 10 Q18 20 6 19 Q12 8 6 -2 Z" fill="${G("#8a3e2a")}" ${O2}/><path d="M8 0 Q12 10 10 18" stroke="#ffffff" stroke-width="2.2" fill="none"/>`,
+   `<path d="M-3 -20 Q-4 -34 10 -33 Q22 -33 26 -26 Q12 -29 -3 -20 Z" fill="${G("#6a3a8a")}"/><path d="M0 -27 Q12 -32 26 -25 M2 -8 Q10 -4 18 -6" stroke="#ffffff" stroke-width="2" fill="none"/><circle cx="17" cy="-21" r="6.4" fill="#e8553a"/>`);
+}
+toyMallard=soften(toyMallard); toyWoodie=soften(toyWoodie);
+
+/* Spotter Duck's seeker map got torn up and blown all over. Every rubber duck you spot brings back a piece. */
+function mapPieceIcon(s=1){ return `<g transform="scale(${s})"><path d="M-12 -11 H-3 Q-3 -16 2 -16 Q7 -16 7 -11 H12 V-1 Q16 -1 16 4 Q16 9 12 9 V12 H-12 Z" fill="${G("#f3e2b4")}" ${O2}/><path d="M-8 8 Q-6 0 0 2 Q6 4 6 -4" fill="none" stroke="#e0483a" stroke-width="1.8" stroke-dasharray="2.4 2"/><path d="M4 -8 l5 5 M9 -8 l-5 5" stroke="#e0483a" stroke-width="2.2" stroke-linecap="round"/></g>`; }
+/* The helper: a rubber duck seeker in a blue-and-white striped bobble hat and round glasses, with a magnifying glass. */
+function toySpotter(done){
+  const glass=`<g transform="translate(38 2) rotate(24)"><rect x="-2.4" y="8" width="4.8" height="16" rx="2.4" fill="${G("#a8713f")}" ${O2}/><circle r="10" fill="#d6f1ff" fill-opacity=".55" stroke="#8a94a8" stroke-width="3.6"/><path d="M-5 -4 Q-3 -7 0 -7" stroke="#ffffff" stroke-width="1.8" fill="none" stroke-linecap="round"/></g>`;
+  const specs=`<circle cx="17" cy="-21" r="7.6" fill="#ffffff" fill-opacity=".2" stroke="#2f4a8a" stroke-width="2.2"/><path d="M9.4 -22 L-1 -24 M24.6 -21 L27.4 -19.6" stroke="#2f4a8a" stroke-width="2" stroke-linecap="round"/>`;
+  const hat=`<g transform="translate(11 -29) rotate(-6)"><path d="M-15 2 Q-15 -19 1 -20 Q17 -19 17 2 Z" fill="${G("#2f6fd6")}" ${O2}/><path d="M-14 -5 Q1 -9 16 -5" stroke="#ffffff" stroke-width="3.6" fill="none"/><path d="M-11 -12 Q1 -16 13 -12" stroke="#ffffff" stroke-width="3.2" fill="none"/><rect x="-17" y="-1" width="36" height="7" rx="3.5" fill="${G("#ffffff")}" ${O2}/><path d="M-13 2.5 H15" stroke="#2f6fd6" stroke-width="2" stroke-dasharray="3 3"/><circle cx="2" cy="-22" r="5.6" fill="${G("#ff8a3d")}" ${O2}/></g>`;
+  return `${toyDuck(YEL)}${specs}${done?crownAt(12,-33):hat}${glass}`;
+}
+toySpotter=soften(toySpotter);
+
+/* ---------- Scene pieces ---------- */
+const flTree=(x,y,s=1,c="#5f9f4a")=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><rect x="-4" y="-10" width="8" height="22" rx="2" fill="${G("#8a5a33")}" ${O2}/><circle cx="-10" cy="-18" r="14" fill="${G(c)}" ${O2}/><circle cx="10" cy="-20" r="15" fill="${G(c)}" ${O2}/><circle cx="0" cy="-32" r="15" fill="${G(c)}" ${O2}/></g>`;
+const flPad=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s} ${s*.45})" ${N}><path d="M0 0 L12 -3 A13 13 0 1 1 12 3 Z" fill="${G("#5fae45")}" ${O2}/></g>`;
+const flCattail=(x,y,h=60,lean=0)=>`<g ${N}><path d="M${x} ${y} Q${x+lean*.4} ${y-h*.6} ${x+lean} ${y-h}" stroke="#5a8a3a" stroke-width="2.6" fill="none" stroke-linecap="round"/><ellipse cx="${x+lean*.9}" cy="${y-h*.86}" rx="3.6" ry="9" fill="${G("#7a4a28")}" ${O2} transform="rotate(${lean*.4} ${x+lean*.9} ${y-h*.86})"/></g>`;
+const flReeds=(x,y,w,h,c="#6faa4a")=>`<g fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round" ${N}>${Array.from({length:Math.round(w/5)},(_,i)=>{ const xx=x+i*5, hh=h*(.6+((i*37)%10)/25), l=((i*53)%9)-4; return `<path d="M${xx} ${y} Q${xx+l} ${y-hh*.6} ${xx+l*2} ${y-hh}"/>`; }).join("")}</g>`;
+const flFlower=(x,y,c)=>`<g transform="translate(${x} ${y})" ${N}><path d="M0 0 V8" stroke="#3f8a2e" stroke-width="1.6"/>${[0,72,144,216,288].map(a=>`<circle cx="${(Math.cos(a/57.3)*3).toFixed(1)}" cy="${(Math.sin(a/57.3)*3).toFixed(1)}" r="2.4" fill="${c}"/>`).join("")}<circle r="1.6" fill="#fff6a8"/></g>`;
+const flHay=(x,y,s=1)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><rect x="-30" y="-20" width="60" height="38" rx="8" fill="${G("#e8c860")}" ${O}/><path d="M-30 -8 H30 M-30 6 H30" stroke="#c8a040" stroke-width="2"/><path d="M-24 -20 l-4 -6 M-10 -20 l2 -7 M8 -20 l-3 -6 M22 -20 l4 -6" stroke="#e8c860" stroke-width="2" stroke-linecap="round"/></g>`;
+/* Past the top and bottom of the picture on tall phones: more sky with ducks flying by, and more ground. */
+const flUp=k=>`<g ${N}>${{
+ pond:cloud(40,-90,.6)+cloud(260,-170,.7)+rdVee(300,-60,.36,5),
+ marsh:cloud(220,-90,.6)+cloud(30,-180,.6)+rdVee(120,-120,.34,3,52,["hen"]),
+ meadow:cloud(80,-80,.6)+cloud(300,-170,.7)+rdVee(240,-120,.34,5),
+ sky:cloud(60,-60,.7)+cloud(260,-150,.8)+cloud(120,-260,.6)+rdVee(330,-110,.34,7)+rdVee(150,-220,.32,5,52,["hen","drake"]),
+ farm:cloud(50,-80,.6)+cloud(280,-160,.7)+rdVee(160,-110,.34,3,52,["drake"])
+}[k]||""}</g>`;
+const flDown=k=>`<g ${N}>${{
+ pond:`<rect x="-300" y="296" width="1000" height="800" fill="#5fae45"/>`+[[60,330],[180,380],[300,340],[120,460],[340,430],[240,520]].map(([x,y])=>wTuft(x,y,"#4f9a3f")).join("")+[[30,360,"#ff8fd1"],[260,400,"#ffe066"],[150,420,"#ffffff"],[370,380,"#ff8fd1"]].map(([x,y,c])=>flFlower(x,y,c)).join(""),
+ marsh:`<rect x="-300" y="296" width="1000" height="800" fill="#7a6a48"/>`+[[40,320],[160,340],[300,330],[90,400],[350,390]].map(([x,y])=>flReeds(x,y,30,40)).join(""),
+ meadow:`<rect x="-300" y="296" width="1000" height="800" fill="#6fbf52"/>`+[[40,340,"#ff8fd1"],[120,370,"#ffe066"],[200,330,"#ffffff"],[280,390,"#ff8fd1"],[360,350,"#ffe066"],[80,440,"#ffffff"],[300,460,"#ff8fd1"]].map(([x,y,c])=>flFlower(x,y,c)).join("")+[[160,420],[240,500]].map(([x,y])=>wTuft(x,y,"#4f9a3f")).join(""),
+ sky:`<rect x="-300" y="296" width="1000" height="800" fill="#4f8a3a"/>`+[[-20,330],[60,340],[140,326],[220,342],[300,330],[380,340],[20,400],[120,410],[260,404],[360,400]].map(([x,y])=>flTree(x,y,1.1,"#4f8f3a")).join(""),
+ farm:`<rect x="-300" y="296" width="1000" height="800" fill="#b89a6a"/>`+[[60,340],[200,380],[330,350],[120,450],[280,470]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="18" ry="4" fill="#a08050" opacity=".6"/>`).join("")
+}[k]||""}</g>`;
+
 /* ---------- The Courtyard: the field-day space between Quackers Academy and Badgers Get Sporty ----------
    Mitchell's first connected worlds. A locked gate sits at the far end of the school playground and at the far side
    of the soccer field. It opens once both worlds have every duck in their Duck Log (helper included), worked out from
@@ -2776,7 +2923,8 @@ const NIGHT_LOOK={
  school:{playground:"out",ff:{playground:4}},
  sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
  courtyard:{yard:"out",ff:{yard:5}},
- sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}}
+ sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
+ flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
    runs off the top of the picture, how far down the left and right edges the sky goes, and a moon spot.
@@ -2800,6 +2948,13 @@ Object.assign(NIGHT_SKY,{
  "sketch.street":{s:[[20,30],[90,20],[130,60],[240,40],[260,80],[300,60],[340,100],[380,40],[30,70],[110,12],[360,14],[250,14]],t:1,L:80,R:96,m:[320,46]},
  "sketch.park":{s:[[110,24],[150,70],[200,30],[240,80],[280,40],[20,110],[90,120],[300,110],[250,130],[60,20],[200,110],[160,130]],t:1,L:150,R:140},
  "sketch.clouds":{s:[[110,20],[150,60],[200,30],[230,100],[300,20],[380,30],[20,100],[370,130],[30,20],[260,50],[180,120],[350,110]],t:1,L:250,R:250}});
+/* Flock Party: open sky picked by hand. */
+Object.assign(NIGHT_SKY,{
+ "flock.pond":{s:[[20,24],[110,30],[150,70],[240,24],[270,74],[380,90],[60,90],[200,60],[300,20],[30,110],[360,110],[160,100]],t:1,L:120,R:120,m:[336,40]},
+ "flock.marsh":{s:[[110,24],[160,60],[200,30],[300,80],[380,30],[20,70],[240,90],[130,100],[350,100],[80,20],[280,20],[30,110]],t:1,L:120,R:120,m:[340,44]},
+ "flock.meadow":{s:[[120,30],[200,20],[230,70],[300,30],[370,60],[20,100],[150,100],[260,100],[340,110],[100,80],[380,20],[200,110]],t:1,L:130,R:130,m:[60,44]},
+ "flock.sky":{s:[[20,20],[110,40],[200,20],[300,110],[380,30],[60,160],[150,220],[240,140],[320,200],[20,130],[390,150],[120,250]],t:1,L:250,R:250,m:[60,40]},
+ "flock.farm":{s:[[160,30],[200,80],[260,20],[300,90],[320,40],[20,30],[160,110],[380,110],[240,120],[140,70],[400,80],[120,20]],t:1,L:130,R:130,m:[360,40]}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 
@@ -3107,7 +3262,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
@@ -5003,7 +5158,129 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   <rect y="284" width="400" height="20" fill="${LG("#55b33e","#4fa83a")}" ${N}/>
   ${door("treetop","Slide back down to the Treetop",`<rect x="160" y="248" width="80" height="52" fill="transparent"/><g ${N}>${bushBall(200,290,40,"#5fbf45")}</g>${tagAt(200,268,"DOWN ↓")}`)}`)}
  },
- msg:{sktap:["Splish! The bath fills with bubbles.","Tap off."],skmail:"The mailbox flips open!",skcan:"Splish! A sunflower shoots up!",skbird:"The little door swings open!",skbin:"Crumple crumple! The drawings spill out.",skcart:"The cart pops open. Brrr!",skplane:"Whoosh! The paper airplane loops up into the sky!",skpuff:"Poof! The cloud puffs away!"}}];
+ msg:{sktap:["Splish! The bath fills with bubbles.","Tap off."],skmail:"The mailbox flips open!",skcan:"Splish! A sunflower shoots up!",skbird:"The little door swings open!",skbin:"Crumple crumple! The drawings spill out.",skcart:"The cart pops open. Brrr!",skplane:"Whoosh! The paper airplane loops up into the sky!",skpuff:"Poof! The cloud puffs away!"}},
+{id:"flock",n:19,name:"Flock Party",start:"pond",
+ idea:"A big, busy duck pond packed with real ducks: mallards, wood ducks, ducklings, fluffy white farm ducks and whole flocks flying overhead. Eleven rubber ducks snuck in and are hiding in the crowd. Spot them! Spotter Duck's seeker map blew away in pieces, and every rubber duck you spot brings one back.",
+ helper:{name:"Spotter Duck",token:"map piece",plural:"map pieces",icon:"mappiece",art:toySpotter,reward:"It puts the map back together, checks it with its magnifying glass and says: found you!"},
+ hide:{fl_bread:"flbag",fl_cattail:"flreeds",fl_picnic:"flbasket",fl_hay:"flhay"},
+ ducks:[
+  {id:"fl_plain",name:"Yellow Duck",tier:"Easy",area:"pond",c:YEL,hint:"Floating near the front of the pond"},
+  {id:"fl_bread",name:"Bread Crumb Duck",tier:"Sneaky",area:"pond",c:{body:"#e8c48a",wing:"#d0a060",beak:"#ff8a3d"},acc:"flcrumbs",hint:"Something rustles in a paper bag on the dock"},
+  {id:"fl_mallard",name:"Mallard Mix-Up Duck",tier:"Tricky",area:"pond",c:{body:"#c9cdd3",wing:"#8f6a4a",beak:"#e8c33a"},art:()=>toyMallard(),hint:"Painted like a mallard, swimming with the mallards"},
+  {id:"fl_cattail",name:"Cattail Duck",tier:"Sneaky",area:"marsh",c:{body:"#b8a06a",wing:"#8f7a48",beak:"#ff8a3d"},acc:"flcattail",hint:"Hiding in the thickest reeds"},
+  {id:"fl_fancy",name:"Fancy Feathers Duck",tier:"Rare",area:"marsh",c:{body:"#d9b98a",wing:"#4a4060",beak:"#e8553a"},art:()=>toyWoodie(),hint:"Sitting on a log with the fancy ducks"},
+  {id:"fl_vee",name:"Flying V Duck",tier:"Rare",area:"sky",c:{body:"#ffcb2f",wing:"#f0a500",beak:"#ff8a3d"},acc:"flwings flaviator",hint:"Flying in formation with the big ducks"},
+  {id:"fl_balloon",name:"Balloon Duck",tier:"Tricky",area:"sky",c:{body:"#ffb04f",wing:"#f08a2e",beak:"#ff6a3d"},acc:"flballoons",hint:"Floating by on a bunch of balloons"},
+  {id:"fl_duckling",name:"Little Line Duck",tier:"Tricky",area:"meadow",c:{body:"#ffe27a",wing:"#ffd04a",beak:"#ff9a3d"},acc:"flfuzz",hint:"Last in line behind the mama duck"},
+  {id:"fl_picnic",name:"Picnic Duck",tier:"Sneaky",area:"meadow",c:{body:"#ff9ec7",wing:"#ff7aae",beak:"#ff8a3d"},acc:"flnapkin",hint:"Somebody packed a picnic basket"},
+  {id:"fl_pekin",name:"Fluffy White Duck",tier:"Rare",area:"farm",c:{body:"#f6f3ea",wing:"#e6e0d0",beak:"#ff9a3d"},acc:"flstraw",hint:"White as a cloud, in with the farm ducks"},
+  {id:"fl_hay",name:"Hay Bale Duck",tier:"Sneaky",area:"farm",c:{body:"#e8c860",wing:"#d0a840",beak:"#ff8a3d"},acc:"flhaybits",hint:"Something is poking out of a hay bale"},
+  {id:"fl_spotter",name:"Spotter Duck",tier:"Legendary",area:"pond",helper:true,art:()=>toySpotter(true),hint:"Spot every rubber duck to get all the map pieces, then tap Spotter Duck"}],
+ areas:{
+ pond:{name:"Big Duck Pond",pos:[1,1],bg:["#9fd8ff","#5fae45"],exits:{left:"marsh",right:"meadow",up:"sky",down:"farm"},doors:{marsh:"left",meadow:"right",sky:"up",farm:"down"},draw:F=>`
+  ${flUp("pond")}${flDown("pond")}
+  ${wSky("#9fd8ff","#e6f6ff")}${sun(336,40)}${cloud(60,48,.5)}${cloud(190,30,.4)}
+  <path d="M-10 132 Q60 98 130 122 Q200 92 280 120 Q340 100 410 124 V146 H-10 Z" fill="${G("#8fd06a")}" ${O} ${N}/>
+  ${flTree(28,128,.8)}${flTree(88,120,.7,"#6faa4a")}${flTree(262,118,.75)}${flTree(378,124,.8,"#6faa4a")}
+  ${rdMany([[132,128,.26,"hen"],[300,126,.26,"drake",1]])}
+  ${door("sky","Look up at the Flyway Sky",wSign(200,138,"SKY","up"))}
+  <path d="M-10 142 Q200 128 410 142 V266 Q200 280 -10 266 Z" fill="${LG("#8fd0f0","#3f8fc8")}" ${O} ${N}/>
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".5" ${N}><path d="M40 170 q10 -5 20 0 t20 0"/><path d="M230 210 q10 -5 20 0 t20 0"/><path d="M150 252 q10 -5 20 0 t20 0"/></g>
+  ${flPad(186,166,.8)}${flPad(20,236,1)}${flPad(250,258,.8)}
+  ${rdMany([[30,154,.34,"hen"],[80,158,.36,"drake",1],[124,152,.34,"teal"],[262,154,.35,"drake"],[306,158,.36,"hen",1],[352,152,.34,"drake",1],[392,158,.33,"hen"]],1)}
+  ${rdMany([[24,188,.44,"drake"],[72,196,.42,"hen"],[120,184,.44,"drake",1]],1)}
+  ${place("fl_mallard",161,188,.34,{noShadow:true})}
+  ${rdMany([[198,192,.44,"hen"],[240,184,.42,"drake",1],[278,194,.44,"hen",1]],1)}
+  <g ${N}><rect x="306" y="206" width="8" height="34" fill="${G("#8a5a33")}" ${O2}/><rect x="346" y="206" width="8" height="34" fill="${G("#8a5a33")}" ${O2}/><rect x="386" y="206" width="8" height="34" fill="${G("#8a5a33")}" ${O2}/>
+   <rect x="296" y="198" width="124" height="12" rx="2" fill="${G("#b07a4a")}" ${O}/>${[318,340,362,384,406].map(x=>`<path d="M${x} 199 V209" stroke="#8a5a33" stroke-width="1.4" opacity=".6"/>`).join("")}</g>
+  ${rd(318,190,.34,"hen")}${rd(398,190,.32,"drake",1)}
+  ${F.flbag?place("fl_bread",354,182,.3,{noShadow:true}):""}
+  ${act("flbag","A paper bag on the dock",F.flbag?`<g ${N}><path d="M338 199 L340 188 H368 L370 199 Z" fill="${G("#c9a46a")}" ${O2}/>${[[332,196],[376,195],[328,192]].map(([x,y])=>`<ellipse cx="${x}" cy="${y}" rx="2.6" ry="1.6" fill="#e8c48a"/>`).join("")}</g>`:`<g><rect x="332" y="162" width="44" height="40" fill="transparent"/><path d="M338 199 L341 172 H367 L370 199 Z" fill="${G("#c9a46a")}" ${O}/><path d="M341 172 l4 -5 l4 5 l4 -5 l4 5 l4 -5 l4 5 l2 -5" fill="${G("#c9a46a")}" ${O2}/><path d="M346 186 h16" stroke="#8a6238" stroke-width="2" opacity=".5"/><path d="M328 172 q-3 -4 0 -8 M380 174 q3 -4 0 -8" stroke="${INK}" stroke-opacity=".4" stroke-width="1.6" fill="none"/></g>`)}
+  ${rdMany([[52,220,.48,"hen",1],[166,238,.52,"drake"],[214,230,.5,"hen"]],1)}
+  ${place("fl_plain",104,236,.38,{noShadow:true})}
+  <path d="M-10 264 Q200 278 410 264 V310 H-10 Z" fill="${LG("#7fcf5f","#5fae45")}" ${O} ${N}/>
+  <g ${N}>${wTuft(96,280,"#4f9a3f")}${wTuft(206,290,"#4f9a3f")}${flFlower(186,276,"#ff8fd1")}${flFlower(300,284,"#ffe066")}</g>
+  ${HELP("flock",142,284,.56)}
+  ${door("marsh","Go to the Cattail Marsh",wSign(40,296,"MARSH","left"))}
+  ${door("meadow","Go to Duckling Meadow",wSign(360,296,"MEADOW","right"))}
+  ${door("farm","Go down to the Duck Farm",wSign(260,304,"FARM","down"))}`},
+ marsh:{name:"Cattail Marsh",pos:[0,1],bg:["#bfe0ee","#7a6a48"],exits:{right:"pond"},doors:{pond:"right"},draw:F=>`
+  ${flUp("marsh")}${flDown("marsh")}
+  ${wSky("#bfe0ee","#eef8fb")}${cloud(260,46,.5)}${cloud(50,30,.4)}
+  <path d="M-10 128 Q80 104 180 124 Q290 100 410 126 V146 H-10 Z" fill="${G("#6f9f5a")}" ${O} ${N}/>
+  ${flTree(60,124,.7,"#4f8f3a")}${flTree(330,120,.75,"#4f8f3a")}
+  <path d="M-10 140 Q200 130 410 142 V252 Q200 262 -10 250 Z" fill="${LG("#9cc8b8","#4f8a7a")}" ${O} ${N}/>
+  ${flReeds(-10,148,420,24,"#7fb05a")}
+  ${rdMany([[40,162,.34,"teal"],[98,166,.34,"hen",1],[300,160,.34,"black"],[352,166,.34,"teal",1]],1)}
+  <g fill="none" stroke="#ffffff" stroke-width="2" opacity=".45" ${N}><path d="M150 176 q10 -5 20 0 t20 0"/><path d="M320 232 q10 -5 20 0 t20 0"/></g>
+  ${rdMany([[30,208,.42,"hen"],[136,216,.42,"teal",1]],1)}
+  <g ${N}><rect x="176" y="194" width="150" height="20" rx="10" fill="${G("#8a5a33")}" ${O}/><ellipse cx="318" cy="204" rx="7" ry="9" fill="${G("#c98a4f")}" ${O2}/><path d="M200 200 H290 M210 208 H270" stroke="#6a4224" stroke-width="1.6" opacity=".5"/><path d="M172 214 Q250 222 330 214" stroke="#ffffff" stroke-width="2" opacity=".4" fill="none"/></g>
+  ${rd(198,184,.4,"wood")}${rd(238,184,.4,"wood",1)}
+  ${place("fl_fancy",272,186,.32,{noShadow:true})}
+  ${rd(308,184,.4,"wood")}
+  ${rd(362,224,.42,"black",1,1)}
+  <path d="M-10 248 Q200 260 410 250 V310 H-10 Z" fill="${LG("#9a8a60","#7a6a48")}" ${O} ${N}/>
+  ${flCattail(160,252,70,-6)}${flCattail(176,254,58,4)}${flCattail(378,254,74,-8)}${flCattail(394,252,60,3)}${flCattail(16,254,64,6)}
+  ${F.flreeds?place("fl_cattail",96,230,.36,{noShadow:true}):""}
+  ${act("flreeds","A thick clump of reeds",F.flreeds?`<g ${N}>${flReeds(54,252,18,64)}${flReeds(120,252,18,60)}${flCattail(58,252,74,-14)}${flCattail(134,252,70,12)}</g>`:`<g><rect x="56" y="176" width="84" height="78" fill="transparent"/>${flReeds(56,252,84,70,"#5f9a3f")}${flReeds(62,254,70,52,"#7fb05a")}${flCattail(76,252,76,-4)}${flCattail(98,254,84,2)}${flCattail(120,252,72,6)}</g>`)}
+  ${rd(222,262,.46,"hen")}${rd(294,270,.44,"black",1)}
+  <g ${N}>${wTuft(186,286,"#6a5a38")}${wTuft(30,280,"#6a5a38")}</g>
+  ${door("pond","Back to the Big Duck Pond",wSign(360,296,"POND","right"))}`},
+ meadow:{name:"Duckling Meadow",pos:[2,1],bg:["#9fd8ff","#6fbf52"],exits:{left:"pond"},doors:{pond:"left"},draw:F=>`
+  ${flUp("meadow")}${flDown("meadow")}
+  ${wSky("#9fd8ff","#e6f6ff")}${sun(60,44)}${cloud(250,40,.5)}${cloud(150,64,.35)}
+  <path d="M-10 142 Q100 102 220 132 Q320 106 410 138 V160 H-10 Z" fill="${G("#8fd06a")}" ${O} ${N}/>
+  ${flTree(342,136,.8)}${flTree(384,142,.66,"#6faa4a")}${flTree(24,136,.66,"#6faa4a")}
+  ${rd(70,140,.28,"hen")}${rd(150,136,.28,"drake",1)}${rd(254,138,.28,"hen")}
+  <path d="M-10 156 Q200 140 410 158 V310 H-10 Z" fill="${LG("#8fd66a","#6fbf52")}" ${O} ${N}/>
+  <path d="M400 170 Q300 196 220 200 Q120 204 70 226 Q30 246 20 310 H60 Q70 254 110 238 Q160 222 240 216 Q330 210 410 186 Z" fill="${G("#e8d6a8")}" opacity=".7" ${N}/>
+  <g ${N}>${[[30,176,"#ff8fd1"],[110,170,"#ffe066"],[180,178,"#ffffff"],[300,236,"#ff8fd1"],[380,250,"#ffe066"],[120,280,"#ffffff"],[330,290,"#ff8fd1"],[60,200,"#ffe066"]].map(([x,y,c])=>flFlower(x,y,c)).join("")}</g>
+  ${rd(40,214,.42,"drake")}
+  ${rd(330,188,.46,"hen")}
+  ${[[300,196],[276,200],[252,203],[228,206],[204,208],[180,210],[156,212]].map(([x,y])=>rdl(x,y,.42)).join("")}
+  ${place("fl_duckling",132,214,.22,{noShadow:true})}
+  ${rd(380,222,.4,"hen",1)}
+  <path d="M150 246 L270 240 L286 280 L138 286 Z" fill="${G("#ff8a8a")}" ${O} ${N}/>
+  <g stroke="#ffffff" stroke-width="5" opacity=".55" ${N}><path d="M180 244 L172 284"/><path d="M210 243 L206 283"/><path d="M240 241 L242 282"/><path d="M146 258 L276 252"/><path d="M142 272 L281 266"/></g>
+  ${rd(166,258,.4,"hen")}
+  ${F.flbasket?place("fl_picnic",212,246,.3,{noShadow:true}):""}
+  ${act("flbasket","A picnic basket",F.flbasket?`<g ${N}><rect x="190" y="252" width="44" height="18" rx="4" fill="${G("#c98a4f")}" ${O}/><path d="M194 258 H230 M194 264 H230" stroke="#8a5a33" stroke-width="1.6" opacity=".6"/><path d="M234 252 L252 232 L258 236 L240 254 Z" fill="${G("#c98a4f")}" ${O2}/><path d="M252 266 l8 -2 l2 6 l-8 2 Z" fill="${G("#f3d29a")}" ${O2}/></g>`:`<g><rect x="184" y="222" width="56" height="52" fill="transparent"/><path d="M196 246 Q212 222 228 246" fill="none" stroke="#8a5a33" stroke-width="3.4"/><rect x="190" y="244" width="44" height="26" rx="4" fill="${G("#c98a4f")}" ${O}/><path d="M194 252 H230 M194 258 H230 M194 264 H230" stroke="#8a5a33" stroke-width="1.6" opacity=".6"/><path d="M188 247 Q212 236 236 247 Z" fill="${G("#b07a4a")}" ${O2}/><path d="M184 262 q-4 -4 0 -8 M240 262 q4 -4 0 -8" stroke="${INK}" stroke-opacity=".35" stroke-width="1.6" fill="none"/></g>`)}
+  ${rd(304,252,.44,"hen")}${rd(354,266,.46,"drake",1)}
+  ${door("pond","Back to the Big Duck Pond",wSign(44,296,"POND","left"))}`},
+ sky:{name:"Flyway Sky",pos:[1,0],bg:["#7fc4ff","#4f8a3a"],exits:{down:"pond"},doors:{pond:"down"},draw:F=>`
+  ${flUp("sky")}${flDown("sky")}
+  <rect width="400" height="300" fill="${LG("#7fc4ff","#d6f0ff")}" ${N}/>
+  ${cloud(14,74,.7)}${cloud(240,52,.6)}${cloud(292,156,.8)}${cloud(30,226,.6)}${cloud(166,118,.5)}
+  ${rdVee(330,72,.4,7)}
+  ${rdVee(176,168,.38,5,52,["hen","drake"])}${rfly(81,131,.38,"hen",true)}
+  ${place("fl_vee",86,204,.32,{noShadow:true})}
+  ${rdVee(372,236,.34,3,52,["drake"])}
+  ${place("fl_balloon",238,212,.32,{noShadow:true})}
+  <rect y="276" width="400" height="34" fill="#4f8a3a" ${N}/>
+  ${[[-10,302],[50,296],[110,304],[170,296],[230,304],[290,296],[350,304],[410,298]].map(([x,y],i)=>flTree(x,y,1.1,i%2?"#4f8f3a":"#5f9f4a")).join("")}
+  ${door("pond","Back down to the Big Duck Pond",wSign(200,300,"POND","down"))}`},
+ farm:{name:"Duck Farm",pos:[1,2],bg:["#9fd8ff","#b89a6a"],exits:{up:"pond"},doors:{pond:"up"},draw:F=>`
+  ${flUp("farm")}${flDown("farm")}
+  ${wSky("#9fd8ff","#e6f6ff")}${sun(360,40)}${cloud(220,40,.5)}
+  <path d="M-10 140 Q200 120 410 142 V170 H-10 Z" fill="${G("#9fdc7a")}" ${O} ${N}/>
+  <g ${N}><rect x="14" y="80" width="126" height="100" fill="${G("#c8433a")}" ${O}/><path d="M6 84 L77 40 L148 84 Z" fill="${G("#8a2a24")}" ${O}/><path d="M10 82 L77 42 L144 82" fill="none" stroke="#ffffff" stroke-width="4"/>
+   <rect x="52" y="118" width="50" height="62" fill="${G("#a8322a")}" ${O2}/><path d="M52 118 L102 180 M102 118 L52 180 M52 118 H102 V180 H52 Z" stroke="#ffffff" stroke-width="3.4" fill="none"/>
+   <rect x="64" y="58" width="26" height="20" fill="${G("#fff6d8")}" ${O2}/><path d="M77 58 V78 M64 68 H90" stroke="#a8322a" stroke-width="2"/></g>
+  <g ${N}>${[150,190,230,270,310,350,390].map(x=>`<rect x="${x}" y="148" width="6" height="30" rx="2" fill="${G("#ffffff")}" ${O2}/>`).join("")}<rect x="140" y="154" width="270" height="5" fill="${G("#ffffff")}" ${O2}/><rect x="140" y="166" width="270" height="5" fill="${G("#ffffff")}" ${O2}/></g>
+  ${wGround(176,"#cdb184","#b89a6a")}
+  ${rdMany([[162,192,.38,"pekin",1],[202,190,.38,"pekin"]])}
+  ${place("fl_pekin",242,194,.32,{noShadow:true})}
+  ${rdMany([[284,192,.38,"pekin",1],[324,190,.38,"pekin"],[374,194,.36,"pekin",1]])}
+  <g ${N}><ellipse cx="252" cy="240" rx="58" ry="15" fill="${G("#8fc0d8")}" ${O}/><path d="M220 238 q8 -4 16 0 M262 244 q8 -4 16 0" stroke="#ffffff" stroke-width="1.6" fill="none" opacity=".6"/></g>
+  ${rdMany([[228,236,.36,"pekin",1],[278,240,.36,"pekin"]],1)}
+  ${rdMany([[160,222,.44,"pekin",1],[352,222,.44,"pekin",1]])}
+  ${flHay(36,256,.8)}
+  ${F.flhay?place("fl_hay",98,250,.34,{noShadow:true}):""}
+  ${act("flhay","A hay bale",F.flhay?`<g ${N}><path d="M62 274 Q70 254 84 258 Q98 246 112 258 Q128 254 134 274 Z" fill="${G("#e8c860")}" ${O}/><path d="M70 262 l-6 -6 M100 252 l2 -8 M124 260 l6 -6 M84 256 l-4 -8" stroke="#e8c860" stroke-width="2" stroke-linecap="round"/></g>`:`<g><rect x="64" y="230" width="68" height="46" fill="transparent"/>${flHay(98,256,.9)}<path d="M126 250 Q134 248 136 252 Q134 256 126 255 Z" fill="${G("#ff8a3d")}" ${O2}/></g>`)}
+  ${rdMany([[200,272,.48,"pekin"],[262,276,.48,"pekin",1]])}
+  ${door("pond","Back up to the Big Duck Pond",wSign(330,294,"POND","up"))}`}
+ },
+ msg:{flbag:"You peek in the paper bag. Bread crumbs everywhere!",flreeds:"You push the reeds apart. Swish!",flbasket:"You lift the lid of the picnic basket. Snack time!",flhay:"You poke the hay bale. FWUMP! Straw everywhere!"}}];
 const SOON=[];
 function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
 /* The Courtyard (courtyard.js) sits between two worlds: no home tile and no place in the unlock order, but its ducks count. */
@@ -5138,7 +5415,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 10, 8:48 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 10, 9:25 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>

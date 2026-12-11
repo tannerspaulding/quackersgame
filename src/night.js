@@ -30,7 +30,8 @@ const NIGHT_LOOK={
  school:{playground:"out",ff:{playground:4}},
  sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
  courtyard:{yard:"out",ff:{yard:5}},
- sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}}
+ sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
+ flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
    runs off the top of the picture, how far down the left and right edges the sky goes, and a moon spot.
@@ -54,6 +55,13 @@ Object.assign(NIGHT_SKY,{
  "sketch.street":{s:[[20,30],[90,20],[130,60],[240,40],[260,80],[300,60],[340,100],[380,40],[30,70],[110,12],[360,14],[250,14]],t:1,L:80,R:96,m:[320,46]},
  "sketch.park":{s:[[110,24],[150,70],[200,30],[240,80],[280,40],[20,110],[90,120],[300,110],[250,130],[60,20],[200,110],[160,130]],t:1,L:150,R:140},
  "sketch.clouds":{s:[[110,20],[150,60],[200,30],[230,100],[300,20],[380,30],[20,100],[370,130],[30,20],[260,50],[180,120],[350,110]],t:1,L:250,R:250}});
+/* Flock Party: open sky picked by hand. */
+Object.assign(NIGHT_SKY,{
+ "flock.pond":{s:[[20,24],[110,30],[150,70],[240,24],[270,74],[380,90],[60,90],[200,60],[300,20],[30,110],[360,110],[160,100]],t:1,L:120,R:120,m:[336,40]},
+ "flock.marsh":{s:[[110,24],[160,60],[200,30],[300,80],[380,30],[20,70],[240,90],[130,100],[350,100],[80,20],[280,20],[30,110]],t:1,L:120,R:120,m:[340,44]},
+ "flock.meadow":{s:[[120,30],[200,20],[230,70],[300,30],[370,60],[20,100],[150,100],[260,100],[340,110],[100,80],[380,20],[200,110]],t:1,L:130,R:130,m:[60,44]},
+ "flock.sky":{s:[[20,20],[110,40],[200,20],[300,110],[380,30],[60,160],[150,220],[240,140],[320,200],[20,130],[390,150],[120,250]],t:1,L:250,R:250,m:[60,40]},
+ "flock.farm":{s:[[160,30],[200,80],[260,20],[300,90],[320,40],[20,30],[160,110],[380,110],[240,120],[140,70],[400,80],[120,20]],t:1,L:130,R:130,m:[360,40]}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 
