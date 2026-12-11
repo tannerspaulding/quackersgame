@@ -29,7 +29,8 @@ const NIGHT_LOOK={
  pocket:{town:"out",peak:"out",meadow:"out",lake:"out",ff:{meadow:7,lake:4,town:3}},
  school:{playground:"out",ff:{playground:4}},
  sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
- courtyard:{yard:"out",ff:{yard:5}}
+ courtyard:{yard:"out",ff:{yard:5}},
+ sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
    runs off the top of the picture, how far down the left and right edges the sky goes, and a moon spot.
@@ -47,6 +48,12 @@ Object.assign(NIGHT_SKY,{
  "sports.soccer":{s:[[20,24],[80,60],[140,30],[260,24],[320,60],[380,30],[40,100],[110,110],[300,100],[360,110],[230,70],[180,100]],t:1,L:150,R:150,m:[200,36]},
  "sports.pool":{s:[[130,24],[190,60],[250,24],[300,70],[360,30],[380,90],[20,110],[110,90],[220,100],[330,120],[160,110],[30,140]],t:1,L:150,R:150,m:[60,44]},
  "courtyard.yard":{s:[[40,64],[80,90],[140,70],[270,80],[310,60],[360,90],[20,120],[170,110],[250,110],[380,130],[60,130],[130,140]],t:1,L:150,R:150,m:[352,46]}});
+/* Sketchopolis: the five Backyard places are drawn the same way, so they share its skies; the new outdoor places are picked by hand. */
+["yard","garden","pond","treetop"].forEach(a=>{ if(NIGHT_SKY["yard."+a]) NIGHT_SKY["sketch."+a]=NIGHT_SKY["yard."+a]; });
+Object.assign(NIGHT_SKY,{
+ "sketch.street":{s:[[20,30],[90,20],[130,60],[240,40],[260,80],[300,60],[340,100],[380,40],[30,70],[110,12],[360,14],[250,14]],t:1,L:80,R:96,m:[320,46]},
+ "sketch.park":{s:[[110,24],[150,70],[200,30],[240,80],[280,40],[20,110],[90,120],[300,110],[250,130],[60,20],[200,110],[160,130]],t:1,L:150,R:140},
+ "sketch.clouds":{s:[[110,20],[150,60],[200,30],[230,100],[300,20],[380,30],[20,100],[370,130],[30,20],[260,50],[180,120],[350,110]],t:1,L:250,R:250}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 
