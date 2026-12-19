@@ -1,0 +1,3 @@
+.slmote{animation:sltwinkle 3.6s ease-in-out infinite}
+@keyframes sltwinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.slmote{animation:none}}

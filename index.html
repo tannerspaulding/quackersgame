@@ -1134,6 +1134,10 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .hsrem.yes{background:#4cd2a0}
 .hsmsg{min-height:1.3em;text-align:center}
 
+.slmote{animation:sltwinkle 3.6s ease-in-out infinite}
+@keyframes sltwinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+@media (prefers-reduced-motion:reduce){.slmote{animation:none}}
+
 </style>
 </head>
 <body>
@@ -2892,6 +2896,95 @@ const hsUp=k=>`<g ${N}><rect x="-300" y="-900" width="1000" height="900" fill="$
 const hsDown=k=>{ const [a,b]={lobby:["#e8f3f0","#d2e8e2"],waiting:["#f6ecdc","#eadcc4"],exam:["#e9eef8","#d6e0f0"],pharmacy:["#eef6e8","#dcecd0"],surgery:["#e3f1f1","#cfe6e6"],ward:["#fbeef3","#f2dce6"]}[k]||["#e8f3f0","#d2e8e2"];
   return `<g ${N}><rect x="-300" y="300" width="1000" height="800" fill="${hsPat(a,b)}"/><rect x="100" y="360" width="200" height="90" rx="20" fill="${{lobby:"#4fc3b0",waiting:"#ff9a3d",exam:"#4fb3ff",pharmacy:"#7fd04e",surgery:"#4fc3b0",ward:"#ff8fb1"}[k]||"#4fc3b0"}" opacity=".45"/><g transform="translate(200 405)">${hsHeart(0,0,2,"#ffffff")}</g></g>`; };
 
+/* ---------- Silkspire Hollow: a made-up, moody-but-friendly cave kingdom of silk threads, moss, shells and bells ----------
+   Every name, place and picture here is our own. The helper is the Ding Dong Beetle (a big friendly beetle with a bell for a shell),
+   its tokens are little bells, and the Needle Knight Duck comes out after you find 10 sewing needles. Nothing scary, no fighting. */
+const slTxt=(x,y,t,c="#fff3c4",fs=11)=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="${fs}" letter-spacing=".6" fill="${c}" stroke="#1d2340" stroke-width="2.6" paint-order="stroke">${t}</text>`;
+const slGlow=(x,y,r,c="#ffd76a",o=.35)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" opacity="${o*.45}" ${N}/><circle cx="${x}" cy="${y}" r="${r*.6}" fill="${c}" opacity="${o*.6}" ${N}/>`;
+
+/* ---------- Little bells (the helper's tokens) and sewing needles (the Needle Knight's quest) ---------- */
+function bellIcon(s=1){ return `<g transform="scale(${s})"><path d="M-3 -13 Q0 -16 3 -13" fill="none" stroke="#c8414b" stroke-width="2.6" stroke-linecap="round"/><path d="M-9 6 Q-9 -11 0 -11 Q9 -11 9 6 L12 9 H-12 Z" fill="${G("#f2c14e")}" ${O2}/><path d="M-5 -5 Q-5 -8 -2 -9" stroke="#ffffff" stroke-width="1.8" opacity=".7" fill="none" stroke-linecap="round"/><circle cy="11" r="3" fill="${G("#c98a2e")}" ${O2}/><path d="M-12 9 H12" stroke="${INK}" stroke-opacity=".3" stroke-width="1.4"/></g>`; }
+const SLTHREAD=["#e0484f","#4fb3ff","#7fd04e","#ffcb2f","#c9a6ff","#ff8fb1","#4fc3b0","#ff9a3d","#ffffff","#8fd3ff"];
+function needleIcon(s=1,c="#e0484f"){ return `<g transform="scale(${s}) rotate(40)"><path d="M0 -15 Q2.6 -14 2.2 -9 L0.6 13 Q0 15.6 -0.6 13 L-2.2 -9 Q-2.6 -14 0 -15 Z" fill="${G("#dfe6ef")}" stroke="${INK}" stroke-opacity=".45" stroke-width="1.2"/><ellipse cy="-10.6" rx=".9" ry="2.6" fill="#1d2340"/><path d="M0 -10.6 Q-11 -16 -9 -4 Q-7 6 -14 10" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><path d="M-1.2 -6 V8" stroke="#ffffff" stroke-width=".9" opacity=".8"/></g>`; }
+
+/* ---------- Things ducks wear ---------- */
+Object.assign(BACK,{
+  slsnail:()=>`<g transform="translate(-12 -6)"><circle r="17" fill="${G("#e8d6b8")}" ${O2}/><path d="M0 0 m-12 0 a12 12 0 1 1 12 12 a9 9 0 1 1 -9 -9 a6 6 0 1 1 6 6 a3 3 0 1 1 -3 -3" fill="none" stroke="#b08a5a" stroke-width="2.4" stroke-linecap="round"/></g>`,
+  slhood:(c="#7a5a3f")=>`<path d="M-6 -6 Q-30 -4 -34 14 Q-20 18 -8 12 Z" fill="${G(c)}" ${O2}/><path d="M-6 -20 Q-6 -40 12 -40 Q30 -40 30 -24 Q26 -10 8 -4 Q-4 -6 -6 -20 Z" fill="${G(c)}" ${O2}/>`,
+  slcape:(c="#c8414b")=>`<path d="M2 -12 Q-22 -16 -38 -2 Q-44 14 -36 26 Q-20 20 -14 28 Q-4 18 6 24 Q6 6 2 -12 Z" fill="${G(c)}" ${O2}/><path d="M-36 -2 Q-26 10 -30 24 M-20 -8 Q-14 6 -16 24" fill="none" stroke="#ffffff" stroke-opacity=".25" stroke-width="1.6"/>`,
+  slmothwings:()=>`<g opacity=".95"><path d="M-6 -6 Q-40 -44 -46 -10 Q-48 6 -14 4 Z" fill="${G("#e9ddf7")}" ${O2}/><path d="M-6 2 Q-40 10 -36 30 Q-22 34 -8 10 Z" fill="${G("#d9c8ef")}" ${O2}/><circle cx="-32" cy="-14" r="5" fill="#c9a6ff" opacity=".7"/><circle cx="-26" cy="20" r="3.6" fill="#c9a6ff" opacity=".6"/></g>`
+});
+Object.assign(ACC,{
+  slmoss:()=>`<g transform="translate(10 -32)">${[[-10,2,7],[0,-3,8],[10,1,7]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${G("#6fa84a")}" ${O2}/>`).join("")}<circle cx="-2" cy="-6" r="1.6" fill="#c9f28a"/><circle cx="8" cy="-3" r="1.4" fill="#c9f28a"/></g><path d="M-14 -4 Q-24 6 -18 18 Q-12 26 -20 32" fill="none" stroke="#5f9a3f" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="-22" cy="12" rx="4" ry="2.4" fill="#7fc04e" transform="rotate(-30 -22 12)"/><ellipse cx="-16" cy="24" rx="4" ry="2.4" fill="#7fc04e" transform="rotate(30 -16 24)"/>`,
+  sllamp:()=>`<g transform="translate(-34 -2)"><path d="M0 -20 V-12" stroke="#5b4a3a" stroke-width="2"/>${slGlow(0,2,16,"#ffd76a",.8)}<rect x="-8" y="-12" width="16" height="22" rx="4" fill="#fff0b0" fill-opacity=".9" ${O2}/><path d="M-9 -12 H9 M-9 10 H9" stroke="#5b4a3a" stroke-width="3" stroke-linecap="round"/><path d="M0 -6 q-4 6 0 10 q4 -4 0 -10 Z" fill="#ff9a3d"/></g>`,
+  slpearl:()=>`${[[2,-3],[7,0],[12,2],[17,1],[22,-2]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2.6" fill="${G("#f4f0ff")}" stroke="${INK}" stroke-opacity=".25"/>`).join("")}<g transform="translate(12 -36)"><path d="M-12 4 Q-12 -10 0 -10 Q12 -10 12 4 Z" fill="${G("#f0b7cf")}" ${O2}/><path d="M-6 2 L-4 -8 M0 2 V-9 M6 2 L4 -8" stroke="#ffffff" stroke-opacity=".5" stroke-width="1.4"/><circle cy="-2" r="4" fill="${G("#ffffff")}" ${O2}/></g>`,
+  slstick:()=>`<path d="M-30 30 L-38 -26" stroke="#8a5a33" stroke-width="3.4" stroke-linecap="round"/><circle cx="-38" cy="-28" r="4" fill="${G("#a8713f")}" ${O2}/><g transform="translate(-36 -10)"><rect x="-7" y="-6" width="14" height="12" rx="3" fill="${G("#c98a4f")}" ${O2}/><path d="M-4 -6 Q0 -11 4 -6" fill="none" stroke="#6a3d1f" stroke-width="1.6"/></g>`,
+  slmush:()=>`<g transform="translate(12 -32) rotate(-6)"><path d="M-20 4 Q-20 -18 0 -18 Q20 -18 20 4 Z" fill="${G("#7fe0d0")}" ${O2}/><path d="M-20 4 H20" stroke="${INK}" stroke-opacity=".3" stroke-width="1.6"/>${[[-10,-6,3.4],[3,-12,2.6],[10,-3,3],[-3,-2,2]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e8fff8"/>`).join("")}</g>${slGlow(12,-40,22,"#7fe0d0",.5)}`,
+  slglow:()=>`<path d="M8 -30 Q4 -42 -2 -46 M16 -31 Q18 -44 24 -48" fill="none" stroke="#2c375e" stroke-width="1.8" stroke-linecap="round"/><circle cx="-2" cy="-46" r="2.6" fill="#d8ff7a"/><circle cx="24" cy="-48" r="2.6" fill="#d8ff7a"/>${slGlow(-22,8,14,"#d8ff7a",.9)}<ellipse cx="-24" cy="8" rx="6" ry="5" fill="#eaff9a" ${O2}/>${[[-38,-20],[36,-30],[-30,24],[34,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#eaff9a" opacity=".9"/>`).join("")}`,
+  sllily:()=>`<g transform="translate(12 -34)">${[-50,-20,10,40,70].map(r=>`<ellipse rx="4" ry="10" transform="rotate(${r-10}) translate(0 -6)" fill="${G("#ffd6ec")}" ${O2}/>`).join("")}<circle r="4" fill="${G("#ffe066")}" ${O2}/></g>`,
+  slthread:()=>`<g fill="none" stroke-linecap="round"><path d="M-20 -6 Q0 2 22 -8" stroke="#e0484f" stroke-width="2.4"/><path d="M-22 4 Q0 12 20 2" stroke="#4fb3ff" stroke-width="2.4"/><path d="M-18 14 Q0 20 16 12" stroke="#ffcb2f" stroke-width="2.4"/></g><g transform="translate(12 -36)"><rect x="-10" y="-4" width="20" height="10" fill="${G("#e0484f")}" ${O2}/><rect x="-13" y="-8" width="26" height="5" rx="2" fill="${G("#c98a4f")}" ${O2}/><rect x="-13" y="5" width="26" height="5" rx="2" fill="${G("#c98a4f")}" ${O2}/></g>`,
+  sltailor:()=>`<path d="M2 -6 Q14 6 28 -6" fill="none" stroke="#ffcb2f" stroke-width="4" stroke-linecap="round"/><path d="M6 -2 v3 M11 1 v3 M16 2 v3 M21 1 v3" stroke="#a8713f" stroke-width="1"/><path d="M28 -6 Q30 6 26 16" fill="none" stroke="#ffcb2f" stroke-width="4" stroke-linecap="round"/><g transform="translate(12 -36)"><ellipse cy="2" rx="12" ry="8" fill="${G("#e0484f")}" ${O2}/><path d="M0 -6 V10 M-8 -3 Q0 4 8 -3" stroke="#a8323a" stroke-width="1.2" fill="none"/><path d="M-1 -6 Q0 -10 2 -8" stroke="#5f9a3f" stroke-width="2.4" fill="none" stroke-linecap="round"/><circle cx="-6" cy="-8" r="2" fill="#4fb3ff"/><path d="M-6 -8 L-4 -2" stroke="#8a94a8" stroke-width="1"/><circle cx="7" cy="-7" r="2" fill="#ffcb2f"/><path d="M7 -7 L5 -1" stroke="#8a94a8" stroke-width="1"/></g>`,
+  slringer:()=>`<path d="M-28 -40 V-6" stroke="#c8414b" stroke-width="2.6" stroke-linecap="round"/><g transform="translate(-28 2)">${bellIcon(.9)}</g><g transform="translate(13 -33) rotate(-8)"><path d="M-12 2 Q-12 -10 0 -12 Q12 -10 12 2 Z" fill="${G("#3a4a8a")}" ${O2}/><circle cy="-12" r="3" fill="${G("#f2c14e")}" ${O2}/></g>`,
+  slchoir:()=>`<path d="M-12 -4 Q0 10 14 -6 L16 2 Q0 16 -14 4 Z" fill="${G("#ffffff")}" ${O2}/><g transform="translate(-34 0) rotate(-10)"><rect x="-9" y="-11" width="18" height="22" rx="2" fill="${G("#fff6d8")}" ${O2}/><path d="M-5 -5 H5 M-5 0 H5 M-5 5 H3" stroke="#8a94a8" stroke-width="1.2"/></g><g fill="#fff3c4" stroke="#1d2340" stroke-width="1"><path d="M40 -40 v-10 l6 -2 v10"/><circle cx="38" cy="-40" r="2.4"/><circle cx="44" cy="-42" r="2.4"/></g>`,
+  slhoodfront:(c="#7a5a3f")=>`<path d="M-2 -30 Q8 -42 24 -36 Q30 -32 30 -28 Q18 -36 6 -30 Q0 -20 -4 -12 Z" fill="${G(c)}" ${O2}/>`,
+  slcloakfront:()=>`<path d="M-2 -30 Q10 -44 26 -36 Q30 -30 31 -26 Q16 -36 6 -28 Q0 -18 -4 -10 Z" fill="${G("#c8414b")}" ${O2}/><circle cx="2" cy="-4" r="3.4" fill="${G("#f2c14e")}" ${O2}/>`,
+  slmoth:()=>`<path d="M8 -30 Q2 -44 -8 -46 M16 -31 Q18 -46 28 -48" fill="none" stroke="#8a74b0" stroke-width="2" stroke-linecap="round"/><path d="M-8 -46 l-4 4 M-6 -44 l-5 1 M28 -48 l4 4 M26 -46 l5 1" stroke="#8a74b0" stroke-width="1.4" stroke-linecap="round"/><path d="M-2 -2 Q10 10 24 -4" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity=".9"/>`,
+  slknight:()=>`<g transform="translate(12 -37)"><path d="M-15 4 Q-16 -18 0 -19 Q16 -18 15 4 Z" fill="${G("#cfd8e6")}" ${O2}/>${[[-8,-6],[0,-8],[8,-6],[-4,-13],[4,-13],[-10,0],[10,0],[0,-1]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.5" fill="#8a94a8"/>`).join("")}<rect x="-16" y="2" width="32" height="5" rx="2.4" fill="${G("#b8c2d2")}" ${O2}/></g><g transform="translate(-30 4) rotate(-22)"><path d="M0 -44 Q2.6 -43 2.2 -38 L1 20 Q0 23 -1 20 L-2.2 -38 Q-2.6 -43 0 -44 Z" fill="${G("#dfe6ef")}" stroke="${INK}" stroke-opacity=".45" stroke-width="1.2"/><ellipse cy="-39" rx=".9" ry="2.6" fill="#1d2340"/><path d="M0 -39 Q-10 -46 -12 -34 Q-14 -24 -8 -18" fill="none" stroke="#e0484f" stroke-width="2.2" stroke-linecap="round"/><rect x="-6" y="8" width="12" height="4" rx="2" fill="${G("#f2c14e")}" ${O2}/></g>`
+});
+
+/* ---------- The helper: the Ding Dong Beetle, a big friendly beetle whose shell is a brass bell ---------- */
+function toyBellBeetle(done){
+  const legs=[-22,-8,8].map((x,i)=>`<path d="M${x} 16 q-4 8 ${-2+i*2} 13" fill="none" stroke="#2c2f55" stroke-width="4" stroke-linecap="round"/>`).join("");
+  return `${legs}
+  <path d="M-34 14 Q-36 -26 -6 -30 Q22 -30 22 8 L26 16 H-38 Z" fill="${G("#e9b949")}" ${O}/>
+  <path d="M-38 16 H26" stroke="#9a6a1e" stroke-width="4" stroke-linecap="round"/>
+  <path d="M-33 4 Q-8 -2 21 4" fill="none" stroke="#b8862a" stroke-width="3.4"/>
+  <path d="M-24 -16 Q-18 -24 -8 -25" fill="none" stroke="#ffffff" stroke-width="3.6" opacity=".6" stroke-linecap="round"/>
+  <circle cx="-6" cy="-30" r="4.4" fill="${G("#c8414b")}" ${O2}/>
+  <circle cx="-6" cy="21" r="4.6" fill="${G("#c98a2e")}" ${O2}/>
+  <ellipse cx="30" cy="2" rx="16" ry="14" fill="${G("#3a3f78")}" ${O}/>
+  <path d="M30 -10 Q26 -24 16 -28 M38 -9 Q42 -24 50 -26" fill="none" stroke="#3a3f78" stroke-width="2.4" stroke-linecap="round"/><circle cx="16" cy="-28" r="3" fill="${G("#ffd76a")}" ${O2}/><circle cx="50" cy="-26" r="3" fill="${G("#ffd76a")}" ${O2}/>
+  <ellipse cx="29" cy="-1" rx="4.6" ry="5.6" fill="#ffffff"/><ellipse cx="39" cy="-1" rx="4.2" ry="5.2" fill="#ffffff"/><circle cx="30" cy="0" r="2.8" fill="#1a1a1a"/><circle cx="40" cy="0" r="2.6" fill="#1a1a1a"/><circle cx="31" cy="-1.4" r="1" fill="#fff"/><circle cx="41" cy="-1.4" r="1" fill="#fff"/>
+  <ellipse cx="25" cy="8" rx="3" ry="1.8" fill="#ff8fb1" opacity=".75"/><ellipse cx="43" cy="8" rx="3" ry="1.8" fill="#ff8fb1" opacity=".75"/>
+  <path d="M30 10 Q34 13 38 10" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"/>
+  ${done?crownAt(-6,-36):`<g transform="translate(-44 2)">${bellIcon(.8)}</g>`}`;
+}
+toyBellBeetle=soften(toyBellBeetle);
+const needleKnightArt=()=>toyDuck({body:"#4a5a96",wing:"#33407a",beak:"#ff8a3d"},"slcape slknight");
+
+/* ---------- Scene pieces ---------- */
+const SLCOL={gate:["#3b3f74","#262a52"],shells:["#4a4366","#2e2a48"],marsh:["#24515a","#173a44"],loom:["#4b3a66","#2e2446"],citadel:["#3a4a7a","#232e56"],bridge:["#2e3a6e","#1b2248"]};
+const SLFLOOR={gate:["#4a5a48","#36443a"],shells:["#6a6078","#4e4660"],marsh:["#2f6a5a","#1f4a40"],loom:["#5a4a6a","#3e3250"],citadel:["#5a6688","#3e4868"],bridge:["#3a4470","#262e52"]};
+/* Faint hanging silk threads with little shining drops */
+const slThreads=(xs,len=90,c="#e8e4ff")=>`<g ${N}>${xs.map((x,i)=>{ const l=len*(.6+((x*7)%10)/14); return `<path d="M${x} -4 Q${x+(i%2?6:-6)} ${l*.5} ${x} ${l}" fill="none" stroke="${c}" stroke-opacity=".5" stroke-width="1.2"/><circle cx="${x}" cy="${l}" r="2.2" fill="#ffffff" opacity=".8"/>`; }).join("")}</g>`;
+const slStal=(x,w,h,c="#2a2e50")=>`<path d="M${x-w/2} -2 Q${x-w/6} ${h*.6} ${x} ${h} Q${x+w/6} ${h*.6} ${x+w/2} -2 Z" fill="${c}" ${N}/>`;
+const slMotes=(seed,n=10)=>{ const r=seeded(seed); let o=""; for(let i=0;i<n;i++){ const x=10+r()*380, y=10+r()*170, s=1+r()*1.6; o+=`<circle class="slmote" style="animation-delay:-${(r()*4).toFixed(2)}s" cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="${s.toFixed(1)}" fill="#fff6c9" opacity=".75"/>`; } return `<g ${N}>${o}</g>`; };
+const slMoss=(x,y,w,c="#5f9a3f")=>{ const r=seeded(x*3+y); let o=""; for(let bx=x;bx<x+w;bx+=10){ o+=`<circle cx="${bx}" cy="${y+r()*3}" r="${6+r()*4}" fill="${G(c)}" stroke="${INK}" stroke-opacity=".18"/>`; } return `<g ${N}>${o}</g>`; };
+const slStone=(x,y,w,h,c="#5a6080")=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${Math.min(10,h/3)}" fill="${G(c)}" ${O} ${N}/>`;
+const slLantern=(x,y,s=1,lit=true)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><path d="M0 -40 V-14" stroke="#1d2340" stroke-width="2"/>${lit?slGlow(0,0,26,"#ffd76a",.7):""}<path d="M-9 -14 H9 L11 -9 H-11 Z" fill="${G("#5b4a3a")}" ${O2}/><rect x="-10" y="-9" width="20" height="22" rx="4" fill="${lit?"#fff0b0":"#5b6688"}" fill-opacity=".92" ${O2}/><path d="M-3 -9 V13 M3 -9 V13" stroke="#5b4a3a" stroke-width="1.4" opacity=".6"/><path d="M-11 13 H11 L8 17 H-8 Z" fill="${G("#5b4a3a")}" ${O2}/>${lit?`<path d="M0 -2 q-4 6 0 10 q4 -4 0 -10 Z" fill="#ff9a3d"/>`:""}</g>`;
+const slMushroom=(x,y,s=1,c="#7fe0d0",glow=true)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${glow?slGlow(0,-20,30,c,.45):""}<path d="M-5 0 Q-7 -12 -4 -18 H4 Q7 -12 5 0 Z" fill="${G("#e8e0d0")}" ${O2}/><path d="M-22 -16 Q-20 -38 0 -38 Q20 -38 22 -16 Q0 -12 -22 -16 Z" fill="${G(c)}" ${O}/>${[[-10,-26,3.4],[4,-32,2.6],[12,-22,3],[-2,-20,2]].map(([a,b,r])=>`<circle cx="${a}" cy="${b}" r="${r}" fill="#e8fff8"/>`).join("")}</g>`;
+const slShell=(x,y,s=1,c="#e8d6b8",r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" ${N}><circle r="17" fill="${G(c)}" ${O}/><path d="M0 0 m-12 0 a12 12 0 1 1 12 12 a9 9 0 1 1 -9 -9 a6 6 0 1 1 6 6 a3 3 0 1 1 -3 -3" fill="none" stroke="#b08a5a" stroke-width="2.2" stroke-linecap="round"/></g>`;
+const slFan=(x,y,s=1,c="#f0d8e0",r=0)=>`<g transform="translate(${x} ${y}) scale(${s}) rotate(${r})" ${N}><path d="M0 10 L-20 -8 Q0 -26 20 -8 Z" fill="${G(c)}" ${O}/>${[-14,-7,0,7,14].map(dx=>`<path d="M0 10 L${dx} -14" stroke="#c9a6b0" stroke-width="1.4"/>`).join("")}</g>`;
+const slBell=(x,y,s=1,c="#e9b949")=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><path d="M-4 -40 h8 v8 h-8 Z" fill="${G("#9a6a1e")}" ${O2}/><path d="M-22 10 Q-22 -32 0 -32 Q22 -32 22 10 L28 16 H-28 Z" fill="${G(c)}" ${O}/><path d="M-28 16 H28" stroke="#9a6a1e" stroke-width="3" stroke-linecap="round"/><path d="M-21 -2 Q0 -8 21 -2" fill="none" stroke="#b8862a" stroke-width="2.6"/><path d="M-12 -20 Q-8 -26 -2 -27" stroke="#ffffff" stroke-width="3" opacity=".6" fill="none" stroke-linecap="round"/><circle cy="20" r="5" fill="${G("#9a6a1e")}" ${O2}/></g>`;
+const slSpool=(x,y,s=1,c="#e0484f")=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}><rect x="-20" y="-26" width="40" height="52" fill="${G(c)}" ${O}/>${[-18,-10,-2,6,14,22].map(yy=>`<path d="M-20 ${yy} Q0 ${yy-4} 20 ${yy}" fill="none" stroke="#ffffff" stroke-opacity=".3" stroke-width="1.4"/>`).join("")}<rect x="-27" y="-34" width="54" height="10" rx="4" fill="${G("#c98a4f")}" ${O}/><rect x="-27" y="24" width="54" height="10" rx="4" fill="${G("#c98a4f")}" ${O}/></g>`;
+const slPillar=(x,y,w,h,c="#6a7090")=>`<g ${N}><rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${LG(mix(c,.15,"#ffffff"),mix(c,.3,"#1d2340"))}" ${O}/><rect x="${x-5}" y="${y-8}" width="${w+10}" height="10" rx="3" fill="${G(c)}" ${O2}/><rect x="${x-5}" y="${y+h-2}" width="${w+10}" height="10" rx="3" fill="${G(c)}" ${O2}/></g>`;
+/* Room shell: deep cave colors, a far-off glow, hanging threads and a stony floor */
+const slBack=k=>{ const [a,b]=SLCOL[k], [fa,fb]=SLFLOOR[k];
+  return `<rect x="-300" width="1000" height="214" fill="${LG(a,b)}" ${N}/>
+  ${slStal(30,46,40,mix(b,.3,"#000000"))}${slStal(120,30,26,mix(b,.3,"#000000"))}${slStal(290,40,34,mix(b,.3,"#000000"))}${slStal(372,36,46,mix(b,.3,"#000000"))}
+  <path d="M-300 212 H-10 Q60 196 140 206 Q220 194 300 206 Q360 198 410 210 H700 V320 H-300 Z" fill="${LG(fa,fb)}" ${O} ${N}/>
+  <g ${N} opacity=".35">${[[50,236,24],[180,262,30],[320,244,22],[110,292,18],[260,294,26],[380,280,16]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.38}" fill="${mix(fb,.3,"#000000")}"/>`).join("")}</g>
+  ${slMotes(k.length*31+7,9)}`; };
+const slUp=k=>{ const [a]=SLCOL[k], d=mix(a,.35,"#000000");
+  return `<g ${N}><rect x="-300" y="-900" width="1000" height="904" fill="${LG(mix(a,.5,"#000000"),a)}"/>
+  ${[[-40,-60,50],[60,-30,40],[150,-90,60],[260,-40,44],[350,-80,56],[440,-40,40]].map(([x,y,h])=>`<path d="M${x-26} ${y-200} V${y} Q${x-6} ${y+h*.4} ${x} ${y+h} Q${x+6} ${y+h*.4} ${x+26} ${y} V${y-200} Z" fill="${d}"/>`).join("")}
+  ${[30,110,200,290,370].map((x,i)=>`<path d="M${x} -400 Q${x+(i%2?10:-10)} ${-200} ${x} ${-30-i*12}" fill="none" stroke="#e8e4ff" stroke-opacity=".35" stroke-width="1.4"/><circle cx="${x}" cy="${-30-i*12}" r="2.6" fill="#ffffff" opacity=".7"/>`).join("")}
+  ${[[80,-150],[320,-170],[200,-260]].map(([x,y])=>`${slGlow(x,y,30,"#ffd76a",.5)}<g transform="translate(${x} ${y})">${bellIcon(1.3)}</g>`).join("")}</g>`; };
+const slDown=k=>{ const [fa,fb]=SLFLOOR[k];
+  return `<g ${N}><rect x="-300" y="300" width="1000" height="800" fill="${LG(fb,mix(fb,.45,"#000000"))}"/>
+  ${[[40,360,40],[160,400,56],[300,370,46],[90,480,36],[250,500,50],[360,460,30]].map(([x,y,r])=>`<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r*.45}" fill="${G(fa)}" stroke="${INK}" stroke-opacity=".2"/>`).join("")}
+  ${[[110,340,0],[220,440,30],[340,420,-20]].map(([x,y,r])=>slShell(x,y,.9,"#c9bfd6",r)).join("")}${slMushroom(30,430,.8)}${slMushroom(380,350,.7,"#c9a6ff")}</g>`; };
+
 /* ---------- The Courtyard: the field-day space between Quackers Academy and Badgers Get Sporty ----------
    Mitchell's first connected worlds. A locked gate sits at the far end of the school playground and at the far side
    of the soccer field. It opens once both worlds have every duck in their Duck Log (helper included), worked out from
@@ -3019,6 +3112,7 @@ const NIGHT_LOOK={
  sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
  courtyard:{yard:"out",ff:{yard:5}},
  sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
+ silk:{all:"none"},
  flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
@@ -3357,7 +3451,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s),bell:s=>bellIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
@@ -5494,7 +5588,128 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${act("hsbedcurtain","A curtain around a bed",`<g><path d="M236 70 H386" stroke="#8a94a8" stroke-width="4" stroke-linecap="round"/>${F.hsbedcurtain?`<g ${N}><path d="M238 72 Q232 140 240 226 H258 Q252 140 258 72 Z" fill="${G("#ffb3d1")}" ${O}/><path d="M366 72 Q360 140 368 226 H388 Q382 140 386 72 Z" fill="${G("#ffb3d1")}" ${O}/></g>`:`<g><path d="M240 72 Q246 150 238 230 H386 Q380 150 386 72 Z" fill="${G("#ffb3d1")}" ${O}/>${[258,278,298,318,338,358].map(x=>`<path d="M${x} 76 Q${x+3} 150 ${x} 226" stroke="#ffffff" stroke-width="1.8" opacity=".6" fill="none"/>`).join("")}${[[280,120],[332,160],[300,196]].map(([x,y])=>hsHeart(x,y,.7,"#ffffff")).join("")}</g>`}</g>`)}
   ${QT("hm8",372,290)}
   ${door("exam","Back down to the Check-Up Room",`<g><rect x="156" y="252" width="96" height="44" rx="10" fill="transparent"/>${wSign(204,296,"CHECK-UP","down")}</g>`)}`}},
- msg:{hsballoons:"Bloop! You push the balloons aside.",hsmag:"Flip! You lower the giant magazine.",hscurtain:"Swish! You pull the check-up curtain open.",hsshutter:"Rattle rattle! The pick-up window rolls up.",hscabinet:"Creak! The supply cabinet doors swing open.",hsbedcurtain:"Swoosh! You peek around the bed curtain."}}];
+ msg:{hsballoons:"Bloop! You push the balloons aside.",hsmag:"Flip! You lower the giant magazine.",hscurtain:"Swish! You pull the check-up curtain open.",hsshutter:"Rattle rattle! The pick-up window rolls up.",hscabinet:"Creak! The supply cabinet doors swing open.",hsbedcurtain:"Swoosh! You peek around the bed curtain."}},
+{id:"silk",n:21,name:"Silkspire Hollow",start:"gate",
+ idea:"A hidden kingdom deep under the ground, made of silk threads, glowing moss, old shells and ringing bells. Walk through the Mossy Gate, explore the Shell Caves and the Glowmoss Marsh, then climb up to the Weaver's Loom, the Bell Citadel and the Thread Bridges. The Ding Dong Beetle lost all of its little bells, and every duck you find brings one back. Ten sewing needles are lost around the Hollow too. Find all 10 and the Needle Knight Duck comes out at the Weaver's Loom!",
+ helper:{name:"Ding Dong Beetle",token:"little bell",plural:"little bells",icon:"bell",art:toyBellBeetle,reward:"It rings its big bell shell, DING DONG! The whole Hollow lights up, and it gives you a ride across the Thread Bridges!"},
+ special:{id:"needleknight",name:"Needle Knight Duck",tier:"Special",area:"loom",hint:"Find all 10 sewing needles",item:"sewing needle",items:"sewing needles",
+  tokens:{sl1:"gate",sl2:"gate",sl3:"shells",sl4:"shells",sl5:"marsh",sl6:"marsh",sl7:"loom",sl8:"citadel",sl9:"bridge",sl10:"bridge"},
+  icons:Object.fromEntries(SLTHREAD.map((c,i)=>["sl"+(i+1),s=>needleIcon(s,c)])),
+  icon:s=>needleIcon(s),art:needleKnightArt,
+  task:"Find 10 sewing needles around Silkspire Hollow and bring out the Needle Knight Duck.",
+  say:"Hey, it's me, Mitchell! Ten sewing needles got lost all over Silkspire Hollow. Find all 10 and the Needle Knight Duck comes out at the Weaver's Loom!",
+  done:"All 10 needles! Something is stirring on the big pincushion at the Weaver's Loom. Go look!"},
+ hide:{sl_moss:"slvines",sl_lantern:"sllantern",sl_pearl:"slclam",sl_mush:"slmushcap",sl_spool:"slspool",sl_bell:"slbell",sl_cloak:"slcloak"},
+ ducks:[
+  {id:"sl_plain",name:"Yellow Duck",tier:"Easy",area:"gate",c:YEL,hint:"Sitting on the mossy steps"},
+  {id:"sl_moss",name:"Moss Duck",tier:"Sneaky",area:"gate",c:{body:"#8fc46a",wing:"#6fa84a",beak:"#ff8a3d"},acc:"slmoss",hint:"Behind a curtain of hanging vines"},
+  {id:"sl_lantern",name:"Lantern Duck",tier:"Tricky",area:"gate",c:{body:"#ffd76a",wing:"#f2b84a",beak:"#ff8a3d"},acc:"sllamp",hint:"Waiting in the dark for someone to light a lantern"},
+  {id:"sl_pearl",name:"Pearl Duck",tier:"Rare",area:"shells",c:{body:"#f4f0ff",wing:"#e2dcf5",beak:"#ff9a3d"},acc:"slpearl",hint:"Inside a giant clam shell"},
+  {id:"sl_shell",name:"Snail Shell Duck",tier:"Sneaky",area:"shells",c:{body:"#e8d6b8",wing:"#d6bf98",beak:"#ff8a3d"},acc:"slsnail",hint:"Sitting with the old shells on a high ledge"},
+  {id:"sl_wander",name:"Wanderer Duck",tier:"Tricky",area:"shells",c:{body:"#c9a07a",wing:"#a8805a",beak:"#ff8a3d"},acc:"slhood slhoodfront slstick",hint:"Resting behind a boulder on a long walk"},
+  {id:"sl_mush",name:"Mushroom Duck",tier:"Sneaky",area:"marsh",c:{body:"#c9f0e8",wing:"#9fe0d0",beak:"#ff8a3d"},acc:"slmush",hint:"Under the biggest glowing mushroom"},
+  {id:"sl_glow",name:"Glowbug Duck",tier:"Tricky",area:"marsh",c:{body:"#2c375e",wing:"#3a4a7a",beak:"#ffb03d"},acc:"slglow",hint:"Floating with the fireflies"},
+  {id:"sl_lily",name:"Lily Pad Duck",tier:"Sneaky",area:"marsh",c:{body:"#ffe6f2",wing:"#ffc6e0",beak:"#ff8a3d"},acc:"sllily",hint:"Floating on a lily pad"},
+  {id:"sl_spool",name:"Spool Duck",tier:"Tricky",area:"loom",c:{body:"#ffb3a8",wing:"#ff8f80",beak:"#ff8a3d"},acc:"slthread",hint:"Behind a giant spool of thread"},
+  {id:"sl_tailor",name:"Tailor Duck",tier:"Rare",area:"loom",c:{body:"#c9a6ff",wing:"#a583ee",beak:"#ff8a3d"},acc:"sltailor",hint:"Busy sewing at the work table"},
+  {id:"sl_bell",name:"Bell Ringer Duck",tier:"Rare",area:"citadel",c:{body:"#7fb3ff",wing:"#5a8fe0",beak:"#ff8a3d"},acc:"slringer",hint:"Hiding under the big bell"},
+  {id:"sl_choir",name:"Choir Duck",tier:"Sneaky",area:"citadel",c:{body:"#ffffff",wing:"#e4e8f2",beak:"#ff8a3d"},acc:"slchoir",hint:"Singing up on the balcony"},
+  {id:"sl_cloak",name:"Cloak Duck",tier:"Rare",area:"bridge",c:{body:"#ffcb2f",wing:"#f0a500",beak:"#ff8a3d"},acc:"slcape slcloakfront",hint:"Behind a red silk cloak hanging on a thread"},
+  {id:"sl_moth",name:"Moth Duck",tier:"Tricky",area:"bridge",c:{body:"#efe6fa",wing:"#d9c8ef",beak:"#ff9a3d"},acc:"slmothwings slmoth",hint:"Fluttering near the lantern"},
+  {id:"sl_beetle",name:"Ding Dong Beetle",tier:"Legendary",area:"citadel",helper:true,art:()=>toyBellBeetle(true),hint:"Find every duck here to get all the little bells, then tap the Ding Dong Beetle"}],
+ areas:{
+ gate:{name:"Mossy Gate",pos:[1,1],bg:[SLCOL.gate[0],SLFLOOR.gate[1]],exits:{left:"shells",right:"marsh",up:"citadel"},doors:{shells:"left",marsh:"right",citadel:"up"},draw:F=>`
+  ${slUp("gate")}${slDown("gate")}${slBack("gate")}
+  ${slThreads([20,96,312,388],80)}
+  ${scBanner(100,8,200,"SILKSPIRE HOLLOW","#6b4fa0",13)}
+  ${slLantern(64,70,.9)}${slLantern(336,70,.9)}
+  ${door("citadel","Go up to the Bell Citadel",`<g><path d="M136 210 V96 Q136 46 200 46 Q264 46 264 96 V210 Z" fill="${G("#7a80a8")}" ${O}/><path d="M156 210 V102 Q156 66 200 66 Q244 66 244 102 V210 Z" fill="${LG("#ffe9a8","#8a7ab8")}" ${O2}/>${slGlow(200,140,46,"#ffd76a",.6)}<path d="M186 210 L196 120 H204 L214 210 Z" fill="#fff6d8" opacity=".55"/>${[[146,110],[146,150],[146,190],[254,110],[254,150],[254,190]].map(([x,y])=>`<rect x="${x-9}" y="${y-14}" width="18" height="26" rx="3" fill="${G("#8a90b8")}" stroke="${INK}" stroke-opacity=".2"/>`).join("")}<g transform="translate(200 56)">${bellIcon(1)}</g>${tagAt(200,196,"CITADEL ↑")}</g>`)}
+  ${slMoss(130,212,150)}
+  <g ${N}><path d="M30 92 Q20 150 34 210 H112 Q122 150 108 92 Q70 80 30 92 Z" fill="${G("#545a86")}" ${O}/><path d="M48 112 Q44 156 50 200 H94 Q100 156 92 112 Q70 104 48 112 Z" fill="#1d2340"/></g>
+  ${F.slvines?place("sl_moss",72,176,.38,{noShadow:true}):""}
+  ${act("slvines","A curtain of hanging vines",`<g><path d="M40 98 H102" stroke="#3f6a2f" stroke-width="5" stroke-linecap="round"/>${(F.slvines?[42,50,92,100]:[44,52,60,68,76,84,92,100]).map((x,i)=>`<path d="M${x} 100 Q${x+(i%2?5:-5)} 150 ${x} ${F.slvines?190:202}" fill="none" stroke="${G("#5f9a3f")}" stroke-width="7" stroke-linecap="round"/>${[130,160,186].map(y=>`<ellipse cx="${x+(i%2?3:-3)}" cy="${y}" rx="5" ry="3" fill="#7fc04e" transform="rotate(${i%2?30:-30} ${x} ${y})"/>`).join("")}`).join("")}<rect x="38" y="96" width="68" height="110" fill="transparent"/></g>`)}
+  ${QT("sl1",108,284)}
+  <g ${N}>${slStone(150,248,100,18,"#6a7090")}${slStone(162,232,76,18,"#7a80a0")}${slMoss(156,232,88,"#6fae4a")}</g>
+  ${place("sl_plain",200,214,.36)}
+  ${QT("sl2",286,180)}
+  ${F.sllantern?place("sl_lantern",330,240,.36):""}
+  ${act("sllantern",F.sllantern?"A lit lantern":"A dark lantern on a post",`<g><path d="M290 270 V196" stroke="#3a3040" stroke-width="5" stroke-linecap="round"/><path d="M290 196 H306" stroke="#3a3040" stroke-width="4" stroke-linecap="round"/>${slLantern(306,222,1,!!F.sllantern)}${F.sllantern?"":`<path d="M326 226 q12 6 26 2" stroke="#1d2340" stroke-width="10" opacity=".55" stroke-linecap="round" fill="none"/>`}<rect x="282" y="186" width="44" height="90" fill="transparent"/></g>`)}
+  ${door("shells","Go to the Shell Caves",wSign(46,286,"SHELL CAVES","left"))}
+  ${door("marsh","Go to the Glowmoss Marsh",wSign(354,296,"GLOWMOSS","right"))}`},
+ shells:{name:"Shell Caves",pos:[0,1],bg:[SLCOL.shells[0],SLFLOOR.shells[1]],exits:{right:"gate",up:"loom"},doors:{gate:"right",loom:"up"},draw:F=>`
+  ${slUp("shells")}${slDown("shells")}${slBack("shells")}
+  ${slThreads([60,240,360],70)}
+  ${[[30,60,1.1,0],[90,40,.7,40],[210,52,.8,-30],[350,50,1,20],[380,120,.7,60],[20,150,.8,-20]].map(([x,y,s,r])=>slShell(x,y,s,"#d9cbe0",r)).join("")}
+  ${slFan(150,100,1,"#f0d8e0",-10)}${slFan(250,120,.8,"#e8d6b8",15)}
+  ${door("loom","Go up to the Weaver's Loom",`<g><path d="M150 206 V150 Q150 112 190 112 Q230 112 230 150 V206 Z" fill="#1d2340" ${O}/>${slGlow(190,160,30,"#c9a6ff",.5)}${[[164,140],[216,140],[190,124]].map(([x,y],i)=>`<path d="M${x} ${y} V${y+30}" stroke="${SLTHREAD[i]}" stroke-width="2" opacity=".8"/>`).join("")}${tagAt(190,196,"LOOM ↑")}</g>`)}
+  <g ${N}><rect x="272" y="168" width="108" height="16" rx="6" fill="${G("#8a80a0")}" ${O}/>${slShell(296,158,.6,"#e8d6b8",-20)}${slShell(360,158,.55,"#d9cbe0",30)}</g>
+  ${place("sl_shell",330,146,.34,{noShadow:true})}
+  ${QT("sl3",40,186)}
+  <g ${N}><path d="M60 284 Q56 262 76 258 H140 Q162 262 158 284 Z" fill="${G("#8a80a0")}" ${O}/></g>
+  ${F.slclam?place("sl_pearl",110,250,.36,{noShadow:true}):""}
+  ${act("slclam","A giant clam shell",`<g>${F.slclam?`<g ${N}><path d="M66 262 Q110 196 154 262" fill="${G("#efd8e8")}" ${O}/><path d="M76 258 Q110 210 144 258" fill="none" stroke="#c9a6b0" stroke-width="2"/></g>`:`<g><path d="M66 262 Q110 214 154 262 Z" fill="${G("#efd8e8")}" ${O}/>${[80,94,110,126,140].map(x=>`<path d="M110 262 L${x} ${x===110?222:232}" stroke="#c9a6b0" stroke-width="1.8"/>`).join("")}<circle cx="110" cy="250" r="3" fill="#ffffff" opacity=".9"/></g>`}<path d="M64 262 Q110 282 156 262" fill="${G("#e6c8da")}" ${O}/><rect x="62" y="210" width="96" height="76" fill="transparent"/></g>`)}
+  ${place("sl_wander",236,240,.36)}
+  <g ${N}><path d="M206 280 Q204 250 226 244 Q254 238 268 256 Q276 270 270 282 Z" fill="${G("#7a7090")}" ${O}/>${slMoss(214,246,46,"#6fae4a")}</g>
+  ${QT("sl4",176,292)}
+  ${door("gate","Back to the Mossy Gate",wSign(352,290,"MOSSY GATE","right"))}`},
+ marsh:{name:"Glowmoss Marsh",pos:[2,1],bg:[SLCOL.marsh[0],SLFLOOR.marsh[1]],exits:{left:"gate",up:"bridge"},doors:{gate:"left",bridge:"up"},draw:F=>`
+  ${slUp("marsh")}${slDown("marsh")}${slBack("marsh")}
+  ${slThreads([40,180,300],60,"#c9fff2")}
+  ${slMushroom(40,206,.9,"#c9a6ff")}${slMushroom(186,206,.7)}${slMushroom(380,210,.8,"#ffd76a")}
+  ${door("bridge","Go up to the Thread Bridges",wSign(244,178,"BRIDGES","up"))}
+  <g ${N}><path d="M-10 226 Q100 214 200 222 Q300 214 410 226 V300 Q200 310 -10 300 Z" fill="${LG("#3fa8a0","#1f6a68")}" ${O}/><g fill="none" stroke="#c9fff2" stroke-width="2" opacity=".45"><path d="M40 244 q10 -5 20 0 t20 0"/><path d="M280 270 q10 -5 20 0 t20 0"/><path d="M120 288 q10 -5 20 0 t20 0"/></g>${[[210,268,1],[70,268,.8],[330,244,.7]].map(([x,y,s])=>`<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 0 m-28 0 a28 10 0 1 0 56 0 a28 10 0 1 0 -56 0 M0 0 L22 -6" fill="${G("#4fae45")}" ${O}/></g>`).join("")}</g>
+  ${place("sl_lily",210,256,.34,{noShadow:true})}
+  <g ${N}>${[[100,120],[86,96],[130,100],[150,132],[70,140],[116,76]].map(([x,y],i)=>`<g class="slmote" style="animation-delay:-${i*.7}s">${slGlow(x,y,8,"#d8ff7a",.9)}<circle cx="${x}" cy="${y}" r="2.4" fill="#eaff9a"/></g>`).join("")}</g>
+  ${place("sl_glow",112,110,.34,{noShadow:true})}
+  ${QT("sl5",362,140)}
+  ${F.slmushcap?place("sl_mush",310,198,.38):""}
+  ${act("slmushcap","A giant glowing mushroom",`<g><path d="M300 222 Q296 196 302 176 H318 Q324 196 320 222 Z" fill="${G("#e8e0d0")}" ${O2}/><g transform="translate(0 ${F.slmushcap?-46:0})">${slGlow(310,170,50,"#7fe0d0",.5)}<path d="M256 178 Q258 120 310 118 Q362 120 364 178 Q310 186 256 178 Z" fill="${G("#7fe0d0")}" ${O}/>${[[284,150,7],[316,134,5],[340,158,6],[300,168,4]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#e8fff8"/>`).join("")}</g><rect x="252" y="${F.slmushcap?70:114}" width="116" height="${F.slmushcap?70:110}" fill="transparent"/></g>`)}
+  ${QT("sl6",150,212)}
+  ${door("gate","Back to the Mossy Gate",wSign(46,290,"MOSSY GATE","left"))}`},
+ loom:{name:"Weaver's Loom",pos:[0,0],bg:[SLCOL.loom[0],SLFLOOR.loom[1]],exits:{right:"citadel",down:"shells"},doors:{citadel:"right",shells:"down"},draw:F=>`
+  ${slUp("loom")}${slDown("loom")}${slBack("loom")}
+  ${slLantern(200,46,.7)}
+  <g ${N}><rect x="26" y="40" width="12" height="170" rx="3" fill="${G("#a8713f")}" ${O}/><rect x="222" y="40" width="12" height="170" rx="3" fill="${G("#a8713f")}" ${O}/><rect x="18" y="34" width="224" height="14" rx="5" fill="${G("#c98a4f")}" ${O}/><rect x="18" y="150" width="224" height="12" rx="5" fill="${G("#c98a4f")}" ${O}/>
+   ${Array.from({length:18},(_,i)=>`<path d="M${44+i*10.4} 48 V150" stroke="${SLTHREAD[i%SLTHREAD.length]}" stroke-width="3" opacity=".9"/>`).join("")}
+   ${[66,84,102,120,138].map((y,j)=>`<path d="M40 ${y} ${Array.from({length:9},(_,i)=>`Q${49+i*21} ${y+(i%2?-4:4)} ${59+i*21} ${y}`).join(" ")}" fill="none" stroke="#fff6d8" stroke-width="3" opacity=".75"/>`).join("")}
+   <path d="M20 196 H240" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/></g>
+  ${door("citadel","Go to the Bell Citadel",wSign(354,150,"CITADEL","right"))}
+  <g ${N}><rect x="34" y="236" width="94" height="12" rx="5" fill="${G("#a8713f")}" ${O}/><path d="M42 248 V284 M120 248 V284" stroke="#8a5a33" stroke-width="5" stroke-linecap="round"/><g transform="translate(114 228)">${slSpool(0,0,.24,"#4fb3ff")}</g></g>
+  ${place("sl_tailor",70,214,.36,{noShadow:true})}
+  <g ${N}><g transform="translate(286 262)"><g class="${spDone("silk")?"bob":""}"><ellipse cy="0" rx="32" ry="15" fill="${G("#e0484f")}" ${O}/><path d="M-28 -4 Q0 6 28 -4 M0 -15 V13 M-17 -11 Q-4 0 -19 11 M17 -11 Q4 0 19 11" fill="none" stroke="#a8323a" stroke-width="1.6" opacity=".7"/><path d="M-6 -15 Q0 -23 6 -15" fill="${G("#5f9a3f")}" ${O2}/></g>${slTxt(0,30,"NEEDLES",undefined,10)}</g></g>
+  ${SQ("silk",286,234,.4)}
+  ${F.slspool?place("sl_spool",354,238,.36):""}
+  ${act("slspool","A giant spool of thread",`<g>${slSpool(F.slspool?396:354,236,.9,"#e0484f")}<rect x="${F.slspool?372:326}" y="200" width="${F.slspool?40:56}" height="74" fill="transparent"/></g>`)}
+  ${QT("sl7",24,232)}
+  ${door("shells","Back down to the Shell Caves",`<g><rect x="150" y="268" width="100" height="32" rx="10" fill="transparent"/>${wSign(200,302,"SHELL CAVES","down")}</g>`)}`},
+ citadel:{name:"Bell Citadel",pos:[1,0],bg:[SLCOL.citadel[0],SLFLOOR.citadel[1]],exits:{left:"loom",right:"bridge",down:"gate"},doors:{loom:"left",bridge:"right",gate:"down"},draw:F=>`
+  ${slUp("citadel")}${slDown("citadel")}${slBack("citadel")}
+  <g ${N}><rect x="40" y="40" width="320" height="172" fill="${LG("#8a90b8","#5a6088")}" ${O}/>${[60,120,250,310].map(x=>`<path d="M${x} 120 V80 Q${x+15} 62 ${x+30} 80 V120 Z" fill="${LG("#ffe9a8","#c9a6ff")}" ${O2}/>`).join("")}${[60,120,250,310].map(x=>slGlow(x+15,100,18,"#ffd76a",.4)).join("")}<path d="M150 40 V0 Q200 -30 250 0 V40 Z" fill="${G("#7a80a8")}" ${O}/>${slPillar(150,40,14,172)}${slPillar(236,40,14,172)}</g>
+  ${scBanner(130,6,140,"BELL CITADEL","#3a4a8a",12)}
+  <g ${N}><path d="M164 60 H236" stroke="#5b4a3a" stroke-width="5" stroke-linecap="round"/></g>
+  ${F.slbell?place("sl_bell",200,150,.36,{noShadow:true}):""}
+  ${act("slbell",F.slbell?"The big bell, swung up":"The big bell",`<g><g transform="${F.slbell?"rotate(-58 200 64)":""}"><path d="M200 60 V78" stroke="#5b4a3a" stroke-width="3"/>${slBell(200,118,1.25)}</g><rect x="160" y="70" width="80" height="100" fill="transparent"/></g>`)}
+  <g ${N}><rect x="56" y="148" width="74" height="10" rx="4" fill="${G("#9aa0c8")}" ${O2}/>${[62,76,90,104,118].map(x=>`<path d="M${x} 158 V178" stroke="#9aa0c8" stroke-width="3"/>`).join("")}<rect x="52" y="176" width="82" height="8" rx="3" fill="${G("#9aa0c8")}" ${O2}/></g>
+  ${place("sl_choir",92,132,.32,{noShadow:true})}
+  ${HELP("silk",298,248,.62)}
+  ${QT("sl8",126,290)}
+  ${door("loom","Go to the Weaver's Loom",wSign(46,262,"LOOM","left"))}
+  ${door("bridge","Go to the Thread Bridges",wSign(362,190,"BRIDGES","right"))}
+  ${door("gate","Back down to the Mossy Gate",`<g><rect x="150" y="268" width="100" height="32" rx="10" fill="transparent"/>${wSign(200,302,"MOSSY GATE","down")}</g>`)}`},
+ bridge:{name:"Thread Bridges",pos:[2,0],bg:[SLCOL.bridge[0],SLFLOOR.bridge[1]],exits:{left:"citadel",down:"marsh"},doors:{citadel:"left",marsh:"down"},draw:F=>`
+  ${slUp("bridge")}${slDown("bridge")}${slBack("bridge")}
+  <g ${N}>${slGlow(320,50,40,"#e8e4ff",.5)}<circle cx="320" cy="50" r="18" fill="#f4f0ff" opacity=".9"/><path d="M210 214 V60 L230 20 L250 60 V214 Z" fill="#2a2e58"/><path d="M180 214 V110 L196 84 L212 110 V214 Z" fill="#323866"/>${[[226,90],[226,130],[196,140]].map(([x,y])=>`<rect x="${x-3}" y="${y}" width="6" height="10" rx="3" fill="#ffd76a" opacity=".8"/>`).join("")}</g>
+  ${slThreads([30,90,150,270,380],70)}
+  <g ${N}><path d="M-10 150 Q200 196 410 140" fill="none" stroke="#e8e4ff" stroke-width="3" opacity=".8"/><path d="M-10 170 Q200 220 410 160" fill="none" stroke="#e8e4ff" stroke-width="3" opacity=".8"/>${Array.from({length:14},(_,i)=>{ const x=10+i*29, t=x/400, y1=150+Math.sin(t*Math.PI)*42-10*t, y2=y1+20; return `<path d="M${x} ${y1} V${y2}" stroke="#c9c4ee" stroke-width="2"/>`; }).join("")}<path d="M-10 166 Q200 214 410 156 L410 168 Q200 228 -10 178 Z" fill="${G("#a88a6a")}" ${O2}/></g>
+  ${slLantern(104,62,.8)}
+  ${place("sl_moth",140,96,.34,{noShadow:true})}
+  ${QT("sl9",200,178)}
+  ${F.slcloak?place("sl_cloak",320,244,.38):""}
+  ${act("slcloak","A red silk cloak hanging on a thread",`<g><path d="M270 196 H376" stroke="#e8e4ff" stroke-width="2.4"/>${F.slcloak?`<g ${N}><path d="M360 198 Q352 240 364 286 H384 Q380 240 380 198 Z" fill="${G("#c8414b")}" ${O}/></g>`:`<g><path d="M282 198 Q270 246 278 290 Q320 300 364 290 Q372 246 360 198 Q322 208 282 198 Z" fill="${G("#c8414b")}" ${O}/>${[296,314,332,348].map(x=>`<path d="M${x} 204 Q${x+3} 248 ${x} 290" stroke="#ffffff" stroke-width="1.6" opacity=".3" fill="none"/>`).join("")}<circle cx="321" cy="214" r="5" fill="${G("#f2c14e")}" ${O2}/></g>`}<rect x="270" y="192" width="110" height="104" fill="transparent"/></g>`)}
+  ${QT("sl10",40,212)}
+  ${door("citadel","Go to the Bell Citadel",wSign(46,284,"CITADEL","left"))}
+  ${door("marsh","Back down to the Glowmoss Marsh",`<g><rect x="150" y="268" width="100" height="32" rx="10" fill="transparent"/>${wSign(200,302,"MARSH","down")}</g>`)}`}},
+ msg:{slvines:"Rustle rustle! You push the hanging vines aside.",sllantern:"Whoosh! The lantern lights up the dark corner.",slclam:"Creeeak! The giant clam shell opens up.",slmushcap:"Boing! You lift the big glowing mushroom cap.",slspool:"Rolla rolla! The giant spool rolls out of the way.",slbell:"DING DONG! The big bell swings up high.",slcloak:"Swish! You slide the silk cloak along its thread."}}];
 const SOON=[];
 function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
 /* The Courtyard (courtyard.js) sits between two worlds: no home tile and no place in the unlock order, but its ducks count. */
@@ -5629,7 +5844,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 12, 11:14 AM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 18, 8:32 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>

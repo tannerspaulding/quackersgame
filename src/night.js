@@ -31,6 +31,7 @@ const NIGHT_LOOK={
  sports:{gate:"out",soccer:"out",pool:"out",ff:{soccer:5}},
  courtyard:{yard:"out",ff:{yard:5}},
  sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
+ silk:{all:"none"},
  flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
