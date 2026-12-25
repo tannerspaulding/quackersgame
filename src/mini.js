@@ -32,6 +32,7 @@ const SHOP=[
  {id:"h_palette",kind:"hat",name:"Palette and brush",cost:35,acc:"aspalette",from:"2026-12-25"},
  {id:"h_smock",kind:"hat",name:"Painter's smock",cost:40,acc:"assmock",from:"2026-12-25"},
  {id:"h_straw",kind:"hat",name:"Sunflower straw hat",cost:40,acc:"asstraw",from:"2026-12-25"},
+ {id:"h_artist",kind:"hat",name:"Whole artist outfit",cost:90,acc:"asoutfit",from:"2026-12-25"},
  {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20},
  /* Friday drops: each one shows up in the shop on its date (a Friday) and stays for good.
     Mitchell can swap any of these or add more: give it a "from" date and an acc from art.js / accs.js. */

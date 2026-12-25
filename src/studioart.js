@@ -44,6 +44,9 @@ Object.assign(ACC,{
   asblue:()=>`<g transform="translate(-24 16)"><path d="M-3 4 L-7 15 L-2 12 L0 16 L2 6 Z" fill="${G("#3fa0f0")}" ${O2}/>${Array.from({length:10},(_,i)=>`<circle cx="${(Math.cos(i*.628)*6.4).toFixed(1)}" cy="${(Math.sin(i*.628)*6.4).toFixed(1)}" r="2.6" fill="#3fa0f0" stroke="${INK}" stroke-opacity=".2" stroke-width=".8"/>`).join("")}<circle r="6" fill="${G("#fff6c9")}"/><text y="3" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#173A5E">1</text></g>`
 });
 
+/* The whole artist outfit from the shop: smock, beret, curly mustache, palette and brush */
+ACC.asoutfit=()=>ACC.assmock()+ACC.asberet()+ACC.asmust()+ACC.aspalette();
+
 /* ---------- The helper: French Foxter, an artist fox on two legs ---------- */
 function toyFoxter(done){
   const F="#ff8a3d", D="#5e3418";
