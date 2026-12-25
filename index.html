@@ -1764,6 +1764,16 @@ function toyCrab(){
 }
 toyEagle=soften(toyEagle); toyPlatypus=soften(toyPlatypus); toyCrab=soften(toyCrab);
 
+/* ---------- Artist things for the shop: palette and brush, painter's smock, pencil behind the ear, sunflower straw hat ---------- */
+const asPalette=(s=1)=>`<g transform="scale(${s})"><path d="M-15 1 Q-15 -12 1 -12 Q16 -12 16 0 Q16 9 7 8 Q2 7 2 11 Q1 14 -5 13 Q-15 11 -15 1 Z" fill="${G("#e0b27a")}" ${O2}/><circle cx="8" cy="3" r="2.6" fill="#7a5230" opacity=".75"/>${[[-9,-2,"#f0483e"],[-4,-7.4,"#ffd23f"],[3,-8.4,"#5fc04a"],[10,-5,"#3fa0f0"],[-8,6,"#7a5bd0"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="${c}"/>`).join("")}</g>`;
+const asBrushHeld=(c="#ff5c8a")=>`<path d="M0 14 L0 -12" stroke="${INK}" stroke-opacity=".3" stroke-width="4.8" stroke-linecap="round"/><path d="M0 14 L0 -12" stroke="#c98a4f" stroke-width="3.4" stroke-linecap="round"/><rect x="-3" y="-17" width="6" height="6" rx="1" fill="${G("#dfe6ef")}" ${O2}/><path d="M-3 -17 Q-5.4 -23 0 -29 Q5.4 -23 3 -17 Z" fill="${G(c)}" ${O2}/>`;
+Object.assign(ACC,{
+  aspalette:()=>`<g transform="translate(-26 8) rotate(-12)">${asPalette(1)}</g><g transform="translate(-33 -13) rotate(-6) scale(.86)">${asBrushHeld()}</g>`,
+  assmock:()=>`<path d="M2 -5 Q14 3 25 -5 Q29 8 21 17 Q10 25 -4 24 Q-22 23 -27 9 Q-29 -2 -20 -7 Q-8 -13 2 -5 Z" fill="${G("#8fc0ef")}" ${O2}/><path d="M2 -5 Q14 3 25 -5 L26 0 Q13 8 0 -1 Z" fill="${G("#ffffff")}" ${O2}/><rect x="-14" y="6" width="15" height="10" rx="3" fill="#7ab0e4" stroke="${INK}" stroke-opacity=".25" stroke-width="1.2"/><path d="M-10 6 v-7 M-5 6 v-9" stroke="#c98a4f" stroke-width="2" stroke-linecap="round"/><circle cx="-10" cy="-3" r="2" fill="#f0483e"/><circle cx="-5" cy="-5" r="2" fill="#ffd23f"/>${[[10,10,3,"#ff5c8a"],[15,5,2,"#ffd23f"],[6,18,2.4,"#5fc04a"],[-20,2,2.6,"#ff9a3d"],[-20,13,2,"#7a5bd0"],[18,12,1.6,"#3fa0f0"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}`,
+  aspencil:()=>`<g transform="translate(-2 -20) rotate(18)"><rect x="-18" y="-3" width="28" height="6" fill="${G("#ffcb2f")}" ${O2}/><path d="M-18 0 H10" stroke="#d99a1a" stroke-width="1.2"/><path d="M10 -3 L18 0 L10 3 Z" fill="#f3dcb4" ${O2}/><path d="M15 -1.2 L18 0 L15 1.2 Z" fill="#2b2b45"/><rect x="-21" y="-3" width="4" height="6" fill="#c9d3df" ${O2}/><rect x="-26" y="-3" width="5.4" height="6" rx="2" fill="${G("#ff8fb1")}" ${O2}/></g>`,
+  asstraw:()=>`<g transform="translate(11 -30) rotate(-8)"><ellipse rx="23" ry="6" fill="${G("#f2cf6a")}" ${O2}/><path d="M-12 -1 Q-12 -16 0 -16 Q12 -16 12 -1 Q0 4 -12 -1 Z" fill="${G("#f7dc8a")}" ${O2}/><path d="M-12 -4 Q0 1 12 -4" fill="none" stroke="#3f7fd0" stroke-width="3.6"/><g transform="translate(-9 -6)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse rx="2.2" ry="4.6" transform="rotate(${a}) translate(0 -5.4)" fill="#ffb820" stroke="${INK}" stroke-opacity=".2" stroke-width=".8"/>`).join("")}<circle r="3.8" fill="${G("#7a4a1e")}"/></g></g>`
+});
+
 /* ---------- Space world: things ducks wear, the Alien helper, its moon rocks and the space monster ---------- */
 Object.assign(ACC,{
   helmet:()=>`<circle cx="15" cy="-17" r="23" fill="#dff4ff" fill-opacity=".38" stroke="${INK}" stroke-opacity=".45" stroke-width="2.2"/><path d="M2 -32 Q10 -39 20 -37" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" opacity=".85"/><rect x="-6" y="2" width="38" height="6" rx="3" fill="${G("#dfe5ec")}" ${O2}/>`,
@@ -2994,7 +3004,7 @@ const slDown=k=>{ const [fa,fb]=SLFLOOR[k];
    French Foxter (an artist fox who stands on two legs) is the helper and his tokens are paintbrushes. Seven paint tubes bring out
    the Masterpiece Duck. The famous-artist nods are our own duck pictures in each artist's spirit, never copies of a real painting. */
 
-/* ---------- Painted ducks: a pattern painted right onto the duck. Used by ducks here and by the paint jobs in the shop. ---------- */
+/* ---------- Painted ducks: a pattern painted right onto the duck. Used by the ducks here. ---------- */
 const CKB=()=>{ if(!GR.has("ckb")){ GR.set("ckb",`<clipPath id="ckb"><path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z"/><ellipse cx="-2" cy="6" rx="24.4" ry="16.4"/></clipPath>`); GR.set("ckh",`<clipPath id="ckh"><circle cx="12" cy="-17" r="14.9"/></clipPath>`); dirty=true; } };
 const asSwirl=(x,y,r,c="#ffe066",w=2)=>{ const arm=a0=>{ let d=""; const n=30, T=1.55*Math.PI*2; for(let i=0;i<=n;i++){ const t=.16+.84*i/n, a=a0+t*T, q=r*t; d+=`${i?"L":"M"}${(Math.cos(a)*q).toFixed(1)} ${(Math.sin(a)*q).toFixed(1)}`; } return d; };
   return `<g transform="translate(${x} ${y})" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"><path d="${arm(0)}" stroke-dasharray="${(r*.75).toFixed(1)} ${(w*1.9).toFixed(1)}"/><path d="${arm(Math.PI)}" stroke-dasharray="${(r*.55).toFixed(1)} ${(w*1.9).toFixed(1)}" opacity=".7"/><circle r="${(r*.13).toFixed(1)}" fill="${c}"/></g>`; };
@@ -3014,9 +3024,7 @@ function pbrushIcon(s=1,c="#ff5c8a"){ return `<g transform="scale(${s}) rotate(3
 const ASPAINT=["#f0483e","#ff9a3d","#ffd23f","#5fc04a","#3fa0f0","#7a5bd0","#ff7ab0"];
 function ptubeIcon(s=1,c="#3fa0f0"){ return `<g transform="scale(${s}) rotate(-24)"><path d="M-6.4 -7 H6.4 L8.4 11 H-8.4 Z" fill="${G("#f4f6fa")}" ${O2}/><path d="M-7.2 0 H7.2 L8 7 H-8 Z" fill="${c}"/><rect x="-9.4" y="10" width="18.8" height="4" rx="1.4" fill="${G("#b8c2d2")}" ${O2}/><rect x="-3.4" y="-12" width="6.8" height="5.4" rx="1.4" fill="${G("#5b6b80")}" ${O2}/><path d="M-2.6 -12 Q-3.6 -17 0.6 -18.4 Q4 -16 2.6 -12 Z" fill="${G(c)}" ${O2}/></g>`; }
 
-/* ---------- Things ducks wear (also sold in the shop) ---------- */
-const asPalette=(s=1)=>`<g transform="scale(${s})"><path d="M-15 1 Q-15 -12 1 -12 Q16 -12 16 0 Q16 9 7 8 Q2 7 2 11 Q1 14 -5 13 Q-15 11 -15 1 Z" fill="${G("#e0b27a")}" ${O2}/><circle cx="8" cy="3" r="2.6" fill="#7a5230" opacity=".75"/>${[[-9,-2,"#f0483e"],[-4,-7.4,"#ffd23f"],[3,-8.4,"#5fc04a"],[10,-5,"#3fa0f0"],[-8,6,"#7a5bd0"]].map(([x,y,c])=>`<circle cx="${x}" cy="${y}" r="2.9" fill="${c}"/>`).join("")}</g>`;
-const asBrushHeld=(c="#ff5c8a")=>`<path d="M0 14 L0 -12" stroke="${INK}" stroke-opacity=".3" stroke-width="4.8" stroke-linecap="round"/><path d="M0 14 L0 -12" stroke="#c98a4f" stroke-width="3.4" stroke-linecap="round"/><rect x="-3" y="-17" width="6" height="6" rx="1" fill="${G("#dfe6ef")}" ${O2}/><path d="M-3 -17 Q-5.4 -23 0 -29 Q5.4 -23 3 -17 Z" fill="${G(c)}" ${O2}/>`;
+/* ---------- Things ducks wear (the palette, smock, pencil and straw hat are in accs.js, since the shop sells them) ---------- */
 Object.assign(BACK,{
   asframe:()=>`<rect x="-36" y="-43" width="76" height="70" rx="3" fill="${LG("#bfe6ff","#d9f2c8")}" stroke="${INK}" stroke-opacity=".2"/><path d="M-36 8 Q-10 -4 12 6 T40 4 V27 H-36 Z" fill="#9bd47f"/><circle cx="-22" cy="-30" r="6" fill="#ffe066"/>`,
   asveil:()=>`<path d="M-6 -20 Q-6 -36 12 -36 Q31 -36 30 -20 Q28 -4 20 0 H-8 Q-14 6 -14 -2 Q-6 -8 -6 -20 Z" fill="${G("#5a3a2a")}" ${O2}/>`,
@@ -3024,11 +3032,7 @@ Object.assign(BACK,{
 });
 Object.assign(ACC,{
   asberet:(c="#d8344f")=>`<g transform="translate(8 -31) rotate(-12)"><path d="M-16 2 Q-22 -8 -6 -12 Q12 -15 19 -5 Q21 2 12 3 Z" fill="${G(c)}" ${O2}/><path d="M-13 1 Q0 6 14 1" fill="none" stroke="${mix(c,.35,"#173a5e")}" stroke-width="3" stroke-linecap="round"/><path d="M1 -12.6 q-1 -5 3 -6" fill="none" stroke="${mix(c,.35,"#173a5e")}" stroke-width="2.6" stroke-linecap="round"/><ellipse cx="-6" cy="-7" rx="5" ry="2" fill="#fff" opacity=".35" transform="rotate(-14 -6 -7)"/></g>`,
-  aspalette:()=>`<g transform="translate(-27 8) rotate(-12)">${asPalette(1.05)}</g><g transform="translate(-35 -14) rotate(-14)">${asBrushHeld()}</g>`,
-  assmock:()=>`<path d="M2 -5 Q14 3 25 -5 Q29 8 21 17 Q10 25 -4 24 Q-22 23 -27 9 Q-29 -2 -20 -7 Q-8 -13 2 -5 Z" fill="${G("#8fc0ef")}" ${O2}/><path d="M2 -5 Q14 3 25 -5 L26 0 Q13 8 0 -1 Z" fill="${G("#ffffff")}" ${O2}/><rect x="-14" y="6" width="15" height="10" rx="3" fill="#7ab0e4" stroke="${INK}" stroke-opacity=".25" stroke-width="1.2"/><path d="M-10 6 v-7 M-5 6 v-9" stroke="#c98a4f" stroke-width="2" stroke-linecap="round"/><circle cx="-10" cy="-3" r="2" fill="#f0483e"/><circle cx="-5" cy="-5" r="2" fill="#ffd23f"/>${[[10,10,3,"#ff5c8a"],[15,5,2,"#ffd23f"],[6,18,2.4,"#5fc04a"],[-20,2,2.6,"#ff9a3d"],[-20,13,2,"#7a5bd0"],[18,12,1.6,"#3fa0f0"]].map(([x,y,r,c])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join("")}`,
   asmust:()=>`<path d="M27 -7 Q22 -2 15 -4 Q9 -6 9 -11 Q12 -8 16 -9 Q21 -11 27 -8 Q33 -11 37 -9 Q41 -8 44 -11 Q44 -5 38 -4 Q32 -2 27 -7 Z" fill="#4a2f22" stroke="${INK}" stroke-opacity=".3" stroke-width="1"/>`,
-  aspencil:()=>`<g transform="translate(-2 -20) rotate(18)"><rect x="-18" y="-3" width="28" height="6" fill="${G("#ffcb2f")}" ${O2}/><path d="M-18 0 H10" stroke="#d99a1a" stroke-width="1.2"/><path d="M10 -3 L18 0 L10 3 Z" fill="#f3dcb4" ${O2}/><path d="M15 -1.2 L18 0 L15 1.2 Z" fill="#2b2b45"/><rect x="-21" y="-3" width="4" height="6" fill="#c9d3df" ${O2}/><rect x="-26" y="-3" width="5.4" height="6" rx="2" fill="${G("#ff8fb1")}" ${O2}/></g>`,
-  asstraw:()=>`<g transform="translate(11 -30) rotate(-8)"><ellipse rx="23" ry="6" fill="${G("#f2cf6a")}" ${O2}/><path d="M-12 -1 Q-12 -16 0 -16 Q12 -16 12 -1 Q0 4 -12 -1 Z" fill="${G("#f7dc8a")}" ${O2}/><path d="M-12 -4 Q0 1 12 -4" fill="none" stroke="#3f7fd0" stroke-width="3.6"/><g transform="translate(-9 -6)">${[0,45,90,135,180,225,270,315].map(a=>`<ellipse rx="2.2" ry="4.6" transform="rotate(${a}) translate(0 -5.4)" fill="#ffb820" stroke="${INK}" stroke-opacity=".2" stroke-width=".8"/>`).join("")}<circle r="3.8" fill="${G("#7a4a1e")}"/></g></g>`,
   asframe:()=>`<path fill-rule="evenodd" d="M-43 -50 H47 V34 H-43 Z M-35 -42 V26 H39 V-42 Z" fill="${G("#eab83f")}" ${O}/><path d="M-39 -46 H43 V30 H-39 Z" fill="none" stroke="#fff3b0" stroke-width="1.6" opacity=".8"/>${[[-39,-46],[43,-46],[-39,30],[43,30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="5" fill="${G("#ffd76a")}" ${O2}/>`).join("")}`,
   asdrip:()=>`<path d="M-3 -19 Q-4 -34 12 -34 Q28 -34 27 -23 Q24 -29 21 -26 Q19 -20 16 -27 Q12 -30 9 -25 Q7 -14 4 -24 Q1 -27 -1 -20 Q-2 -15 -3 -19 Z" fill="${G("#4fb3ff")}" ${O2}/><path d="M-26 6 Q-22 -6 -8 -8 Q0 -8 4 -4 Q2 2 -2 0 Q-5 -2 -7 5 Q-10 10 -12 2 Q-16 0 -18 8 Q-21 14 -22 6 Z" fill="${G("#ff5c8a")}" ${O2}/>`,
   asbigbrush:()=>`<g transform="translate(12 -30)"><path d="M-11 0 Q-19 -14 0 -30 Q17 -14 11 0 Z" fill="${G("#ff5c8a")}" ${O2}/><path d="M-4 -6 Q-6 -14 0 -23 M4 -5 Q6 -12 2 -20" fill="none" stroke="#fff" stroke-width="1.6" opacity=".5" stroke-linecap="round"/><rect x="-12" y="-3" width="24" height="7" rx="2" fill="${G("#dfe6ef")}" ${O2}/></g>`,
@@ -3041,7 +3045,6 @@ Object.assign(ACC,{
   asvincent:()=>ACC.asstraw()+`<path d="M19 -7 Q17 4 25 6 Q33 5 35 -5 Q31 0 27 -3 Q23 0 19 -7 Z" fill="${G("#e8772e")}" ${O2}/><g transform="translate(-34 2) rotate(-18)">${asBrushHeld("#ffd23f")}</g>`,
   asblue:()=>`<g transform="translate(-24 16)"><path d="M-3 4 L-7 15 L-2 12 L0 16 L2 6 Z" fill="${G("#3fa0f0")}" ${O2}/>${Array.from({length:10},(_,i)=>`<circle cx="${(Math.cos(i*.628)*6.4).toFixed(1)}" cy="${(Math.sin(i*.628)*6.4).toFixed(1)}" r="2.6" fill="#3fa0f0" stroke="${INK}" stroke-opacity=".2" stroke-width=".8"/>`).join("")}<circle r="6" fill="${G("#fff6c9")}"/><text y="3" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="8" fill="#173A5E">1</text></g>`
 });
-ACC.asoutfit=()=>ACC.assmock()+ACC.asberet()+ACC.asmust()+`<g transform="translate(-28 10) rotate(-12)">${asPalette(.95)}</g><g transform="translate(-36 -12) rotate(-14)">${asBrushHeld()}</g>`;
 
 /* ---------- The helper: French Foxter, an artist fox on two legs ---------- */
 function toyFoxter(done){
@@ -5913,7 +5916,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${place("as_frame",189,78,.62,{noShadow:true})}
   <g ${N}><rect x="102" y="150" width="128" height="8" rx="3" fill="${G("#c98a4f")}" ${O}/>${[0,1,2,3,4].map(i=>`<g transform="translate(${117+i*24} 150)"><rect x="-9" y="-28" width="18" height="28" rx="2" fill="${["#ff5c8a","#ffd23f","#3fa0f0","#5fc04a","#ff9a3d"][i]}" ${O2}/><rect x="-9" y="-28" width="18" height="12" fill="#fffdf6" opacity=".92"/><rect x="-9.6" y="-30" width="19.2" height="3.4" rx="1.4" fill="#c9d3df" ${O2}/>${asTxt(0,-19.6,"POND",5.4,"#c02a4a")}${asTxt(0,-6,"SOUP",5.6,"#ffffff")}</g>`).join("")}</g>
   <g ${N}><path d="M244 212 V60 M392 212 V60" stroke="#c98a4f" stroke-width="6"/>${Array.from({length:8},(_,i)=>`<path d="M${238+i*20} 46 H${258+i*20} V74 Q${248+i*20} 86 ${238+i*20} 74 Z" fill="${i%2?"#ffffff":"#e0484f"}" ${O2}/>`).join("")}<rect x="236" y="40" width="164" height="8" rx="3" fill="${G("#c98a4f")}" ${O2}/></g>
-  ${act("artshop","Kingsley's art counter. Open the shop",`<g><rect x="244" y="84" width="150" height="150" fill="transparent"/><g transform="translate(318 142) scale(.92)"><g class="bob">${toyKingsley()}</g></g><rect x="246" y="168" width="146" height="66" rx="5" fill="${G("#4fae9a")}" ${O}/><rect x="240" y="160" width="158" height="12" rx="4" fill="${G("#e8c48a")}" ${O}/><rect x="262" y="182" width="114" height="36" rx="8" fill="${G("#ffcb2f")}" ${O}/>${asTxt(319,198,"ARTIST LOOKS",12.4)}${asTxt(319,211,"Tap to shop!",9.4)}<g transform="translate(262 158) scale(.7)">${toyBeretStand("#d8344f")}</g><g transform="translate(378 158) scale(.7)">${toyBeretStand("#3fa0f0")}</g></g>`)}
+  ${act("artshop","Kingsley's art counter. Open the shop",`<g><rect x="244" y="84" width="150" height="150" fill="transparent"/><g transform="translate(318 142) scale(.92)"><g class="bob">${toyKingsley()}</g></g><rect x="246" y="168" width="146" height="66" rx="5" fill="${G("#4fae9a")}" ${O}/><rect x="240" y="160" width="158" height="12" rx="4" fill="${G("#e8c48a")}" ${O}/><rect x="262" y="182" width="114" height="36" rx="8" fill="${G("#ffcb2f")}" ${O}/>${asTxt(319,198,"KINGSLEY'S",13)}${asTxt(319,211,"Tap to shop!",9.4)}<g transform="translate(262 158) scale(.7)">${toyBeretStand("#d8344f")}</g><g transform="translate(378 158) scale(.7)">${toyBeretStand("#3fa0f0")}</g></g>`)}
   ${F.asbrushes?place("as_brush",122,224,.48,{noShadow:true}):""}
   ${act("asbrushes","A big jar of giant brushes",`<g>${(F.asbrushes?[[-20,-46,"#f0483e"],[20,46,"#5fc04a"]]:[[-20,-20,"#f0483e"],[-10,-9,"#ffd23f"],[0,1,"#3fa0f0"],[10,10,"#ff7ab0"],[20,21,"#5fc04a"]]).map(([dx,r,c])=>`<g transform="translate(${122+dx*.7} 246) rotate(${r}) scale(1.7)">${asBrushHeld(c)}</g>`).join("")}<path d="M94 236 H150 L145 288 H99 Z" fill="${G("#9fd6ff")}" fill-opacity=".94" ${O}/><path d="M96 246 H148" stroke="#fff" stroke-width="3" opacity=".7"/>${asTxt(122,272,"GIANT",9.4)}${asTxt(122,282,"BRUSHES",8)}<rect x="88" y="196" width="68" height="94" fill="transparent"/></g>`)}
   ${F.asbox?place("as_piet",202,233,.54,{noShadow:true}):""}
@@ -6137,7 +6140,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 25, 12:24 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 25, 12:37 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -6656,16 +6659,12 @@ Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -1
  flame:()=>`<g transform="translate(12 -32)"><path d="M0 2 Q-12 -6 -4 -22 Q-2 -12 4 -14 Q2 -26 10 -32 Q10 -18 14 -12 Q18 -6 10 2 Z" fill="${G("#ffb627")}" ${O2}/><path d="M2 0 Q-4 -6 1 -14 Q3 -8 7 -8 Q10 -3 6 0 Z" fill="#fff2a8"/></g>${spark(-30,-20,.7,"#ffb627")}`});
 const PP=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5" fill="#4FB3FF" stroke="#173A5E" stroke-width="2.2"/><path d="M-5 1 Q0 -6 5 1 Q0 6 -5 1 Z" fill="#fff"/><circle cx="0" cy="-5.6" r="1.6" fill="#fff"/></svg>`;
 const ppText=n=>`${n} Pond Point${n===1?"":"s"}`;
-const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"},
- /* Paint jobs: a pattern painted on the duck (see COAT in studioart.js) */
- splattery:{body:"#fff6e2",wing:"#f0e2c4",beak:"#ff8a3d",coat:"splattery"},dotty:{body:"#ffd76a",wing:"#f2b84a",beak:"#ff8a3d",coat:"dotty"},blocky:{body:"#fbf8ee",wing:"#e8423a",beak:"#ff8a3d",coat:"blocky"},
- starry:{body:"#2f56a8",wing:"#3f70c8",beak:"#ffb03d",coat:"starry"},"golden and curly":{body:"#f7c83f",wing:"#e0a526",beak:"#ff8a3d",coat:"gilded"}};
+const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"}};
 const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 /* Kingsley runs the shop: a duck with a crown, a scepter and a royal red cape. Save up 1,000 Pond Points and he joins you. */
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
   +toyDuck({body:"#ffcb2f",wing:"#f0a500",beak:"#ff8a3d"},"crown")
   +`<g transform="translate(-24 6) rotate(-24)"><rect x="-2" y="-30" width="4" height="40" rx="2" fill="${G("#ffd45c")}" ${O2}/><circle cx="0" cy="-32" r="6" fill="${G("#ff6fa6")}" ${O2}/>${spark(0,-32,.5,"#fff6c9")}</g>`; }
-const ARTDAY="2026-12-25"; /* the day the artist looks arrive in the shop */
 const SHOP=[
  {id:"d_disco",kind:"duck",name:"Disco Duck",cost:100,tier:"Shop",c:{rainbow:true,beak:"#ff8a3d"},acc:"shades"},
  {id:"d_galaxy",kind:"duck",name:"Galaxy Duck",cost:100,tier:"Shop",c:{body:"#3b2a6b",wing:"#5a45a0",beak:"#ffcb2f"},acc:"glow"},
@@ -6682,20 +6681,10 @@ const SHOP=[
  {id:"h_chef",kind:"hat",name:"Chef hat",cost:35,acc:"chef"},
  {id:"h_pirate",kind:"hat",name:"Pirate hat",cost:40,acc:"pirate"},
  {id:"h_crown",kind:"hat",name:"Crown",cost:60,acc:"crown"},
- /* Artist looks, from Masterquack Studio. look:true puts them in their own part of the shop. "from" is the day they arrive. */
- {id:"h_beret",kind:"hat",look:true,name:"Artist beret",cost:30,acc:"asberet",from:ARTDAY},
- {id:"h_pencil",kind:"hat",look:true,name:"Pencil behind the ear",cost:20,acc:"aspencil",from:ARTDAY},
- {id:"h_mustache",kind:"hat",look:true,name:"Curly mustache",cost:25,acc:"asmust",from:ARTDAY},
- {id:"h_palette",kind:"hat",look:true,name:"Palette and brush",cost:35,acc:"aspalette",from:ARTDAY},
- {id:"h_smock",kind:"hat",look:true,name:"Painter's smock",cost:40,acc:"assmock",from:ARTDAY},
- {id:"h_straw",kind:"hat",look:true,name:"Sunflower straw hat",cost:40,acc:"asstraw",from:ARTDAY},
- {id:"h_frame",kind:"hat",look:true,name:"Gold picture frame",cost:60,acc:"asframe",from:ARTDAY},
- {id:"h_artist",kind:"hat",look:true,name:"Whole artist outfit",cost:90,acc:"asoutfit",from:ARTDAY},
- {id:"c_splat",kind:"color",look:true,name:"Paint splat duck",cost:50,color:"splattery",from:ARTDAY},
- {id:"c_dots",kind:"color",look:true,name:"Tiny dots duck",cost:60,color:"dotty",from:ARTDAY},
- {id:"c_blocks",kind:"color",look:true,name:"Color blocks duck",cost:60,color:"blocky",from:ARTDAY},
- {id:"c_starry",kind:"color",look:true,name:"Starry night duck",cost:75,color:"starry",from:ARTDAY},
- {id:"c_gold",kind:"color",look:true,name:"Golden curls duck",cost:75,color:"golden and curly",from:ARTDAY},
+ {id:"h_pencil",kind:"hat",name:"Pencil behind the ear",cost:20,acc:"aspencil",from:"2026-12-25"},
+ {id:"h_palette",kind:"hat",name:"Palette and brush",cost:35,acc:"aspalette",from:"2026-12-25"},
+ {id:"h_smock",kind:"hat",name:"Painter's smock",cost:40,acc:"assmock",from:"2026-12-25"},
+ {id:"h_straw",kind:"hat",name:"Sunflower straw hat",cost:40,acc:"asstraw",from:"2026-12-25"},
  {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20},
  /* Friday drops: each one shows up in the shop on its date (a Friday) and stays for good.
     Mitchell can swap any of these or add more: give it a "from" date and an acc from art.js / accs.js. */
@@ -6721,17 +6710,15 @@ const starWon=m=>(mgOf(m.id).stars[LV]|0)>0;
 function shopArt(i){ return i.kind==="duck"?(i.art?i.art():toyDuck(i.c,i.acc)):i.kind==="color"?toyDuck(COLORS[i.color],S.hat||""):i.kind==="hat"?toyDuck(YEL,i.acc):`<g transform="translate(2 -4)">${toyDuck(YEL)}</g>${spark(-28,-30,1.1)}${spark(34,-38,.8)}${spark(-34,10,.7)}`; }
 function openShop(msg){
   shopMarkSeen(); const dot=document.querySelector("#hShop .dot"); if(dot) dot.remove();
-  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>(k==="art"?i.look:i.kind===k&&!i.look)&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
+  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
     const got=i.kind!=="hint"&&own(i.id), on=(i.kind==="hat"&&S.hat===i.acc)||(i.kind==="color"&&S.color===i.color), afford=S.pts>=i.cost;
     const lab=i.kind==="hint"?(afford?"Buy":"Need more"):got?(i.kind==="duck"?"Yours!":on?"Take off":"Wear"):afford?"Buy":"Need more";
     return `<div class="sitem${got?" got":""}${on?" on":""}">${shopNew(i)?`<span class="snew">New!</span>`:""}<svg viewBox="-42 -50 86 80" aria-hidden="true">${shopArt(i)}</svg><b>${i.name}</b>
       ${i.kind==="hint"?`<small>You have ${S.spark}</small>`:""}<button type="button" class="sbuy" data-shop="${i.id}"${(!got&&!afford)||(got&&i.kind==="duck")?" disabled":""}>${got?"":`${PP}${i.cost} `}${lab}</button></div>`;}).join("")}</div>`;
-  /* The art counter inside Masterquack Studio shows the artist looks first. */
-  const inArt=S.screen==="world"&&S.world==="studio", artSec=sec("art","Artist looks");
   openSheet(`<div class="shoptop"><svg viewBox="-40 -52 84 82" aria-hidden="true"><g class="bob">${youDuck()}</g></svg><div><span class="ppill">${PP}${S.pts}</span><small>Earn Pond Points in mini games.</small></div>
     <button type="button" class="go small" id="shGames">Play</button></div>${msg?`<p class="shopmsg">${msg}</p>`:""}
-    <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${inArt?"Welcome to my art counter! French Foxter helped me pick these artist looks. Which one is you?":own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
-    ${inArt?artSec:""}${sec("duck","Exclusive ducks")}${inArt?"":artSec}${sec("color","Color your duck")}${sec("hat","Things for your duck")}<p class="shopfri">Something new comes to the shop every Friday.</p>${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
+    <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${S.screen==="world"&&S.world==="studio"?"Welcome to my art counter! French Foxter picked out the painter things.":own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
+    ${sec("duck","Exclusive ducks")}${sec("color","Color your duck")}${sec("hat","Things for your duck")}<p class="shopfri">Something new comes to the shop every Friday.</p>${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
   $("shGames").addEventListener("click",openGames);
   $("sheet").querySelectorAll("[data-shop]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.shop)));
 }
