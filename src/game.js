@@ -315,7 +315,7 @@ function quests(w){ const out=[], hd=helperDuck(w);
       say:got>=need?`You've got all ${need} ${h.plural}! Go to ${theArea(where)} and tap ${theH(h)}.`:`Hey, it's me, Mitchell! ${cap(theH(h))} needs your help. Every duck you find gives you a ${h.token}, so you don't have to look for them. Get all ${need}, then tap ${theH(h)} in ${theArea(where)}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
 /* ---------- Mitchell, the quest-giver, and his voice ---------- */
-/* His lines are read out with the device's own built-in voice (free, no recordings). Sound off keeps him quiet. */
+/* His lines play his own recordings where there is one (CLIPS below). Any other line is read out by the device's built-in voice. Sound off keeps him quiet. */
 const VOICE={ok:typeof window.speechSynthesis!=="undefined"&&typeof window.SpeechSynthesisUtterance!=="undefined",v:null,unlocked:false};
 function pickVoice(){ if(!VOICE.ok) return null; const vs=speechSynthesis.getVoices().filter(v=>/^en(-|_|$)/i.test(v.lang)); if(!vs.length) return null;
   const pref=["Samantha","Google US English","Microsoft Aria","Microsoft Jenny","Microsoft Guy","Alex","Karen","Daniel"];
@@ -327,16 +327,20 @@ function talking(on){ document.querySelectorAll(".mitch").forEach(m=>m.classList
 const IOS=/iP(hone|ad|od)/.test(navigator.userAgent)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 /* Only stop the voice when it is talking or about to: on iPhone, stopping and then talking straight away drops the new line. */
 function sBusy(){ try{ return speechSynthesis.speaking||speechSynthesis.pending; }catch(e){ return false; } }
-function hush(){ if(clipAu){ try{ clipAu.pause(); }catch(e){} clipAu=null; } if(VOICE.ok&&sBusy()){ try{ speechSynthesis.cancel(); }catch(e){} } talking(false); }
-/* Recorded clips of Mitchell's lines, by line id (a file in voice/). A line with no clip uses the built-in voice. */
-const CLIPS={};
-let clipAu=null;
+function hush(){ stopClip(); if(VOICE.ok&&sBusy()){ try{ speechSynthesis.cancel(); }catch(e){} } talking(false); }
+/* Recorded clips of Mitchell's lines, by line id. build.py fills this in from the files in voice/ (snow-helper-ready.mp3 is line "snow-helper-ready").
+   A line with no clip, or a clip that won't play, uses the built-in voice. */
+const CLIPS=/*CLIPS*/{};
+/* One player for every clip: iPhones let a player talk later on once a tap has started it (see wakeVoice). */
+let clipAu=null, clipOn=false, clipN=0;
+function stopClip(){ clipN++; if(clipOn){ clipOn=false; try{ clipAu.pause(); }catch(e){} } }
 function say(text,id){ if(!S.sound) return false;
   /* Stop a clip here; speak() stops the built-in voice itself, with the pause iPhones need. */
-  if(clipAu){ try{ clipAu.pause(); }catch(e){} clipAu=null; }
-  if(id&&CLIPS[id]&&VOICE.ok&&sBusy()){ try{ speechSynthesis.cancel(); }catch(e){} }
-  if(id&&CLIPS[id]){ try{ const a=clipAu=new Audio(CLIPS[id]); a.onended=()=>talking(false); a.onerror=()=>{ if(clipAu===a){ clipAu=null; speak(text); } };
-      talking(true); const p=a.play(); if(p&&p.catch) p.catch(()=>{ if(clipAu===a){ clipAu=null; speak(text); } }); return true; }catch(e){} }
+  stopClip();
+  if(id&&CLIPS[id]){ sayN++; if(VOICE.ok&&sBusy()){ try{ speechSynthesis.cancel(); }catch(e){} }
+    try{ const a=clipAu||(clipAu=new Audio()), n=clipN, miss=()=>{ if(n===clipN&&clipOn){ clipOn=false; speak(text); } };
+      a.onended=()=>{ if(n===clipN){ clipOn=false; talking(false); } }; a.onerror=miss; a.src=CLIPS[id]; clipOn=true; talking(true);
+      const p=a.play(); if(p&&p.catch) p.catch(miss); return true; }catch(e){ clipOn=false; } }
   return speak(text); }
 let sayN=0;
 /* plain=true leaves the voice choice to the phone, in case the picked voice won't play. */
@@ -352,7 +356,9 @@ function speak(text,plain){ if(!VOICE.ok||!S.sound) return false;
     if(busy&&IOS) setTimeout(go,150); else go(); return true; }catch(e){ talking(false); return false; } }
 /* Phones only let a page talk after a real tap. iPhones count a finished tap (touchend or click), not a finger landing,
    so the first finished tap anywhere wakes the voice up quietly. */
-function wakeVoice(){ if(!VOICE.ok||VOICE.unlocked||sBusy()) return; VOICE.unlocked=true;
+const QUIET="data:audio/wav;base64,UklGRiYAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQIAAACAgA==";
+function wakeClips(){ if(clipAu||!Object.keys(CLIPS).length) return; try{ clipAu=new Audio(QUIET); const p=clipAu.play(); if(p&&p.catch) p.catch(()=>{}); }catch(e){} }
+function wakeVoice(){ wakeClips(); if(!VOICE.ok||VOICE.unlocked||sBusy()) return; VOICE.unlocked=true;
   try{ const u=new SpeechSynthesisUtterance("quack"); u.volume=0; u.rate=2; speechSynthesis.speak(u); }catch(e){} }
 ["touchend","click","keydown"].forEach(ev=>document.addEventListener(ev,wakeVoice,{capture:true}));
 /* On newer iPhones this lets a page's sound play like a video does, so a tap on Hear Mitchell is heard on more phones. */
@@ -376,7 +382,9 @@ function openQuests(first){ const w=W[S.world], qs=quests(w);
   if(!qs.length){ openSheet(`<p class="note">No side quests left in ${w.name}. Nice work!</p>`,"Side quests"); return; }
   /* Mitchell says one hello and the cards say what to do, so nothing is said twice. A finished quest gets his "go" line. */
   const rq=qs.find(q=>q.ready), NUM=["","A friend needs","Two friends need","Three friends need"];
-  const line=rq?rq.say:`Hey, it's me, Mitchell! ${NUM[qs.length]||"Some friends need"} your help here.`, clip=rq?rq.clip:`${w.id}-quests`;
+  /* The hello is the same in every world, so one recording (hello-1, hello-2) covers them all. A world with its own recorded hello plays that instead. */
+  const own=rq?null:qs.find(q=>q.kind!=="holiday"&&CLIPS[q.clip]);
+  const line=rq?rq.say:own?own.say:`Hey, it's me, Mitchell! ${NUM[qs.length]||"Some friends need"} your help here.`, clip=rq?rq.clip:own?own.clip:`hello-${qs.length}`;
   openSheet(`${mitchBox(line)}<div class="qlist">${qs.map(q=>`<div class="qcard${q.ready?" ready":""}">
     <svg class="qart" viewBox="-46 -60 92 92" aria-hidden="true">${q.art}</svg>
     <div class="qtxt"><b>${q.title}</b><small>${q.how}</small>

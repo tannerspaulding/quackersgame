@@ -7,6 +7,11 @@ worlds=",\n".join(x.read_text().rstrip().rstrip(",") for x in [b/"yard.js",b/"ma
 soon=(b/"soon.js").read_text().rstrip().rstrip(",")
 game=(b/"game.js").read_text().replace("/*WORLDS*/",worlds).replace("/*SOON*/",soon).replace("/*MINI*/",(b/"mini.js").read_text()+"\n"+(b/"board.js").read_text()+"\n"+(b/"social.js").read_text()+"\n"+(b/"monster.js").read_text()+"\n"+(b/"goose.js").read_text()+"\n"+(b/"homescreen.js").read_text()+"\n"+(b/"daily.js").read_text()+"\n"+(b/"share.js").read_text()+"\n"+(b/"shiny.js").read_text()+"\n"+(b/"pond.js").read_text()+"\n"+(b/"pest.js").read_text()+"\n"+(b/"shadow.js").read_text()+"\n"+(b/"hospcure.js").read_text())
 js=(b/"name-check.js").read_text()+"\n"+(b/"quackers-stats.js").read_text()+"\n"+(b/"art.js").read_text()+"\n"+(b/"accs.js").read_text()+"\n"+(b/"spaceart.js").read_text()+"\n"+(b/"castleart.js").read_text()+"\n"+(b/"gameart.js").read_text()+"\n"+(b/"antiqueart.js").read_text()+"\n"+(b/"marketart.js").read_text()+"\n"+(b/"weatherart.js").read_text()+"\n"+(b/"museumart.js").read_text()+"\n"+(b/"pocketart.js").read_text()+"\n"+(b/"schoolart.js").read_text()+"\n"+(b/"sportsart.js").read_text()+"\n"+(b/"sketchart.js").read_text()+"\n"+(b/"flockart.js").read_text()+"\n"+(b/"hospitalart.js").read_text()+"\n"+(b/"silkart.js").read_text()+"\n"+(b/"studioart.js").read_text()+"\n"+(b/"courtyard.js").read_text()+"\n"+(b/"night.js").read_text()+"\n"+(b/"motion.js").read_text()+"\n"+game
+# Mitchell's recorded lines: every voice/<line id>.mp3 replaces the built-in voice for that line. The short code after "?" makes phones fetch a new recording.
+import json,hashlib
+clips={f.stem:"voice/"+f.name+"?"+hashlib.sha1(f.read_bytes()).hexdigest()[:8] for f in sorted((b.parent/"voice").glob("*.mp3"))}
+assert js.count("/*CLIPS*/{}")==1
+js=js.replace("/*CLIPS*/{}",json.dumps(clips,separators=(",",":")))
 html=(b/"shell.html").read_text().replace("/*CSS*/",css).replace("/*JS*/",js+"\n"+(b/"qr.js").read_text()+"\n"+(b/"save.js").read_text())
 
 # Stamp the build day and time (Eastern) so Settings can show which version a phone is running.
