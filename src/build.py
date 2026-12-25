@@ -20,3 +20,8 @@ t=datetime.datetime.now(zoneinfo.ZoneInfo("America/New_York"))
 html=html.replace("/*BUILD*/",t.strftime("%b ")+str(t.day)+", "+str(t.hour%12 or 12)+t.strftime(":%M %p"))
 (b.parent/"index.html").write_text(html)
 print(len(html))
+
+# Write voice/lines.json, the list of Mitchell's spoken lines, so the voice booth in the admin area shows new and changed lines by itself. Commit it with the build.
+import subprocess
+try: subprocess.run(["node",str(b/"voice-lines.mjs")],check=True)
+except FileNotFoundError: print("WARNING: Node isn't here, so voice/lines.json was not updated. Run: node src/voice-lines.mjs")
