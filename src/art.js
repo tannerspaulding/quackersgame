@@ -55,10 +55,10 @@ function toyDuck(c,acc="",extra=""){
   const body=c.rainbow?RB():G(c.body), wing=c.rainbow?G("#ffffff"):G(c.wing);
   return `${back}<path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z" fill="${body}" ${O}/>
   <ellipse cx="-8" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/><ellipse cx="7" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/>
-  <ellipse cx="-2" cy="6" rx="25" ry="17" fill="${body}" ${O}/>
+  <ellipse cx="-2" cy="6" rx="25" ry="17" fill="${body}" ${O}/>${c.coat?coatOf(c,"b"):""}
   <path d="M-16 2 Q-6 -7 8 1 Q4 15 -8 13 Q-18 10 -16 2 Z" fill="${wing}" ${O2}/>
   <ellipse cx="-12" cy="0" rx="6" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-18 -12 0)"/>
-  <circle cx="12" cy="-17" r="15.5" fill="${body}" ${O}/>
+  <circle cx="12" cy="-17" r="15.5" fill="${body}" ${O}/>${c.coat?coatOf(c,"h"):""}
   <ellipse cx="5" cy="-27" rx="5.5" ry="3" fill="#fff" opacity=".8" transform="rotate(-32 5 -27)"/>
   <ellipse cx="21" cy="-11" rx="3.8" ry="2.3" fill="#ff8fb1" opacity=".75"/>
   <ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>

@@ -50,9 +50,11 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s),bell:s=>bellIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s),bell:s=>bellIcon(s),pbrush:s=>pbrushIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
+/* "the Bunny", but a helper with a real name (proper:true) goes without the "the": "French Foxter". */
+const theH=h=>h.proper?h.name:`the ${h.name}`;
 const tokensFor=w=>regDucks(w).filter(d=>S.found.has(d.id)).length;
 function HELP(wid,x,y,s){ const w=WORLDS_REF(wid), hd=helperDuck(w);
   if(THUMB) return helperAt(w,x,y,s);
@@ -307,10 +309,10 @@ function quests(w){ const out=[], hd=helperDuck(w);
       clip:`${sp.id}${got>=need?"-ready":""}`,
       say:got>=need?`You found all ${need} ${sp.items}! Go to the ${where}. The ${sp.name} is waiting for you!`:sp.say}); }
   if(w.helper&&hd&&!S.found.has(hd.id)){ const h=w.helper, got=tokensFor(w), need=regDucks(w).length, where=w.areas[hd.area].name;
-    out.push({kind:"helper",title:`Help the ${h.name}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
-      how:got>=need?`You have them all! Tap the ${h.name} in ${theArea(where)}.`:`Every duck you find gives you a ${h.token}, no hunting needed. Get all ${need}, then tap the ${h.name} in ${theArea(where)}.`,
+    out.push({kind:"helper",title:`Help ${theH(h)}`,art:h.art(false),icon:`<g transform="scale(.62)">${ICONS[h.icon](1)}</g>`,got,need,plural:h.plural,ready:got>=need,
+      how:got>=need?`You have them all! Tap ${theH(h)} in ${theArea(where)}.`:`Every duck you find gives you a ${h.token}, no hunting needed. Get all ${need}, then tap ${theH(h)} in ${theArea(where)}.`,
       clip:`${w.id}-helper${got>=need?"-ready":""}`,
-      say:got>=need?`You've got all ${need} ${h.plural}! Go to ${theArea(where)} and tap the ${h.name}.`:`Hey, it's me, Mitchell! The ${h.name} needs your help. Every duck you find gives you a ${h.token}, so you don't have to look for them. Get all ${need}, then tap the ${h.name} in ${theArea(where)}!`}); }
+      say:got>=need?`You've got all ${need} ${h.plural}! Go to ${theArea(where)} and tap ${theH(h)}.`:`Hey, it's me, Mitchell! ${cap(theH(h))} needs your help. Every duck you find gives you a ${h.token}, so you don't have to look for them. Get all ${need}, then tap ${theH(h)} in ${theArea(where)}!`}); }
   return out.sort((a,b)=>(a.kind==="special")-(b.kind==="special")); }
 /* ---------- Mitchell, the quest-giver, and his voice ---------- */
 /* His lines are read out with the device's own built-in voice (free, no recordings). Sound off keeps him quiet. */
@@ -548,7 +550,7 @@ function catchDuck(g){
   const every=wDucks(w).every(x=>S.found.has(x.id));
   let msg=`${d.name} found!`;
   if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper, hd=helperDuck(w), where=hd?w.areas[hd.area].name:"";
-    msg=n<need?`${d.name} found! You got a ${h.token} for the ${h.name} (${n} of ${need}).`:`${d.name} found! That's all ${need} ${h.plural}. Now tap the ${h.name}${where?` in ${theArea(where)}`:""}!`; setTimeout(questPulse,60); }
+    msg=n<need?`${d.name} found! You got a ${h.token} for ${theH(h)} (${n} of ${need}).`:`${d.name} found! That's all ${need} ${h.plural}. Now tap ${theH(h)}${where?` in ${theArea(where)}`:""}!`; setTimeout(questPulse,60); }
   if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
@@ -586,14 +588,16 @@ function duckMaster(){ return ALLW.every(w=>wFound(w)>=wTotal(w)); }
 function giveHelper(a){
   const w=W[S.world], h=w.helper, hd=helperDuck(w); if(!hd||S.found.has(hd.id)) return;
   const got=tokensFor(w), need=regDucks(w).length;
-  if(got<need){ toast(`The ${h.name} needs ${need} ${h.plural}. You have ${got}. Find more ducks!`,2600); blip(); return; }
+  if(got<need){ toast(`${cap(theH(h))} needs ${need} ${h.plural}. You have ${got}. Find more ducks!`,2600); blip(); return; }
   const b=a.getBoundingClientRect(); burst(stage,b.left+b.width/2,b.top+b.height/2);
   S.found.add(hd.id); save(); quack();
-  toast(`You gave the ${h.name} all ${need} ${h.plural}! The ${hd.name} joins your Duck Log.${h.reward?" "+h.reward:""}`,4200);
+  toast(`You gave ${theH(h)} all ${need} ${h.plural}! ${cap(theH({...h,name:hd.name}))} joins your Duck Log.${h.reward?" "+h.reward:""}`,4200);
   renderHud(false); bumpBadge(); setTimeout(rerender,300); checkDone();
 }
 function doAct(k,a){
   if(k==="helper"){ giveHelper(a); return; }
+  if(k==="artshop"){ pop(); openShop(); return; } /* Kingsley's art counter in Masterquack Studio opens the same shop */
+  const fact=(W[S.world].facts||{})[k]; if(fact){ pop(); toast(fact); return; } /* a picture or statue that tells you something, every time you tap it */
   if(k==="cygate"){ toast(cyLocked(S.world),3600); blip(); return; } /* the Courtyard gate: locked until both worlds are beaten */
   const w=W[S.world], F=S.F, m=(w.msg||{})[k];
   if(k==="chest"){ if(!F.key){ toast("Locked tight. A key must be hiding somewhere dark."); blip(); return; } F.chest=1; toast("The key fits. The chest pops open!"); }

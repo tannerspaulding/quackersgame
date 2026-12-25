@@ -1,0 +1,4 @@
+/* Masterquack Studio: the clay pot on the pottery wheel wobbles as it turns */
+.asspin{animation:asspin 1.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes asspin{0%,100%{transform:scaleX(1)}50%{transform:scaleX(.93)}}
+@media (prefers-reduced-motion:reduce){.asspin{animation:none}}

@@ -32,6 +32,7 @@ const NIGHT_LOOK={
  courtyard:{yard:"out",ff:{yard:5}},
  sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
  silk:{all:"none"},
+ studio:{garden:"out",hill:"none",ff:{garden:6}},
  flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
@@ -63,6 +64,8 @@ Object.assign(NIGHT_SKY,{
  "flock.meadow":{s:[[120,30],[200,20],[230,70],[300,30],[370,60],[20,100],[150,100],[260,100],[340,110],[100,80],[380,20],[200,110]],t:1,L:130,R:130,m:[60,44]},
  "flock.sky":{s:[[20,20],[110,40],[200,20],[300,110],[380,30],[60,160],[150,220],[240,140],[320,200],[20,130],[390,150],[120,250]],t:1,L:250,R:250,m:[60,40]},
  "flock.farm":{s:[[160,30],[200,80],[260,20],[300,90],[320,40],[20,30],[160,110],[380,110],[240,120],[140,70],[400,80],[120,20]],t:1,L:130,R:130,m:[360,40]}});
+/* Masterquack Studio: only the garden has a daytime sky (Starry Hill is always night). */
+Object.assign(NIGHT_SKY,{"studio.garden":{s:[[100,20],[130,70],[180,30],[210,80],[260,24],[290,70],[310,120],[390,100],[120,120],[170,110],[280,140],[240,50]],t:1,L:140,R:140,m:[344,44]}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 

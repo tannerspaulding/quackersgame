@@ -6,12 +6,16 @@ Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -1
  flame:()=>`<g transform="translate(12 -32)"><path d="M0 2 Q-12 -6 -4 -22 Q-2 -12 4 -14 Q2 -26 10 -32 Q10 -18 14 -12 Q18 -6 10 2 Z" fill="${G("#ffb627")}" ${O2}/><path d="M2 0 Q-4 -6 1 -14 Q3 -8 7 -8 Q10 -3 6 0 Z" fill="#fff2a8"/></g>${spark(-30,-20,.7,"#ffb627")}`});
 const PP=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5" fill="#4FB3FF" stroke="#173A5E" stroke-width="2.2"/><path d="M-5 1 Q0 -6 5 1 Q0 6 -5 1 Z" fill="#fff"/><circle cx="0" cy="-5.6" r="1.6" fill="#fff"/></svg>`;
 const ppText=n=>`${n} Pond Point${n===1?"":"s"}`;
-const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"}};
+const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"},
+ /* Paint jobs: a pattern painted on the duck (see COAT in studioart.js) */
+ splattery:{body:"#fff6e2",wing:"#f0e2c4",beak:"#ff8a3d",coat:"splattery"},dotty:{body:"#ffd76a",wing:"#f2b84a",beak:"#ff8a3d",coat:"dotty"},blocky:{body:"#fbf8ee",wing:"#e8423a",beak:"#ff8a3d",coat:"blocky"},
+ starry:{body:"#2f56a8",wing:"#3f70c8",beak:"#ffb03d",coat:"starry"},"golden and curly":{body:"#f7c83f",wing:"#e0a526",beak:"#ff8a3d",coat:"gilded"}};
 const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 /* Kingsley runs the shop: a duck with a crown, a scepter and a royal red cape. Save up 1,000 Pond Points and he joins you. */
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
   +toyDuck({body:"#ffcb2f",wing:"#f0a500",beak:"#ff8a3d"},"crown")
   +`<g transform="translate(-24 6) rotate(-24)"><rect x="-2" y="-30" width="4" height="40" rx="2" fill="${G("#ffd45c")}" ${O2}/><circle cx="0" cy="-32" r="6" fill="${G("#ff6fa6")}" ${O2}/>${spark(0,-32,.5,"#fff6c9")}</g>`; }
+const ARTDAY="2026-12-25"; /* the day the artist looks arrive in the shop */
 const SHOP=[
  {id:"d_disco",kind:"duck",name:"Disco Duck",cost:100,tier:"Shop",c:{rainbow:true,beak:"#ff8a3d"},acc:"shades"},
  {id:"d_galaxy",kind:"duck",name:"Galaxy Duck",cost:100,tier:"Shop",c:{body:"#3b2a6b",wing:"#5a45a0",beak:"#ffcb2f"},acc:"glow"},
@@ -28,6 +32,20 @@ const SHOP=[
  {id:"h_chef",kind:"hat",name:"Chef hat",cost:35,acc:"chef"},
  {id:"h_pirate",kind:"hat",name:"Pirate hat",cost:40,acc:"pirate"},
  {id:"h_crown",kind:"hat",name:"Crown",cost:60,acc:"crown"},
+ /* Artist looks, from Masterquack Studio. look:true puts them in their own part of the shop. "from" is the day they arrive. */
+ {id:"h_beret",kind:"hat",look:true,name:"Artist beret",cost:30,acc:"asberet",from:ARTDAY},
+ {id:"h_pencil",kind:"hat",look:true,name:"Pencil behind the ear",cost:20,acc:"aspencil",from:ARTDAY},
+ {id:"h_mustache",kind:"hat",look:true,name:"Curly mustache",cost:25,acc:"asmust",from:ARTDAY},
+ {id:"h_palette",kind:"hat",look:true,name:"Palette and brush",cost:35,acc:"aspalette",from:ARTDAY},
+ {id:"h_smock",kind:"hat",look:true,name:"Painter's smock",cost:40,acc:"assmock",from:ARTDAY},
+ {id:"h_straw",kind:"hat",look:true,name:"Sunflower straw hat",cost:40,acc:"asstraw",from:ARTDAY},
+ {id:"h_frame",kind:"hat",look:true,name:"Gold picture frame",cost:60,acc:"asframe",from:ARTDAY},
+ {id:"h_artist",kind:"hat",look:true,name:"Whole artist outfit",cost:90,acc:"asoutfit",from:ARTDAY},
+ {id:"c_splat",kind:"color",look:true,name:"Paint splat duck",cost:50,color:"splattery",from:ARTDAY},
+ {id:"c_dots",kind:"color",look:true,name:"Tiny dots duck",cost:60,color:"dotty",from:ARTDAY},
+ {id:"c_blocks",kind:"color",look:true,name:"Color blocks duck",cost:60,color:"blocky",from:ARTDAY},
+ {id:"c_starry",kind:"color",look:true,name:"Starry night duck",cost:75,color:"starry",from:ARTDAY},
+ {id:"c_gold",kind:"color",look:true,name:"Golden curls duck",cost:75,color:"golden and curly",from:ARTDAY},
  {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20},
  /* Friday drops: each one shows up in the shop on its date (a Friday) and stays for good.
     Mitchell can swap any of these or add more: give it a "from" date and an acc from art.js / accs.js. */
@@ -53,15 +71,17 @@ const starWon=m=>(mgOf(m.id).stars[LV]|0)>0;
 function shopArt(i){ return i.kind==="duck"?(i.art?i.art():toyDuck(i.c,i.acc)):i.kind==="color"?toyDuck(COLORS[i.color],S.hat||""):i.kind==="hat"?toyDuck(YEL,i.acc):`<g transform="translate(2 -4)">${toyDuck(YEL)}</g>${spark(-28,-30,1.1)}${spark(34,-38,.8)}${spark(-34,10,.7)}`; }
 function openShop(msg){
   shopMarkSeen(); const dot=document.querySelector("#hShop .dot"); if(dot) dot.remove();
-  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
+  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>(k==="art"?i.look:i.kind===k&&!i.look)&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
     const got=i.kind!=="hint"&&own(i.id), on=(i.kind==="hat"&&S.hat===i.acc)||(i.kind==="color"&&S.color===i.color), afford=S.pts>=i.cost;
     const lab=i.kind==="hint"?(afford?"Buy":"Need more"):got?(i.kind==="duck"?"Yours!":on?"Take off":"Wear"):afford?"Buy":"Need more";
     return `<div class="sitem${got?" got":""}${on?" on":""}">${shopNew(i)?`<span class="snew">New!</span>`:""}<svg viewBox="-42 -50 86 80" aria-hidden="true">${shopArt(i)}</svg><b>${i.name}</b>
       ${i.kind==="hint"?`<small>You have ${S.spark}</small>`:""}<button type="button" class="sbuy" data-shop="${i.id}"${(!got&&!afford)||(got&&i.kind==="duck")?" disabled":""}>${got?"":`${PP}${i.cost} `}${lab}</button></div>`;}).join("")}</div>`;
+  /* The art counter inside Masterquack Studio shows the artist looks first. */
+  const inArt=S.screen==="world"&&S.world==="studio", artSec=sec("art","Artist looks");
   openSheet(`<div class="shoptop"><svg viewBox="-40 -52 84 82" aria-hidden="true"><g class="bob">${youDuck()}</g></svg><div><span class="ppill">${PP}${S.pts}</span><small>Earn Pond Points in mini games.</small></div>
     <button type="button" class="go small" id="shGames">Play</button></div>${msg?`<p class="shopmsg">${msg}</p>`:""}
-    <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
-    ${sec("duck","Exclusive ducks")}${sec("color","Color your duck")}${sec("hat","Things for your duck")}<p class="shopfri">Something new comes to the shop every Friday.</p>${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
+    <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${inArt?"Welcome to my art counter! French Foxter helped me pick these artist looks. Which one is you?":own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
+    ${inArt?artSec:""}${sec("duck","Exclusive ducks")}${inArt?"":artSec}${sec("color","Color your duck")}${sec("hat","Things for your duck")}<p class="shopfri">Something new comes to the shop every Friday.</p>${sec("hint","Hints")}`,"Kingsley's Pond Points shop");
   $("shGames").addEventListener("click",openGames);
   $("sheet").querySelectorAll("[data-shop]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.shop)));
 }
