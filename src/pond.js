@@ -25,7 +25,7 @@ const pHash=s=>{ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>
 function pondRoster(){
   const out=[], seen=new Set(), add=e=>{ if(e&&e.key&&!seen.has(e.key)){ seen.add(e.key); out.push(e); } };
   add({key:"you",name:"Your duck",tier:"You",art:()=>youDuck()});
-  for(const id of S.found){ const d=DUCK[id]; if(!d) continue;
+  for(const id of S.found){ const d=DUCK[id]; if(!d||d.militia) continue; /* the 94 void ducks stay on Wheezy's island */
     add({key:id,name:d.name,tier:d.tier||"Special",opacity:d.opacity,art:()=>d.art?d.art():toyDuck(d.c,d.acc)}); }
   SHOP.filter(i=>i.kind==="duck"&&own(i.id)).forEach(i=>add({key:i.id,name:i.name,tier:"Shop",art:()=>shopArt(i)}));
   if(S.buddy&&typeof buddyArt==="function") add({key:"buddy",name:BUDDY.name,tier:"Special",art:()=>buddyArt()});

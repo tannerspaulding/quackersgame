@@ -67,15 +67,19 @@ function HELP(wid,x,y,s){ const w=WORLDS_REF(wid), hd=helperDuck(w);
 const HOL=[{id:"turkey",name:"Turkey Duck",holiday:"Thanksgiving",m:10,month:"November",world:"yard",area:"garden",tier:"Holiday",
   hint:"Gobble gobble",task:"Find 6 acorns in The Backyard, then search for the duck.",say:"Hey, it's Thanksgiving! Collect 6 acorns from The Backyard to get the Turkey Duck to spawn. Good luck trying to find him!",item:"acorn",items:"acorns",icon:s=>acornIcon(s),tokens:{a1:"yard",a2:"yard",a3:"garden",a4:"pond",a5:"treetop",a6:"house"},art:()=>toyTurkey()},
  {id:"santa",name:"Santa Duck",holiday:"Christmas",m:11,month:"December",world:"snow",area:"peak",tier:"Holiday",
-  hint:"Ho ho ho",task:"Find 6 presents in Snowy Peaks, then search for the duck.",say:"Hey, it's Christmas! Collect 6 presents from Snowy Peaks to get the Santa Duck to spawn. Good luck trying to find him!",item:"present",items:"presents",icon:s=>presentIcon(s),tokens:{p1:"igloo",p2:"rink",p3:"rink",p4:"cave",p5:"peak",p6:"igloo"},art:()=>toySanta()}];
+  hint:"Ho ho ho",task:"Find 6 presents in Snowy Peaks, then search for the duck.",say:"Hey, it's Christmas! Collect 6 presents from Snowy Peaks to get the Santa Duck to spawn. Good luck trying to find him!",item:"present",items:"presents",icon:s=>presentIcon(s),tokens:{p1:"igloo",p2:"rink",p3:"rink",p4:"cave",p5:"peak",p6:"igloo"},art:()=>toySanta()},
+ {id:"newyear",name:"New Year's Eve Duck",holiday:"New Year's",cheer:"New Year",m:0,eve:true,visit:true,month:"January",when:"on New Year's Eve and stays all January",world:"mall",area:"hall",tier:"Holiday",
+  hint:"Look up!",task:"Find 6 paper lanterns in The Mall, then look up in the Mall Hall.",say:"Happy New Year! Collect 6 paper lanterns from The Mall, and the New Year's Eve Duck will float up above the Mall Hall. Don't forget to look up!",item:"lantern",items:"lanterns",done:"All 6 lanterns! They float up to the New Year's Eve Duck. Look up in the Mall Hall!",icon:s=>lanternIcon(s),tokens:{ny1:"hall",ny2:"hall",ny3:"phone",ny4:"pizza",ny5:"toys",ny6:"toys"},art:()=>toyNewYear()}];
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* A holiday quest you already started stays for GRACE extra days into the next month, so nobody loses their tokens at midnight. */
 const GRACE=3;
 const holGrace=h=>!!h&&(h.m+1)%12===NOW_MONTH&&NOW_DAY<=GRACE&&tokGot(h)>0&&!S.found.has(h.id);
-const holOn=h=>!!h&&(h.m===NOW_MONTH||holGrace(h));
+/* eve:true = it already comes out on the last day of the month before (the New Year's Eve Duck, on December 31). */
+const holEve=h=>!!h.eve&&(h.m+11)%12===NOW_MONTH&&NOW_DAY===MONTH_DAYS;
+const holOn=h=>!!h&&(h.m===NOW_MONTH||holEve(h)||holGrace(h));
 const holLive=h=>holOn(h)&&!S.found.has(h.id);
 /* Days the holiday duck has left (today counts), or 0 when there's no need to say. Only said in the last 3 days. */
-function holLeft(h){ if(!holLive(h)) return 0;
+function holLeft(h){ if(!holLive(h)||holEve(h)) return 0;
   const left=h.m===NOW_MONTH?MONTH_DAYS-NOW_DAY+1+(tokGot(h)>0?GRACE:0):GRACE-NOW_DAY+1;
   return (h.m===NOW_MONTH&&NOW_DAY<=MONTH_DAYS-3)?0:left; }
 const holLeftLine=h=>{ const n=holLeft(h); return n?(n===1?`The ${h.name} leaves after today!`:`The ${h.name} is only here for ${n} more days!`):""; };
@@ -178,7 +182,7 @@ function homeNote(hol,quest){ /* a small holiday pop-up above the tab bar, once 
 function goHome(){
   syncUnlock(); /* catch any world whose earlier world already has enough ducks */
   setScreen("home"); $("title").innerHTML=`<span class="logo" role="img" aria-label="Quackers"><svg class="qmark" viewBox="16 20 190 168" aria-hidden="true">${QMARK}</svg><b aria-hidden="true">uackers</b></span>`;
-  const hol=HOL.find(holGrace)||HOL.find(h=>holOn(h));
+  const hol=HOL.find(holGrace)||HOL.find(h=>holEve(h)&&holLive(h))||HOL.find(holLive)||HOL.find(h=>holOn(h));
   const got=ALLW.reduce((n,w)=>n+wFound(w),0);
   const quest=!!(hol&&!S.found.has(hol.id)); /* an open holiday quest shows as a dot on the holiday chip */
   const nxt=homeNext();
@@ -290,7 +294,8 @@ function sceneSVG(id){ const w=W[S.world]; const svg=`<svg viewBox="0 0 400 300"
 function gridOf(w){ const ps=Object.values(w.areas).map(a=>a.pos); return {cols:Math.max(...ps.map(p=>p[0]))+1, rows:Math.max(...ps.map(p=>p[1]))+1}; }
 function miniMap(){
   const w=W[S.world]; const {cols,rows}=gridOf(w);
-  return `<svg width="${cols*11+2}" height="${rows*11+2}" viewBox="0 0 ${cols*11+2} ${rows*11+2}" aria-hidden="true">${Object.entries(w.areas).map(([k,a])=>`<rect x="${a.pos[0]*11+1}" y="${a.pos[1]*11+1}" width="10" height="10" rx="3" fill="${k===S.area?"#FFCB2F":"#C9F2D6"}" stroke="#173A5E" stroke-width="1.8"/>`).join("")}</svg>`;
+  const k=cols>4&&rows>4?.5:1; /* Wheezy's 25 islands get a smaller map so the pill stays slim */
+  return `<svg width="${(cols*11+2)*k}" height="${(rows*11+2)*k}" viewBox="0 0 ${cols*11+2} ${rows*11+2}" aria-hidden="true">${Object.entries(w.areas).map(([k,a])=>`<rect x="${a.pos[0]*11+1}" y="${a.pos[1]*11+1}" width="10" height="10" rx="3" fill="${k===S.area?"#FFCB2F":"#C9F2D6"}" stroke="#173A5E" stroke-width="1.8"/>`).join("")}</svg>`;
 }
 /* ---------- Side quests ---------- */
 /* "the Game Room", but "The Seats" stays as it is (no "the The Seats"). */
@@ -368,10 +373,10 @@ function wireMitch(line,id){ const b=$("mHear"); if(b) b.addEventListener("click
   if(S.sound) setTimeout(()=>say(line,id),350); }
 function openHolidayQuest(hol){ const w=W.find?W.find(x=>x.id===hol.world):WORLDS.find(x=>x.id===hol.world); const q=quests(w)[0]; const line=q?q.say:hol.say, id=q?q.clip:hol.id;
   /* A locked world stays locked: the quest says how to open it instead of walking the player in. */
-  const open=w.n<=S.unlocked, prev=WORLDS[w.n-2], more=prev?Math.max(1,needFor(prev)-wFound(prev)):0;
+  const open=w.n<=S.unlocked||!!hol.visit, prev=WORLDS[w.n-2], more=prev?Math.max(1,needFor(prev)-wFound(prev)):0;
   const lockNote=open?"":`<p class="note">${lockSvg} ${w.name} is still locked. ${prev.n<=S.unlocked?`Find ${more} more duck${more===1?"":"s"} in ${prev.name} to open it!`:"Keep finding ducks to open more worlds!"}</p>`;
   openSheet(`${mitchBox(line)}${lockNote}<div class="menu" style="margin-top:12px">${open?`<button type="button" class="mbtn games" id="hqGo">Go to ${w.name}</button>`:""}<button type="button" class="mbtn" id="hqAll">All holiday ducks</button></div>`,`${hol.holiday} quest`);
-  if(open) $("hqGo").addEventListener("click",()=>{ closeSheet(); enterWorld(hol.world); }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
+  if(open) $("hqGo").addEventListener("click",()=>{ closeSheet(); FX_QUIET=w.n>S.unlocked; try{ if(FX_QUIET) S.seen.add(w.id); enterWorld(hol.world); }finally{ FX_QUIET=false; } }); $("hqAll").addEventListener("click",openHoliday); wireMitch(line,id); }
 function openQuests(first){ const w=W[S.world], qs=quests(w);
   if(!qs.length){ openSheet(`<p class="note">No side quests left in ${w.name}. Nice work!</p>`,"Side quests"); return; }
   /* Mitchell says one hello and the cards say what to do, so nothing is said twice. A finished quest gets his "go" line. */
@@ -513,7 +518,7 @@ function edgeCopy(src,id,keep){
   return c; }
 function fillLayer(el,id){ el.innerHTML=sceneSVG(id);
   const a=W[S.world].areas[id], svg=el.querySelector("svg");
-  if(svg){ const k=S.world+"-"+id, inner=svg.innerHTML;
+  if(svg&&!a.full){ const k=S.world+"-"+id, inner=svg.innerHTML;
     const strip=(src,cid,tf)=>`<use href="#${src}-${k}" clip-path="url(#${cid}-${k})" transform="${tf}"/>`;
     const clips=`<clipPath id="cT-${k}"><rect x="-1" y="3" width="402" height="1"/></clipPath><clipPath id="cB-${k}"><rect x="-1" y="296" width="402" height="1"/></clipPath><clipPath id="cL-${k}"><rect x="3" y="-1" width="1" height="302"/></clipPath><clipPath id="cR-${k}"><rect x="396" y="-1" width="1" height="302"/></clipPath>`;
     const ext=(a.stretchTop===false?"":strip("bv","cT","translate(0 4) scale(1 800) translate(0 -4)"))
@@ -551,7 +556,7 @@ function catchDuck(g){
   let msg=`${d.name} found!`;
   if(w.helper&&!d.helper&&!d.special){ const n=tokensFor(w), need=regDucks(w).length, h=w.helper, hd=helperDuck(w), where=hd?w.areas[hd.area].name:"";
     msg=n<need?`${d.name} found! You got a ${h.token} for ${theH(h)} (${n} of ${need}).`:`${d.name} found! That's all ${need} ${h.plural}. Now tap ${theH(h)}${where?` in ${theArea(where)}`:""}!`; setTimeout(questPulse,60); }
-  if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.holiday}!`;
+  if(d.tier==="Holiday") msg=`You found the ${d.name}! Happy ${d.cheer||d.holiday}!`;
   else if(d.night) msg=`You found the ${d.name}! A night duck for your Duck Log.`;
   else if(d.special) msg=`You found the ${d.name}! It joins your special ducks.`;
   else if(every) msg=w.id==="courtyard"?"Every Courtyard duck found!":`Every ${w.name} duck found!`;
@@ -738,7 +743,7 @@ const HOLGIFT=`<svg width="22" height="22" viewBox="-13 -14 26 27" aria-hidden="
 function openHoliday(){ const [n,t]=holCount();
   openSheet(`<p class="note">Holiday ducks only visit in their month. Do the holiday task in their world, then search for the duck.</p><div class="hgrid">${HOL.map(h=>{ const got=S.found.has(h.id);
     return `<div class="hcard${holOn(h)&&!got?" now":""}${got?"":" locked"}"><svg viewBox="-48 -56 96 84" aria-hidden="true">${got?`<g class="bob">${h.art()}</g>`:`<g class="sil">${h.art()}</g>`}</svg>
-    <span class="mon">${got?"Found!":holGrace(h)?"A few more days":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes in ${h.month}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
+    <span class="mon">${got?"Found!":holGrace(h)?"A few more days":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes ${h.when||`in ${h.month}`}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
     ${HOLSOON.map(x=>`<div class="hcard soon"><svg viewBox="-48 -56 96 84" aria-hidden="true"><g class="sil">${toyDuck(YEL)}</g><text x="10" y="-12" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="30" fill="#fff">?</text></svg><span class="mon">Coming soon</span><b>${x.holiday} duck</b><small>Mitchell is still dreaming this one up. It will come in ${x.month}.</small></div>`).join("")}</div>`,`Holiday ducks: ${n} of ${t}`);
 }
 /*MINI*/

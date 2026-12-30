@@ -13,7 +13,8 @@ const worldsDone=()=>WORLDS.filter(w=>wFound(w)>=wTotal(w)).length;
 function bestLevels(){ const o={}; MINI.forEach(m=>{ const st=S.mg[m.id]; let b=0; if(st) for(const [l,s] of Object.entries(st.stars||{})) if(s>0) b=Math.max(b,+l); o[m.id]=b; }); return o; }
 if(window.QStats){
   QStats.snap=()=>({ducks:boardDucks(),worlds:worldsDone(),world_max:S.unlocked,points:S.pts,games:bestLevels(),
-    found:gameDucks().map(id=>[id,DUCK[id].name,DUCK[id].world])});
+    /* The server keeps up to 300 duck ids per player, so Wheezy's 94 void ducks only count in "ducks". Wheezy himself goes in the list. */
+    found:gameDucks().filter(id=>!DUCK[id].militia).concat(S.found.has("wz_wheezy")?["wz_wheezy"]:[]).map(id=>[id,DUCK[id].name,DUCK[id].world])});
   /* Only ping when progress actually changes, not on every save (moving between areas saves too). */
   let sig="";
   const progSig=()=>[S.found.size,boardDucks(),S.unlocked,S.pts,JSON.stringify(bestLevels())].join("|");

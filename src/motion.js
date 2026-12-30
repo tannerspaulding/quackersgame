@@ -131,7 +131,8 @@ const FX_SEEN="quackers-seen-v1";
 function fxSeen(){ try{ return new Set(JSON.parse(localStorage.getItem(FX_SEEN)||"[]")); }catch(e){ return new Set(); } }
 function fxMarkSeen(id){ const s=fxSeen(); s.add(id); try{ localStorage.setItem(FX_SEEN,JSON.stringify([...s])); }catch(e){} }
 /* Show it only for a world nobody has played yet, so worlds you already know don't replay it */
-const fxNewWorld=w=>!fxSeen().has(w.id)&&wFound(w)===0;
+let FX_QUIET=false; /* true while one of Wheezy's portals takes you to a world: no reveal, no side quest sheet */
+const fxNewWorld=w=>!FX_QUIET&&!fxSeen().has(w.id)&&wFound(w)===0;
 function fxReveal(w,after){
   fxMarkSeen(w.id);
   const h=w.helper, pal=["#FFE27A","#FF9EC7","#8FD0FF","#B5F2C2","#FFD3A8"];
@@ -139,10 +140,10 @@ function fxReveal(w,after){
   const toss=[[8,24,-40,-30,200,1.9],[78,46,40,-20,-160,2.05],[12,54,-30,20,120,2.2]].map(([x,y,fx,fy,r,dl])=>
     `<div class="toss" style="left:${x}%;top:${y}%;--fx:${fx}cqw;--fy:${fy}cqw;--r:${r}deg;--d:${dl}s">${sv("-14 -14 28 28",tossArt)}</div>`).join("");
   const live=fxScene(`<section class="fxreveal"><section class="fxw" aria-live="polite"><div class="bg"></div>${w.id==="gameland"?`<div class="board"></div>`:""}${toss}<div class="fxcol">
-    <div class="ribbon">New world · World ${w.n}</div>
+    <div class="ribbon">${w.ribbon||`New world · World ${w.n}`}</div>
     <div class="tilebox"><div class="fxrays"></div><div class="tile"><div class="face front">${sv("0 0 400 300",thumbOf(w),'preserveAspectRatio="xMidYMid slice"')}</div><div class="face back">?</div></div>
-      <div class="helper">${h?sv("-48 -54 96 90",h.art(false)):sv("-44 -54 88 86",toyDuck(YEL))}</div></div>
-    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${h?`Your helper is the ${fxEsc(h.name)}! Every duck you find gives you a ${fxEsc(h.token)}.`:"Ducks are hiding everywhere!"}</small></div>
+      <div class="helper">${w.face?sv("-48 -54 96 90",w.face()):h?sv("-48 -54 96 90",h.art(false)):sv("-44 -54 88 86",toyDuck(YEL))}</div></div>
+    <div class="name"${w.name.length>12?` style="font-size:calc(var(--u)*${w.name.length>16?6.4:7.4})"`:""}>${fxWord(w.name)}<small>${w.reveal?w.reveal:h?`Your helper is the ${fxEsc(h.name)}! Every duck you find gives you a ${fxEsc(h.token)}.`:"Ducks are hiding everywhere!"}</small></div>
     <button class="fxgo" type="button" id="revealGo">Let's go!</button>
   </div><canvas></canvas></section></section>`);
   const rv=$("done").querySelector(".fxreveal"), st=rv.querySelector(".fxw");
