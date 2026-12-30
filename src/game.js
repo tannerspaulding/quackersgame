@@ -18,6 +18,10 @@ const KEY="quackers-v3";
 const NOW_MONTH=(()=>{ try{ const m=+new URLSearchParams(location.search).get("month"); if(m>=1&&m<=12) return m-1; }catch(e){} return new Date().getMonth(); })();
 /* Today's day of the month. ?month= alone pretends it's the 15th; add ?day=30 to test the end of a holiday. */
 const NOW_DAY=(()=>{ try{ const q=new URLSearchParams(location.search), d=+q.get("day"); if(d>=1&&d<=31) return d; if(q.get("month")) return 15; }catch(e){} return new Date().getDate(); })();
+/* The Wheezy release opens at one moment for every player, wherever they live: January 1, 2027 at 12:00 AM Eastern (05:00 UTC).
+   Wheezy's World, the New Year's Eve Duck, the Wheezy shop things and the two pond pieces all wait for it, and nothing in the game
+   mentions them before. It goes by the real time, so ?month= and ?shopday= can't open them early. To test, set your computer's clock ahead. */
+const WZOPEN=Date.UTC(2027,0,1,5);
 const MONTH_DAYS=new Date(new Date().getFullYear(),NOW_MONTH+1,0).getDate();
 function load(){ try{ const j=JSON.parse(localStorage.getItem(KEY)||"null"); if(j&&typeof j==="object") return j; }catch(e){} return {}; }
 const SV=load();
@@ -68,15 +72,17 @@ const HOL=[{id:"turkey",name:"Turkey Duck",holiday:"Thanksgiving",m:10,month:"No
   hint:"Gobble gobble",task:"Find 6 acorns in The Backyard, then search for the duck.",say:"Hey, it's Thanksgiving! Collect 6 acorns from The Backyard to get the Turkey Duck to spawn. Good luck trying to find him!",item:"acorn",items:"acorns",icon:s=>acornIcon(s),tokens:{a1:"yard",a2:"yard",a3:"garden",a4:"pond",a5:"treetop",a6:"house"},art:()=>toyTurkey()},
  {id:"santa",name:"Santa Duck",holiday:"Christmas",m:11,month:"December",world:"snow",area:"peak",tier:"Holiday",
   hint:"Ho ho ho",task:"Find 6 presents in Snowy Peaks, then search for the duck.",say:"Hey, it's Christmas! Collect 6 presents from Snowy Peaks to get the Santa Duck to spawn. Good luck trying to find him!",item:"present",items:"presents",icon:s=>presentIcon(s),tokens:{p1:"igloo",p2:"rink",p3:"rink",p4:"cave",p5:"peak",p6:"igloo"},art:()=>toySanta()},
- {id:"newyear",name:"New Year's Eve Duck",holiday:"New Year's",cheer:"New Year",m:0,eve:true,visit:true,month:"January",when:"on New Year's Eve and stays all January",world:"mall",area:"hall",tier:"Holiday",
+ {id:"newyear",name:"New Year's Eve Duck",holiday:"New Year's",cheer:"New Year",m:0,opens:WZOPEN,visit:true,month:"January",world:"mall",area:"hall",tier:"Holiday",
   hint:"Look up!",task:"Find 6 paper lanterns in The Mall, then look up in the Mall Hall.",say:"Happy New Year! Collect 6 paper lanterns from The Mall, and the New Year's Eve Duck will float up above the Mall Hall. Don't forget to look up!",item:"lantern",items:"lanterns",done:"All 6 lanterns! They float up to the New Year's Eve Duck. Look up in the Mall Hall!",icon:s=>lanternIcon(s),tokens:{ny1:"hall",ny2:"hall",ny3:"phone",ny4:"pizza",ny5:"toys",ny6:"toys"},art:()=>toyNewYear()}];
 const cap=t=>t[0].toUpperCase()+t.slice(1);
 /* A holiday quest you already started stays for GRACE extra days into the next month, so nobody loses their tokens at midnight. */
 const GRACE=3;
 const holGrace=h=>!!h&&(h.m+1)%12===NOW_MONTH&&NOW_DAY<=GRACE&&tokGot(h)>0&&!S.found.has(h.id);
-/* eve:true = it already comes out on the last day of the month before (the New Year's Eve Duck, on December 31). */
-const holEve=h=>!!h.eve&&(h.m+11)%12===NOW_MONTH&&NOW_DAY===MONTH_DAYS;
-const holOn=h=>!!h&&(h.m===NOW_MONTH||holEve(h)||holGrace(h));
+/* opens = the exact moment a holiday duck first comes out. Before that it isn't shown or counted anywhere.
+   holEve: it is out, but this player's calendar still says the month before (9 PM on December 31 in California). */
+const holShown=h=>!h.opens||Date.now()>=h.opens||S.found.has(h.id);
+const holEve=h=>!!h.opens&&(h.m+11)%12===NOW_MONTH&&Date.now()>=h.opens&&Date.now()<h.opens+20*864e5;
+const holOn=h=>!!h&&holShown(h)&&(h.m===NOW_MONTH||holEve(h)||holGrace(h));
 const holLive=h=>holOn(h)&&!S.found.has(h.id);
 /* Days the holiday duck has left (today counts), or 0 when there's no need to say. Only said in the last 3 days. */
 function holLeft(h){ if(!holLive(h)||holEve(h)) return 0;
@@ -738,12 +744,12 @@ $("tabMenu").addEventListener("click",openMenu);
 
 /* Holiday ducks: the ones built so far count; future holidays show as coming soon. */
 const HOLSOON=[{holiday:"Halloween",month:"October"},{holiday:"Valentine's Day",month:"February"},{holiday:"St. Patrick's Day",month:"March"},{holiday:"April Fool's Day",month:"April"}];
-const holCount=()=>[HOL.filter(h=>S.found.has(h.id)).length,HOL.length];
+const holCount=()=>[HOL.filter(h=>S.found.has(h.id)).length,HOL.filter(holShown).length];
 const HOLGIFT=`<svg width="22" height="22" viewBox="-13 -14 26 27" aria-hidden="true">${presentIcon(1)}</svg>`;
 function openHoliday(){ const [n,t]=holCount();
-  openSheet(`<p class="note">Holiday ducks only visit in their month. Do the holiday task in their world, then search for the duck.</p><div class="hgrid">${HOL.map(h=>{ const got=S.found.has(h.id);
+  openSheet(`<p class="note">Holiday ducks only visit in their month. Do the holiday task in their world, then search for the duck.</p><div class="hgrid">${HOL.filter(holShown).map(h=>{ const got=S.found.has(h.id);
     return `<div class="hcard${holOn(h)&&!got?" now":""}${got?"":" locked"}"><svg viewBox="-48 -56 96 84" aria-hidden="true">${got?`<g class="bob">${h.art()}</g>`:`<g class="sil">${h.art()}</g>`}</svg>
-    <span class="mon">${got?"Found!":holGrace(h)?"A few more days":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes ${h.when||`in ${h.month}`}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
+    <span class="mon">${got?"Found!":holGrace(h)?"A few more days":holOn(h)?"Here this month":h.month}</span><b>${got?h.name:`${h.holiday} duck`}</b><small>${got?`Found in ${W[h.world].name}.`:`Comes in ${h.month}. ${h.task}${holLive(h)?` You have ${tokGot(h)} of ${tokAll(h)} ${h.items}.`:""}`}</small></div>`; }).join("")}
     ${HOLSOON.map(x=>`<div class="hcard soon"><svg viewBox="-48 -56 96 84" aria-hidden="true"><g class="sil">${toyDuck(YEL)}</g><text x="10" y="-12" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="30" fill="#fff">?</text></svg><span class="mon">Coming soon</span><b>${x.holiday} duck</b><small>Mitchell is still dreaming this one up. It will come in ${x.month}.</small></div>`).join("")}</div>`,`Holiday ducks: ${n} of ${t}`);
 }
 /*MINI*/

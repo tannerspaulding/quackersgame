@@ -2,19 +2,17 @@
    A limited-time world, Wheezy's World: 25 sky islands like the Shadowscape Duck's, with 94 void ducks hiding all over.
    Find all 94, then tap Wheezy in the middle: he opens a portal to each of his 6 generals, who hide in the normal worlds.
    94 + 6 = 100. Tap Wheezy again and he joins your ducks.
-   WHEN: only on the dates in WZRUNS (the player's own clock). To bring Wheezy back in another month, add one line there.
+   WHEN: only between the moments in WZRUNS, the same for every player (midnight Eastern is 05:00 UTC in winter, 04:00 in summer).
+     To bring Wheezy back in another month, add one line there.
      Somebody who has started gets WZGRACE extra days after the last day, the same as holiday ducks. After that everything they
      found is kept, and they carry on from there when he comes back.
    WHO: everybody, even with only one world open. His portals go to worlds that are still locked too.
    COUNTING: the 94, the generals and Wheezy count on Top Ducks. They are not in the ducks-found total, the world count,
      unlocking or Duck Master, because they are only here for a while.
    SAVED: found ducks in S.found like all others, and S.flags.wheezy.hunt = the general hunt has started. Save codes carry both.
-   TEST: ?month=1&day=10 (month 12 means December 2026, every other month means 2027). */
-const WZRUNS=[{from:"2026-12-31",to:"2027-01-31",until:"January 31"}];
+   TEST: set your computer's clock to January 2027. */
+const WZRUNS=[{from:WZOPEN,to:Date.UTC(2027,1,1,5),until:"January 31"}]; /* to = midnight at the end of January 31, Eastern */
 const WZGRACE=3, WZTOTAL=94;
-const wzDay=()=>{ let n=new Date(); try{ const q=new URLSearchParams(location.search), m=+q.get("month"); if(m>=1&&m<=12) n=new Date(m===12?2026:2027,m-1,NOW_DAY,12); }catch(e){}
-  return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
-const wzNum=d=>{ const [y,m,k]=d.split("-").map(Number); return Math.round(Date.UTC(y,m-1,k)/864e5); };
 
 /* ---------- The 94 void ducks: [name, what it carries, hint], four or three to a place ---------- */
 const WZPLACES={
@@ -221,7 +219,8 @@ const wzF=()=>S.flags.wheezy||(S.flags.wheezy={});
 const wzHunting=()=>!!(S.flags.wheezy&&S.flags.wheezy.hunt);
 const wzStarted=()=>wzMil()>0;
 /* The run that is on today (or its extra days, for someone who has started and hasn't finished), or null. */
-function wzRun(){ const t=wzNum(wzDay()); for(const r of WZRUNS){ if(t<wzNum(r.from)) continue; const over=t-wzNum(r.to); if(over<=0||(over<=WZGRACE&&wzStarted()&&!wzWon())) return Object.assign({left:over<=0?1-over:WZGRACE-over+1,extra:over>0},r); } return null; }
+function wzRun(){ const t=Date.now(), day=864e5; for(const r of WZRUNS){ if(t<r.from) continue; const extra=t>=r.to, end=r.to+(extra?WZGRACE*day:0);
+    if(t<end&&(!extra||(wzStarted()&&!wzWon()))) return Object.assign({left:Math.ceil((end-t)/day),extra},r); } return null; }
 const wzOn=()=>!!wzRun();
 const wzLeft=()=>{ const r=wzRun(); if(!r) return ""; return r.left===1?"Last day!":r.left<=3?`Only ${r.left} days left!`:r.extra?"":`Only here until ${r.until}`; };
 
@@ -330,6 +329,9 @@ let wzHintAt=0;
     b.setAttribute("aria-label",`Wheezy's World, a limited time adventure. ${line} ${n+k} of 100 found. ${wzLeft()}`);
     b.innerHTML=`<svg class="wzhp" viewBox="-46 -54 94 88" aria-hidden="true"><g class="bob">${toyWheezy()}</g></svg><span><em>${wzLeft()||"A few extra days!"}</em><b>Wheezy's World</b><small>${line}</small>${won?"":`<span class="wzhb">${wzBar(n+k,100)}<i>${n+k}/100</i></span>`}</span>`;
     b.addEventListener("click",()=>enterWorld("wheezy")); at.before(b); flush(); return r; }; }
+
+/* If the game is open on the home screen when everything opens, draw home again so it shows up right away. */
+{ const ms=WZOPEN-Date.now(); if(ms>0&&ms<7*864e5) setTimeout(()=>{ if(S.screen==="home"&&$("sheet").hidden&&$("done").hidden) goHome(); },ms+500); }
 
 /* ---------- Special ducks and Top Ducks ---------- */
 { const c0=specCount; specCount=function(){ const c=c0(); if(wzWon()){ c[0]++; c[1]++; } else if(wzOn()||wzStarted()) c[1]++; return c; }; }

@@ -13,8 +13,9 @@ const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
   +toyDuck({body:"#ffcb2f",wing:"#f0a500",beak:"#ff8a3d"},"crown")
   +`<g transform="translate(-24 6) rotate(-24)"><rect x="-2" y="-30" width="4" height="40" rx="2" fill="${G("#ffd45c")}" ${O2}/><circle cx="0" cy="-32" r="6" fill="${G("#ff6fa6")}" ${O2}/>${spark(0,-32,.5,"#fff6c9")}</g>`; }
-/* The day the Wheezy shop things and pond pieces arrive: the same day Wheezy's World opens. They stay for good. */
-const WZSHOP="2026-12-31";
+/* The Wheezy shop things and pond pieces arrive the moment Wheezy's World opens (WZOPEN in game.js), and stay for good.
+   at = that moment. from is only for the dot on the Shop tab: one day after the January 1 Friday drop, so they get their own dot. */
+const WZSHOP={at:WZOPEN,from:"2027-01-02"};
 const SHOP=[
  {id:"d_disco",kind:"duck",name:"Disco Duck",cost:100,tier:"Shop",c:{rainbow:true,beak:"#ff8a3d"},acc:"shades"},
  {id:"d_galaxy",kind:"duck",name:"Galaxy Duck",cost:100,tier:"Shop",c:{body:"#3b2a6b",wing:"#5a45a0",beak:"#ffcb2f"},acc:"glow"},
@@ -24,8 +25,8 @@ const SHOP=[
  {id:"c_blue",kind:"color",name:"Blue duck",cost:40,color:"blue"},
  {id:"c_pink",kind:"color",name:"Pink duck",cost:40,color:"pink"},
  {id:"c_green",kind:"color",name:"Green duck",cost:40,color:"green"},
- {id:"c_black",kind:"color",name:"Black duck",cost:40,color:"black",from:WZSHOP},
- {id:"c_golden",kind:"color",name:"Golden duck",cost:60,color:"golden",from:WZSHOP},
+ {id:"c_black",kind:"color",name:"Black duck",cost:40,color:"black",...WZSHOP},
+ {id:"c_golden",kind:"color",name:"Golden duck",cost:60,color:"golden",...WZSHOP},
  {id:"h_bowtie",kind:"hat",name:"Bow tie",cost:20,acc:"bowtie"},
  {id:"h_earmuff",kind:"hat",name:"Earmuffs",cost:25,acc:"earmuff"},
  {id:"h_tophat",kind:"hat",name:"Top hat",cost:30,acc:"tophat"},
@@ -38,9 +39,9 @@ const SHOP=[
  {id:"h_smock",kind:"hat",name:"Painter's smock",cost:40,acc:"assmock",from:"2026-12-25"},
  {id:"h_straw",kind:"hat",name:"Sunflower straw hat",cost:40,acc:"asstraw",from:"2026-12-25"},
  {id:"h_artist",kind:"hat",name:"Whole artist outfit",cost:90,acc:"asoutfit",from:"2026-12-25"},
- {id:"h_wztee",kind:"hat",name:"I Heart Wheezy t-shirt",cost:40,acc:"wztee",from:WZSHOP},
- {id:"h_angel",kind:"hat",name:"Angel outfit",cost:60,acc:"angel",vb:"-48 -62 96 90",from:WZSHOP},
- {id:"h_demon",kind:"hat",name:"Demon outfit",cost:60,acc:"demon",vb:"-46 -58 92 86",from:WZSHOP},
+ {id:"h_wztee",kind:"hat",name:"I Heart Wheezy t-shirt",cost:40,acc:"wztee",...WZSHOP},
+ {id:"h_angel",kind:"hat",name:"Angel outfit",cost:60,acc:"angel",vb:"-48 -62 96 90",...WZSHOP},
+ {id:"h_demon",kind:"hat",name:"Demon outfit",cost:60,acc:"demon",vb:"-46 -58 92 86",...WZSHOP},
  {id:"x_sparkle",kind:"hint",name:"Duck Sparkle",cost:20},
  /* Friday drops: each one shows up in the shop on its date (a Friday) and stays for good.
     Mitchell can swap any of these or add more: give it a "from" date and an acc from art.js / accs.js. */
@@ -52,10 +53,10 @@ const SHOP=[
 /* Today as YYYY-MM-DD on this device. Test a date with ?shopday=2026-12-11. */
 const shopDay=()=>{ try{ const q=new URLSearchParams(location.search).get("shopday"); if(/^\d{4}-\d\d-\d\d$/.test(q||"")) return q; }catch(e){}
   const n=new Date(); return `${n.getFullYear()}-${String(n.getMonth()+1).padStart(2,"0")}-${String(n.getDate()).padStart(2,"0")}`; };
-const shopLive=i=>!i.from||i.from<=shopDay();
+const shopLive=i=>i.at?Date.now()>=i.at:!i.from||i.from<=shopDay();
 const daysSince=d=>{ const [a,b,c]=d.split("-").map(Number), [x,y,z]=shopDay().split("-").map(Number); return Math.round((Date.UTC(x,y-1,z)-Date.UTC(a,b-1,c))/864e5); };
 /* "New" for a week after it arrives. The shop tab gets a dot until the player opens the shop (remembered on this device only). */
-const shopNew=i=>!!i.from&&shopLive(i)&&daysSince(i.from)<7;
+const shopNew=i=>!!i.from&&shopLive(i)&&(i.at?Date.now()-i.at<7*864e5:daysSince(i.from)<7);
 const SHOPSEEN="quackers-shopseen";
 const shopUnseen=()=>{ let seen=""; try{ seen=localStorage.getItem(SHOPSEEN)||""; }catch(e){} return SHOP.some(i=>shopNew(i)&&i.from>seen); };
 function shopMarkSeen(){ const n=SHOP.filter(shopNew).map(i=>i.from).sort().pop(); if(n) try{ localStorage.setItem(SHOPSEEN,n); }catch(e){} }

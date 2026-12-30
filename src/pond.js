@@ -19,8 +19,8 @@ const DECOR=[
  {id:"pd_dock",name:"Dock",cost:100,say:"Your ducks have a dock to hang out on!"},
  {id:"pd_fountain",name:"Fountain",cost:150,say:"Splash! A fountain in the middle of your pond!"},
  {id:"pd_house",name:"Duck house",cost:200,say:"Your ducks have a cozy duck house!"},
- {id:"pd_throne",name:"Wheezy's throne",cost:250,say:"Wheezy's throne! Who will sit in it first?",from:WZSHOP},
- {id:"pd_island",name:"Floating island",cost:300,say:"A piece of Wheezy's land floats over your pond!",from:WZSHOP}];
+ {id:"pd_throne",name:"Wheezy's throne",cost:250,say:"Wheezy's throne! Who will sit in it first?",...WZSHOP},
+ {id:"pd_island",name:"Floating island",cost:300,say:"A piece of Wheezy's land floats over your pond!",...WZSHOP}];
 const hasDecor=id=>S.own.includes(id);
 const pHash=s=>{ let h=7; for(let i=0;i<s.length;i++) h=(h*31+s.charCodeAt(i))>>>0; return h; };
 

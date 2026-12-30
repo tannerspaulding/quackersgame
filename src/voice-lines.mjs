@@ -13,7 +13,7 @@ function run(month){ const doc=fake(), store=new Map(), w={ console:{log(){},war
     location:new URL(`https://example.test/?night=0&month=${month}`),localStorage:{getItem:k=>store.get(k)??null,setItem:(k,v)=>store.set(k,String(v)),removeItem:k=>store.delete(k)},
     matchMedia:()=>({matches:true,addEventListener(){},addListener(){}}),addEventListener(){},removeEventListener(){},dispatchEvent(){},setTimeout:()=>0,clearTimeout(){},setInterval:()=>0,clearInterval(){},requestAnimationFrame:()=>0,cancelAnimationFrame(){},
     fetch:()=>Promise.reject(new Error("offline")),scrollTo(){},innerWidth:400,innerHeight:800,devicePixelRatio:1,history:{replaceState(){},pushState(){}},URL,URLSearchParams,crypto:globalThis.crypto,performance,getComputedStyle:()=>fake(),Event:class{},CustomEvent:class{},Image:class{},Audio:class{} };
-  w.sessionStorage=w.localStorage; w.window=w.self=w.globalThis=w; vm.createContext(w); vm.runInContext(js,w,{timeout:20000});
+  w.sessionStorage=w.localStorage; w.window=w.self=w.globalThis=w; vm.createContext(w); vm.runInContext("{ const n=Date.now; Date.now=()=>Math.max(n(),Date.UTC(2027,0,15)); }",w); /* lists lines that open later too, so Mitchell can record them ahead */ vm.runInContext(js,w,{timeout:20000});
   return JSON.parse(vm.runInContext(`(()=>{ const out=[], intro=[], art={}, st=setTimeout; let at; S.sound=true; say=(t,id)=>{ out.push([id,t,at]); return true; }; window.setTimeout=setTimeout=(f,ms)=>{ if(ms===350) f(); return 0; };
     for(const w of WORLDS){ const hd=helperDuck(w), hol=HOL.find(h=>h.world===w.id), sp=w.special; at=w.name;
       for(const H of [0,1,2]) for(const X of [0,1,2]) for(const O of [0,1,2]){ S.world=w.id; S.found.clear(); S.tokens.length=0;
