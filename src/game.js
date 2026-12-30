@@ -54,7 +54,7 @@ const door=(to,label,inner,soon)=>`<g class="door" ${soon?`data-soon="${soon}"`:
 const act=(name,label,inner)=>`<g class="act" data-act="${name}" tabindex="0" role="button" aria-label="${label}">${inner}</g>`;
 const helperAt=(w,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})" ${N}>${shadow(20)}<g class="bob">${w.helper.art(false)}</g></g>`;
 /* Each new world has a helper. Every duck you find gives you one of its tokens; hand them all over and the helper becomes the last duck. */
-const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s),bell:s=>bellIcon(s),pbrush:s=>pbrushIcon(s)};
+const ICONS={rock:s=>typeof rockIcon==="function"?rockIcon(s):"",fish:s=>fishIcon(s),ticket:s=>ticketIcon(s),gear:s=>gearIcon(s),feather:s=>featherIcon(s),gem:s=>gemIcon(s),dice:s=>diceIcon(s),key:s=>keyIcon(s),carrot:s=>carrotIcon(s),wballoon:s=>wballoonIcon(s),bone:s=>boneIcon(s),qball:s=>qballIcon(s),crayon:s=>crayonIcon(s),whistle:s=>whistleIcon(s),pencil:s=>pencilIcon(s),mappiece:s=>mapPieceIcon(s),bandage:s=>bandageIcon(s),bell:s=>bellIcon(s),pbrush:s=>pbrushIcon(s),parcel:s=>parcelIcon(s),casefile:s=>caseIcon(s)};
 const regDucks=w=>(w.ducks||[]).filter(d=>!d.helper);
 const helperDuck=w=>(w.ducks||[]).find(d=>d.helper);
 /* "the Bunny", but a helper with a real name (proper:true) goes without the "the": "French Foxter". */
@@ -108,8 +108,8 @@ function SQ(wid,x,y,s){ const sp=spOf(wid); if(THUMB||!sp||S.found.has(sp.id)||t
 const WORLDS=[/*WORLDS*/];
 const SOON=[/*SOON*/];
 function WORLDS_REF(id){ return WORLDS.concat(SOON).find(w=>w.id===id); }
-/* The Courtyard (courtyard.js) sits between two worlds: no home tile and no place in the unlock order, but its ducks count. */
-const BRIDGES=[COURTYARD];
+/* The Courtyard (courtyard.js) and Honk Honk Highway (highway.js) each sit between two worlds: no home tile and no place in the unlock order, but their ducks count. */
+const BRIDGES=[COURTYARD,HIGHWAY];
 const ALLW=WORLDS.concat(BRIDGES);
 const W=Object.fromEntries(ALLW.map(w=>[w.id,w]));
 const DUCK={}; WORLDS.concat(SOON,BRIDGES).forEach(w=>(w.ducks||[]).forEach(d=>{d.world=w.id; DUCK[d.id]=d;}));
@@ -462,9 +462,9 @@ function paint(el=layer()){ if(!el) return; const svg=el.querySelector("svg"); i
   svg.style.width=w+"px"; svg.style.height=h+"px"; svg.style.transform="none"; if(el.edgeKey) edgeFill(el); nightPaint(el); }
 function aim(){ fit(); CAM.x=CAM.minX; CAM.y=CAM.minY; }
 addEventListener("resize",()=>{ if(S.screen!=="world") return; aim(); paint(); renderHud(false); });
-/* A place in another world is written "world:area" (the Courtyard's gates). */
+/* A place in another world is written "world:area" (the gates of the Courtyard and the highway). A world with a long name can have a short one for its arrow. */
 const xPlace=to=>{ const i=String(to).indexOf(":"); return i<0?{w:S.world,a:to}:{w:to.slice(0,i),a:to.slice(i+1)}; };
-const placeName=to=>{ const p=xPlace(to); return p.w===S.world?W[S.world].areas[p.a].name:W[p.w].name; };
+const placeName=to=>{ const p=xPlace(to); return p.w===S.world?W[S.world].areas[p.a].name:W[p.w].short||W[p.w].name; };
 function show(id,dir){
   const xp=xPlace(id), crossed=xp.w!==S.world;
   if(crossed){ S.world=xp.w; id=xp.a; $("title").textContent=W[S.world].name; }
@@ -609,6 +609,7 @@ function doAct(k,a){
   if(k==="helper"){ giveHelper(a); return; }
   if(k==="artshop"){ pop(); openShop(); return; } /* Kingsley's art counter in Masterquack Studio opens the same shop */
   const fact=(W[S.world].facts||{})[k]; if(fact){ pop(); toast(fact); return; } /* a picture or statue that tells you something, every time you tap it */
+  const tap=(W[S.world].taps||{})[k]; if(tap){ tap(a); return; } /* things that do something every time: honk at a car, pop bubble wrap */
   if(k==="cygate"){ toast(cyLocked(S.world),3600); blip(); return; } /* the Courtyard gate: locked until both worlds are beaten */
   const w=W[S.world], F=S.F, m=(w.msg||{})[k];
   if(k==="chest"){ if(!F.key){ toast("Locked tight. A key must be hiding somewhere dark."); blip(); return; } F.chest=1; toast("The key fits. The chest pops open!"); }

@@ -33,6 +33,9 @@ const NIGHT_LOOK={
  sketch:{yard:"out",garden:"out",pond:"out",treetop:"out",street:"out",park:"out",clouds:"out",ff:{yard:5,garden:7,pond:5,treetop:3,park:5}},
  silk:{all:"none"},
  studio:{garden:"out",hill:"none",ff:{garden:6}},
+ duckazon:{drone:"out",dock:"out"},
+ robobank:{yard:"out",ff:{yard:3}},
+ highway:{road:"out",truck:"in",ff:{road:5}},
  flock:{pond:"out",marsh:"out",meadow:"out",sky:"out",farm:"out",ff:{marsh:6,meadow:6,farm:3,pond:3}}
 };
 /* Open sky in each outdoor place, measured from the daytime pictures: in-picture star spots, whether the sky
@@ -66,6 +69,12 @@ Object.assign(NIGHT_SKY,{
  "flock.farm":{s:[[160,30],[200,80],[260,20],[300,90],[320,40],[20,30],[160,110],[380,110],[240,120],[140,70],[400,80],[120,20]],t:1,L:130,R:130,m:[360,40]}});
 /* Masterquack Studio: only the garden has a daytime sky (Starry Hill is always night). */
 Object.assign(NIGHT_SKY,{"studio.garden":{s:[[100,20],[130,70],[180,30],[210,80],[260,24],[290,70],[310,120],[390,100],[120,120],[170,110],[280,140],[240,50]],t:1,L:140,R:140,m:[344,44]}});
+/* Duckazon, Robo Mail and Bank Industries and Honk Honk Highway: open sky picked by hand. */
+Object.assign(NIGHT_SKY,{
+ "duckazon.drone":{s:[[20,90],[100,20],[150,40],[210,24],[250,70],[300,30],[380,60],[120,96],[390,110],[330,120],[20,12],[180,80]],t:1,L:110,R:110},
+ "duckazon.dock":{s:[[290,20],[310,70],[390,20],[330,110],[385,90],[284,110],[380,128],[300,48]],t:1,L:0,R:130},
+ "robobank.yard":{s:[[10,20],[80,20],[100,60],[20,80],[60,100],[110,110],[14,130],[90,134]],t:1,L:130,R:0},
+ "highway.road":{s:[[60,-20],[340,-20],[120,60],[170,70],[230,64],[280,58],[150,90],[250,88]],t:1,L:60,R:60}});
 /* Places whose sun is drawn by hand rather than with sun(): the moon goes right over it. */
 const NIGHT_MOON={"antique.garden":[330,40],"gameland.road":[340,44]};
 

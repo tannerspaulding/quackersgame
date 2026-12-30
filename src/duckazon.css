@@ -1,0 +1,4 @@
+/* Duckazon, Robo Mail and Bank Industries and Honk Honk Highway: belts, drones, gears and traffic (helpers in duckazonart.js) */
+@keyframes mvx{from{transform:translate(var(--a),var(--y))}to{transform:translate(var(--b),var(--y))}}
+@keyframes mvblink{0%,100%{opacity:1}50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.mv{animation:none!important}}

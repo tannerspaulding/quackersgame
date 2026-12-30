@@ -6,15 +6,18 @@
    The Courtyard is not a world tile: you walk in through either gate, and walking out the other side takes you into the
    other world. */
 const CY_PAIR=["school","sports"];
+/* Shared by every connected pair of worlds (the Courtyard here, Honk Honk Highway in highway.js). The place between them is a
+   "bridge": it names its two worlds in pair and says its lines in words. */
 function cyBeat(id){ const w=typeof W!=="undefined"&&W[id]; return !!w&&wFound(w)>=wTotal(w); }
-function cyOpen(){ return CY_PAIR.every(cyBeat); }
-const cyOther=id=>CY_PAIR.find(x=>x!==id);
+const brOpen=b=>b.pair.every(cyBeat);
+const brOf=wid=>BRIDGES.find(b=>b.pair.includes(wid));
+function cyOpen(){ return brOpen(COURTYARD); }
+const cyOther=id=>brOf(id).pair.find(x=>x!==id);
 /* The locked gate's line, from either side. */
-function cyLocked(id){ const me=W[id], other=W[cyOther(id)]; return `This gate is locked! Beat ${me.name} and its connecting world, ${other.name}, to open it.`; }
+function cyLocked(id){ return brOf(id).words.locked(W[id],W[cyOther(id)]); }
 /* A line for the every-duck-found card of either world. */
-function cyLine(w){ if(!w||!CY_PAIR.includes(w.id)) return "";
-  if(cyOpen()) return `A new area has appeared! The Courtyard now connects ${W[CY_PAIR[0]].name} and ${W[CY_PAIR[1]].name}. Head to the gate to explore it.`;
-  return `Something is waiting behind the gate. Beat ${W[cyOther(w.id)].name} too to open it!`; }
+function cyLine(w){ const b=w&&brOf(w.id); if(!b) return "";
+  return brOpen(b)?b.words.open(W[b.pair[0]],W[b.pair[1]]):b.words.wait(W[cyOther(w.id)]); }
 
 Object.assign(ACC,{
   cyspin:()=>`<path d="M-26 -4 L-30 -26" stroke="${INK}" stroke-opacity=".35" stroke-width="3.4" stroke-linecap="round"/><g transform="translate(-30 -32)"><ellipse rx="16" ry="5" fill="${G("#ffd25c")}" ${O2}/><ellipse rx="12" ry="3.4" fill="#ffb347"/><circle cx="-5" cy="-.6" r="1.8" fill="#e0483a"/><circle cx="4" cy=".6" r="1.8" fill="#e0483a"/><circle cx="9" cy="-1" r="1.4" fill="#e0483a"/></g><path d="M-48 -38 q4 -6 10 -6 M-12 -26 q-4 6 -10 6" fill="none" stroke="#ffffff" stroke-width="2" stroke-linecap="round" opacity=".9"/>`,
@@ -52,7 +55,12 @@ function cyGate(wid,side){
   return open?door("courtyard:yard","Go through the gate to the Courtyard",art):act("cygate","A locked gate",art);
 }
 
-const COURTYARD={id:"courtyard",name:"The Courtyard",start:"yard",courtyard:true,
+const COURTYARD={id:"courtyard",name:"The Courtyard",start:"yard",courtyard:true,pair:CY_PAIR,
+ words:{locked:(me,other)=>`This gate is locked! Beat ${me.name} and its connecting world, ${other.name}, to open it.`,
+  open:(a,b)=>`A new area has appeared! The Courtyard now connects ${a.name} and ${b.name}. Head to the gate to explore it.`,
+  wait:o=>`Something is waiting behind the gate. Beat ${o.name} too to open it!`,
+  logDone:"Every Courtyard duck found!",logOpen:n=>`The gate is open. ${n} Courtyard duck${n===1?" is":"s are"} still hiding.`,
+  logLocked:(a,b)=>`Behind the locked gate. Beat ${a.name} and ${b.name} to open it.`},
  ducks:[
   {id:"cy_pizzadunk",name:"Pizza Dunk Duck",tier:"Sneaky",area:"yard",c:{body:"#ffb36b",wing:"#a583ee",beak:"#ffd23f"},acc:"spjersey spband cyspin",hint:"Spinning a pizza by the four-square court"},
   {id:"cy_bookguard",name:"Bookworm Lifeguard Duck",tier:"Tricky",area:"yard",c:{body:"#c9e6ff",wing:"#ffe0a0",beak:"#ff8a3d"},acc:"spvisor scround scread",hint:"Reading on top of the tall lookout chair"},
@@ -87,7 +95,7 @@ const COURTYARD={id:"courtyard",name:"The Courtyard",start:"yard",courtyard:true
   ${door("school:playground","Back through the gate to Quackers Academy",`<g><rect x="0" y="92" width="34" height="114" fill="transparent"/><rect x="0" y="96" width="8" height="110" fill="${G("#c45a3c")}" ${O2}/><path d="M8 112 L22 120 V200 L8 202" fill="#3b4a6a" opacity=".35"/>${wSign(40,262,"SCHOOL","left")}</g>`)}
   ${door("sports:soccer","Through the gate to Badgers Get Sporty",`<g><rect x="366" y="92" width="34" height="114" fill="transparent"/><rect x="392" y="96" width="8" height="110" fill="${G("#c45a3c")}" ${O2}/><path d="M392 112 L378 120 V200 L392 202" fill="#3b4a6a" opacity=".35"/>${wSign(352,262,"SPORTS","right")}</g>`)}`}},
  msg:{cybin:"Boing boing! The balls bounce everywhere.",cychalk:"You tip over the chalk bucket. Tweet!"}};
-/* The Courtyard's own ducks show at the bottom of both worlds' Duck Logs. */
-function cyLogRow(){ const C=COURTYARD, f=wFound(C), t=wTotal(C), open=cyOpen();
-  const note=open?(f>=t?"Every Courtyard duck found!":`The gate is open. ${t-f} Courtyard duck${t-f===1?" is":"s are"} still hiding.`):`Behind the locked gate. Beat ${W[CY_PAIR[0]].name} and ${W[CY_PAIR[1]].name} to open it.`;
-  return `<p class="note cynote"><b>The Courtyard: ${f} of ${t}</b><br>${note}</p><div class="cards">${wDucks(C).map(d=>duckCard(d,S.found.has(d.id))).join("")}</div>`; }
+/* The ducks between two worlds show at the bottom of both worlds' Duck Logs. */
+function cyLogRow(w){ const C=brOf(w.id), f=wFound(C), t=wTotal(C), [a,b]=C.pair.map(id=>W[id]);
+  const note=!brOpen(C)?C.words.logLocked(a,b):f>=t?C.words.logDone:C.words.logOpen(t-f);
+  return `<p class="note cynote"><b>${C.name}: ${f} of ${t}</b><br>${note}</p><div class="cards">${wDucks(C).map(d=>duckCard(d,S.found.has(d.id))).join("")}</div>`; }
