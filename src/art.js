@@ -53,6 +53,12 @@ const ACC={
 /* Things a duck wears behind its head (drawn first). */
 const BACK={
   mane:()=>`<g>${Array.from({length:12},(_,i)=>{const an=i*Math.PI/6, x=12+Math.cos(an)*19, y=-17+Math.sin(an)*19; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8.5" fill="${G(i%2?"#e08a2e":"#f2a541")}" ${O2}/>`;}).join("")}</g>`};
+/* Extra parts that belong to a duck's color, drawn over the face but under hats (c.over). */
+const OVER={
+  /* The bomb robot: a glowing red robot eye, a bolt on the cheek and a lit fuse on the tail. */
+  bombbot:()=>`<circle cx="17" cy="-21" r="7" fill="#1b1e2a" stroke="#aeb9cc" stroke-width="2.2"/><circle cx="17" cy="-21" r="4.4" fill="#ff3b30"/><circle cx="18.6" cy="-22.8" r="1.5" fill="#fff"/><circle cx="17" cy="-21" r="6" fill="#ff3b30" opacity=".22"/>
+   <circle cx="3" cy="-13" r="3.2" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2"/><path d="M1.4 -14.6 L4.6 -11.4" stroke="#2a3040" stroke-width="1.3" stroke-linecap="round"/>
+   <rect x="-35.5" y="-26" width="7.4" height="6" rx="1.6" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2" transform="rotate(-14 -32 -23)"/><path d="M-32.6 -26 Q-34 -36 -26 -37 Q-20 -38 -21 -44" fill="none" stroke="#d8b27c" stroke-width="2.8" stroke-linecap="round"/><g class="bfuse">${spark(-21,-47,.95,"#ffb627")}<circle cx="-21" cy="-47" r="2.6" fill="#fff6c9"/></g>`};
 function toyDuck(c,acc="",extra=""){
   const keys=acc?acc.split(" "):[], back=keys.map(k=>BACK[k]?BACK[k]():"").join("");
   const a=keys.map(k=>ACC[k]?ACC[k]():"").join("");
@@ -67,7 +73,7 @@ function toyDuck(c,acc="",extra=""){
   <ellipse cx="5" cy="-27" rx="5.5" ry="3" fill="#fff" opacity=".8" transform="rotate(-32 5 -27)"/>
   <ellipse cx="21" cy="-11" rx="3.8" ry="2.3" fill="#ff8fb1" opacity=".75"/>
   ${c.dark?`<ellipse cx="17" cy="-21" rx="5.2" ry="6.2" fill="#fff"/>`:""}<ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>
-  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>${c.gold?GLINT():""}
+  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>${c.gold?GLINT():""}${c.over&&OVER[c.over]?OVER[c.over]():""}
   ${a}${extra}`;
 }
 const GHOST={body:"#c9dcec",wing:"#b6cde2",beak:"#c9dcec"};

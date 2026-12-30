@@ -1,0 +1,7 @@
+/* Battle rings in the Duck Pond (Dec 30) */
+.pduck .bwpn{display:none}.pduck.armed .bwpn{display:inline}
+.bsay{animation:bsay 1.1s ease-out forwards}.bsay.big{animation-duration:1.9s}
+@keyframes bsay{0%{opacity:0;transform:translateY(8px)}14%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+.bbar{transform-box:fill-box;transform-origin:50% 90%}.bbar.rock{animation:brock .5s ease-out}
+@keyframes brock{30%{transform:rotate(16deg)}65%{transform:rotate(-9deg)}}
+@media (prefers-reduced-motion:reduce){.bsay,.bbar.rock{animation:none}}

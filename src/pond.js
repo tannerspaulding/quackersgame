@@ -9,7 +9,8 @@
      one dives under and a different duck pops up, so every duck you own gets its turn.
    Saved in S.own as pd_* ids, so save codes and old saves keep working with no change.
    Hook for later (shiny ducks, night ducks): push a function onto POND_EXTRA that returns more ducks for the pond,
-   like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}]. */
+   like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}].
+   - Battle ducks (battle.js) pull out silly weapons in the battle rings. No battle ducks, no rings: the pond stays as it was. */
 const POND_EXTRA=[];
 /* Shiny ducks you caught swim too, sparkles and all (read straight from the save, so nothing new is written). */
 if(typeof shinyArt==="function") POND_EXTRA.push(()=>WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id)
@@ -141,13 +142,13 @@ function pondBack(L,props){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0,
   if(hasDecor("pd_island")){ const g=islandGeo(L), y=g.y+ISL.ry*g.s; put(y,at(g,islandBack())+guest(g,-2,-24,.6,1),"isl"); put(y+.2,at(g,islandFront()),"isl"); }
   return s; }
 /* The places ducks can't swim into, padded for a duck's size (sc). Ellipses have e:1. */
-function pondBlocks(L,sc){ const B=[], px=34*sc;
+function pondBlocks(L,sc,soft){ const B=[], px=34*sc;
   if(hasDecor("pd_dock")){ const g=dockGeo(L); B.push({x0:-99,x1:g.ex+px,y0:g.y-16*sc,y1:g.front+10*g.s}); }
   if(hasDecor("pd_fountain")){ const f=fountGeo(L); B.push({e:1,x:f.cx,y:f.cy+4*f.s,rx:50*f.s+px,ry:16*f.s+14*sc}); }
   if(hasDecor("pd_house")){ const h=houseGeo(L); B.push({x0:h.x-28*h.s-px,x1:h.x+12*h.s+px,y0:-99,y1:h.y+44*h.s+14*sc}); }
   if(hasDecor("pd_island")){ const g=islandGeo(L), k=g.s; B.push({x0:g.x-ISL.rx*k-px*.7,x1:g.x+ISL.rx*k+px*.7,y0:-99,y1:g.y+(ISL.deep*.5)*k+30*sc},{x0:g.x-ISL.rx*.55*k-px*.6,x1:g.x+ISL.rx*.55*k+px*.6,y0:-99,y1:g.y+(ISL.deep+8)*k+34*sc}); }
   if(hasDecor("pd_throne")){ const g=throneGeo(L); B.push({x0:g.x-46*g.s-px,x1:9999,y0:g.y-46*g.s,y1:g.y+20*g.s+30*sc}); }
-  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>B.push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
+  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>(soft||B).push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
   return B; }
 function inBlock(B,x,y){ return B.some(b=>b.e?((x-b.x)/b.rx)**2+((y-b.y)/b.ry)**2<1:x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1); }
 
@@ -194,7 +195,7 @@ function makePond(svg,L,opt={}){
     for(const d of can){ const t=t0;
       if(inBlock(B,t.x,t.y)||!clear(d,t)) continue; d.mode="go"; d.wait=0; d.t=t; d.sy=null; return; } }
   function onArrive(d){ if(d.mode==="go"&&d.via){ d.t=d.via; d.via=null; return true; }
-    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); d.el.classList.add("ondock"); d.sy=s.air;
+    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); if(!s.wet) d.el.classList.add("ondock"); d.sy=s.air;
       jump(d,q.x,q.y,()=>settle(d,s),{high:s.high,to:s}); return true; }
     if(d.mode==="go"){ d.el.classList.add("ondock"); d.sy=dock.front+.5;
       jump(d,d.x,dock.y+dock.d*.66,()=>{ d.mode="sit"; d.sit=3+Math.random()*3; }); return true; }
@@ -218,7 +219,7 @@ function makePond(svg,L,opt={}){
   /* Keep at least one duck swimming (unless you only have one). */
   const roomUp=()=>P.swim.length===1?!P.swim[0].seat:P.swim.filter(d=>!d.seat).length>1;
   /* Somebody nearby who can swim straight to the hop-up spot, or else somebody who can get there with one turn. */
-  function callUp(s){ const can=P.swim.filter(d=>!d.held&&!d.mode&&!d.seat); if(!can.length||!roomUp()) return false;
+  function callUp(s){ const can=P.swim.filter(d=>!d.held&&!d.mode&&!d.seat&&(!s.only||s.only(d.e))); if(!can.length||!roomUp()) return false;
     const any=a=>a[Math.floor(Math.random()*a.length)], send=(d,t,via)=>{ d.seat=s; s.who=d; d.mode="go"; d.wait=0; d.t={x:t.x,y:t.y}; d.via=via||null; return true; };
     const spots=s.off.filter(o=>!inBlock(B,o.x,o.y)&&o.x>=area.a-6&&o.x<=area.b+6&&o.y<=area.d);
     for(const o of spots){ const d=any(can.filter(c=>clear(c,o)).sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y)).slice(0,4)); if(d) return send(d,o); }
@@ -228,19 +229,25 @@ function makePond(svg,L,opt={}){
   seats.slice().reverse().forEach(s=>{ s.wait=s.rest+Math.random()*3; if(s.id==="grass"||!roomUp()) return;
     const free=P.swim.filter(d=>!d.seat), d=(s.id==="throne"&&free.find(x=>x.e.key==="you"))||free.find(x=>x.e.key!=="you")||free[0]; if(!d) return;
     d.seat=s; s.who=d; d.wait=0; d.el.classList.add("ondock"); settle(d,s); });
-  if(isl.length) moveIsland(); sortAll();
+  /* The battle rings, only in the big pond and only once you have a battle duck. */
+  const nBattle=roster.filter(e=>e.battle).length; let battle=null;
+  if(opt.tap&&nBattle){ const soft=[], solid=pondBlocks(L,scale,soft).concat(hasDecor("pd_fountain")?[{x0:fountGeo(L).cx-32,x1:fountGeo(L).cx+32,y0:fountGeo(L).cy-66,y1:fountGeo(L).cy}]:[]), offs=seats.flatMap(s=>s.off).concat(dock?[{x:lerp(dock.sx+dock.len*.4,dock.ex-14*dock.s,.5),y:dock.front+10*dock.s+16*scale+2}]:[]);
+    battle=pondBattle({L,svg,layer,props,B,solid,soft,offs,area,scale,seats,P,callUp,settle});
+    P.swim.forEach(d=>{ if(!d.mode&&!d.seat&&inBlock(B,d.x,d.y)){ const p=pick(); d.x=p.x; d.y=p.y; } if(!d.mode&&!d.seat){ d.t=next(d); place(d); } }); P.battle=battle; }
+  if(isl.length) moveIsland(); sortAll(); flush();
   let last=performance.now(), sortT=0, swapT=opt.swap||6.5, hopT=dock?4+Math.random()*4:0;
   function step(now){ if(P.stopped) return; if(!svg.isConnected||(opt.alive&&!opt.alive())){ P.stopped=true; return; }
     const dt=Math.min(.05,(now-last)/1000); last=now;
     if(!document.hidden&&!reduce){
       clock+=dt; push=Math.max(0,push-dt*.45); if(isl.length) moveIsland();
-      seats.forEach(s=>{ if(!s.who&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
+      if(battle) battle.tick(dt,clock);
+      seats.forEach(s=>{ if(!s.who&&!s.wet&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
       for(const d of P.swim){
         if(d.mode==="jump"){ const j=d.j; j.t=Math.min(1,j.t+dt/(j.high?.95:.55));
           if(j.to){ const q=j.to.at(); j.tx=q.x; j.ty=q.y; d.rot=q.r*j.t; d.ps=lerp(sizeAt(j.fy),j.to.size,j.t); } else if(j.from) d.ps=lerp(j.from,sizeAt(j.ty),j.t);
           d.x=lerp(j.fx,j.tx,j.t); d.y=lerp(j.fy,j.ty,j.t); place(d,(j.high||28*scale)*4*j.t*(1-j.t)); if(j.t>=1){ d.mode=null; j.then&&j.then(); } continue; }
         if(d.hop!=null&&!d.el.classList.contains("ondock")){ d.hop=Math.min(1,d.hop+dt/.45); place(d,22*sizeAt(d.y)*Math.sin(Math.PI*d.hop)); if(d.hop>=1) d.hop=null; }
-        if(d.mode==="seat"){ inSeat(d,d.seat); if(!d.held&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
+        if(d.mode==="seat"){ inSeat(d,d.seat); if((!d.held||d.seat.wet)&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
         if(d.mode==="sit"){ if(d.held) continue; d.sit-=dt; if(d.sit<=0) jump(d,d.x,dock.front+10*dock.s+16*scale+2,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.mode=null; d.t=next(d); try{ pop(); }catch(e){} }); continue; }
         if(d.held) continue;
         if(d.wait>0){ d.wait-=dt; continue; }
@@ -254,9 +261,15 @@ function makePond(svg,L,opt={}){
       if(P.queue.length){ swapT-=dt; if(swapT<=0){ swapT=opt.swap||6.5; swap(); } } }
     requestAnimationFrame(step); }
   /* One duck dives under, the next one in line pops up somewhere else. */
-  function swap(){ const can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"); if(!can.length) return;
+  function swap(){ let can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"), at=0; if(!can.length) return;
+    /* Keep up to four battle ducks swimming, so the rings always have somebody to call. A battle duck only swaps with another one. */
+    if(nBattle){ const next=P.queue.findIndex(e=>e.battle), now=P.swim.filter(d=>d.e.battle).length;
+      if(now<Math.min(4,nBattle)&&next>=0){ at=next; can=can.filter(d=>!d.e.battle); }
+      else if(next>=0&&can.some(d=>d.e.battle)&&Math.random()<.4){ at=next; can=can.filter(d=>d.e.battle); }
+      else { can=can.filter(d=>!d.e.battle); at=Math.max(0,P.queue.findIndex(e=>!e.battle)); if(P.queue[at].battle) return; }
+      if(!can.length) return; }
     const d=can[Math.floor(Math.random()*can.length)], dv=d.el.querySelector(".pdive"); d.held=true; if(dv) dv.classList.add("down");
-    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.shift(),true); sortAll(); flush(); },650); }
+    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.splice(at,1)[0],true); sortAll(); flush(); },650); }
   requestAnimationFrame(step);
   if(opt.tap) svg.addEventListener("click",ev=>{ const k=ev.target.closest(".pduck"); if(k) tapDuck(P,k,top); });
   if(opt.tap) svg.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.closest(".pduck")){ ev.preventDefault(); tapDuck(P,ev.target.closest(".pduck"),top); } });
@@ -270,7 +283,7 @@ function tapDuck(P,k,top){ const d=P.swim.find(x=>x.el===k); if(!d) return;
   top.querySelectorAll(`[data-for="${d.e.key}"]`).forEach(n=>n.remove());
   const s=parseFloat(k.firstChild.getAttribute("transform").split(" ")[1])||.6, y=d.y-64*s, x=Math.max(70,Math.min(P.svg.viewBox.baseVal.width-70,d.x));
   const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pname"); g.dataset.for=d.e.key; g.setAttribute("pointer-events","none");
-  const tierTxt=d.e.tier==="You"?"That's you!":d.e.tier;
+  const tierTxt=d.e.tier==="You"?"That's you!":d.e.sub||d.e.tier;
   g.innerHTML=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="17" fill="#fff" stroke="${INK}" stroke-width="4.4" paint-order="stroke" stroke-linejoin="round">${d.e.name}</text><text x="${x.toFixed(1)}" y="${(y+15).toFixed(1)}" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="11.5" fill="${INK}" stroke="#fff" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">${tierTxt}</text>${d.e.tier==="Legendary"||d.e.tier==="Shiny"?spark(x-12-d.e.name.length*4.4,y-6,.8)+spark(x+12+d.e.name.length*4.4,y-10,.6):""}`;
   top.appendChild(g); setTimeout(()=>g.remove(),1800); }
 

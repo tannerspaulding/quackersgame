@@ -1,0 +1,34 @@
+/* Bomber Birds (Dec 30). --u is a tree's width, set in bombFit. */
+#scrEgg.bombs{background:#58ab42}#scrEgg.bombs .field{isolation:isolate}
+@media (orientation:portrait){#scrEgg.bombs .field{width:100vw;height:100dvh;aspect-ratio:auto}#scrEgg.bombs .ehud{top:max(10px,env(safe-area-inset-top))}}
+#scrEgg.bombs .ehud{z-index:9}#scrEgg.bombs .mob:not(.bbtn){pointer-events:none}#scrEgg.bombs .ftext{z-index:8;font-size:max(1rem,calc(var(--u)*.15));color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.bpath{left:50%;width:106%;height:calc(var(--u)*.34);background:linear-gradient(#e2bd84,#c99a5e);border:2px solid rgba(23,58,94,.28);border-width:2px 0;z-index:1}
+.bpath::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(122,78,44,.35) 0 2.5px,transparent 3px) 0 0/46px 21px}
+.btrunk{transform:translateX(-50%);width:calc(var(--u)*.24);background:linear-gradient(90deg,#8a5a33,#b98350 38%,#7a4e2c);border:2px solid rgba(23,58,94,.3);border-top:0;border-radius:0 0 6px 6px;z-index:1}
+.bbranch{width:calc(var(--u)*.6);z-index:1}.bcrown{width:calc(var(--u)*1.16);z-index:1}
+.bnest{width:calc(var(--u)*.42);z-index:1}.begg{width:calc(var(--u)*.22);z-index:1;transition:opacity .12s}
+.begg.gone{opacity:0;transition:none}.begg.fall2{z-index:6}
+.r1.btrunk,.r1.bbranch,.r1.bcrown,.r1.bnest,.r1.begg,.r1.bpath{z-index:3}
+.bbtn{width:calc(var(--u)*.5);z-index:7;cursor:pointer}
+.bbtn::before{content:"";position:absolute;inset:-22% -16%;border-radius:50%}
+.bbtn .bcap{transition:transform .08s}.bbtn.off .bcap{transform:translateY(4px);filter:grayscale(.85) brightness(.92)}
+.bbtn.press .bcap{animation:bpress .2s ease-out}
+@keyframes bpress{40%{transform:translateY(5px)}}
+.bbtn.now svg{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffe066)}.bbtn.now{animation:bnow .4s ease-in-out infinite}
+@keyframes bnow{50%{scale:1.12}}
+.bsnake{width:calc(var(--u)*.98);z-index:2;transform:translate(-50%,-80%)}.bsnake.r1{z-index:4}
+.bsnake.left svg{transform:scaleX(-1)}.bsnake.out{opacity:.92}
+.bsh1{animation:bstep .24s ease-in-out infinite}.bsh2{animation:bstep .24s ease-in-out -.12s infinite}
+@keyframes bstep{50%{transform:translate(3px,-5px)}}
+.bdiz{animation:bdiz .5s steps(2) infinite}@keyframes bdiz{50%{opacity:.3}}
+.btong{animation:btong .7s steps(2) infinite}@keyframes btong{50%{opacity:0}}
+.bsplat{width:calc(var(--u)*.72);z-index:5;animation:bsplat .42s ease-out forwards}
+@keyframes bsplat{0%{scale:.3}45%{scale:1.15}100%{scale:1;opacity:0}}
+.bfried{width:calc(var(--u)*.4);z-index:1;animation:bfried 1.5s ease-in forwards}.bfried.r1{z-index:3}
+@keyframes bfried{0%{scale:1.3 .7}12%,70%{scale:1;opacity:1}100%{opacity:0}}
+.bacorn{width:calc(var(--u)*.3);z-index:6;animation:bacorn .62s ease-in forwards}
+@keyframes bacorn{40%{translate:0 -60%;rotate:90deg}100%{translate:20% 90%;rotate:220deg;opacity:0}}
+.bcorny{width:calc(var(--u)*.5);z-index:8}.bcorny.left svg{transform:scaleX(-1)}
+.cwing{transform-origin:0 -2px;animation:cflap .16s ease-in-out infinite alternate}@keyframes cflap{to{transform:rotate(-58deg)}}
+.bfuse{animation:bdiz .16s steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.bsh1,.bsh2,.bdiz,.btong,.bsplat,.bacorn,.cwing,.bfuse,.bbtn.now,.bbtn.press .bcap,.bfried{animation:none}.bbtn.now svg{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffe066)}}

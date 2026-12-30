@@ -109,16 +109,21 @@ const EGGDUCKS=[
  {id:"eg_cosmic",name:"Cosmic Yolk Duck",t:3,c:{body:"#3b2a6b",wing:"#5a45a0",beak:"#ffcb2f"},acc:"pc_cosmic"}];
 const EGG_BY=Object.fromEntries(EGGDUCKS.map(d=>[d.id,d]));
 const eggArt=d=>toyDuck(d.c,d.acc);
-const pestF=()=>{ const f=S.flags.pest&&typeof S.flags.pest==="object"?S.flags.pest:(S.flags.pest={}); f.e=Math.max(0,f.e|0); return f; };
-const eggCount=()=>pestF().e;
-const eggGot=()=>EGGDUCKS.filter(d=>S.own.includes(d.id));
+/* Kinds of eggs. Each kind has its own ducks and its own pile of unopened eggs (S.flags[kind].e). Pest Control's kind is "pest";
+   Bomber Birds adds "bomber" (battle.js). A mini game that gives eggs says which kind with eggs:"...". */
+const EGGK={pest:{id:"pest",ducks:EGGDUCKS,art:mysteryEgg,one:"mystery duck egg",title:"Mystery egg ducks",duck:"egg duck",ducksT:"Egg ducks",win:"Win mystery duck eggs in Pest Control.",miss:"Hatch from a mystery egg",
+  shell:["#fff4dc","#ffb8dc","#8fd0ff","#b8ec8e"],joins:()=>"It joins your Special ducks and swims in your Duck Pond."}};
+const eggF=(k=EGGK.pest)=>{ const f=S.flags[k.id]&&typeof S.flags[k.id]==="object"?S.flags[k.id]:(S.flags[k.id]={}); f.e=Math.max(0,f.e|0); return f; };
+const eggCount=k=>eggF(k).e;
+const eggGot=(k=EGGK.pest)=>k.ducks.filter(d=>S.own.includes(d.id));
+const eggKind=()=>EGGK[(R.g&&R.g.eggs)||"pest"];
 BOARD_EXTRA.push(()=>eggGot().length); /* Top Ducks: each egg duck counts once */
-const eggIcon2=(s=1)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${mysteryEgg(0)}</svg>`;
-function rollEggDuck(){ const tot=EGGDUCKS.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
-  for(const d of EGGDUCKS){ r-=EGGW[d.t]; if(r<0) return d; } return EGGDUCKS[0]; }
+const eggIcon2=(s=1,k=EGGK.pest)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${k.art(0)}</svg>`;
+function rollEggDuck(k=EGGK.pest){ const tot=k.ducks.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
+  for(const d of k.ducks){ r-=EGGW[d.t]; if(r<0) return d; } return k.ducks[0]; }
 
 /* ---- The game ---- */
-MINI.push({id:PEST_ID,n:"Pest Control",star:"Chuckin' McDuckin'",a:()=>toyChuckin(),win:"bob",
+MINI.push({id:PEST_ID,n:"Pest Control",star:"Chuckin' McDuckin'",a:()=>toyChuckin(),win:"bob",eggs:"pest",
  d:"Bonk Cricket's crickets with corn. Win mystery duck eggs!",
  how:"Cricket sent his crickets to take over the garden! Tap a cricket and Chuckin' McDuckin' chucks a corn kernel to bonk it away. They get faster every level, and from level 5 some wear armor.",
  goal:L=>`Bonk ${pestGoal(L)} crickets${L>=5?". Armored ones need two taps!":""}`,
@@ -194,66 +199,67 @@ function bonkBug(c){ if(!R.run||c.gone||c.out) return;
   if(R.score%4===0) floatText(c.x,c.y-8,["Bonk!","Boing!","Bye bugs!","Chuck it!"][Math.floor(Math.random()*4)]); }
 
 /* ---- Eggs from playing ----
-   Wraps the shared end-of-round card: works out the eggs before the card is drawn, then adds an egg line and a Hatch button. */
+   Wraps the shared end-of-round card for games that give eggs: works out the eggs before the card is drawn, then adds an egg line and a Hatch button. */
 { const end0=endMini; endMini=function(){ const g=R.g;
-    if(!g||g.id!==PEST_ID) return end0();
-    const L=R.L, s=g.stars(), old=mgOf(PEST_ID).stars[L]|0;
+    if(!g||!EGGK[g.eggs]) return end0();
+    const k=EGGK[g.eggs], L=R.L, s=g.stars(), old=mgOf(g.id).stars[L]|0;
     const n=s>0?1+(s===3&&old<3?1:0):0;
-    if(n){ pestF().e+=n; }
+    if(n){ eggF(k).e+=n; }
     end0();
     if(n){ const row=$("eCover").querySelector(".row");
-      if(row){ row.insertAdjacentHTML("beforebegin",`<div class="pegg"><svg viewBox="-24 -28 48 58" aria-hidden="true"><g class="pwob">${mysteryEgg(0)}</g></svg><b>+${n} mystery duck egg${n>1?"s":""}!</b>${n>1?`<small>Bonus egg for your first 3 stars on this level.</small>`:""}</div>`);
-        row.insertAdjacentHTML("afterbegin",`<button class="go pgo" id="eHatch" type="button">Hatch ${eggCount()>1?`(${eggCount()})`:"it"}!</button>`);
-        $("eHatch").addEventListener("click",()=>openHatch()); } }
+      if(row){ row.insertAdjacentHTML("beforebegin",`<div class="pegg"><svg viewBox="-24 -28 48 58" aria-hidden="true"><g class="pwob">${k.art(0)}</g></svg><b>+${n} ${k.one}${n>1?"s":""}!</b>${n>1?`<small>Bonus egg for your first 3 stars on this level.</small>`:""}</div>`);
+        row.insertAdjacentHTML("afterbegin",`<button class="go pgo" id="eHatch" type="button">Hatch ${eggCount(k)>1?`(${eggCount(k)})`:"it"}!</button>`);
+        $("eHatch").addEventListener("click",()=>openHatch(k)); } flush(); }
     else save(); }; }
 /* The level list gets an Eggs button too, so eggs can be hatched any time. */
-{ const pick0=levelPick; levelPick=function(){ const r=pick0(); if(R.g&&R.g.id===PEST_ID){ const row=$("eCover").querySelector(".row");
-      if(row){ row.insertAdjacentHTML("beforeend",`<button class="go ghost" id="eEggsBtn" type="button">Eggs${eggCount()?` (${eggCount()})`:""}</button>`); $("eEggsBtn").addEventListener("click",()=>openEggDucks()); } }
+{ const pick0=levelPick; levelPick=function(){ const r=pick0(); if(R.g&&EGGK[R.g.eggs]){ const k=EGGK[R.g.eggs], row=$("eCover").querySelector(".row");
+      if(row){ row.insertAdjacentHTML("beforeend",`<button class="go ghost" id="eEggsBtn" type="button">Eggs${eggCount(k)?` (${eggCount(k)})`:""}</button>`); $("eEggsBtn").addEventListener("click",()=>openEggDucks(k)); } }
     return r; }; }
 
 /* ---- Hatching ----
    Tap the egg three times: it wobbles, cracks, cracks more, then out pops a duck. The egg is only used up when it hatches. */
-function openHatch(){ const e=eggCount();
-  if(!e){ openEggDucks(); return; }
-  let taps=0;
-  openSheet(`<div class="phatch"><p class="phsay" id="phSay">You have ${e} mystery duck egg${e>1?"s":""}. Tap the egg to hatch it!</p>
-    <button type="button" class="phegg" id="phEgg" aria-label="Mystery duck egg. Tap to crack it."><svg viewBox="-34 -40 68 76" aria-hidden="true"><g class="pwob" id="phArt">${mysteryEgg(0)}</g></svg></button>
-    <div id="phOut"></div></div>`,"Mystery duck egg");
+function openHatch(k=EGGK.pest){ const e=eggCount(k);
+  if(!e){ openEggDucks(k); return; }
+  let taps=0; const One=k.one[0].toUpperCase()+k.one.slice(1);
+  openSheet(`<div class="phatch"><p class="phsay" id="phSay">You have ${e} ${k.one}${e>1?"s":""}. Tap the egg to hatch it!</p>
+    <button type="button" class="phegg" id="phEgg" aria-label="${One}. Tap to crack it."><svg viewBox="-34 -40 68 76" aria-hidden="true"><g class="pwob" id="phArt">${k.art(0)}</g></svg></button>
+    <div id="phOut"></div></div>`,One);
   $("phEgg").addEventListener("click",()=>{ if(taps>=3) return; taps++;
-    const art=$("phArt"); if(taps<3){ art.innerHTML=mysteryEgg(taps); art.classList.remove("pshake"); void art.getBoundingClientRect(); art.classList.add("pshake"); tone(300+taps*140,200+taps*140,.08,"triangle",.1); $("phSay").textContent=taps===1?"It's moving! Tap again!":"Almost! One more tap!"; flush(); return; }
-    hatchNow(); }); }
-function hatchNow(){ const f=pestF(); if(f.e<=0){ openEggDucks(); return; }
-  const d=rollEggDuck(), isNew=!S.own.includes(d.id);
+    const art=$("phArt"); if(taps<3){ art.innerHTML=k.art(taps); art.classList.remove("pshake"); void art.getBoundingClientRect(); art.classList.add("pshake"); tone(300+taps*140,200+taps*140,.08,"triangle",.1); $("phSay").textContent=taps===1?"It's moving! Tap again!":"Almost! One more tap!"; flush(); return; }
+    hatchNow(k); }); }
+function hatchNow(k=EGGK.pest){ const f=eggF(k); if(f.e<=0){ openEggDucks(k); return; }
+  const d=rollEggDuck(k), isNew=!S.own.includes(d.id), sh=k.shell;
   f.e--; if(isNew) S.own.push(d.id); else S.pts+=5; save();
   if(isNew){ fanfare(); if(d.t===3) setTimeout(()=>[1046,1318,1568,2093].forEach((x,i)=>tone(x,x*1.02,.16,"sine",.11,i*.07)),520); } else { quack(); }
   const left=f.e;
-  $("phEgg").outerHTML=`<div class="phpop t${d.t}"><svg viewBox="-46 -56 92 92" aria-hidden="true"><g class="phduck"><g class="bob">${eggArt(d)}</g></g><g transform="translate(0 26)"><path d="M-26 0 L-20 -7 L-13 0 L-6 -8 L1 0 L8 -8 L15 0 L21 -7 L27 0 Q26 14 0 15 Q-26 14 -26 0 Z" fill="${G("#fff4dc")}" ${O}/><circle cx="-12" cy="7" r="2.4" fill="#ffb8dc"/><circle cx="12" cy="8" r="2" fill="#8fd0ff"/><circle cx="2" cy="10" r="1.8" fill="#b8ec8e"/></g></svg></div>`;
-  $("phSay").innerHTML=isNew?`<b>${d.t===3?"WOW! ":""}It's the ${d.name}!</b>`:`<b>Another ${d.name}!</b>`;
+  $("phEgg").outerHTML=`<div class="phpop t${d.t}"><svg viewBox="-46 -56 92 92" aria-hidden="true"><g class="phduck"><g class="bob">${eggArt(d)}</g></g><g transform="translate(0 26)"><path d="M-26 0 L-20 -7 L-13 0 L-6 -8 L1 0 L8 -8 L15 0 L21 -7 L27 0 Q26 14 0 15 Q-26 14 -26 0 Z" fill="${G(sh[0])}" ${O}/><circle cx="-12" cy="7" r="2.4" fill="${sh[1]}"/><circle cx="12" cy="8" r="2" fill="${sh[2]}"/><circle cx="2" cy="10" r="1.8" fill="${sh[3]}"/></g></svg></div>`;
+  $("phSay").innerHTML=isNew?`<b>${d.t===3?"WOW! ":""}It's ${d.noThe?"":"the "}${d.name}!</b>`:`<b>Another ${d.name}!</b>`;
   $("phOut").innerHTML=`<span class="tier pt${d.t}">${EGGTIER[d.t]}</span>
-    <p>${isNew?`New egg duck! It joins your Special ducks and swims in your Duck Pond. Egg ducks: ${eggGot().length} of ${EGGDUCKS.length}.`:`You already have this one, so it gives you ${PP}+5 Pond Points instead.`}</p>
-    <span class="row">${left?`<button class="go" type="button" id="phAgain">Hatch another (${left})</button>`:""}<button class="go${left?" ghost":""}" type="button" id="phAll">Egg ducks</button></span>`;
+    <p>${isNew?`New ${k.duck}! ${k.joins(d)} ${k.ducksT}: ${eggGot(k).length} of ${k.ducks.length}.`:`You already have this one, so it gives you ${PP}+5 Pond Points instead.`}</p>
+    <span class="row">${left?`<button class="go" type="button" id="phAgain">Hatch another (${left})</button>`:""}<button class="go${left?" ghost":""}" type="button" id="phAll">${k.ducksT}</button>${k.pond?`<button class="go ghost" type="button" id="phPond">See the pond</button>`:""}</span>`;
   flush();
-  if(left) $("phAgain").addEventListener("click",openHatch);
-  $("phAll").addEventListener("click",openEggDucks);
+  if(left) $("phAgain").addEventListener("click",()=>openHatch(k));
+  $("phAll").addEventListener("click",()=>openEggDucks(k));
+  if(k.pond) $("phPond").addEventListener("click",()=>openPond());
   refreshEggCover(); }
-/* Keep the Hatch button on the Pest Control card up to date after hatching from the sheet. */
-function refreshEggCover(){ const b=$("eHatch"); if(b){ const n=eggCount(); if(n) b.textContent=`Hatch${n>1?` (${n})`:" it"}!`; else b.remove(); }
-  const e=$("eEggsBtn"); if(e) e.textContent=`Eggs${eggCount()?` (${eggCount()})`:""}`; }
+/* Keep the Hatch button on the game's card up to date after hatching from the sheet. */
+function refreshEggCover(){ const n=eggCount(eggKind()), b=$("eHatch"); if(b){ if(n) b.textContent=`Hatch${n>1?` (${n})`:" it"}!`; else b.remove(); }
+  const e=$("eEggsBtn"); if(e) e.textContent=`Eggs${n?` (${n})`:""}`; }
 
-/* ---- The egg duck collection ---- */
-function eggCards(){ return EGGDUCKS.map(d=>{ const got=S.own.includes(d.id);
-  return got?`<div class="card"><svg viewBox="-42 -50 86 82" aria-hidden="true">${eggArt(d)}</svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><b>${d.name}</b></div>`
-   :`<div class="card miss"><svg viewBox="-42 -50 86 82" aria-hidden="true"><g opacity=".3">${toyDuck(GHOST)}</g><text x="2" y="4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="22" fill="${INK}" opacity=".55">?</text></svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><small>Hatch from a mystery egg</small></div>`; }).join(""); }
-function eggSection(){ const e=eggCount(), n=eggGot().length;
-  return `<h4 class="shhead pehead">${eggIcon2(1)}Mystery egg ducks: ${n} of ${EGGDUCKS.length}</h4>
-   <p class="note">${e?`You have ${e} egg${e>1?"s":""} to hatch.`:"Win mystery duck eggs in Pest Control."} Every egg is pure luck: Common 60%, Rare 30%, Super rare 10%.</p>
-   ${e?`<button type="button" class="go small pgo" data-hatch="1">Hatch an egg (${e})</button>`:""}
-   <div class="cards">${eggCards()}</div>`; }
-function openEggDucks(){ openSheet(`<div class="pcoll">${eggSection()}</div>`,"Mystery egg ducks"); wireHatch(); refreshEggCover(); }
-function wireHatch(){ $("sheet").querySelectorAll("[data-hatch]").forEach(b=>b.addEventListener("click",openHatch)); }
+/* ---- The egg duck collections ---- */
+function eggCards(k=EGGK.pest){ return k.ducks.map(d=>{ const got=S.own.includes(d.id);
+  return got?`<div class="card"><svg viewBox="-42 -50 86 82" aria-hidden="true">${eggArt(d)}</svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><b>${d.name}</b>${d.w?`<small>${d.w}</small>`:""}</div>`
+   :`<div class="card miss"><svg viewBox="-42 -50 86 82" aria-hidden="true"><g opacity=".3">${toyDuck(GHOST)}</g><text x="2" y="4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="22" fill="${INK}" opacity=".55">?</text></svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><small>${k.miss}</small></div>`; }).join(""); }
+function eggSection(k=EGGK.pest){ const e=eggCount(k), n=eggGot(k).length;
+  return `<h4 class="shhead pehead">${eggIcon2(1,k)}${k.title}: ${n} of ${k.ducks.length}</h4>
+   <p class="note">${e?`You have ${e} egg${e>1?"s":""} to hatch.`:k.win} Every egg is pure luck: Common 60%, Rare 30%, Super rare 10%.</p>
+   ${e?`<button type="button" class="go small pgo" data-hatch="${k.id}">Hatch an egg (${e})</button>`:""}
+   <div class="cards">${eggCards(k)}</div>`; }
+function openEggDucks(k=EGGK.pest){ openSheet(`<div class="pcoll">${eggSection(k)}</div>`,k.title); wireHatch(); refreshEggCover(); }
+function wireHatch(){ $("sheet").querySelectorAll("[data-hatch]").forEach(b=>b.addEventListener("click",()=>openHatch(EGGK[b.dataset.hatch]))); }
 /* Special ducks: an egg duck row at the bottom. It has its own count, so the Special ducks total and the leaderboard stay the same. */
 { const spec0=openSpecial; openSpecial=function(){ const r=spec0(), c=$("sheet").querySelector(".cards");
-    if(c&&(eggGot().length||eggCount()||starWon(MG_BY[PEST_ID])||(mgOf(PEST_ID).lvl>1))){ c.insertAdjacentHTML("afterend",eggSection()); wireHatch(); flush(); }
+    if(c) Object.values(EGGK).reverse().forEach(k=>{ const m=MINI.find(x=>x.eggs===k.id); if(m&&(eggGot(k).length||eggCount(k)||starWon(m)||mgOf(m.id).lvl>1)){ c.insertAdjacentHTML("afterend",eggSection(k)); } }); wireHatch(); flush();
     return r; }; }
 /* The Duck Pond: hatched egg ducks swim too. */
 if(typeof POND_EXTRA!=="undefined") POND_EXTRA.push(()=>eggGot().map(d=>({key:d.id,name:d.name,tier:d.t===3?"Shiny":d.t===2?"Rare":"Egg",art:()=>eggArt(d)})));

@@ -7,7 +7,10 @@ Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -1
 const PP=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5" fill="#4FB3FF" stroke="#173A5E" stroke-width="2.2"/><path d="M-5 1 Q0 -6 5 1 Q0 6 -5 1 Z" fill="#fff"/><circle cx="0" cy="-5.6" r="1.6" fill="#fff"/></svg>`;
 const ppText=n=>`${n} Pond Point${n===1?"":"s"}`;
 const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"},
- black:{body:"#20202c",wing:"#34344a",beak:"#ff8a3d",dark:true},golden:{body:"#f2b91d",wing:"#d99512",beak:"#ff8a3d",gold:true}};
+ black:{body:"#20202c",wing:"#34344a",beak:"#ff8a3d",dark:true},golden:{body:"#f2b91d",wing:"#d99512",beak:"#ff8a3d",gold:true},
+ bombbot:{body:"#454d60",wing:"#7a869c",beak:"#ffcb2f",dark:true,coat:"bombbot",over:"bombbot"}};
+/* The words for a color in "Your duck is ... now." */
+const colorSay=c=>c==="bombbot"?"a bomb robot":c;
 const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 /* Kingsley runs the shop: a duck with a crown, a scepter and a royal red cape. Save up 1,000 Pond Points and he joins you. */
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
@@ -27,6 +30,7 @@ const SHOP=[
  {id:"c_green",kind:"color",name:"Green duck",cost:40,color:"green"},
  {id:"c_black",kind:"color",name:"Black duck",cost:40,color:"black",...WZSHOP},
  {id:"c_golden",kind:"color",name:"Golden duck",cost:60,color:"golden",...WZSHOP},
+ {id:"c_bombbot",kind:"color",name:"Bomb robot duck",cost:60,color:"bombbot",from:"2026-12-30"}, /* set from to the day it goes live */
  {id:"h_bowtie",kind:"hat",name:"Bow tie",cost:20,acc:"bowtie"},
  {id:"h_earmuff",kind:"hat",name:"Earmuffs",cost:25,acc:"earmuff"},
  {id:"h_tophat",kind:"hat",name:"Top hat",cost:30,acc:"tophat"},
@@ -81,7 +85,7 @@ function openShop(msg){
 }
 function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
   if(i.kind==="hat"&&own(id)){ S.hat=S.hat===i.acc?"":i.acc; save(); pop(); openShop(S.hat?`Your duck is wearing the ${i.name}.`:"Hat off!"); return; }
-  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${i.color} now.`:"Back to yellow!"); return; }
+  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${colorSay(i.color)} now.`:"Back to yellow!"); return; }
   if(i.kind==="duck"&&own(id)) return;
   if(S.pts<i.cost){ blip(); openShop(`You need ${i.cost-S.pts} more Pond Points for that.`); return; }
   S.pts-=i.cost;
@@ -89,7 +93,7 @@ function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
   if(i.kind==="hat") S.hat=i.acc;
   if(i.kind==="color") S.color=i.color;
   save(); fanfare(); refreshHome();
-  openShop(i.boss?"Kingsley joins your special ducks! Long live the king!":i.kind==="duck"?`The ${i.name} joins your special ducks!`:i.kind==="hat"?`Your duck is wearing the ${i.name}!`:i.kind==="color"?`Your duck is ${i.color} now!`:`You have ${S.spark} Duck Sparkle${S.spark>1?"s":""}. Use one with the light bulb in a world.`);
+  openShop(i.boss?"Kingsley joins your special ducks! Long live the king!":i.kind==="duck"?`The ${i.name} joins your special ducks!`:i.kind==="hat"?`Your duck is wearing the ${i.name}!`:i.kind==="color"?`Your duck is ${colorSay(i.color)} now!`:`You have ${S.spark} Duck Sparkle${S.spark>1?"s":""}. Use one with the light bulb in a world.`);
 }
 /* Special ducks are the ones outside the worlds: mini game stars, shop ducks and the friend duck. */
 /* A secret mini game (like Wild Goose Chase) only counts once you can find it. */

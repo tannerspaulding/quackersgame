@@ -1196,6 +1196,49 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 .total button.chip{pointer-events:auto}
 @media (max-height:500px){.wzpop{width:92px;height:71px;margin:-6px auto -4px}.wzptitle{font-size:1.1rem}#done>div:has(.wzpop){width:min(480px,92vw);max-width:none}#done>div:has(.wzpop) .row{flex-wrap:nowrap}}
 
+/* Bomber Birds (Dec 30). --u is a tree's width, set in bombFit. */
+#scrEgg.bombs{background:#58ab42}#scrEgg.bombs .field{isolation:isolate}
+@media (orientation:portrait){#scrEgg.bombs .field{width:100vw;height:100dvh;aspect-ratio:auto}#scrEgg.bombs .ehud{top:max(10px,env(safe-area-inset-top))}}
+#scrEgg.bombs .ehud{z-index:9}#scrEgg.bombs .mob:not(.bbtn){pointer-events:none}#scrEgg.bombs .ftext{z-index:8;font-size:max(1rem,calc(var(--u)*.15));color:#fff;-webkit-text-stroke:4px var(--ink);paint-order:stroke fill}
+.bpath{left:50%;width:106%;height:calc(var(--u)*.34);background:linear-gradient(#e2bd84,#c99a5e);border:2px solid rgba(23,58,94,.28);border-width:2px 0;z-index:1}
+.bpath::after{content:"";position:absolute;inset:0;background:radial-gradient(circle,rgba(122,78,44,.35) 0 2.5px,transparent 3px) 0 0/46px 21px}
+.btrunk{transform:translateX(-50%);width:calc(var(--u)*.24);background:linear-gradient(90deg,#8a5a33,#b98350 38%,#7a4e2c);border:2px solid rgba(23,58,94,.3);border-top:0;border-radius:0 0 6px 6px;z-index:1}
+.bbranch{width:calc(var(--u)*.6);z-index:1}.bcrown{width:calc(var(--u)*1.16);z-index:1}
+.bnest{width:calc(var(--u)*.42);z-index:1}.begg{width:calc(var(--u)*.22);z-index:1;transition:opacity .12s}
+.begg.gone{opacity:0;transition:none}.begg.fall2{z-index:6}
+.r1.btrunk,.r1.bbranch,.r1.bcrown,.r1.bnest,.r1.begg,.r1.bpath{z-index:3}
+.bbtn{width:calc(var(--u)*.5);z-index:7;cursor:pointer}
+.bbtn::before{content:"";position:absolute;inset:-22% -16%;border-radius:50%}
+.bbtn .bcap{transition:transform .08s}.bbtn.off .bcap{transform:translateY(4px);filter:grayscale(.85) brightness(.92)}
+.bbtn.press .bcap{animation:bpress .2s ease-out}
+@keyframes bpress{40%{transform:translateY(5px)}}
+.bbtn.now svg{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffe066)}.bbtn.now{animation:bnow .4s ease-in-out infinite}
+@keyframes bnow{50%{scale:1.12}}
+.bsnake{width:calc(var(--u)*.98);z-index:2;transform:translate(-50%,-80%)}.bsnake.r1{z-index:4}
+.bsnake.left svg{transform:scaleX(-1)}.bsnake.out{opacity:.92}
+.bsh1{animation:bstep .24s ease-in-out infinite}.bsh2{animation:bstep .24s ease-in-out -.12s infinite}
+@keyframes bstep{50%{transform:translate(3px,-5px)}}
+.bdiz{animation:bdiz .5s steps(2) infinite}@keyframes bdiz{50%{opacity:.3}}
+.btong{animation:btong .7s steps(2) infinite}@keyframes btong{50%{opacity:0}}
+.bsplat{width:calc(var(--u)*.72);z-index:5;animation:bsplat .42s ease-out forwards}
+@keyframes bsplat{0%{scale:.3}45%{scale:1.15}100%{scale:1;opacity:0}}
+.bfried{width:calc(var(--u)*.4);z-index:1;animation:bfried 1.5s ease-in forwards}.bfried.r1{z-index:3}
+@keyframes bfried{0%{scale:1.3 .7}12%,70%{scale:1;opacity:1}100%{opacity:0}}
+.bacorn{width:calc(var(--u)*.3);z-index:6;animation:bacorn .62s ease-in forwards}
+@keyframes bacorn{40%{translate:0 -60%;rotate:90deg}100%{translate:20% 90%;rotate:220deg;opacity:0}}
+.bcorny{width:calc(var(--u)*.5);z-index:8}.bcorny.left svg{transform:scaleX(-1)}
+.cwing{transform-origin:0 -2px;animation:cflap .16s ease-in-out infinite alternate}@keyframes cflap{to{transform:rotate(-58deg)}}
+.bfuse{animation:bdiz .16s steps(2) infinite}
+@media (prefers-reduced-motion:reduce){.bsh1,.bsh2,.bdiz,.btong,.bsplat,.bacorn,.cwing,.bfuse,.bbtn.now,.bbtn.press .bcap,.bfried{animation:none}.bbtn.now svg{filter:drop-shadow(0 0 5px #fff) drop-shadow(0 0 9px #ffe066)}}
+
+/* Battle rings in the Duck Pond (Dec 30) */
+.pduck .bwpn{display:none}.pduck.armed .bwpn{display:inline}
+.bsay{animation:bsay 1.1s ease-out forwards}.bsay.big{animation-duration:1.9s}
+@keyframes bsay{0%{opacity:0;transform:translateY(8px)}14%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}
+.bbar{transform-box:fill-box;transform-origin:50% 90%}.bbar.rock{animation:brock .5s ease-out}
+@keyframes brock{30%{transform:rotate(16deg)}65%{transform:rotate(-9deg)}}
+@media (prefers-reduced-motion:reduce){.bsay,.bbar.rock{animation:none}}
+
 </style>
 </head>
 <body>
@@ -1546,6 +1589,12 @@ const ACC={
 /* Things a duck wears behind its head (drawn first). */
 const BACK={
   mane:()=>`<g>${Array.from({length:12},(_,i)=>{const an=i*Math.PI/6, x=12+Math.cos(an)*19, y=-17+Math.sin(an)*19; return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="8.5" fill="${G(i%2?"#e08a2e":"#f2a541")}" ${O2}/>`;}).join("")}</g>`};
+/* Extra parts that belong to a duck's color, drawn over the face but under hats (c.over). */
+const OVER={
+  /* The bomb robot: a glowing red robot eye, a bolt on the cheek and a lit fuse on the tail. */
+  bombbot:()=>`<circle cx="17" cy="-21" r="7" fill="#1b1e2a" stroke="#aeb9cc" stroke-width="2.2"/><circle cx="17" cy="-21" r="4.4" fill="#ff3b30"/><circle cx="18.6" cy="-22.8" r="1.5" fill="#fff"/><circle cx="17" cy="-21" r="6" fill="#ff3b30" opacity=".22"/>
+   <circle cx="3" cy="-13" r="3.2" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2"/><path d="M1.4 -14.6 L4.6 -11.4" stroke="#2a3040" stroke-width="1.3" stroke-linecap="round"/>
+   <rect x="-35.5" y="-26" width="7.4" height="6" rx="1.6" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2" transform="rotate(-14 -32 -23)"/><path d="M-32.6 -26 Q-34 -36 -26 -37 Q-20 -38 -21 -44" fill="none" stroke="#d8b27c" stroke-width="2.8" stroke-linecap="round"/><g class="bfuse">${spark(-21,-47,.95,"#ffb627")}<circle cx="-21" cy="-47" r="2.6" fill="#fff6c9"/></g>`};
 function toyDuck(c,acc="",extra=""){
   const keys=acc?acc.split(" "):[], back=keys.map(k=>BACK[k]?BACK[k]():"").join("");
   const a=keys.map(k=>ACC[k]?ACC[k]():"").join("");
@@ -1560,7 +1609,7 @@ function toyDuck(c,acc="",extra=""){
   <ellipse cx="5" cy="-27" rx="5.5" ry="3" fill="#fff" opacity=".8" transform="rotate(-32 5 -27)"/>
   <ellipse cx="21" cy="-11" rx="3.8" ry="2.3" fill="#ff8fb1" opacity=".75"/>
   ${c.dark?`<ellipse cx="17" cy="-21" rx="5.2" ry="6.2" fill="#fff"/>`:""}<ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>
-  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>${c.gold?GLINT():""}
+  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>${c.gold?GLINT():""}${c.over&&OVER[c.over]?OVER[c.over]():""}
   ${a}${extra}`;
 }
 const GHOST={body:"#c9dcec",wing:"#b6cde2",beak:"#c9dcec"};
@@ -3084,6 +3133,8 @@ const asSwirl=(x,y,r,c="#ffe066",w=2)=>{ const arm=a0=>{ let d=""; const n=30, T
 /* A tidy golden curl, for the gold swirls */
 const asCurl=(x,y,s=1,c="#a8701a",f=1,w=2.2)=>`<path transform="translate(${x} ${y}) scale(${s*f} ${s})" d="M0 0 m0 -2 a2 2 0 1 1 2 2 a4.6 4.6 0 1 1 -4.6 -4.6 a7.6 7.6 0 1 1 7.6 7.6" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round"/>`;
 const COAT={
+  /* The bomb robot color in the shop: metal plates, rivets and a warning stripe */
+  bombbot:()=>`<path d="M-40 12 H40 V20 H-40 Z" fill="#ffcb2f"/>${[-38,-28,-18,-8,2,12,22,32].map(x=>`<path d="M${x} 20 l5 -8 h5 l-5 8 Z" fill="#20242f"/>`).join("")}<path d="M-40 12 H40 M-40 20 H40 M10 -12 V12 M-22 -10 V12 M-6 -9 H40 M-4 -26 Q12 -31 30 -26" fill="none" stroke="#8b96ab" stroke-width="1.5"/>${[[-18,8],[-26,6],[14,8],[20,2],[6,-6],[4,-30],[12,-31.5],[20,-31],[13,-4]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.4" fill="#c3cddd"/>`).join("")}`,
   dotty:()=>{ const r=seeded(77), cs=["#ff6f61","#4fb3ff","#ffffff","#7fd04e","#ff9ec7","#8e5bd0"]; let o=""; for(let y=-34;y<26;y+=5.4) for(let x=-36;x<30;x+=5.4) o+=`<circle cx="${(x+r()*2.4).toFixed(1)}" cy="${(y+r()*2.4).toFixed(1)}" r="${(1.3+r()*.8).toFixed(1)}" fill="${cs[Math.floor(r()*6)]}"/>`; return o; },
   blocky:()=>`<rect x="-40" y="-40" width="80" height="80" fill="#fbf8ee"/><rect x="-40" y="-30" width="22" height="28" fill="#2f6ad8"/><rect x="-18" y="8" width="20" height="20" fill="#e8423a"/><rect x="12" y="-8" width="24" height="20" fill="#ffcb2f"/><rect x="-6" y="-36" width="14" height="22" fill="#ffcb2f"/><rect x="8" y="-36" width="24" height="9" fill="#e8423a"/><rect x="-40" y="8" width="14" height="20" fill="#ffcb2f"/><path d="M-40 -2 H40 M-40 8 H40 M-18 -40 V40 M2 -4 V40 M12 -12 V40 M-6 -40 V-2 M8 -40 V-2 M-10 -14 H40 M8 -27 H40 M-26 8 V40" stroke="#1f2430" stroke-width="2.4" fill="none"/>`,
   starry:()=>`<g opacity=".95">${[[-34,-14],[-30,4],[-16,20],[10,20],[0,-30],[22,-32]].map(([x,y])=>`<path d="M${x-9} ${y+4} q9 -7 18 0 t18 0" fill="none" stroke="#7fb8ff" stroke-width="2" stroke-linecap="round"/>`).join("")}${asSwirl(-20,8,7,"#ffe066",1.8)}${asSwirl(10,14,6,"#fff3b0",1.6)}${asSwirl(3,-26,6,"#ffe066",1.6)}${[[-4,20],[-30,-14],[20,4],[20,-30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#fffbe0"/>`).join("")}</g>`,
@@ -6363,7 +6414,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 29, 9:58 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 30, 1:18 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -6884,7 +6935,10 @@ Object.assign(ACC,{mask:()=>`<path d="M4 -24 Q17 -28 30 -24 L30 -18 Q17 -16 4 -1
 const PP=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="true"><circle r="9.5" fill="#4FB3FF" stroke="#173A5E" stroke-width="2.2"/><path d="M-5 1 Q0 -6 5 1 Q0 6 -5 1 Z" fill="#fff"/><circle cx="0" cy="-5.6" r="1.6" fill="#fff"/></svg>`;
 const ppText=n=>`${n} Pond Point${n===1?"":"s"}`;
 const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"},
- black:{body:"#20202c",wing:"#34344a",beak:"#ff8a3d",dark:true},golden:{body:"#f2b91d",wing:"#d99512",beak:"#ff8a3d",gold:true}};
+ black:{body:"#20202c",wing:"#34344a",beak:"#ff8a3d",dark:true},golden:{body:"#f2b91d",wing:"#d99512",beak:"#ff8a3d",gold:true},
+ bombbot:{body:"#454d60",wing:"#7a869c",beak:"#ffcb2f",dark:true,coat:"bombbot",over:"bombbot"}};
+/* The words for a color in "Your duck is ... now." */
+const colorSay=c=>c==="bombbot"?"a bomb robot":c;
 const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 /* Kingsley runs the shop: a duck with a crown, a scepter and a royal red cape. Save up 1,000 Pond Points and he joins you. */
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
@@ -6904,6 +6958,7 @@ const SHOP=[
  {id:"c_green",kind:"color",name:"Green duck",cost:40,color:"green"},
  {id:"c_black",kind:"color",name:"Black duck",cost:40,color:"black",...WZSHOP},
  {id:"c_golden",kind:"color",name:"Golden duck",cost:60,color:"golden",...WZSHOP},
+ {id:"c_bombbot",kind:"color",name:"Bomb robot duck",cost:60,color:"bombbot",from:"2026-12-30"}, /* set from to the day it goes live */
  {id:"h_bowtie",kind:"hat",name:"Bow tie",cost:20,acc:"bowtie"},
  {id:"h_earmuff",kind:"hat",name:"Earmuffs",cost:25,acc:"earmuff"},
  {id:"h_tophat",kind:"hat",name:"Top hat",cost:30,acc:"tophat"},
@@ -6958,7 +7013,7 @@ function openShop(msg){
 }
 function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
   if(i.kind==="hat"&&own(id)){ S.hat=S.hat===i.acc?"":i.acc; save(); pop(); openShop(S.hat?`Your duck is wearing the ${i.name}.`:"Hat off!"); return; }
-  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${i.color} now.`:"Back to yellow!"); return; }
+  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${colorSay(i.color)} now.`:"Back to yellow!"); return; }
   if(i.kind==="duck"&&own(id)) return;
   if(S.pts<i.cost){ blip(); openShop(`You need ${i.cost-S.pts} more Pond Points for that.`); return; }
   S.pts-=i.cost;
@@ -6966,7 +7021,7 @@ function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
   if(i.kind==="hat") S.hat=i.acc;
   if(i.kind==="color") S.color=i.color;
   save(); fanfare(); refreshHome();
-  openShop(i.boss?"Kingsley joins your special ducks! Long live the king!":i.kind==="duck"?`The ${i.name} joins your special ducks!`:i.kind==="hat"?`Your duck is wearing the ${i.name}!`:i.kind==="color"?`Your duck is ${i.color} now!`:`You have ${S.spark} Duck Sparkle${S.spark>1?"s":""}. Use one with the light bulb in a world.`);
+  openShop(i.boss?"Kingsley joins your special ducks! Long live the king!":i.kind==="duck"?`The ${i.name} joins your special ducks!`:i.kind==="hat"?`Your duck is wearing the ${i.name}!`:i.kind==="color"?`Your duck is ${colorSay(i.color)} now!`:`You have ${S.spark} Duck Sparkle${S.spark>1?"s":""}. Use one with the light bulb in a world.`);
 }
 /* Special ducks are the ones outside the worlds: mini game stars, shop ducks and the friend duck. */
 /* A secret mini game (like Wild Goose Chase) only counts once you can find it. */
@@ -8074,7 +8129,8 @@ shF(); flush();
      one dives under and a different duck pops up, so every duck you own gets its turn.
    Saved in S.own as pd_* ids, so save codes and old saves keep working with no change.
    Hook for later (shiny ducks, night ducks): push a function onto POND_EXTRA that returns more ducks for the pond,
-   like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}]. */
+   like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}].
+   - Battle ducks (battle.js) pull out silly weapons in the battle rings. No battle ducks, no rings: the pond stays as it was. */
 const POND_EXTRA=[];
 /* Shiny ducks you caught swim too, sparkles and all (read straight from the save, so nothing new is written). */
 if(typeof shinyArt==="function") POND_EXTRA.push(()=>WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id)
@@ -8206,13 +8262,13 @@ function pondBack(L,props){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0,
   if(hasDecor("pd_island")){ const g=islandGeo(L), y=g.y+ISL.ry*g.s; put(y,at(g,islandBack())+guest(g,-2,-24,.6,1),"isl"); put(y+.2,at(g,islandFront()),"isl"); }
   return s; }
 /* The places ducks can't swim into, padded for a duck's size (sc). Ellipses have e:1. */
-function pondBlocks(L,sc){ const B=[], px=34*sc;
+function pondBlocks(L,sc,soft){ const B=[], px=34*sc;
   if(hasDecor("pd_dock")){ const g=dockGeo(L); B.push({x0:-99,x1:g.ex+px,y0:g.y-16*sc,y1:g.front+10*g.s}); }
   if(hasDecor("pd_fountain")){ const f=fountGeo(L); B.push({e:1,x:f.cx,y:f.cy+4*f.s,rx:50*f.s+px,ry:16*f.s+14*sc}); }
   if(hasDecor("pd_house")){ const h=houseGeo(L); B.push({x0:h.x-28*h.s-px,x1:h.x+12*h.s+px,y0:-99,y1:h.y+44*h.s+14*sc}); }
   if(hasDecor("pd_island")){ const g=islandGeo(L), k=g.s; B.push({x0:g.x-ISL.rx*k-px*.7,x1:g.x+ISL.rx*k+px*.7,y0:-99,y1:g.y+(ISL.deep*.5)*k+30*sc},{x0:g.x-ISL.rx*.55*k-px*.6,x1:g.x+ISL.rx*.55*k+px*.6,y0:-99,y1:g.y+(ISL.deep+8)*k+34*sc}); }
   if(hasDecor("pd_throne")){ const g=throneGeo(L); B.push({x0:g.x-46*g.s-px,x1:9999,y0:g.y-46*g.s,y1:g.y+20*g.s+30*sc}); }
-  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>B.push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
+  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>(soft||B).push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
   return B; }
 function inBlock(B,x,y){ return B.some(b=>b.e?((x-b.x)/b.rx)**2+((y-b.y)/b.ry)**2<1:x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1); }
 
@@ -8259,7 +8315,7 @@ function makePond(svg,L,opt={}){
     for(const d of can){ const t=t0;
       if(inBlock(B,t.x,t.y)||!clear(d,t)) continue; d.mode="go"; d.wait=0; d.t=t; d.sy=null; return; } }
   function onArrive(d){ if(d.mode==="go"&&d.via){ d.t=d.via; d.via=null; return true; }
-    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); d.el.classList.add("ondock"); d.sy=s.air;
+    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); if(!s.wet) d.el.classList.add("ondock"); d.sy=s.air;
       jump(d,q.x,q.y,()=>settle(d,s),{high:s.high,to:s}); return true; }
     if(d.mode==="go"){ d.el.classList.add("ondock"); d.sy=dock.front+.5;
       jump(d,d.x,dock.y+dock.d*.66,()=>{ d.mode="sit"; d.sit=3+Math.random()*3; }); return true; }
@@ -8283,7 +8339,7 @@ function makePond(svg,L,opt={}){
   /* Keep at least one duck swimming (unless you only have one). */
   const roomUp=()=>P.swim.length===1?!P.swim[0].seat:P.swim.filter(d=>!d.seat).length>1;
   /* Somebody nearby who can swim straight to the hop-up spot, or else somebody who can get there with one turn. */
-  function callUp(s){ const can=P.swim.filter(d=>!d.held&&!d.mode&&!d.seat); if(!can.length||!roomUp()) return false;
+  function callUp(s){ const can=P.swim.filter(d=>!d.held&&!d.mode&&!d.seat&&(!s.only||s.only(d.e))); if(!can.length||!roomUp()) return false;
     const any=a=>a[Math.floor(Math.random()*a.length)], send=(d,t,via)=>{ d.seat=s; s.who=d; d.mode="go"; d.wait=0; d.t={x:t.x,y:t.y}; d.via=via||null; return true; };
     const spots=s.off.filter(o=>!inBlock(B,o.x,o.y)&&o.x>=area.a-6&&o.x<=area.b+6&&o.y<=area.d);
     for(const o of spots){ const d=any(can.filter(c=>clear(c,o)).sort((a,b)=>Math.hypot(a.x-o.x,a.y-o.y)-Math.hypot(b.x-o.x,b.y-o.y)).slice(0,4)); if(d) return send(d,o); }
@@ -8293,19 +8349,25 @@ function makePond(svg,L,opt={}){
   seats.slice().reverse().forEach(s=>{ s.wait=s.rest+Math.random()*3; if(s.id==="grass"||!roomUp()) return;
     const free=P.swim.filter(d=>!d.seat), d=(s.id==="throne"&&free.find(x=>x.e.key==="you"))||free.find(x=>x.e.key!=="you")||free[0]; if(!d) return;
     d.seat=s; s.who=d; d.wait=0; d.el.classList.add("ondock"); settle(d,s); });
-  if(isl.length) moveIsland(); sortAll();
+  /* The battle rings, only in the big pond and only once you have a battle duck. */
+  const nBattle=roster.filter(e=>e.battle).length; let battle=null;
+  if(opt.tap&&nBattle){ const soft=[], solid=pondBlocks(L,scale,soft).concat(hasDecor("pd_fountain")?[{x0:fountGeo(L).cx-32,x1:fountGeo(L).cx+32,y0:fountGeo(L).cy-66,y1:fountGeo(L).cy}]:[]), offs=seats.flatMap(s=>s.off).concat(dock?[{x:lerp(dock.sx+dock.len*.4,dock.ex-14*dock.s,.5),y:dock.front+10*dock.s+16*scale+2}]:[]);
+    battle=pondBattle({L,svg,layer,props,B,solid,soft,offs,area,scale,seats,P,callUp,settle});
+    P.swim.forEach(d=>{ if(!d.mode&&!d.seat&&inBlock(B,d.x,d.y)){ const p=pick(); d.x=p.x; d.y=p.y; } if(!d.mode&&!d.seat){ d.t=next(d); place(d); } }); P.battle=battle; }
+  if(isl.length) moveIsland(); sortAll(); flush();
   let last=performance.now(), sortT=0, swapT=opt.swap||6.5, hopT=dock?4+Math.random()*4:0;
   function step(now){ if(P.stopped) return; if(!svg.isConnected||(opt.alive&&!opt.alive())){ P.stopped=true; return; }
     const dt=Math.min(.05,(now-last)/1000); last=now;
     if(!document.hidden&&!reduce){
       clock+=dt; push=Math.max(0,push-dt*.45); if(isl.length) moveIsland();
-      seats.forEach(s=>{ if(!s.who&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
+      if(battle) battle.tick(dt,clock);
+      seats.forEach(s=>{ if(!s.who&&!s.wet&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
       for(const d of P.swim){
         if(d.mode==="jump"){ const j=d.j; j.t=Math.min(1,j.t+dt/(j.high?.95:.55));
           if(j.to){ const q=j.to.at(); j.tx=q.x; j.ty=q.y; d.rot=q.r*j.t; d.ps=lerp(sizeAt(j.fy),j.to.size,j.t); } else if(j.from) d.ps=lerp(j.from,sizeAt(j.ty),j.t);
           d.x=lerp(j.fx,j.tx,j.t); d.y=lerp(j.fy,j.ty,j.t); place(d,(j.high||28*scale)*4*j.t*(1-j.t)); if(j.t>=1){ d.mode=null; j.then&&j.then(); } continue; }
         if(d.hop!=null&&!d.el.classList.contains("ondock")){ d.hop=Math.min(1,d.hop+dt/.45); place(d,22*sizeAt(d.y)*Math.sin(Math.PI*d.hop)); if(d.hop>=1) d.hop=null; }
-        if(d.mode==="seat"){ inSeat(d,d.seat); if(!d.held&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
+        if(d.mode==="seat"){ inSeat(d,d.seat); if((!d.held||d.seat.wet)&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
         if(d.mode==="sit"){ if(d.held) continue; d.sit-=dt; if(d.sit<=0) jump(d,d.x,dock.front+10*dock.s+16*scale+2,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.mode=null; d.t=next(d); try{ pop(); }catch(e){} }); continue; }
         if(d.held) continue;
         if(d.wait>0){ d.wait-=dt; continue; }
@@ -8319,9 +8381,15 @@ function makePond(svg,L,opt={}){
       if(P.queue.length){ swapT-=dt; if(swapT<=0){ swapT=opt.swap||6.5; swap(); } } }
     requestAnimationFrame(step); }
   /* One duck dives under, the next one in line pops up somewhere else. */
-  function swap(){ const can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"); if(!can.length) return;
+  function swap(){ let can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"), at=0; if(!can.length) return;
+    /* Keep up to four battle ducks swimming, so the rings always have somebody to call. A battle duck only swaps with another one. */
+    if(nBattle){ const next=P.queue.findIndex(e=>e.battle), now=P.swim.filter(d=>d.e.battle).length;
+      if(now<Math.min(4,nBattle)&&next>=0){ at=next; can=can.filter(d=>!d.e.battle); }
+      else if(next>=0&&can.some(d=>d.e.battle)&&Math.random()<.4){ at=next; can=can.filter(d=>d.e.battle); }
+      else { can=can.filter(d=>!d.e.battle); at=Math.max(0,P.queue.findIndex(e=>!e.battle)); if(P.queue[at].battle) return; }
+      if(!can.length) return; }
     const d=can[Math.floor(Math.random()*can.length)], dv=d.el.querySelector(".pdive"); d.held=true; if(dv) dv.classList.add("down");
-    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.shift(),true); sortAll(); flush(); },650); }
+    setTimeout(()=>{ if(P.stopped) return; d.el.remove(); P.swim.splice(P.swim.indexOf(d),1); P.queue.push(d.e); add(P.queue.splice(at,1)[0],true); sortAll(); flush(); },650); }
   requestAnimationFrame(step);
   if(opt.tap) svg.addEventListener("click",ev=>{ const k=ev.target.closest(".pduck"); if(k) tapDuck(P,k,top); });
   if(opt.tap) svg.addEventListener("keydown",ev=>{ if((ev.key==="Enter"||ev.key===" ")&&ev.target.closest(".pduck")){ ev.preventDefault(); tapDuck(P,ev.target.closest(".pduck"),top); } });
@@ -8335,7 +8403,7 @@ function tapDuck(P,k,top){ const d=P.swim.find(x=>x.el===k); if(!d) return;
   top.querySelectorAll(`[data-for="${d.e.key}"]`).forEach(n=>n.remove());
   const s=parseFloat(k.firstChild.getAttribute("transform").split(" ")[1])||.6, y=d.y-64*s, x=Math.max(70,Math.min(P.svg.viewBox.baseVal.width-70,d.x));
   const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pname"); g.dataset.for=d.e.key; g.setAttribute("pointer-events","none");
-  const tierTxt=d.e.tier==="You"?"That's you!":d.e.tier;
+  const tierTxt=d.e.tier==="You"?"That's you!":d.e.sub||d.e.tier;
   g.innerHTML=`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="17" fill="#fff" stroke="${INK}" stroke-width="4.4" paint-order="stroke" stroke-linejoin="round">${d.e.name}</text><text x="${x.toFixed(1)}" y="${(y+15).toFixed(1)}" text-anchor="middle" font-family="Andika,sans-serif" font-weight="700" font-size="11.5" fill="${INK}" stroke="#fff" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">${tierTxt}</text>${d.e.tier==="Legendary"||d.e.tier==="Shiny"?spark(x-12-d.e.name.length*4.4,y-6,.8)+spark(x+12+d.e.name.length*4.4,y-10,.6):""}`;
   top.appendChild(g); setTimeout(()=>g.remove(),1800); }
 
@@ -8518,16 +8586,21 @@ const EGGDUCKS=[
  {id:"eg_cosmic",name:"Cosmic Yolk Duck",t:3,c:{body:"#3b2a6b",wing:"#5a45a0",beak:"#ffcb2f"},acc:"pc_cosmic"}];
 const EGG_BY=Object.fromEntries(EGGDUCKS.map(d=>[d.id,d]));
 const eggArt=d=>toyDuck(d.c,d.acc);
-const pestF=()=>{ const f=S.flags.pest&&typeof S.flags.pest==="object"?S.flags.pest:(S.flags.pest={}); f.e=Math.max(0,f.e|0); return f; };
-const eggCount=()=>pestF().e;
-const eggGot=()=>EGGDUCKS.filter(d=>S.own.includes(d.id));
+/* Kinds of eggs. Each kind has its own ducks and its own pile of unopened eggs (S.flags[kind].e). Pest Control's kind is "pest";
+   Bomber Birds adds "bomber" (battle.js). A mini game that gives eggs says which kind with eggs:"...". */
+const EGGK={pest:{id:"pest",ducks:EGGDUCKS,art:mysteryEgg,one:"mystery duck egg",title:"Mystery egg ducks",duck:"egg duck",ducksT:"Egg ducks",win:"Win mystery duck eggs in Pest Control.",miss:"Hatch from a mystery egg",
+  shell:["#fff4dc","#ffb8dc","#8fd0ff","#b8ec8e"],joins:()=>"It joins your Special ducks and swims in your Duck Pond."}};
+const eggF=(k=EGGK.pest)=>{ const f=S.flags[k.id]&&typeof S.flags[k.id]==="object"?S.flags[k.id]:(S.flags[k.id]={}); f.e=Math.max(0,f.e|0); return f; };
+const eggCount=k=>eggF(k).e;
+const eggGot=(k=EGGK.pest)=>k.ducks.filter(d=>S.own.includes(d.id));
+const eggKind=()=>EGGK[(R.g&&R.g.eggs)||"pest"];
 BOARD_EXTRA.push(()=>eggGot().length); /* Top Ducks: each egg duck counts once */
-const eggIcon2=(s=1)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${mysteryEgg(0)}</svg>`;
-function rollEggDuck(){ const tot=EGGDUCKS.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
-  for(const d of EGGDUCKS){ r-=EGGW[d.t]; if(r<0) return d; } return EGGDUCKS[0]; }
+const eggIcon2=(s=1,k=EGGK.pest)=>`<svg width="${18*s}" height="${22*s}" viewBox="-23 -28 46 58" aria-hidden="true">${k.art(0)}</svg>`;
+function rollEggDuck(k=EGGK.pest){ const tot=k.ducks.reduce((n,d)=>n+EGGW[d.t],0); let r=Math.random()*tot;
+  for(const d of k.ducks){ r-=EGGW[d.t]; if(r<0) return d; } return k.ducks[0]; }
 
 /* ---- The game ---- */
-MINI.push({id:PEST_ID,n:"Pest Control",star:"Chuckin' McDuckin'",a:()=>toyChuckin(),win:"bob",
+MINI.push({id:PEST_ID,n:"Pest Control",star:"Chuckin' McDuckin'",a:()=>toyChuckin(),win:"bob",eggs:"pest",
  d:"Bonk Cricket's crickets with corn. Win mystery duck eggs!",
  how:"Cricket sent his crickets to take over the garden! Tap a cricket and Chuckin' McDuckin' chucks a corn kernel to bonk it away. They get faster every level, and from level 5 some wear armor.",
  goal:L=>`Bonk ${pestGoal(L)} crickets${L>=5?". Armored ones need two taps!":""}`,
@@ -8603,69 +8676,403 @@ function bonkBug(c){ if(!R.run||c.gone||c.out) return;
   if(R.score%4===0) floatText(c.x,c.y-8,["Bonk!","Boing!","Bye bugs!","Chuck it!"][Math.floor(Math.random()*4)]); }
 
 /* ---- Eggs from playing ----
-   Wraps the shared end-of-round card: works out the eggs before the card is drawn, then adds an egg line and a Hatch button. */
+   Wraps the shared end-of-round card for games that give eggs: works out the eggs before the card is drawn, then adds an egg line and a Hatch button. */
 { const end0=endMini; endMini=function(){ const g=R.g;
-    if(!g||g.id!==PEST_ID) return end0();
-    const L=R.L, s=g.stars(), old=mgOf(PEST_ID).stars[L]|0;
+    if(!g||!EGGK[g.eggs]) return end0();
+    const k=EGGK[g.eggs], L=R.L, s=g.stars(), old=mgOf(g.id).stars[L]|0;
     const n=s>0?1+(s===3&&old<3?1:0):0;
-    if(n){ pestF().e+=n; }
+    if(n){ eggF(k).e+=n; }
     end0();
     if(n){ const row=$("eCover").querySelector(".row");
-      if(row){ row.insertAdjacentHTML("beforebegin",`<div class="pegg"><svg viewBox="-24 -28 48 58" aria-hidden="true"><g class="pwob">${mysteryEgg(0)}</g></svg><b>+${n} mystery duck egg${n>1?"s":""}!</b>${n>1?`<small>Bonus egg for your first 3 stars on this level.</small>`:""}</div>`);
-        row.insertAdjacentHTML("afterbegin",`<button class="go pgo" id="eHatch" type="button">Hatch ${eggCount()>1?`(${eggCount()})`:"it"}!</button>`);
-        $("eHatch").addEventListener("click",()=>openHatch()); } }
+      if(row){ row.insertAdjacentHTML("beforebegin",`<div class="pegg"><svg viewBox="-24 -28 48 58" aria-hidden="true"><g class="pwob">${k.art(0)}</g></svg><b>+${n} ${k.one}${n>1?"s":""}!</b>${n>1?`<small>Bonus egg for your first 3 stars on this level.</small>`:""}</div>`);
+        row.insertAdjacentHTML("afterbegin",`<button class="go pgo" id="eHatch" type="button">Hatch ${eggCount(k)>1?`(${eggCount(k)})`:"it"}!</button>`);
+        $("eHatch").addEventListener("click",()=>openHatch(k)); } flush(); }
     else save(); }; }
 /* The level list gets an Eggs button too, so eggs can be hatched any time. */
-{ const pick0=levelPick; levelPick=function(){ const r=pick0(); if(R.g&&R.g.id===PEST_ID){ const row=$("eCover").querySelector(".row");
-      if(row){ row.insertAdjacentHTML("beforeend",`<button class="go ghost" id="eEggsBtn" type="button">Eggs${eggCount()?` (${eggCount()})`:""}</button>`); $("eEggsBtn").addEventListener("click",()=>openEggDucks()); } }
+{ const pick0=levelPick; levelPick=function(){ const r=pick0(); if(R.g&&EGGK[R.g.eggs]){ const k=EGGK[R.g.eggs], row=$("eCover").querySelector(".row");
+      if(row){ row.insertAdjacentHTML("beforeend",`<button class="go ghost" id="eEggsBtn" type="button">Eggs${eggCount(k)?` (${eggCount(k)})`:""}</button>`); $("eEggsBtn").addEventListener("click",()=>openEggDucks(k)); } }
     return r; }; }
 
 /* ---- Hatching ----
    Tap the egg three times: it wobbles, cracks, cracks more, then out pops a duck. The egg is only used up when it hatches. */
-function openHatch(){ const e=eggCount();
-  if(!e){ openEggDucks(); return; }
-  let taps=0;
-  openSheet(`<div class="phatch"><p class="phsay" id="phSay">You have ${e} mystery duck egg${e>1?"s":""}. Tap the egg to hatch it!</p>
-    <button type="button" class="phegg" id="phEgg" aria-label="Mystery duck egg. Tap to crack it."><svg viewBox="-34 -40 68 76" aria-hidden="true"><g class="pwob" id="phArt">${mysteryEgg(0)}</g></svg></button>
-    <div id="phOut"></div></div>`,"Mystery duck egg");
+function openHatch(k=EGGK.pest){ const e=eggCount(k);
+  if(!e){ openEggDucks(k); return; }
+  let taps=0; const One=k.one[0].toUpperCase()+k.one.slice(1);
+  openSheet(`<div class="phatch"><p class="phsay" id="phSay">You have ${e} ${k.one}${e>1?"s":""}. Tap the egg to hatch it!</p>
+    <button type="button" class="phegg" id="phEgg" aria-label="${One}. Tap to crack it."><svg viewBox="-34 -40 68 76" aria-hidden="true"><g class="pwob" id="phArt">${k.art(0)}</g></svg></button>
+    <div id="phOut"></div></div>`,One);
   $("phEgg").addEventListener("click",()=>{ if(taps>=3) return; taps++;
-    const art=$("phArt"); if(taps<3){ art.innerHTML=mysteryEgg(taps); art.classList.remove("pshake"); void art.getBoundingClientRect(); art.classList.add("pshake"); tone(300+taps*140,200+taps*140,.08,"triangle",.1); $("phSay").textContent=taps===1?"It's moving! Tap again!":"Almost! One more tap!"; flush(); return; }
-    hatchNow(); }); }
-function hatchNow(){ const f=pestF(); if(f.e<=0){ openEggDucks(); return; }
-  const d=rollEggDuck(), isNew=!S.own.includes(d.id);
+    const art=$("phArt"); if(taps<3){ art.innerHTML=k.art(taps); art.classList.remove("pshake"); void art.getBoundingClientRect(); art.classList.add("pshake"); tone(300+taps*140,200+taps*140,.08,"triangle",.1); $("phSay").textContent=taps===1?"It's moving! Tap again!":"Almost! One more tap!"; flush(); return; }
+    hatchNow(k); }); }
+function hatchNow(k=EGGK.pest){ const f=eggF(k); if(f.e<=0){ openEggDucks(k); return; }
+  const d=rollEggDuck(k), isNew=!S.own.includes(d.id), sh=k.shell;
   f.e--; if(isNew) S.own.push(d.id); else S.pts+=5; save();
   if(isNew){ fanfare(); if(d.t===3) setTimeout(()=>[1046,1318,1568,2093].forEach((x,i)=>tone(x,x*1.02,.16,"sine",.11,i*.07)),520); } else { quack(); }
   const left=f.e;
-  $("phEgg").outerHTML=`<div class="phpop t${d.t}"><svg viewBox="-46 -56 92 92" aria-hidden="true"><g class="phduck"><g class="bob">${eggArt(d)}</g></g><g transform="translate(0 26)"><path d="M-26 0 L-20 -7 L-13 0 L-6 -8 L1 0 L8 -8 L15 0 L21 -7 L27 0 Q26 14 0 15 Q-26 14 -26 0 Z" fill="${G("#fff4dc")}" ${O}/><circle cx="-12" cy="7" r="2.4" fill="#ffb8dc"/><circle cx="12" cy="8" r="2" fill="#8fd0ff"/><circle cx="2" cy="10" r="1.8" fill="#b8ec8e"/></g></svg></div>`;
-  $("phSay").innerHTML=isNew?`<b>${d.t===3?"WOW! ":""}It's the ${d.name}!</b>`:`<b>Another ${d.name}!</b>`;
+  $("phEgg").outerHTML=`<div class="phpop t${d.t}"><svg viewBox="-46 -56 92 92" aria-hidden="true"><g class="phduck"><g class="bob">${eggArt(d)}</g></g><g transform="translate(0 26)"><path d="M-26 0 L-20 -7 L-13 0 L-6 -8 L1 0 L8 -8 L15 0 L21 -7 L27 0 Q26 14 0 15 Q-26 14 -26 0 Z" fill="${G(sh[0])}" ${O}/><circle cx="-12" cy="7" r="2.4" fill="${sh[1]}"/><circle cx="12" cy="8" r="2" fill="${sh[2]}"/><circle cx="2" cy="10" r="1.8" fill="${sh[3]}"/></g></svg></div>`;
+  $("phSay").innerHTML=isNew?`<b>${d.t===3?"WOW! ":""}It's ${d.noThe?"":"the "}${d.name}!</b>`:`<b>Another ${d.name}!</b>`;
   $("phOut").innerHTML=`<span class="tier pt${d.t}">${EGGTIER[d.t]}</span>
-    <p>${isNew?`New egg duck! It joins your Special ducks and swims in your Duck Pond. Egg ducks: ${eggGot().length} of ${EGGDUCKS.length}.`:`You already have this one, so it gives you ${PP}+5 Pond Points instead.`}</p>
-    <span class="row">${left?`<button class="go" type="button" id="phAgain">Hatch another (${left})</button>`:""}<button class="go${left?" ghost":""}" type="button" id="phAll">Egg ducks</button></span>`;
+    <p>${isNew?`New ${k.duck}! ${k.joins(d)} ${k.ducksT}: ${eggGot(k).length} of ${k.ducks.length}.`:`You already have this one, so it gives you ${PP}+5 Pond Points instead.`}</p>
+    <span class="row">${left?`<button class="go" type="button" id="phAgain">Hatch another (${left})</button>`:""}<button class="go${left?" ghost":""}" type="button" id="phAll">${k.ducksT}</button>${k.pond?`<button class="go ghost" type="button" id="phPond">See the pond</button>`:""}</span>`;
   flush();
-  if(left) $("phAgain").addEventListener("click",openHatch);
-  $("phAll").addEventListener("click",openEggDucks);
+  if(left) $("phAgain").addEventListener("click",()=>openHatch(k));
+  $("phAll").addEventListener("click",()=>openEggDucks(k));
+  if(k.pond) $("phPond").addEventListener("click",()=>openPond());
   refreshEggCover(); }
-/* Keep the Hatch button on the Pest Control card up to date after hatching from the sheet. */
-function refreshEggCover(){ const b=$("eHatch"); if(b){ const n=eggCount(); if(n) b.textContent=`Hatch${n>1?` (${n})`:" it"}!`; else b.remove(); }
-  const e=$("eEggsBtn"); if(e) e.textContent=`Eggs${eggCount()?` (${eggCount()})`:""}`; }
+/* Keep the Hatch button on the game's card up to date after hatching from the sheet. */
+function refreshEggCover(){ const n=eggCount(eggKind()), b=$("eHatch"); if(b){ if(n) b.textContent=`Hatch${n>1?` (${n})`:" it"}!`; else b.remove(); }
+  const e=$("eEggsBtn"); if(e) e.textContent=`Eggs${n?` (${n})`:""}`; }
 
-/* ---- The egg duck collection ---- */
-function eggCards(){ return EGGDUCKS.map(d=>{ const got=S.own.includes(d.id);
-  return got?`<div class="card"><svg viewBox="-42 -50 86 82" aria-hidden="true">${eggArt(d)}</svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><b>${d.name}</b></div>`
-   :`<div class="card miss"><svg viewBox="-42 -50 86 82" aria-hidden="true"><g opacity=".3">${toyDuck(GHOST)}</g><text x="2" y="4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="22" fill="${INK}" opacity=".55">?</text></svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><small>Hatch from a mystery egg</small></div>`; }).join(""); }
-function eggSection(){ const e=eggCount(), n=eggGot().length;
-  return `<h4 class="shhead pehead">${eggIcon2(1)}Mystery egg ducks: ${n} of ${EGGDUCKS.length}</h4>
-   <p class="note">${e?`You have ${e} egg${e>1?"s":""} to hatch.`:"Win mystery duck eggs in Pest Control."} Every egg is pure luck: Common 60%, Rare 30%, Super rare 10%.</p>
-   ${e?`<button type="button" class="go small pgo" data-hatch="1">Hatch an egg (${e})</button>`:""}
-   <div class="cards">${eggCards()}</div>`; }
-function openEggDucks(){ openSheet(`<div class="pcoll">${eggSection()}</div>`,"Mystery egg ducks"); wireHatch(); refreshEggCover(); }
-function wireHatch(){ $("sheet").querySelectorAll("[data-hatch]").forEach(b=>b.addEventListener("click",openHatch)); }
+/* ---- The egg duck collections ---- */
+function eggCards(k=EGGK.pest){ return k.ducks.map(d=>{ const got=S.own.includes(d.id);
+  return got?`<div class="card"><svg viewBox="-42 -50 86 82" aria-hidden="true">${eggArt(d)}</svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><b>${d.name}</b>${d.w?`<small>${d.w}</small>`:""}</div>`
+   :`<div class="card miss"><svg viewBox="-42 -50 86 82" aria-hidden="true"><g opacity=".3">${toyDuck(GHOST)}</g><text x="2" y="4" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="22" fill="${INK}" opacity=".55">?</text></svg><span class="tier pt${d.t}">${EGGTIER[d.t]}</span><small>${k.miss}</small></div>`; }).join(""); }
+function eggSection(k=EGGK.pest){ const e=eggCount(k), n=eggGot(k).length;
+  return `<h4 class="shhead pehead">${eggIcon2(1,k)}${k.title}: ${n} of ${k.ducks.length}</h4>
+   <p class="note">${e?`You have ${e} egg${e>1?"s":""} to hatch.`:k.win} Every egg is pure luck: Common 60%, Rare 30%, Super rare 10%.</p>
+   ${e?`<button type="button" class="go small pgo" data-hatch="${k.id}">Hatch an egg (${e})</button>`:""}
+   <div class="cards">${eggCards(k)}</div>`; }
+function openEggDucks(k=EGGK.pest){ openSheet(`<div class="pcoll">${eggSection(k)}</div>`,k.title); wireHatch(); refreshEggCover(); }
+function wireHatch(){ $("sheet").querySelectorAll("[data-hatch]").forEach(b=>b.addEventListener("click",()=>openHatch(EGGK[b.dataset.hatch]))); }
 /* Special ducks: an egg duck row at the bottom. It has its own count, so the Special ducks total and the leaderboard stay the same. */
 { const spec0=openSpecial; openSpecial=function(){ const r=spec0(), c=$("sheet").querySelector(".cards");
-    if(c&&(eggGot().length||eggCount()||starWon(MG_BY[PEST_ID])||(mgOf(PEST_ID).lvl>1))){ c.insertAdjacentHTML("afterend",eggSection()); wireHatch(); flush(); }
+    if(c) Object.values(EGGK).reverse().forEach(k=>{ const m=MINI.find(x=>x.eggs===k.id); if(m&&(eggGot(k).length||eggCount(k)||starWon(m)||mgOf(m.id).lvl>1)){ c.insertAdjacentHTML("afterend",eggSection(k)); } }); wireHatch(); flush();
     return r; }; }
 /* The Duck Pond: hatched egg ducks swim too. */
 if(typeof POND_EXTRA!=="undefined") POND_EXTRA.push(()=>eggGot().map(d=>({key:d.id,name:d.name,tier:d.t===3?"Shiny":d.t===2?"Rare":"Egg",art:()=>eggArt(d)})));
+
+/* ---------- Battle mystery eggs, battle ducks and the battle rings in the Duck Pond (Dec 30) ----------
+   Win battle mystery eggs in Bomber Birds. Each one hatches one of 12 battle ducks, with the same odds as the other mystery eggs.
+   Battle ducks live in the Duck Pond. In most of the pond they just swim. In the two battle rings they pull out their silly
+   weapons and battle: the Splash Ring opens with your first battle duck, Bubble Bay with your fourth.
+   Everything they carry is soft or silly (pool noodles, pillows, a feather). Nobody gets hurt: the duck that loses gets
+   soaked, laughs and swims off. Battles are only for fun, so they don't give or take Pond Points.
+   With only one battle duck, it practices on a floating barrel.
+   A pond with no battle ducks is exactly the same as before: no rings, nothing moved.
+   Names, weapons and outfits are guesses for Mitchell to check. To change one, edit BATTLEDUCKS.
+   Saved with nothing new to worry about: ducks go in S.own as bd_* ids, unopened eggs in S.flags.bomber.e. */
+
+/* The egg: dark red with a gold zigzag, a chin strap helmet and a question mark. */
+function battleEgg(cr=0){ const cracks=["",`<path d="M-9 10 L-4 15 L-9 20" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`,`<path d="M-19 14 L-12 8 L-6 14 L0 7 L6 13 L12 8 L19 14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>`];
+  return `<path d="M0 -26 C14 -26 21 -6 21 8 C21 22 11 28 0 28 C-11 28 -21 22 -21 8 C-21 -6 -14 -26 0 -26 Z" fill="${G("#c93a4a")}" ${O}/>
+   <path d="M-20.5 2 L-14 -4 L-7 3 L0 -4 L7 3 L14 -4 L20.5 2 L21 9 L14 3 L7 10 L0 3 L-7 10 L-14 3 L-21 9 Z" fill="${G("#ffcb2f")}" ${O2}/>
+   <path d="M-18 -8 Q-15 -31 0 -31 Q15 -31 18 -8 Q0 -14 -18 -8 Z" fill="${G("#9aa8ba")}" ${O2}/><path d="M-19 -8 Q0 -15 19 -8" fill="none" stroke="#5b6b80" stroke-width="3" stroke-linecap="round"/><circle cx="0" cy="-32" r="3" fill="${G("#ffcb2f")}" ${O2}/><ellipse cx="-7" cy="-22" rx="3" ry="4.6" fill="#fff" opacity=".6" transform="rotate(24 -7 -22)"/>
+   <text x="0" y="24" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="16" fill="#fff"${cr>1?' opacity="0"':""}>?</text>${cr>=1?cracks[1]:""}${cr>=2?cracks[2]:""}`; }
+
+/* What each duck pulls out. Drawn pointing right from the duck's wing at 0,0.
+   how: "swing" ducks lunge in and bop, "shoot" ducks stay back and fire. bit: what flies off when it lands. */
+const BWEAP={
+ noodle:{n:"pool noodle",how:"swing",bit:"drop",art:()=>`<path d="M-4 0 Q18 -7 32 0 T58 -4" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="12" stroke-linecap="round"/><path d="M-4 0 Q18 -7 32 0 T58 -4" fill="none" stroke="#ff6fa6" stroke-width="9.6" stroke-linecap="round"/><path d="M0 -3 Q18 -9 32 -3" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2.4" stroke-linecap="round"/><circle cx="58" cy="-4" r="2" fill="#b83a72"/>`},
+ pillow:{n:"fluffy pillow",how:"swing",bit:"feather",art:()=>`<path d="M8 -15 Q24 -10 42 -16 Q38 0 43 15 Q25 10 8 15 Q12 0 8 -15 Z" fill="${G("#ffffff")}" ${O}/><path d="M14 -9 Q25 -6 36 -10 M14 9 Q25 6 36 9" fill="none" stroke="#8fd0ff" stroke-width="2.6" stroke-linecap="round"/>`},
+ squirt:{n:"giant squirter",how:"shoot",bit:"drop",art:()=>`<rect x="-6" y="0" width="9" height="13" rx="3" fill="${G("#ff9f43")}" ${O2}/><rect x="-10" y="-9" width="36" height="12" rx="5" fill="${G("#3fb86a")}" ${O}/><rect x="-6" y="-19" width="20" height="11" rx="5" fill="#8fd9ff" ${O2}/><path d="M-3 -14 q7 -3 14 0" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/><rect x="25" y="-7" width="13" height="7" rx="2.5" fill="${G("#ffcb2f")}" ${O2}/>`},
+ plunger:{n:"trusty plunger",how:"swing",bit:"drop",art:()=>`<rect x="-6" y="-3" width="40" height="6" rx="3" fill="${G("#d29a5f")}" ${O2}/><path d="M33 -5 Q38 -15 46 -15 V15 Q38 15 33 5 Z" fill="${G("#e8423a")}" ${O}/><path d="M46 -16 V16" stroke="#a82a24" stroke-width="4" stroke-linecap="round"/>`},
+ baguette:{n:"stale baguette",how:"swing",bit:"crumb",art:()=>`<path d="M-4 -5 Q24 -13 52 -5 Q58 0 52 5 Q24 11 -4 5 Q-9 0 -4 -5 Z" fill="${G("#dfa050")}" ${O}/>${[6,18,30,42].map(x=>`<path d="M${x} -7 l5 9" stroke="#fff0cf" stroke-width="3.4" stroke-linecap="round"/>`).join("")}`},
+ banana:{n:"boomerang banana",how:"shoot",bit:"banana",art:()=>`<path d="M-2 4 Q14 12 28 -2 Q34 -9 32 -16 L28 -17 Q26 -7 16 -3 Q6 0 -3 -2 Z" fill="${G("#ffd23f")}" ${O}/><path d="M28 -17 l1 -5 h3 l0 6 Z" fill="#7a5a2a"/><path d="M4 3 Q16 5 25 -5" fill="none" stroke="#c99a10" stroke-width="1.6" stroke-linecap="round"/>`},
+ bubble:{n:"bubble axe",how:"swing",bit:"bubble",art:()=>`<rect x="-6" y="-2.6" width="44" height="5.4" rx="2.6" fill="${G("#8e7bd0")}" ${O2}/>${[[36,-13,11],[36,12,10],[46,0,8],[26,-18,5],[27,17,5]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="#c9f0ff" fill-opacity=".85" stroke="#6fb8e8" stroke-width="1.8"/><circle cx="${x-r*.35}" cy="${y-r*.4}" r="${r*.24}" fill="#fff"/>`).join("")}`},
+ feather:{n:"tickle feather",how:"swing",bit:"feather",art:()=>`<path d="M4 0 Q22 -17 58 -9 Q46 9 22 9 Q12 8 4 0 Z" fill="${G("#b48cff")}" ${O}/><path d="M-6 0 Q20 -2 54 -8" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><path d="M20 -2 l-3 -7 M30 -3 l-2 -8 M40 -5 l-1 -7 M22 -1 l4 7 M32 -3 l5 7" stroke="#8a5fd0" stroke-width="1.6" stroke-linecap="round"/>`},
+ sling:{n:"water balloon sling",how:"shoot",bit:"balloon",art:()=>`<path d="M-2 10 L6 -2 M6 -2 Q4 -14 14 -18 M6 -2 Q18 -1 24 -10" fill="none" stroke="#6e4423" stroke-width="8" stroke-linecap="round"/><path d="M-2 10 L6 -2 M6 -2 Q4 -14 14 -18 M6 -2 Q18 -1 24 -10" fill="none" stroke="#b98350" stroke-width="5" stroke-linecap="round"/><g class="bammo">${balloonBit(1.2,24,-22)}</g>`},
+ noodles:{n:"spaghetti lasso",how:"swing",bit:"noodle",art:()=>`<path d="M-4 2 Q12 10 22 -2 M22 -2 C22 -20 58 -20 58 -4 C58 11 26 12 22 -2" fill="none" stroke="#b8862a" stroke-width="7" stroke-linecap="round"/><path d="M-4 2 Q12 10 22 -2 M22 -2 C22 -20 58 -20 58 -4 C58 11 26 12 22 -2" fill="none" stroke="#ffe08a" stroke-width="4.4" stroke-linecap="round"/><circle cx="23" cy="-1" r="6.4" fill="${G("#9a4a2a")}" ${O2}/><path d="M18 -3 q5 -4 10 0" stroke="#e8423a" stroke-width="3" fill="none" stroke-linecap="round"/>`},
+ confetti:{n:"confetti cannon",how:"shoot",bit:"confetti",art:()=>`<path d="M-8 -6 L34 -15 V15 L-8 6 Z" fill="${G("#ffcb2f")}" ${O}/><path d="M4 -8.6 V8.6 M18 -11.6 V11.6" stroke="#e8423a" stroke-width="5"/><ellipse cx="34" cy="0" rx="5.4" ry="15.4" fill="#7a2a5a" ${O2}/><circle cx="35" cy="-6" r="2.2" fill="#8fd0ff"/><circle cx="34" cy="2" r="2.2" fill="#7fd04e"/><circle cx="36" cy="8" r="2" fill="#ff9ec7"/>`},
+ glove:{n:"springy glove",how:"swing",bit:"star",art:()=>`<path d="M-4 0 L2 -7 L8 7 L14 -7 L20 7 L26 -7 L31 0" fill="none" stroke="#5b6b80" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><path d="M30 -8 Q30 -16 42 -16 Q58 -15 57 0 Q57 14 42 14 Q31 14 31 6 Z" fill="${G("#e8423a")}" ${O}/><path d="M36 -13 Q44 -22 50 -14 Q50 -7 42 -6" fill="${G("#e8423a")}" ${O2}/><rect x="27" y="-8" width="7" height="16" rx="3" fill="#fff" ${O2}/>`}};
+function balloonBit(s=1,x=0,y=0){ return `<g transform="translate(${x} ${y}) scale(${s})"><path d="M0 -8 Q8 -8 8 1 Q7 9 0 9 Q-7 9 -8 1 Q-8 -8 0 -8 Z" fill="${G("#4fb3ff")}" ${O2}/><path d="M-2 -8 L2 -8 L1 -11 H-1 Z" fill="#2387d9"/><ellipse cx="-3" cy="-2" rx="1.8" ry="3" fill="#fff" opacity=".75"/></g>`; }
+/* Little things that fly in a battle */
+const BBIT={drop:()=>`<path d="M0 -8 Q7 1 0 6 Q-7 1 0 -8 Z" fill="#8fd9ff" stroke="#2f8fd6" stroke-width="1.4"/>`,
+ feather:()=>`<path d="M-8 3 Q0 -7 9 -4 Q4 5 -8 3 Z" fill="#fff" stroke="${INK}" stroke-opacity=".35" stroke-width="1.2"/>`,
+ crumb:()=>`<path d="M-4 -3 L3 -4 L5 2 L-2 4 Z" fill="#dfa050" stroke="#a8702a" stroke-width="1.2"/>`,
+ banana:()=>`<path d="M-9 -3 Q0 8 9 -5 L6 -8 Q0 0 -8 -6 Z" fill="#ffd23f" stroke="#a87f10" stroke-width="1.4"/>`,
+ bubble:()=>`<circle r="6" fill="#d9f5ff" fill-opacity=".8" stroke="#6fb8e8" stroke-width="1.6"/><circle cx="-2" cy="-2" r="1.5" fill="#fff"/>`,
+ balloon:()=>balloonBit(.9),
+ noodle:()=>`<path d="M-8 0 q4 -6 8 0 t8 0" fill="none" stroke="#e0b04a" stroke-width="3.4" stroke-linecap="round"/>`,
+ confetti:i=>`<rect x="-4" y="-3" width="8" height="6" rx="1" fill="${["#ff6fa6","#8fd0ff","#7fd04e","#ffcb2f","#b48cff"][i%5]}" transform="rotate(${i*37})"/>`,
+ star:()=>spark(0,0,.8)};
+
+/* ---- Outfits ---- */
+Object.assign(ACC,{
+ bd_knight:()=>`<path d="M-4 -20 Q-4 -40 12 -40 Q28 -40 29 -22 L23 -27 H6 L4 -8 Q-4 -10 -4 -20 Z" fill="${G("#b7c3d4")}" ${O2}/><path d="M6 -28 H27" stroke="#5b6b80" stroke-width="2.6" stroke-linecap="round"/><path d="M12 -40 Q4 -56 -12 -48 Q-2 -46 4 -36 Z" fill="${G("#e8423a")}" ${O2}/>`,
+ bd_sleep:()=>`<path d="M-3 -26 Q0 -44 16 -42 Q-4 -56 -22 -38 Q-10 -40 -4 -26 Z" fill="${G("#8f86d9")}" ${O2}/><circle cx="-23" cy="-37" r="4.6" fill="#fff" ${O2}/><ellipse cx="11" cy="-29" rx="16" ry="4.4" fill="#fff" ${O2}/><circle cx="2" cy="-42" r="1.6" fill="#ffe066"/><circle cx="-8" cy="-43" r="1.4" fill="#ffe066"/>`,
+ bd_cap:()=>`<path d="M-4 -26 Q-2 -42 13 -42 Q27 -41 28 -27 Z" fill="${G("#3fb86a")}" ${O2}/><path d="M20 -29 Q38 -32 44 -25 Q32 -23 20 -25 Z" fill="${G("#2f8f50")}" ${O2}/><circle cx="12" cy="-42" r="2.2" fill="#ffcb2f"/><path d="M8 -36 Q12 -40 15 -34 Q12 -29 8 -33 Z" fill="#8fd9ff"/>`,
+ bd_wrench:()=>`<path d="M-4 -26 Q-4 -40 12 -41 Q28 -40 28 -26 Q12 -31 -4 -26 Z" fill="${G("#4f8fff")}" ${O2}/><path d="M22 -29 Q34 -31 38 -26 Q30 -24 22 -26 Z" fill="${G("#2f6ad8")}" ${O2}/><circle cx="13" cy="-35" r="4" fill="#fff" ${O2}/><path d="M11.6 -32.6 V-37.4 H13.6 a1.4 1.4 0 0 1 0 3 H11.6" fill="none" stroke="#2f6ad8" stroke-width="1.5" stroke-linejoin="round"/><path d="M27 -9 Q33 -5 38 -9 Q34 -2 28 -4 Z" fill="${G("#5a3a22")}"/>`,
+ bd_musk:()=>`<path d="M-14 -27 Q4 -38 14 -34 Q30 -36 40 -28 Q14 -22 -14 -27 Z" fill="${G("#7a4bc0")}" ${O2}/><path d="M0 -32 Q2 -45 13 -45 Q25 -45 26 -32 Q12 -36 0 -32 Z" fill="${G("#7a4bc0")}" ${O2}/><path d="M4 -34 Q-10 -56 -26 -44 Q-12 -44 -4 -32 Z" fill="${G("#ffffff")}" ${O2}/><path d="M1 -34 Q13 -38 26 -33" fill="none" stroke="#ffcb2f" stroke-width="2.6"/>`,
+ bd_ninja:()=>`<path d="M-4 -28 Q11 -34 28 -27 L28 -20 Q11 -27 -4 -20 Z" fill="${G("#e8423a")}" ${O2}/><path d="M-3 -25 L-19 -33 L-16 -25 L-24 -20 L-3 -21 Z" fill="${G("#e8423a")}" ${O2}/>`,
+ bd_viking:()=>`<path d="M-4 -25 Q-3 -43 12 -43 Q27 -43 28 -25 Q12 -30 -4 -25 Z" fill="${G("#9aa8ba")}" ${O2}/><path d="M-1 -33 Q-14 -34 -14 -49 Q-6 -42 2 -40 Z M25 -33 Q38 -34 38 -49 Q30 -42 22 -40 Z" fill="${G("#fff4dc")}" ${O2}/><path d="M12 -43 V-28" stroke="#5b6b80" stroke-width="3"/><path d="M-4 -25 Q12 -31 28 -25" fill="none" stroke="#c98a2e" stroke-width="3.4" stroke-linecap="round"/>`,
+ bd_glad:()=>`<path d="M-4 -18 Q-6 -41 12 -41 Q28 -41 28 -26 H8 V-10 Q-2 -10 -4 -18 Z" fill="${G("#e0a526")}" ${O2}/><path d="M-10 -26 Q-10 -53 12 -53 Q30 -53 32 -38 Q24 -43 12 -42 Q-2 -42 -4 -26 Z" fill="${G("#8e5bd0")}" ${O2}/><path d="M-4 -36 L-9 -40 M4 -42 L2 -50 M14 -42 L16 -51 M23 -41 L28 -47" stroke="#5e3a9a" stroke-width="1.8" stroke-linecap="round"/>`,
+ bd_scout:()=>`<ellipse cx="12" cy="-29" rx="25" ry="5" fill="${G("#c9a06a")}" ${O2}/><path d="M0 -30 Q2 -45 12 -45 Q22 -45 25 -30 Q12 -27 0 -30 Z" fill="${G("#d8b27c")}" ${O2}/><path d="M0 -31 Q12 -27 25 -31" fill="none" stroke="#3f8f50" stroke-width="3.4"/><path d="M-4 -3 Q10 6 22 -1 L14 11 Z" fill="${G("#ff6f61")}" ${O2}/>`,
+ bd_cow:()=>`<path d="M-18 -30 Q-14 -38 -6 -30 Q12 -24 30 -30 Q38 -38 42 -31 Q30 -21 12 -22 Q-8 -21 -18 -30 Z" fill="${G("#a0672f")}" ${O2}/><path d="M-2 -29 Q-2 -48 7 -46 Q12 -42 17 -46 Q26 -48 26 -29 Q12 -24 -2 -29 Z" fill="${G("#a0672f")}" ${O2}/><path d="M-2 -31 Q12 -26 26 -31" fill="none" stroke="#ffe08a" stroke-width="3"/><circle cx="12" cy="-29" r="3" fill="#e8423a"/>`,
+ bd_general:()=>`<path d="M-16 -28 Q-10 -50 12 -50 Q34 -50 40 -28 Q26 -37 12 -34 Q-2 -37 -16 -28 Z" fill="${G("#d63f86")}" ${O2}/><path d="M-15 -29 Q-9 -49 12 -49 Q33 -49 39 -29" fill="none" stroke="#ffcb2f" stroke-width="2.8"/><circle cx="12" cy="-41" r="4.6" fill="${G("#ffcb2f")}" ${O2}/><path d="M-22 4 l-6 -4 M-24 8 l-7 0" stroke="#ffcb2f" stroke-width="2.6" stroke-linecap="round"/>`+[[-24,-40,"#8fd0ff"],[44,-44,"#7fd04e"],[-6,-56,"#ffcb2f"],[30,-57,"#b48cff"]].map(([x,y,c],i)=>`<rect x="${x-2.6}" y="${y-2}" width="5.2" height="4" rx="1" fill="${c}" transform="rotate(${i*40+20} ${x} ${y})"/>`).join(""),
+ bd_boxer:()=>`<path d="M-3 -30 Q12 -36 27 -30 L27 -25 Q12 -31 -3 -25 Z" fill="${G("#4fe0ff")}" ${O2}/><path d="M12 -34 V-45" stroke="#5b6b80" stroke-width="2.8"/><circle cx="12" cy="-47" r="4.4" fill="${G("#ffcb2f")}" ${O2}/><circle cx="-4" cy="-16" r="4.4" fill="${G("#9aa8ba")}" ${O2}/><circle cx="-4" cy="-16" r="1.6" fill="#5b6b80"/>`});
+COAT.plates=()=>`<path d="M-40 8 H40 M-12 -12 V30 M10 -12 V30 M-10 -14 H40 M12 -40 V-24" fill="none" stroke="#5b6b80" stroke-width="1.8" opacity=".75"/>${[[-20,3],[-20,13],[-7,13],[5,18],[15,12],[2,-10],[2,-28],[22,-30]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="1.7" fill="#5b6b80"/>`).join("")}`;
+
+const BATTLEDUCKS=[
+ {id:"bd_noodle",name:"Sir Noodle",noThe:1,t:1,c:{body:"#ffd84a",wing:"#f0a500",beak:"#ff8a3d"},acc:"bd_knight",wp:"noodle"},
+ {id:"bd_pillow",name:"Pillow Fighter Duck",t:1,c:{body:"#cfe6ff",wing:"#9fc8f5",beak:"#ff8a3d"},acc:"bd_sleep",wp:"pillow"},
+ {id:"bd_squirt",name:"Squirt Ranger Duck",t:1,c:{body:"#b8ec8e",wing:"#7fd04e",beak:"#ff8a3d"},acc:"bd_cap",wp:"squirt"},
+ {id:"bd_plunger",name:"Captain Plunger",noThe:1,t:1,c:{body:"#ffb38a",wing:"#ff8f5c",beak:"#ffcb2f"},acc:"bd_wrench",wp:"plunger"},
+ {id:"bd_baguette",name:"Baguette Musketeer",t:1,c:{body:"#ffffff",wing:"#e0e6ee",beak:"#ff8a3d"},acc:"bd_musk",wp:"baguette"},
+ {id:"bd_banana",name:"Banana Ninja Duck",t:1,c:{body:"#4a5568",wing:"#66748c",beak:"#ffcb2f"},acc:"bd_ninja",wp:"banana"},
+ {id:"bd_bubble",name:"Bubble Viking Duck",t:2,c:{body:"#8fe0e8",wing:"#5fc0cf",beak:"#ff8a3d"},acc:"bd_viking",wp:"bubble"},
+ {id:"bd_tickle",name:"Tickle Gladiator Duck",t:2,c:{body:"#e9c79a",wing:"#d0a468",beak:"#ff8a3d"},acc:"bd_glad",wp:"feather"},
+ {id:"bd_sling",name:"Splash Scout Duck",t:2,c:{body:"#9fd8ff",wing:"#6fbdf0",beak:"#ff8a3d"},acc:"bd_scout",wp:"sling"},
+ {id:"bd_spag",name:"Spaghetti Cowduck",t:2,c:{body:"#ff8f7f",wing:"#e8604f",beak:"#ffcb2f"},acc:"bd_cow",wp:"noodles"},
+ {id:"bd_confetti",name:"General Confetti",noThe:1,t:3,c:{rainbow:true,wing:"#ffffff",beak:"#ff8a3d"},acc:"bd_general",wp:"confetti"},
+ {id:"bd_robo",name:"Boxy the Robo Boxer",noThe:1,t:3,c:{body:"#c9d3df",wing:"#9aa8ba",beak:"#ffcb2f",coat:"plates"},acc:"bd_boxer",wp:"glove"}];
+BATTLEDUCKS.forEach(d=>{ d.w=BWEAP[d.wp].n[0].toUpperCase()+BWEAP[d.wp].n.slice(1); });
+const BATTLE_BY=Object.fromEntries(BATTLEDUCKS.map(d=>[d.id,d]));
+/* The weapon sits in its own group so the pond can hide it, pull it out and swing it. */
+const BWPOS="translate(25 8)", BWREST=-34;
+const battleArt=d=>toyDuck(d.c,d.acc,`<g class="bwpn" transform="${BWPOS} rotate(${BWREST})">${BWEAP[d.wp].art()}</g><path class="bwpn" d="M10 0 Q24 -2 29 6 Q26 13 14 11 Q8 7 10 0 Z" fill="${G(d.c.wing||"#ffffff")}" ${O2}/>`);
+EGGK.bomber={id:"bomber",ducks:BATTLEDUCKS,art:battleEgg,one:"battle mystery egg",title:"Battle ducks",duck:"battle duck",ducksT:"Battle ducks",win:"Win battle mystery eggs in Bomber Birds.",miss:"Hatch from a battle mystery egg",pond:true,
+  shell:["#c93a4a","#ffcb2f","#ffcb2f","#ffcb2f"],joins:d=>`It joins your Special ducks and swims in your Duck Pond. In a battle ring, it pulls out its ${BWEAP[d.wp].n}!`};
+const battleGot=()=>eggGot(EGGK.bomber);
+BOARD_EXTRA.push(()=>battleGot().length); /* Top Ducks: each battle duck counts once, like egg ducks */
+/* Newest last, so the ones you just hatched swim first. */
+POND_EXTRA.push(()=>S.own.filter(id=>BATTLE_BY[id]).map(id=>{ const d=BATTLE_BY[id]; return {key:d.id,name:d.name,tier:d.t===3?"Shiny":d.t===2?"Rare":"Egg",sub:"Battle duck: "+BWEAP[d.wp].n,battle:d,art:()=>battleArt(d)}; }));
+
+/* ---------- The battle rings ---------- */
+const BRING=[{id:"splash",name:"Splash Ring",need:1,a:"#e8423a",b:"#ffffff"},{id:"bay",name:"Bubble Bay",need:4,a:"#ffcb2f",b:"#4f8fff"}];
+const RINGX=94, RINGY=33;
+/* Find open water for each ring: as far as it can get from the banks, the decorations and the other ring.
+   Lily pads are soft: a ring would rather miss them, but it may cover one. */
+/* The spots around a ring where ducks can hop in. */
+function ringOffs(r,scale){ const ps=34*scale; return [[1,0],[-1,0],[.7,.8],[-.7,.8],[.7,-.8],[-.7,-.8],[0,1],[0,-1]].map(([a,b])=>({x:r.x+a*(r.rx+ps+5),y:r.y+b*(r.ry+19*scale+6)})); }
+function ringSpots(L,area,scale,solid,soft,offs,n){ const out=[];
+  for(let i=0;i<n;i++){ let best=null;
+    for(const k of [1,.9,.8,.7]){ const rx=RINGX*k, ry=RINGY*k;
+      for(let x=L.x0+rx+16;x<=L.x1-rx-16;x+=12) for(let y=L.y0+ry+46*k;y<=L.y1-ry-14;y+=10){
+        if(out.some(o=>Math.abs(o.x-x)<o.rx+rx+34&&Math.abs(o.y-y)<o.ry+ry+54)) continue;
+        let bad=false, lily=0;
+        for(let t=0;t<16&&!bad;t++){ const a=t*Math.PI/8, c=Math.cos(a), s=Math.sin(a); if(inBlock(solid,x+c*rx*.9,y+s*ry*1.1)||inBlock(solid,x+c*rx*.4,y+s*ry*.5)) bad=true; if(inBlock(soft,x+c*rx,y+s*ry)||inBlock(soft,x+c*rx*.5,y+s*ry*.5)) lily++; }
+        if(bad||inBlock(solid,x,y)||offs.some(o=>((o.x-x)/(rx+26))**2+((o.y-y)/(ry+22))**2<1)) continue;
+        const can=ringOffs({x,y,rx,ry},scale).filter(o=>!inBlock(solid,o.x,o.y)&&!inBlock(soft,o.x,o.y)&&o.x>=area.a-6&&o.x<=area.b+6&&o.y>=area.c&&o.y<=area.d).length; if(can<4) continue;
+        /* low in the pond is best (the ducks look bigger there), then room to the sides, then no lilies */
+        const sc=(y-L.y0)/(L.y1-L.y0)*1.2-Math.abs(x-(L.x0+L.x1)/2)/(L.x1-L.x0)*.8-lily*.05+can*.03+(out[0]?Math.min(240,Math.hypot(out[0].x-x,out[0].y-y))/240*.6:0);
+        if(!best||sc>best.sc) best={x,y,rx,ry,k,sc}; }
+      if(best) break; }
+    if(!best) break; out.push(best); }
+  return out; }
+/* A floating rope ring with buoys and a flag. Two halves, so ducks sit inside it. */
+function ringArt(r,front){ const {rx,ry,k}=r, n=9; let s=front?"":`<ellipse rx="${rx}" ry="${ry}" fill="${r.id==="bay"?"#7fd3ff":"#6cc3ff"}" opacity=".95"/><ellipse rx="${(rx*.72).toFixed(1)}" ry="${(ry*.66).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
+  const d=`M${-rx} 0 A${rx} ${ry} 0 0 ${front?0:1} ${rx} 0`;
+  s+=`<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="${7*k}"/><path d="${d}" fill="none" stroke="#fff3d6" stroke-width="${4.4*k}"/>`;
+  for(let i=front?0:1;i<=(front?n:n-1);i++){ const a=Math.PI*i/n*(front?1:-1), x=Math.cos(a)*rx, y=Math.sin(a)*ry; s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"><ellipse cy="3" rx="8" ry="6.4" fill="${G(i%2?r.b:r.a)}" ${O2}/><ellipse cx="-2.6" cy=".6" rx="2.2" ry="1.5" fill="#fff" opacity=".8"/></g>`; }
+  if(!front) s+=`<g transform="translate(${(-rx*.62).toFixed(1)} ${(-ry*.78).toFixed(1)}) scale(${k})"><path d="M0 2 V-46" stroke="#7a4e2c" stroke-width="4" stroke-linecap="round"/><path class="bflag" d="M1 -46 Q16 -52 30 -44 Q40 -40 46 -44 V-22 Q34 -18 26 -23 Q14 -28 1 -22 Z" fill="${G(r.a)}" ${O2}/>${r.id==="bay"?[[15,-36,6],[27,-32,4.4],[36,-37,3.4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#e6f9ff" stroke="#4f8fff" stroke-width="1.6"/>`).join(""):`<g transform="translate(22 -35)"><path d="M-9 -7 L9 7 M9 -7 L-9 7" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></g>`}</g>`;
+  return `<g ${N}>${s}</g>`; }
+const barrelArt=()=>`<ellipse cy="13" rx="26" ry="5" fill="#173a5e" opacity=".14"/><path d="M-17 -34 H17 Q23 -10 17 13 H-17 Q-23 -10 -17 -34 Z" fill="${G("#c98a4f")}" ${O}/><path d="M-19 -24 H19 M-19 3 H19" stroke="#6b7a90" stroke-width="4"/><circle cy="-10" r="11" fill="#fff" ${O2}/><circle cy="-10" r="7.4" fill="#e8423a"/><circle cy="-10" r="3.4" fill="#fff"/><path d="M-28 13 q7 -4 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>`;
+
+/* Called by makePond in the big pond when you have a battle duck. c holds what it needs from there. Returns the rings, their seats and a tick. */
+function pondBattle(c){ const {L,svg,B,area,scale,seats,offs,P}=c, mine=P.roster.filter(e=>e.battle).length, solid=c.solid, soft=c.soft;
+  const spots=ringSpots(L,area,scale,solid,soft,offs,BRING.filter(r=>mine>=r.need).length);
+  const top=svg.querySelector(".ptop"), rings=spots.map((p,i)=>({...BRING[i],...p,st:"rest",t:i?3+Math.random()*3:0,seq:[],bits:[]}));
+  for(const r of rings){ const ps=34*scale;
+    B.push({e:1,x:r.x,y:r.y,rx:r.rx+ps*.8,ry:r.ry+16*scale});
+    const mk=(y,html,cl)=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pprop"+(cl||"")); g.setAttribute("transform",`translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})`); g.innerHTML=html; c.props.push({y,el:g}); c.layer.appendChild(g); return g; };
+    mk(r.y-r.ry,ringArt(r,false)); mk(r.y+r.ry,ringArt(r,true));
+    r.barrel=mk(r.y+.2,"",""); r.barrel.setAttribute("display","none"); r.barrel.innerHTML=`<g transform="translate(${(r.rx*.5).toFixed(1)} 4) scale(${(.72*r.k).toFixed(2)})"><g class="bbar">${barrelArt()}</g></g>`;
+    r.fx=document.createElementNS("http://www.w3.org/2000/svg","g"); r.fx.setAttribute("pointer-events","none"); r.fx.setAttribute("class","bfx"); top.appendChild(r.fx);
+    const all=ringOffs(r,scale), out=s=>all.slice().sort((a,b)=>s*(b.x-a.x)); /* its own side first */
+    const seat=s=>({id:"ring",ring:r,wet:true,only:e=>!!e.battle,off:out(s),size:.66*r.k,lay:r.y+(s>0?.1:.15),air:r.y+r.ry+.5,face:-s,stay:[1e9,0],rest:1e9,wait:1e9,high:24*r.k,mv:{x:0,y:0,r:0},at(){ const m=this.mv; return {x:r.x+s*r.rx*.52+m.x*-s,y:r.y+2+m.y,r:m.r}; }});
+    r.L=seat(-1); r.R=seat(1); seats.push(r.L,r.R); }
+  if(!rings.length) return null;
+  const rand=a=>a[Math.floor(Math.random()*a.length)], on=s=>s.who&&s.who.mode==="seat"&&s.who.seat===s;
+  const arm=(s,v)=>{ if(s.who) s.who.el.classList.toggle("armed",v); }, wep=(s,a,k=1)=>{ const g=s.who&&s.who.el.querySelector("g.bwpn"); if(g) g.setAttribute("transform",`${BWPOS} rotate(${(BWREST+a).toFixed(1)}) scale(${Math.max(.01,k).toFixed(2)})`); };
+  const say=(r,t,dx=0,big)=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"), x=Math.max(74,Math.min(L.W-74,r.x+dx)); g.setAttribute("class",big?"bsay big":"bsay"); g.innerHTML=t.split("|").map((w,i,a)=>`<text x="${x.toFixed(1)}" y="${(r.y-r.ry-(big?34:30)*r.k-(a.length-1-i)*15).toFixed(1)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="${big?17:14}" fill="#fff" stroke="${INK}" stroke-width="4.2" paint-order="stroke" stroke-linejoin="round">${w}</text>`).join(""); r.fx.appendChild(g); setTimeout(()=>g.remove(),big?1900:1100); };
+  /* Bits fly out of a hit, or across the ring from a shooter. */
+  const bit=(r,kind,x,y,vx,vy,life,i=0,grav=150)=>{ if(r.bits.length>26) return; const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.innerHTML=(BBIT[kind]||BBIT.drop)(i); r.fx.appendChild(g); r.bits.push({g,x,y,vx,vy,t:0,life,grav,rot:Math.random()*360,vr:(Math.random()-.5)*500}); };
+  const mid=(r,s)=>{ const q=s.at(); return {x:q.x,y:q.y-14*r.k}; };
+  const hit=(r,from,to)=>{ const w=BWEAP[from.who.e.battle.wp], p=to?mid(r,to):{x:r.x+r.rx*.5,y:r.y-10}, d=from===r.L?1:-1; for(let i=0;i<5;i++) bit(r,w.bit,p.x,p.y,d*(20+Math.random()*60),-40-Math.random()*70,.7+Math.random()*.3,i); for(let i=0;i<4;i++) bit(r,"drop",p.x+(Math.random()-.5)*20,r.y+4,(Math.random()-.5)*90,-60-Math.random()*60,.6,i);
+    if(to){ to.hurt=.34; } else { const b=r.barrel.querySelector(".bbar"); b.classList.remove("rock"); void b.getBoundingClientRect(); b.classList.add("rock"); }
+    if(Math.random()<.45) say(r,rand(["Bop!","Splash!","Boing!","Splat!","Tee hee!","Quack!"]),(p.x-r.x)*1.1); };
+  const fightOver=r=>{ const w=r.solo?r.L:rand([r.L,r.R]), l=r.solo?null:w===r.L?r.R:r.L; r.win=w; r.lose=l; r.st="win"; r.t=2.6;
+    say(r,r.solo?"Great practice!":`${w.who.e.name}|wins!`,0,true); const p=mid(r,l||w); for(let i=0;i<9;i++) bit(r,"drop",p.x+(Math.random()-.5)*26,r.y,(Math.random()-.5)*130,-90-Math.random()*70,.9,i); for(let i=0;i<4;i++) bit(r,"star",mid(r,w).x,mid(r,w).y-16,(Math.random()-.5)*110,-70-Math.random()*50,1,i); };
+  const begin=r=>{ r.st="draw"; r.t=.8; [r.L,r.R].forEach(s=>{ if(on(s)){ arm(s,true); wep(s,-70,.01); } }); say(r,r.solo?`${r.L.who.e.name}|is practicing`:`${r.L.who.e.name}|vs. ${r.R.who.e.name}`,0,true); };
+  function tick(dt,clock){ for(const r of rings){
+    const seatsR=[r.L,r.R];
+    for(const s of seatsR){ const m=s.mv; m.y=Math.sin(clock*2.4+(s===r.L?0:2))*1.4; m.x=0; m.r=0; if(s.hurt>0){ s.hurt-=dt; m.x=-9*r.k*Math.sin(Math.PI*Math.max(0,s.hurt)/.34); m.r=(s===r.L?1:1)*-14*Math.sin(Math.PI*Math.max(0,s.hurt)/.34); } }
+    r.t-=dt;
+    if(r.st==="rest"&&r.t<=0){ r.solo=false; r.tries=0; if(c.callUp(r.L)){ r.st="gather"; r.t=15; r.ask=1.2; } else r.t=1.5; }
+    else if(r.st==="gather"){
+      if(!r.L.who){ r.st="rest"; r.t=1; } /* it swam off */
+      else { if(!r.R.who&&(r.ask-=dt)<=0){ r.ask=1.2; if(!c.callUp(r.R)&&++r.tries>=(mine>1?7:1)) r.solo=true; }
+        if(on(r.L)&&on(r.R)){ r.solo=false; r.barrel.setAttribute("display","none"); begin(r); }
+        else if(on(r.L)&&!r.R.who&&(r.solo||r.t<=0)){ r.solo=true; r.barrel.removeAttribute("display"); begin(r); }
+        else if(r.t<-20){ seatsR.forEach(s=>{ if(on(s)) s.who.sit=0; }); r.st="rest"; r.t=6; } } }
+    else if(r.st==="draw"){ const k=Math.min(1,1-r.t/.8), e=1-Math.pow(1-k,3); seatsR.forEach(s=>{ if(on(s)){ wep(s,-70*(1-e),e*(1+.25*Math.sin(Math.PI*k))); s.mv.y-=6*Math.sin(Math.PI*k); } }); if(r.t<=0){ r.st="fight"; r.left=r.solo?4:6+Math.floor(Math.random()*3); r.turn=null; r.t=.3; } }
+    else if(r.st==="fight"){
+      if(!r.turn){ if(r.t<=0){ if(!on(r.L)||(!r.solo&&!on(r.R))){ r.st="away"; r.t=.5; continue; }
+          if(r.left--<=0){ fightOver(r); continue; } const s=r.solo?r.L:r.prev===r.L?(Math.random()<.8?r.R:r.L):(Math.random()<.8?r.L:r.R); r.prev=s; r.turn={s,t:0,done:false,how:BWEAP[s.who.e.battle.wp].how}; } }
+      if(r.turn){ const q=r.turn, s=q.s, o=s===r.L?r.R:r.L; q.t+=dt; const T=q.t; if(!on(s)){ r.turn=null; r.t=.2; continue; }
+        if(q.how==="swing"){ /* wind up, lunge in and bop, slide back */
+          const wind=Math.min(1,T/.35), go=Math.max(0,Math.min(1,(T-.35)/.16)), bk=Math.max(0,Math.min(1,(T-.6)/.4));
+          s.mv.x+=(-5*wind*(1-go)+r.rx*.36*go*(1-bk)); wep(s,(-52*wind*(1-go)+62*go)*(1-bk)); s.mv.r+=(-8*wind*(1-go)+12*go)*(1-bk);
+          if(!q.done&&T>=.5){ q.done=true; hit(r,s,r.solo?null:o); } if(T>=1.05){ wep(s,0); r.turn=null; r.t=.18+Math.random()*.3; } }
+        else { /* aim, fire, and it flies across the ring */
+          const aim=Math.min(1,T/.3); wep(s,30*aim*(T<.95?1:Math.max(0,1-(T-.95)/.2))); if(T>.34&&T<.6) s.mv.x-=4*Math.sin((T-.34)/.26*Math.PI);
+          if(!q.shot&&T>=.36){ q.shot=true; const a=s.at(), d=s===r.L?1:-1, w=BWEAP[s.who.e.battle.wp], nn=w.bit==="drop"||w.bit==="confetti"?6:1, dist=r.rx*1.04-30*r.k; for(let i=0;i<nn;i++) bit(r,w.bit,a.x+d*30*r.k,a.y-12*r.k,d*dist/.34*(1-i*.05),-26-Math.random()*14,.36,i,170); }
+          if(!q.done&&T>=.68){ q.done=true; hit(r,s,r.solo?null:o); } if(T>=1.2){ wep(s,0); r.turn=null; r.t=.18+Math.random()*.3; } } } }
+    else if(r.st==="win"){ const T=2.6-r.t, w=r.win, l=r.lose; if(on(w)){ w.mv.y-=Math.abs(Math.sin(T*6))*9*Math.max(0,1-T/2); wep(w,-34+Math.sin(T*10)*10); }
+      if(l&&on(l)){ const k=Math.min(1,T/.3)*(T>1.9?Math.max(0,1-(T-1.9)/.4):1); l.mv.r+=-26*k; l.mv.y+=5*k; wep(l,70*k); if(!r.gg&&T>1.1){ r.gg=1; say(r,"Good game!",l===r.L?-r.rx*.5:r.rx*.5); } }
+      if(r.t<=0){ r.st="away"; r.t=.5; r.gg=0; } }
+    else if(r.st==="away"){ const k=Math.max(0,r.t/.5); seatsR.forEach(s=>{ if(on(s)) wep(s,-60*(1-k),k); }); if(r.t<=0){ seatsR.forEach(s=>{ if(s.who){ arm(s,false); if(on(s)) s.who.sit=0; } s.hurt=0; }); r.barrel.setAttribute("display","none"); r.st="rest"; r.t=4+Math.random()*4; } }
+    for(const b of r.bits){ b.t+=dt; b.vy+=b.grav*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.rot+=b.vr*dt; if(b.t>=b.life){ b.g.remove(); b.dead=true; } else { b.g.setAttribute("transform",`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.rot.toFixed(0)}) scale(${(r.k*.9).toFixed(2)})`); if(b.t>b.life*.7) b.g.setAttribute("opacity",((b.life-b.t)/(b.life*.3)).toFixed(2)); } }
+    if(r.bits.some(b=>b.dead)) r.bits=r.bits.filter(b=>!b.dead); } }
+  /* When you open the pond, the first ring already has its ducks in it. */
+  const free=P.swim.filter(d=>!d.seat&&d.e.battle), r0=rings[0]; const sit=(s,d)=>{ d.seat=s; s.who=d; d.wait=0; c.settle(d,s); };
+  if(free.length){ sit(r0.L,free[0]); if(free[1]) sit(r0.R,free[1]); else { r0.solo=true; r0.barrel.removeAttribute("display"); } r0.st="gather"; r0.t=10; r0.ask=1.2; r0.tries=0;
+    if(reduce){ [r0.L,r0.R].forEach(s=>arm(s,true)); } } /* less motion: they stand ready, weapons out, and nothing moves */
+  return {rings,tick}; }
+
+/* ---------- Bomber Birds: a mini game (Dec 30) ----------
+   Corny the chickadee vs. the sneaky snakes in sneakers.
+   Snakes run along two paths under the trees. Every tree has a big red button: press it and the egg bomb in that tree's
+   nest drops. The egg takes half a second to land, so press a little before the snake gets there. SPLAT!
+   Corny is the helper: he flies a new egg to one empty nest at a time, so a wasted egg means waiting for him.
+   Every level the snakes run faster. From level 3 some are Zippy (quicker), from level 5 some wear an acorn cap (two eggs).
+   Winning a level earns Pond Points like every mini game, plus a battle mystery egg (see battle.js).
+   Nobody gets hurt: a splatted snake just gets egg on its head and runs home dizzy.
+   Guesses for Mitchell to check (all easy to change below): the round time, the goals, the speeds, the kinds of snake
+   and what Corny says.
+   Saved like the other mini games: levels and stars in S.mg.bomber, unopened eggs in S.flags.bomber.e. */
+const BOMB_ID="bomber", BOMB_TIME=30;
+const BOMB_GOAL=[12,13,14,15,16,17,18,19,20,22];
+const bombGoal=L=>BOMB_GOAL[L-1]||22;
+const bombSpeed=L=>15+(L-1)*1.9;                              /* how fast snakes run, in % of the screen per second */
+const bombFall=.5;                                            /* seconds an egg takes to land */
+const bombRefill=L=>.8;                           /* seconds Corny needs to bring one egg */
+const bombEvery=L=>Math.max(.72,1.3-(L-1)*.065);              /* seconds between snakes */
+const bombZip=L=>L<3?0:Math.min(.35,.14+(L-3)*.035);          /* chance of a Zippy snake */
+const bombCap=L=>L<5?0:Math.min(.36,.16+(L-5)*.04);           /* chance of an acorn cap */
+const BOMB_X=[18,48,78], BOMB_ROW=[{top:13,path:49.5},{top:54.5,path:91.5}]; /* where the trees and paths are, in % of the field */
+
+/* ---- Corny: a round little chickadee with a black cap and bib, white cheeks, flying goggles and a red scarf ---- */
+function toyCorny(fly){ const K="#252836", wing=fly?`<g class="cwing"><path d="M-6 0 Q-22 -10 -30 -34 Q-10 -30 6 -6 Z" fill="${G("#7f8ea6")}" ${O2}/><path d="M-24 -27 Q-14 -18 -6 -8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".8"/></g>`
+    :`<path d="M-18 2 Q-8 -8 6 2 Q2 17 -12 16 Q-22 12 -18 2 Z" fill="${G("#7f8ea6")}" ${O2}/><path d="M-14 7 Q-6 3 2 6 M-13 12 Q-6 9 -1 11" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" opacity=".85"/>`;
+  return `<path d="M-20 6 L-42 0 L-40 9 L-20 14 Z" fill="${G("#66748c")}" ${O2}/>
+  ${fly?`<path d="M-4 24 l-4 5 M6 24 l-2 6" stroke="#4a5568" stroke-width="2.4" stroke-linecap="round"/>`:`<path d="M-5 23 V29 M6 23 V29 M-10 30 H0 M1 30 H11" stroke="#4a5568" stroke-width="2.4" stroke-linecap="round"/>`}
+  <ellipse cx="0" cy="6" rx="24" ry="19" fill="${G("#f3e3c8")}" ${O}/><ellipse cx="4" cy="12" rx="14" ry="10" fill="#fffaf0" opacity=".8"/>
+  <circle cx="13" cy="-13" r="17" fill="${G("#ffffff")}" ${O}/>
+  <path d="M-4 -13 Q-4 -31 13 -31 Q28 -31 30 -17 Q18 -21 8 -17 Q0 -14 -4 -13 Z" fill="${G(K)}" ${O2}/>
+  <path d="M8 2 Q14 -7 28 -7 Q28 0 21 4 Q14 7 8 2 Z" fill="${G(K)}" ${O2}/>
+  <path d="M29 -14 L40 -10 L29 -7 Z" fill="${G("#3a3f52")}" ${O2}/>
+  <path d="M-3 -21 Q12 -30 30 -21" fill="none" stroke="#8a5a33" stroke-width="4" stroke-linecap="round"/><circle cx="20" cy="-18" r="7.4" fill="#d6f1ff" stroke="#c98a2e" stroke-width="2.6"/><circle cx="21.4" cy="-17.4" r="3.6" fill="#1a1a1a"/><circle cx="22.8" cy="-19" r="1.3" fill="#fff"/>
+  <ellipse cx="13" cy="-7" rx="3.4" ry="2" fill="#ff8fb1" opacity=".7"/>
+  <path d="M-4 0 Q10 10 24 3 L23 9 Q10 16 -6 6 Z" fill="${G("#e8423a")}" ${O2}/><path class="cscarf" d="M-4 3 Q-18 -2 -28 6 Q-20 6 -24 13 Q-12 8 -4 8 Z" fill="${G("#e8423a")}" ${O2}/>
+  ${wing}`; }
+
+/* ---- The egg bomb: a stripy egg with a fuse ---- */
+function eggBomb(lit){ return `<path d="M2 -19 Q4 -27 11 -27" fill="none" stroke="#8a5a33" stroke-width="2.8" stroke-linecap="round"/>${lit?`<g class="bfuse">${spark(13,-28,.75,"#ffb627")}</g>`:`<circle cx="12" cy="-27" r="2" fill="#ffb627"/>`}
+  <path d="M0 -19 C10 -19 15 -5 15 5 C15 15 8 20 0 20 C-8 20 -15 15 -15 5 C-15 -5 -10 -19 0 -19 Z" fill="${G("#fff4dc")}" ${O}/>
+  <path d="M-13.6 -3 L-8 -8 L-3 -2 L3 -8 L8 -2 L13.6 -5 L14.8 3 L9 7 L3 1 L-3 7 L-8 1 L-15 6 Z" fill="${G("#e8423a")}" ${O2}/><ellipse cx="-6" cy="-10" rx="3" ry="4.4" fill="#fff" opacity=".75" transform="rotate(22 -6 -10)"/>`; }
+const eggSplat=()=>`<path d="M0 -26 L6 -14 L20 -20 L16 -7 L32 -4 L18 4 L26 15 L10 12 L4 24 L-4 13 L-18 20 L-15 7 L-32 6 L-19 -3 L-28 -14 L-12 -12 Z" fill="#fffdf4" stroke="${INK}" stroke-opacity=".35" stroke-width="1.8" stroke-linejoin="round"/><circle r="9.5" fill="${G("#ffb627")}"/><ellipse cx="-3" cy="-3" rx="3" ry="2" fill="#fff6c9"/>`;
+const friedEgg=()=>`<path d="M-22 2 Q-24 -7 -12 -7 Q-4 -12 6 -8 Q20 -9 22 1 Q20 9 8 7 Q-2 11 -10 7 Q-20 8 -22 2 Z" fill="#fffdf4" stroke="${INK}" stroke-opacity=".28" stroke-width="1.5"/><ellipse cx="0" cy="-1" rx="7.6" ry="5" fill="${G("#ffb627")}"/>`;
+
+/* ---- The snakes, running in sneakers. They face right. ---- */
+const SNAKES={plain:{c:"#7fc94e",d:"#4f9a2f",s:"#e8423a"},zip:{c:"#4fb8e8",d:"#2a7fc0",s:"#ffcb2f"},cap:{c:"#c39bea",d:"#8a5fc4",s:"#3fb86a"}};
+function toySnake(kind="plain",o={}){ const k=SNAKES[kind], b="M-54 4 Q-43 -15 -30 0 T-6 0 T17 -2 Q27 -8 34 -17";
+  const shoe=(x,y,cl)=>`<g class="${cl}"><path d="M${x} ${y} V${y+10}" stroke="${k.d}" stroke-width="3.4" stroke-linecap="round"/><path d="M${x-5} ${y+7} H${x+2} Q${x+4} ${y+11} ${x+9} ${y+11.5} V${y+16} H${x-5} Z" fill="${G(k.s)}" ${O2}/><path d="M${x-5.5} ${y+16} H${x+9.5}" stroke="#fff" stroke-width="2.8" stroke-linecap="round"/></g>`;
+  return `${shoe(-34,4,"bsh1")}${shoe(-8,5,"bsh2")}${shoe(12,4,"bsh1")}
+  <path d="M-65 -9 Q-62 6 -52 5" fill="none" stroke="${INK}" stroke-opacity=".34" stroke-width="9" stroke-linecap="round"/><path d="${b}" fill="none" stroke="${INK}" stroke-opacity=".34" stroke-width="17.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M-65 -9 Q-62 6 -52 5" fill="none" stroke="${k.c}" stroke-width="6.6" stroke-linecap="round"/><path d="${b}" fill="none" stroke="${k.c}" stroke-width="15" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="${b}" fill="none" stroke="${k.d}" stroke-width="7" stroke-linecap="round" stroke-dasharray=".1 13.5"/><path d="${b}" fill="none" stroke="#fff" stroke-opacity=".38" stroke-width="3.2" stroke-linecap="round" transform="translate(-1 -4)"/>
+  ${o.hit?"":`<path class="btong" d="M52 -17 H60 M60 -17 l4 -3 M60 -17 l4 3" stroke="#e8423a" stroke-width="2.2" stroke-linecap="round"/>`}
+  <ellipse cx="40" cy="-20" rx="15.5" ry="12.5" fill="${G(k.c)}" ${O}/><ellipse cx="35" cy="-28" rx="5" ry="2.4" fill="#fff" opacity=".6" transform="rotate(-24 35 -28)"/><circle cx="53" cy="-21" r="1" fill="${INK}" opacity=".6"/>
+  ${o.hit?`<g fill="none" stroke="#1a1a1a" stroke-width="1.8"><circle cx="44" cy="-24" r="5.4" fill="#fff"/><path d="M44 -24 q2.4 -2 3 .6 q-.4 3.4 -4 2.6 q-3.4 -2 -1.4 -5"/></g><path d="M41 -13 q3 -3 5 0 t5 0" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>`
+   :`<ellipse cx="44" cy="-24" rx="4.8" ry="5.6" fill="#fff" ${O2}/><ellipse cx="45.4" cy="-23.6" rx="2.6" ry="3.6" fill="#1a1a1a"/><circle cx="46.4" cy="-25" r="1.1" fill="#fff"/><path d="M38 -31 L48 -29" stroke="${k.d}" stroke-width="2.4" stroke-linecap="round"/><path d="M42 -13 Q48 -10 53 -15" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round"/>`}
+  ${kind==="zip"?`<path d="M27 -28 Q39 -35 53 -27 L52.5 -31 Q39 -39 27.5 -32 Z" fill="${G("#ff9f43")}" ${O2}/><path d="M28 -30 l-9 -5 M28 -29 l-10 1" stroke="#ff9f43" stroke-width="3.4" stroke-linecap="round"/>`:""}
+  ${kind==="cap"&&!o.bare?acornCap():""}
+  ${o.hit?`<g transform="translate(37 -34) scale(.8)">${friedEgg()}</g><g class="bdiz">${spark(22,-42,.5)}${spark(38,-49,.6)}${spark(54,-43,.5)}</g>`:""}`; }
+const acornCap=()=>`<path d="M22 -26 Q24 -44 40 -44 Q56 -44 57 -26 Q40 -20 22 -26 Z" fill="${G("#a0672f")}" ${O}/><path d="M27 -31 q13 -7 26 0 M30 -37 q10 -5 20 0" fill="none" stroke="#6e4423" stroke-width="1.8" stroke-dasharray="2.6 2.6"/><path d="M40 -44 q-1 -6 4 -8" fill="none" stroke="#6e4423" stroke-width="3.4" stroke-linecap="round"/>`;
+
+/* ---- Trees, nests and buttons ---- */
+const BOMB_LEAF=[["#5cb948","#3f9d3a"],["#6cc452","#48a83e"],["#4fae52","#358f44"]];
+const bombCrown=i=>{ const [a,b]=BOMB_LEAF[i%3]; return `<path d="M-46 14 A20 20 0 0 1 -42 -20 A24 24 0 0 1 -6 -38 A26 26 0 0 1 36 -28 A21 21 0 0 1 48 12 Q30 24 0 20 Q-30 24 -46 14 Z" fill="${LG(a,b)}" ${O}/>${[[-26,-14],[4,-24],[28,-8],[-8,2],[-34,4],[22,8]].map(([x,y])=>`<path d="M${x-7} ${y} q3.5 -7 7 0 q3.5 -7 7 0" fill="none" stroke="#fff" stroke-opacity=".32" stroke-width="2.4" stroke-linecap="round"/>`).join("")}`; };
+const bombBranch=()=>`<path d="M-24 6 Q0 8 30 -4" fill="none" stroke="#7a4e2c" stroke-width="7" stroke-linecap="round"/><path d="M-20 4 Q0 6 26 -4" fill="none" stroke="#b98350" stroke-width="2.4" stroke-linecap="round"/>`;
+const nestBack=()=>`<ellipse cx="0" cy="0" rx="22" ry="7" fill="#6e4423"/>`;
+const nestFront=()=>`<path d="M-23 -1 Q0 9 23 -1 Q21 15 0 16 Q-21 15 -23 -1 Z" fill="${G("#b98350")}" ${O2}/><path d="M-18 4 L10 9 M-8 12 L17 4 M-14 9 L2 5" stroke="#6e4423" stroke-width="1.7" stroke-linecap="round" opacity=".6"/>`;
+const bombButton=()=>`<circle r="25" cy="3" fill="#8a2a1a" opacity=".45"/><circle r="25" fill="${G("#ffd23f")}" ${O}/><circle r="19.5" fill="#8f1f1a"/><g class="bcap"><circle r="18" cy="-3" fill="${G("#f0443a")}" ${O2}/><ellipse cx="-6" cy="-10" rx="6" ry="3.4" fill="#fff" opacity=".6" transform="rotate(-24 -6 -10)"/><g transform="translate(0 -1) scale(.5)"><path d="M0 -19 C10 -19 15 -5 15 5 C15 15 8 20 0 20 C-8 20 -15 15 -15 5 C-15 -5 -10 -19 0 -19 Z" fill="#fff4dc"/></g></g>`;
+
+/* ---- The game ---- */
+MINI.push({id:BOMB_ID,n:"Bomber Birds",star:"Corny",a:()=>toyCorny(),win:"bob",eggs:"bomber",
+ d:"Drop egg bombs on the snakes. Win battle mystery eggs!",
+ how:"Sneaky snakes in sneakers are running through Corny's woods! Press the button on a tree to drop its egg bomb. Eggs take a moment to land, so press just before a snake runs under the nest.",
+ goal:L=>`Splat ${bombGoal(L)} snakes${L===3?". Zippy snakes are quicker!":L>=5?". Acorn caps take two eggs!":""}`,
+ faster:"The snakes run",
+ starRule:`Get 1 star to open the next level and win a battle mystery egg. Beat level ${LV} to win Corny!`,
+ rules:L=>[["-30 -30 60 60",bombButton(),"Press a tree's button just before a snake runs under its nest. The egg bomb drops. Splat!"],
+  ["-46 -40 92 76",toyCorny(true),"Corny brings a new egg to one empty nest at a time, so don't waste them."],
+  ["-70 -56 140 80",toySnake("cap"),"From level 5, snakes in acorn caps take two eggs."],
+  ["-24 -28 48 58",battleEgg(0),"Finish a level to win a battle mystery egg. A battle duck hatches!"]],
+ art(){ const r=seeded(21); let far="",mid="";
+  for(let x=-10;x<420;x+=26){ const h=60+r()*40; far+=`<path d="M${x} 150 V${(150-h).toFixed(0)}" stroke="#6fae8a" stroke-width="7"/><circle cx="${x}" cy="${(146-h).toFixed(0)}" r="${(20+r()*9).toFixed(0)}" fill="#8fcf9e"/>`; }
+  for(let i=0;i<80;i++){ const x=r()*400, y=150+r()*150; mid+=i%3?`<path d="M${(x-5).toFixed(0)} ${y.toFixed(0)} q2.5 -9 4 0 q2 -11 4 0 q2.5 -8 4 0" fill="none" stroke="#3f9a35" stroke-width="2" stroke-linecap="round" opacity=".7"/>`:`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="2.6" fill="${["#fff","#ffe066","#ffb3d1"][i%9/3|0]}"/>`; }
+  return `<rect x="-300" y="-300" width="1000" height="900" fill="${LG("#bfeaff","#e9f9e6")}"/><g ${N}>${far}</g><rect x="-300" y="122" width="1000" height="500" fill="${LG("#8fd46b","#58ab42")}"/><g ${N}>${mid}</g>`; },
+ setup(L){ Object.assign(R,{left:BOMB_TIME,spawn:.5,snakes:[],eggs:[],queue:[],nests:[],run2:0,talk:4+Math.random()*3,best:0});
+  $("scrEgg").classList.add("bombs"); $("fieldArt").setAttribute("preserveAspectRatio","xMidYMid slice");
+  const put=(cls,html,tag="div")=>{ const e=document.createElement(tag); e.className="mob "+cls; e.innerHTML=html; field.appendChild(e); return e; };
+  BOMB_ROW.forEach((row,r)=>{ const p=put("bpath r"+r,""); p.style.top=row.path+"%"; });
+  BOMB_ROW.forEach((row,r)=>BOMB_X.forEach((x,c)=>{ const i=r*3+c, z="r"+r;
+    const tr=put("btrunk "+z,""), br=put("bbranch "+z,sv("-32 -12 68 26",bombBranch())), nb=put("bnest "+z,sv("-26 -12 52 32",nestBack())), eg=put("begg "+z,sv("-18 -32 36 54",eggBomb(false))), nf=put("bnest "+z,sv("-26 -12 52 32",nestFront())), cr=put("bcrown "+z,sv("-66 -42 132 66",bombCrown(i)));
+    const b=document.createElement("button"); b.type="button"; b.className="mob bbtn"; b.innerHTML=sv("-30 -30 60 60",bombButton()); b.setAttribute("aria-label",`${["Top","Bottom"][r]} path, ${["left","middle","right"][c]} tree: drop the egg`); field.appendChild(b);
+    const n={i,r,c,x,full:true,tr,br,nb,nf,cr,eg,b,last:0};
+    b.addEventListener("pointerdown",e=>{ e.preventDefault(); dropEgg(n); }); b.addEventListener("click",e=>{ if(e.detail===0) dropEgg(n); }); /* keyboard presses; finger and mouse presses already counted on pointerdown */
+    R.nests.push(n); }));
+  R.corny=put("bcorny",sv("-46 -40 92 76",toyCorny(true))); R.cx=50; R.cy=7; R.job=null;
+  battleEgg(0); toySnake("zip"); toySnake("cap"); /* so the How to play pictures have their colors ready */
+  bombFit(); place2(R.corny,R.cx,R.cy); flush(); },
+ hud(){ hud(`<svg width="24" height="16" viewBox="-62 -40 128 66" aria-hidden="true">${toySnake("plain")}</svg>${R.score}`,`Goal ${bombGoal(R.L)}`); },
+ tick(dt){ const L=R.L, fit=R.fit;
+  /* Corny: fly to the first empty nest in line, drop off an egg, next. */
+  if(!R.job&&R.queue.length){ const n=R.queue.shift(); R.job={n,t:0,fx:R.cx,fy:R.cy}; R.corny.classList.toggle("left",nestX(n)<R.cx-1); R.corny.classList.add("carry"); }
+  if(R.job){ const j=R.job; j.t+=dt/bombRefill(L); const k=Math.min(1,j.t), e=k*k*(3-2*k), tx=nestX(j.n), ty=nestY(j.n)-fit.u*.2/fit.H*100;
+    R.cx=j.fx+(tx-j.fx)*e; R.cy=j.fy+(ty-j.fy)*e-Math.sin(k*Math.PI)*4;
+    if(k>=1){ j.n.full=true; j.n.eg.classList.remove("gone"); j.n.b.classList.remove("off"); R.job=null; if(!R.queue.length) R.corny.classList.remove("carry"); tone(760,980,.06,"triangle",.05); } }
+  else { const t=performance.now()/1000, hx=(fit.W>fit.H?32:50)+Math.sin(t*.9)*(fit.W>fit.H?10:16), hy=9.5+Math.sin(t*2.1)*1.2; R.corny.classList.toggle("left",Math.cos(t*.9)<0); R.cx+=(hx-R.cx)*Math.min(1,dt*2.2); R.cy+=(hy-R.cy)*Math.min(1,dt*2.2); }
+  place2(R.corny,R.cx,R.cy);
+  R.talk-=dt; if(R.talk<=0){ R.talk=6+Math.random()*4; bombSay(["Chick-a-dee-dee-dee!","Egg coming up!","Here they come!","Watch the path!"]); }
+  R.spawn-=dt; if(R.spawn<=0){ R.spawn=this.spawn()?bombEvery(L)*(.8+Math.random()*.4):.15; }
+  for(const s of R.snakes){ s.x+=s.dir*s.sp*(s.out?2.4:1)*dt; if(s.x<-24||s.x>124){ s.gone=true; s.b.remove(); } else place2(s.b,s.x,BOMB_ROW[s.r].path); }
+  for(const e of R.eggs){ e.t+=dt/bombFall; const k=Math.min(1,e.t); place2(e.b,e.x,e.y0+(BOMB_ROW[e.n.r].path-e.y0)*k*k); if(k>=1){ e.gone=true; e.b.remove(); bombLand(e); } }
+  R.snakes=R.snakes.filter(s=>!s.gone); R.eggs=R.eggs.filter(e=>!e.gone);
+  /* On levels 1 and 2 a button glows when it's the right moment to press. */
+  if(L<=2) for(const n of R.nests) n.b.classList.toggle("now",n.full&&R.snakes.some(s=>!s.out&&s.r===n.r&&Math.abs(s.x+s.dir*s.sp*bombFall-nestX(n))<fit.hit*.7)); },
+ spawn(){ const L=R.L, r=Math.random()<.5?0:1, dir=L>=6?(Math.random()<.5?1:-1):r?1:-1, x=dir>0?-16:116;
+  const clear=q=>R.snakes.every(s=>s.r!==q||s.out||Math.abs(s.x-(s.dir>0?-16:116))>30);
+  const row=clear(r)?r:clear(1-r)?1-r:-1; if(row<0) return false; const d=L>=6?dir:row?1:-1;
+  const z=Math.random(), kind=z<bombZip(L)?"zip":z<bombZip(L)+bombCap(L)?"cap":"plain";
+  const s={x:d>0?-16:116,r:row,dir:d,kind,hp:kind==="cap"?2:1,sp:bombSpeed(L)*(kind==="zip"?1.4:kind==="cap"?.86:1)*(.92+Math.random()*.16)};
+  s.b=document.createElement("div"); s.b.className=`mob bsnake r${row}${d<0?" left":""}`; s.b.innerHTML=sv("-70 -58 140 82",toySnake(kind)); field.appendChild(s.b); place2(s.b,s.x,BOMB_ROW[row].path); R.snakes.push(s); flush(); return true; },
+ stars(){ return starsFor(R.score,bombGoal(R.L)); },
+ result(s){ return `You and Corny splatted ${R.score} snake${R.score===1?"":"s"}.${s<3?` Splat ${bombGoal(R.L)} for 3 stars.`:""}`; },
+ stop(){ $("fieldArt").removeAttribute("preserveAspectRatio"); $("scrEgg").classList.remove("bombs"); },
+ reward:"He'll keep an eye on the woods from now on."});
+MG_BY[BOMB_ID]=MINI[MINI.length-1];
+
+/* Sizes: everything is measured in u, a tree's width, so the woods fill an upright phone, a phone on its side and a laptop. */
+function bombFit(){ const r=field.getBoundingClientRect(), W=r.width||390, H=r.height||844, u=Math.min(W*.32,H*.3);
+  R.fit={W,H,u,hit:.35*u/W*100}; field.style.setProperty("--u",u.toFixed(1)+"px");
+  for(const n of R.nests){ const row=BOMB_ROW[n.r], pc=v=>v*u/H*100, nx=nestX(n), tx=n.x-.24*u/W*100, ny=nestY(n);
+    place2(n.cr,n.x,row.top+pc(.26)); place2(n.br,n.x+.04*u/W*100,ny+pc(.02)); place2(n.nb,nx,ny); place2(n.nf,nx,ny); place2(n.eg,nx,ny-pc(.13));
+    n.tr.style.left=tx+"%"; n.tr.style.top=(row.top+pc(.3))+"%"; n.tr.style.height=(row.path-row.top-pc(.4))+"%";
+    const a=row.top+pc(.52), b=row.path-pc(.16); place2(n.b,tx,a+(b-a)*.5); } }
+const nestX=n=>n.x+.25*R.fit.u/R.fit.W*100, nestY=n=>BOMB_ROW[n.r].top+.72*R.fit.u/R.fit.H*100;
+addEventListener("resize",()=>{ if(R.g&&R.g.id===BOMB_ID&&S.screen==="egg"&&R.nests&&field.querySelector(".bbtn")) bombFit(); });
+function bombSay(list){ floatText(Math.max(24,Math.min(76,R.cx)),R.cy+6,list[Math.floor(Math.random()*list.length)]); }
+
+/* Press a button: the egg drops if the nest is full. If not, Corny is still on his way. */
+function dropEgg(n){ if(!R.run||!$("eCover").hidden) return; const now=performance.now(); if(now-n.last<90) return; n.last=now;
+  n.b.classList.remove("press"); void n.b.offsetWidth; n.b.classList.add("press");
+  if(!n.full){ tone(180,150,.07,"triangle",.07); return; }
+  n.full=false; n.eg.classList.add("gone"); n.b.classList.add("off"); n.b.classList.remove("now"); R.queue.push(n);
+  const b=document.createElement("div"); b.className="mob begg fall2"; b.innerHTML=sv("-18 -32 36 54",eggBomb(true)); field.appendChild(b); const y0=nestY(n); place2(b,nestX(n),y0);
+  R.eggs.push({n,x:nestX(n),y0,t:0,b}); tone(980,320,bombFall,"sine",.07); flush(); }
+/* The egg lands: every snake under it gets splatted. */
+function bombLand(e){ const y=BOMB_ROW[e.n.r].path, hit=R.snakes.filter(s=>!s.out&&s.r===e.n.r&&Math.abs(s.x-e.x)<R.fit.hit);
+  const fx=(cls,vb,art,ms)=>{ const d=document.createElement("div"); d.className=`mob ${cls} r${e.n.r}`; d.innerHTML=sv(vb,art); field.appendChild(d); place2(d,e.x,y); setTimeout(()=>d.remove(),ms); };
+  if(!hit.length){ fx("bfried","-26 -14 52 26",friedEgg(),1500); tone(220,120,.09,"triangle",.09); return; }
+  fx("bsplat","-36 -30 72 58",eggSplat(),420); tone(260,90,.12,"square",.06); let n=0;
+  for(const s of hit){ s.hp--; const sv0=(h,b)=>{ s.b.innerHTML=sv("-70 -58 140 82",toySnake(s.kind,{hit:h,bare:b})); };
+    if(s.hp>0){ sv0(false,true); s.sp*=1.12; const c=document.createElement("div"); c.className="mob bacorn"; c.innerHTML=sv("18 -56 44 36",acornCap()); field.appendChild(c); place2(c,s.x,y-6); setTimeout(()=>c.remove(),620); tone(900,600,.06,"triangle",.09); floatText(s.x,y-9,"Bonk!"); continue; }
+    s.out=true; n++; sv0(true,true); s.b.classList.add("out"); }
+  if(n){ R.score+=n; pop(); flush();
+    if(n>1){ floatText(e.x,y-10,n===2?"Double splat!":"Mega splat!"); } else if(R.score%3===1) floatText(e.x,y-10,["Splat!","Ker-splat!","Sssorry!","Eggy!","Yolk's on you!"][Math.floor(Math.random()*5)]); }
+  flush(); }
 
 /* ---------- The secret Shadowscape Duck (Dec 1) ----------
    Mitchell's idea: a purple portal peeks out, half hidden, in the Top ducks (leaderboard) sheet. Tap it and you land on a
