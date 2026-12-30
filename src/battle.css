@@ -1,4 +1,4 @@
-/* Battle rings in the Duck Pond (Dec 30) */
+/* The Battle Cove in the Duck Pond (Dec 30) */
 .pduck .bwpn{display:none}.pduck.armed .bwpn{display:inline}
 .bsay{animation:bsay 1.1s ease-out forwards}.bsay.big{animation-duration:1.9s}
 @keyframes bsay{0%{opacity:0;transform:translateY(8px)}14%,78%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-8px)}}

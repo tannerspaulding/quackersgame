@@ -1,11 +1,11 @@
-/* ---------- Battle mystery eggs, battle ducks and the battle rings in the Duck Pond (Dec 30) ----------
+/* ---------- Battle mystery eggs, battle ducks and the Battle Cove in the Duck Pond (Dec 30) ----------
    Win battle mystery eggs in Bomber Birds. Each one hatches one of 12 battle ducks, with the same odds as the other mystery eggs.
-   Battle ducks live in the Duck Pond. In most of the pond they just swim. In the two battle rings they pull out their silly
-   weapons and battle: the Splash Ring opens with your first battle duck, Bubble Bay with your fourth.
+   Battle ducks live in the Duck Pond. In most of the pond they just swim. Your first one makes the pond bigger: a little bay,
+   the Battle Cove, opens in the back. Two battle ducks at a time swim up there, pull out their silly weapons and battle.
    Everything they carry is soft or silly (pool noodles, pillows, a feather). Nobody gets hurt: the duck that loses gets
    soaked, laughs and swims off. Battles are only for fun, so they don't give or take Pond Points.
    With only one battle duck, it practices on a floating barrel.
-   A pond with no battle ducks is exactly the same as before: no rings, nothing moved.
+   A pond with no battle ducks is exactly the same as before: no cove, nothing moved.
    Names, weapons and outfits are guesses for Mitchell to check. To change one, edit BATTLEDUCKS.
    Saved with nothing new to worry about: ducks go in S.own as bd_* ids, unopened eggs in S.flags.bomber.e. */
 
@@ -78,60 +78,49 @@ const BATTLE_BY=Object.fromEntries(BATTLEDUCKS.map(d=>[d.id,d]));
 const BWPOS="translate(25 8)", BWREST=-34;
 const battleArt=d=>toyDuck(d.c,d.acc,`<g class="bwpn" transform="${BWPOS} rotate(${BWREST})">${BWEAP[d.wp].art()}</g><path class="bwpn" d="M10 0 Q24 -2 29 6 Q26 13 14 11 Q8 7 10 0 Z" fill="${G(d.c.wing||"#ffffff")}" ${O2}/>`);
 EGGK.bomber={id:"bomber",ducks:BATTLEDUCKS,art:battleEgg,one:"battle mystery egg",title:"Battle ducks",duck:"battle duck",ducksT:"Battle ducks",win:"Win battle mystery eggs in Bomber Birds.",miss:"Hatch from a battle mystery egg",pond:true,
-  shell:["#c93a4a","#ffcb2f","#ffcb2f","#ffcb2f"],joins:d=>`It joins your Special ducks and swims in your Duck Pond. In a battle ring, it pulls out its ${BWEAP[d.wp].n}!`};
+  shell:["#c93a4a","#ffcb2f","#ffcb2f","#ffcb2f"],joins:d=>`It joins your Special ducks and swims in your Duck Pond. In the Battle Cove, it pulls out its ${BWEAP[d.wp].n}!`};
 const battleGot=()=>eggGot(EGGK.bomber);
 BOARD_EXTRA.push(()=>battleGot().length); /* Top Ducks: each battle duck counts once, like egg ducks */
 /* Newest last, so the ones you just hatched swim first. */
 POND_EXTRA.push(()=>S.own.filter(id=>BATTLE_BY[id]).map(id=>{ const d=BATTLE_BY[id]; return {key:d.id,name:d.name,tier:d.t===3?"Shiny":d.t===2?"Rare":"Egg",sub:"Battle duck: "+BWEAP[d.wp].n,battle:d,art:()=>battleArt(d)}; }));
 
-/* ---------- The battle rings ---------- */
-const BRING=[{id:"splash",name:"Splash Ring",need:1,a:"#e8423a",b:"#ffffff"},{id:"bay",name:"Bubble Bay",need:4,a:"#ffcb2f",b:"#4f8fff"}];
-const RINGX=94, RINGY=33;
-/* Find open water for each ring: as far as it can get from the banks, the decorations and the other ring.
-   Lily pads are soft: a ring would rather miss them, but it may cover one. */
-/* The spots around a ring where ducks can hop in. */
-function ringOffs(r,scale){ const ps=34*scale; return [[1,0],[-1,0],[.7,.8],[-.7,.8],[.7,-.8],[-.7,-.8],[0,1],[0,-1]].map(([a,b])=>({x:r.x+a*(r.rx+ps+5),y:r.y+b*(r.ry+19*scale+6)})); }
-function ringSpots(L,area,scale,solid,soft,offs,n){ const out=[];
-  for(let i=0;i<n;i++){ let best=null;
-    for(const k of [1,.9,.8,.7]){ const rx=RINGX*k, ry=RINGY*k;
-      for(let x=L.x0+rx+16;x<=L.x1-rx-16;x+=12) for(let y=L.y0+ry+46*k;y<=L.y1-ry-14;y+=10){
-        if(out.some(o=>Math.abs(o.x-x)<o.rx+rx+34&&Math.abs(o.y-y)<o.ry+ry+54)) continue;
-        let bad=false, lily=0;
-        for(let t=0;t<16&&!bad;t++){ const a=t*Math.PI/8, c=Math.cos(a), s=Math.sin(a); if(inBlock(solid,x+c*rx*.9,y+s*ry*1.1)||inBlock(solid,x+c*rx*.4,y+s*ry*.5)) bad=true; if(inBlock(soft,x+c*rx,y+s*ry)||inBlock(soft,x+c*rx*.5,y+s*ry*.5)) lily++; }
-        if(bad||inBlock(solid,x,y)||offs.some(o=>((o.x-x)/(rx+26))**2+((o.y-y)/(ry+22))**2<1)) continue;
-        const can=ringOffs({x,y,rx,ry},scale).filter(o=>!inBlock(solid,o.x,o.y)&&!inBlock(soft,o.x,o.y)&&o.x>=area.a-6&&o.x<=area.b+6&&o.y>=area.c&&o.y<=area.d).length; if(can<4) continue;
-        /* low in the pond is best (the ducks look bigger there), then room to the sides, then no lilies */
-        const sc=(y-L.y0)/(L.y1-L.y0)*1.2-Math.abs(x-(L.x0+L.x1)/2)/(L.x1-L.x0)*.8-lily*.05+can*.03+(out[0]?Math.min(240,Math.hypot(out[0].x-x,out[0].y-y))/240*.6:0);
-        if(!best||sc>best.sc) best={x,y,rx,ry,k,sc}; }
-      if(best) break; }
-    if(!best) break; out.push(best); }
-  return out; }
-/* A floating rope ring with buoys and a flag. Two halves, so ducks sit inside it. */
-function ringArt(r,front){ const {rx,ry,k}=r, n=9; let s=front?"":`<ellipse rx="${rx}" ry="${ry}" fill="${r.id==="bay"?"#7fd3ff":"#6cc3ff"}" opacity=".95"/><ellipse rx="${(rx*.72).toFixed(1)}" ry="${(ry*.66).toFixed(1)}" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
-  const d=`M${-rx} 0 A${rx} ${ry} 0 0 ${front?0:1} ${rx} 0`;
-  s+=`<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".25" stroke-width="${7*k}"/><path d="${d}" fill="none" stroke="#fff3d6" stroke-width="${4.4*k}"/>`;
-  for(let i=front?0:1;i<=(front?n:n-1);i++){ const a=Math.PI*i/n*(front?1:-1), x=Math.cos(a)*rx, y=Math.sin(a)*ry; s+=`<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)}) scale(${k})"><ellipse cy="3" rx="8" ry="6.4" fill="${G(i%2?r.b:r.a)}" ${O2}/><ellipse cx="-2.6" cy=".6" rx="2.2" ry="1.5" fill="#fff" opacity=".8"/></g>`; }
-  if(!front) s+=`<g transform="translate(${(-rx*.62).toFixed(1)} ${(-ry*.78).toFixed(1)}) scale(${k})"><path d="M0 2 V-46" stroke="#7a4e2c" stroke-width="4" stroke-linecap="round"/><path class="bflag" d="M1 -46 Q16 -52 30 -44 Q40 -40 46 -44 V-22 Q34 -18 26 -23 Q14 -28 1 -22 Z" fill="${G(r.a)}" ${O2}/>${r.id==="bay"?[[15,-36,6],[27,-32,4.4],[36,-37,3.4]].map(([x,y,q])=>`<circle cx="${x}" cy="${y}" r="${q}" fill="#e6f9ff" stroke="#4f8fff" stroke-width="1.6"/>`).join(""):`<g transform="translate(22 -35)"><path d="M-9 -7 L9 7 M9 -7 L-9 7" stroke="#fff" stroke-width="4.4" stroke-linecap="round"/></g>`}</g>`;
-  return `<g ${N}>${s}</g>`; }
+/* ---------- The Battle Cove ----------
+   A little bay behind the pond, joined to it by a channel between the floating island and the duck house, so it never sits on
+   a decoration. E is how much taller the picture gets. Everything in the cove has a y below 0; the pond itself keeps its own numbers. */
+function coveGeo(L,E){ const g=islandGeo(L), h=houseGeo(L), sky=L.W>700?26:32, a=g.x+ISL.rx*g.s+52, b=h.x-28*h.s-54, nx=a<b?Math.max(a,Math.min(b,L.W/2)):(a+b)/2;
+  const hw=Math.min(170,L.W/2-36), cx=Math.max(20+hw,Math.min(L.W-20-hw,L.W/2)), y0=-E+sky+10, y1=2;
+  return {E,sky,nx,nw:34,cx,x0:cx-hw,x1:cx+hw,y0,y1,fy:lerp(y0,y1,.66)}; }
+/* Sky, hills and grass, moved up behind the cove, and a string of flags over the back bank. */
+function coveLand(L){ const c=L.cove, W=L.W, top=-c.E, hy=top+c.sky; let s=`<rect y="${top}" width="${W}" height="${c.sky+10}" fill="#bfe6ff"/>`;
+  const rr=seeded(7); for(let x=-10;x<W+20;x+=34) s+=`<circle cx="${x}" cy="${hy}" r="${(18+rr()*9).toFixed(1)}" fill="${G("#5fbf45")}" ${O2}/>`;
+  s+=`<rect y="${hy}" width="${W}" height="${L.H+c.E}" fill="${G("#8fd46b")}"/>`;
+  const rf=seeded(5); for(let i=0;i<14;i++){ const x=rf()*W, y=lerp(hy+6,L.y0-8,rf()); s+=`<circle cx="${x.toFixed(0)}" cy="${y.toFixed(0)}" r="3" fill="${["#fff","#ffe066","#ffb3d1"][i%3]}" ${N}/>`; }
+  return s; }
+/* The pond and the cove are one shape with one outline, so the water runs right through. */
+function coveWater(L,r){ const {x0,y0,x1,y1}=L, c=L.cove, q=14, k=Math.min(40,(c.y1-c.y0)*.46), a=c.nx-c.nw, b=c.nx+c.nw, f=n=>n.toFixed(1);
+  const d=`M${f(x0+r)} ${y0} H${f(a-q)} Q${f(a)} ${y0} ${f(a)} ${f(y0-q)} V${c.y1+q} Q${f(a)} ${c.y1} ${f(a-q)} ${c.y1} H${f(c.x0+k)} Q${f(c.x0)} ${c.y1} ${f(c.x0)} ${f(c.y1-k)} V${f(c.y0+k)} Q${f(c.x0)} ${c.y0} ${f(c.x0+k)} ${c.y0} H${f(c.x1-k)} Q${f(c.x1)} ${c.y0} ${f(c.x1)} ${f(c.y0+k)} V${f(c.y1-k)} Q${f(c.x1)} ${c.y1} ${f(c.x1-k)} ${c.y1} H${f(b+q)} Q${f(b)} ${c.y1} ${f(b)} ${c.y1+q} V${f(y0-q)} Q${f(b)} ${y0} ${f(b+q)} ${y0} H${f(x1-r)} A${f(r)} ${f(r)} 0 0 1 ${x1} ${f(y0+r)} V${f(y1-r)} A${f(r)} ${f(r)} 0 0 1 ${f(x1-r)} ${y1} H${f(x0+r)} A${f(r)} ${f(r)} 0 0 1 ${x0} ${f(y1-r)} V${f(y0+r)} A${f(r)} ${f(r)} 0 0 1 ${f(x0+r)} ${y0} Z`;
+  let s=`<path d="${d}" fill="#d9c08f" stroke="${INK}" stroke-opacity=".3" stroke-width="14" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="#d9c08f" stroke-width="11.5" stroke-linejoin="round"/><path d="${d}" fill="${G("#4fb3ff")}" ${O}/>`;
+  s+=`<ellipse cx="${f(c.cx)}" cy="${f(c.fy+14)}" rx="${f((c.x1-c.x0)*.4)}" ry="17" fill="#fff" opacity=".16" ${N}/>`;
+  for(const [x,y] of [[c.x0+30,c.y0+20],[c.x1-66,c.y0+24],[c.nx-16,34]]) s+=`<path class="pwave" d="M${f(x)} ${f(y)} q8 -5 16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" ${N}/>`;
+  /* Two posts, a string of flags and the sign */
+  const pl=c.x0+8, pr=c.x1-8, ty=-c.E+13, sag=t=>ty+16*4*t*(1-t), post=x=>`<path d="M${f(x)} ${f(c.y0+3)} V${f(ty-3)}" stroke="#7a4e2c" stroke-width="5" stroke-linecap="round"/><circle cx="${f(x)}" cy="${f(ty-5)}" r="4.4" fill="${G("#ffcb2f")}" ${O2}/>`;
+  s+=`<g ${N}>${post(pl)}${post(pr)}<path d="M${f(pl)} ${f(ty)} Q${f((pl+pr)/2)} ${f(ty+32)} ${f(pr)} ${f(ty)}" fill="none" stroke="#fff3d6" stroke-width="2.4"/>`;
+  const n=Math.max(8,Math.round((pr-pl)/24)); for(let i=0;i<n;i++){ const t=(i+.5)/n, x=lerp(pl,pr,t), y=sag(t); if(Math.abs(x-c.cx)<62) continue; s+=`<path d="M${f(x-7)} ${f(y)} H${f(x+7)} L${f(x)} ${f(y+14)} Z" fill="${["#e8423a","#ffcb2f","#4f8fff","#ffffff"][i%4]}" ${O2}/>`; }
+  return s+`<g transform="translate(${f(c.cx)} ${f(ty+17)})"><rect x="-59" y="-12" width="118" height="23" rx="6" fill="${G("#d29a5f")}" ${O}/><text y="5" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="14.5" fill="#fff" stroke="#5a3a22" stroke-width="3.4" paint-order="stroke" stroke-linejoin="round">BATTLE COVE</text></g></g>`; }
 const barrelArt=()=>`<ellipse cy="13" rx="26" ry="5" fill="#173a5e" opacity=".14"/><path d="M-17 -34 H17 Q23 -10 17 13 H-17 Q-23 -10 -17 -34 Z" fill="${G("#c98a4f")}" ${O}/><path d="M-19 -24 H19 M-19 3 H19" stroke="#6b7a90" stroke-width="4"/><circle cy="-10" r="11" fill="#fff" ${O2}/><circle cy="-10" r="7.4" fill="#e8423a"/><circle cy="-10" r="3.4" fill="#fff"/><path d="M-28 13 q7 -4 14 0 t14 0 t14 0 t14 0" fill="none" stroke="#fff" stroke-opacity=".8" stroke-width="2.4" stroke-linecap="round"/>`;
 
-/* Called by makePond in the big pond when you have a battle duck. c holds what it needs from there. Returns the rings, their seats and a tick. */
-function pondBattle(c){ const {L,svg,B,area,scale,seats,offs,P}=c, mine=P.roster.filter(e=>e.battle).length, solid=c.solid, soft=c.soft;
-  const spots=ringSpots(L,area,scale,solid,soft,offs,BRING.filter(r=>mine>=r.need).length);
-  const top=svg.querySelector(".ptop"), rings=spots.map((p,i)=>({...BRING[i],...p,st:"rest",t:i?3+Math.random()*3:0,seq:[],bits:[]}));
-  for(const r of rings){ const ps=34*scale;
-    B.push({e:1,x:r.x,y:r.y,rx:r.rx+ps*.8,ry:r.ry+16*scale});
-    const mk=(y,html,cl)=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pprop"+(cl||"")); g.setAttribute("transform",`translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})`); g.innerHTML=html; c.props.push({y,el:g}); c.layer.appendChild(g); return g; };
-    mk(r.y-r.ry,ringArt(r,false)); mk(r.y+r.ry,ringArt(r,true));
-    r.barrel=mk(r.y+.2,"",""); r.barrel.setAttribute("display","none"); r.barrel.innerHTML=`<g transform="translate(${(r.rx*.5).toFixed(1)} 4) scale(${(.72*r.k).toFixed(2)})"><g class="bbar">${barrelArt()}</g></g>`;
+/* Called by makePond in the big pond when you have a battle duck. c holds what it needs from there. Returns the battle, its two places and a tick. */
+function pondBattle(c){ const {L,svg,area,scale,seats,P}=c, V=L.cove, mine=P.roster.filter(e=>e.battle).length, top=svg.querySelector(".ptop");
+  const r={x:V.cx,y:V.fy,rx:104,ry:34,k:1.05,ly:V.y1+30,st:"rest",t:0,bits:[]}, rings=[r];
+  { const mk=y=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.setAttribute("class","pprop"); g.setAttribute("transform",`translate(${r.x.toFixed(1)} ${r.y.toFixed(1)})`); c.props.push({y,el:g}); c.layer.appendChild(g); return g; };
+    r.barrel=mk(r.y+.2); r.barrel.setAttribute("display","none"); r.barrel.innerHTML=`<g transform="translate(${(r.rx*.5).toFixed(1)} 4) scale(${(.72*r.k).toFixed(2)})"><g class="bbar">${barrelArt()}</g></g>`;
     r.fx=document.createElementNS("http://www.w3.org/2000/svg","g"); r.fx.setAttribute("pointer-events","none"); r.fx.setAttribute("class","bfx"); top.appendChild(r.fx);
-    const all=ringOffs(r,scale), out=s=>all.slice().sort((a,b)=>s*(b.x-a.x)); /* its own side first */
-    const seat=s=>({id:"ring",ring:r,wet:true,only:e=>!!e.battle,off:out(s),size:.66*r.k,lay:r.y+(s>0?.1:.15),air:r.y+r.ry+.5,face:-s,stay:[1e9,0],rest:1e9,wait:1e9,high:24*r.k,mv:{x:0,y:0,r:0},at(){ const m=this.mv; return {x:r.x+s*r.rx*.52+m.x*-s,y:r.y+2+m.y,r:m.r}; }});
+    /* The way in: the foot of the channel, up through it, then left or right to the fighting spot. */
+    const foot=area.c+6, seat=s=>({id:"cove",only:e=>!!e.battle,off:[[0,0],[s*14,2],[-s*14,2],[0,22],[s*20,40]].map(([x,y])=>({x:V.nx+x,y:foot+y})),path:[{x:V.nx+s*7,y:foot-4},{x:V.nx+s*7,y:V.y1-14},{x:r.x+s*r.rx*.52,y:r.y+2}],size:.74*r.k,lay:r.y+(s>0?.1:.15),face:-s,stay:[1e9,0],rest:1e9,wait:1e9,mv:{x:0,y:0,r:0},at(){ const m=this.mv; return {x:r.x+s*r.rx*.52+m.x*-s,y:r.y+2+m.y,r:m.r}; }});
     r.L=seat(-1); r.R=seat(1); seats.push(r.L,r.R); }
-  if(!rings.length) return null;
   const rand=a=>a[Math.floor(Math.random()*a.length)], on=s=>s.who&&s.who.mode==="seat"&&s.who.seat===s;
   const arm=(s,v)=>{ if(s.who) s.who.el.classList.toggle("armed",v); }, wep=(s,a,k=1)=>{ const g=s.who&&s.who.el.querySelector("g.bwpn"); if(g) g.setAttribute("transform",`${BWPOS} rotate(${(BWREST+a).toFixed(1)}) scale(${Math.max(.01,k).toFixed(2)})`); };
-  const say=(r,t,dx=0,big)=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"), x=Math.max(74,Math.min(L.W-74,r.x+dx)); g.setAttribute("class",big?"bsay big":"bsay"); g.innerHTML=t.split("|").map((w,i,a)=>`<text x="${x.toFixed(1)}" y="${(r.y-r.ry-(big?34:30)*r.k-(a.length-1-i)*15).toFixed(1)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="${big?17:14}" fill="#fff" stroke="${INK}" stroke-width="4.2" paint-order="stroke" stroke-linejoin="round">${w}</text>`).join(""); r.fx.appendChild(g); setTimeout(()=>g.remove(),big?1900:1100); };
+  const say=(r,t,dx=0,big)=>{ const g=document.createElementNS("http://www.w3.org/2000/svg","g"), x=Math.max(74,Math.min(L.W-74,r.x+dx)); g.setAttribute("class",big?"bsay big":"bsay"); g.innerHTML=t.split("|").map((w,i,a)=>`<text x="${x.toFixed(1)}" y="${(big?r.ly+i*17:r.y-r.ry-22*r.k).toFixed(1)}" text-anchor="middle" font-family="Grandstander,sans-serif" font-weight="900" font-size="${big?17:14}" fill="#fff" stroke="${INK}" stroke-width="4.2" paint-order="stroke" stroke-linejoin="round">${w}</text>`).join(""); r.fx.appendChild(g); setTimeout(()=>g.remove(),big?1900:1100); };
   /* Bits fly out of a hit, or across the ring from a shooter. */
   const bit=(r,kind,x,y,vx,vy,life,i=0,grav=150)=>{ if(r.bits.length>26) return; const g=document.createElementNS("http://www.w3.org/2000/svg","g"); g.innerHTML=(BBIT[kind]||BBIT.drop)(i); r.fx.appendChild(g); r.bits.push({g,x,y,vx,vy,t:0,life,grav,rot:Math.random()*360,vr:(Math.random()-.5)*500}); };
   const mid=(r,s)=>{ const q=s.at(); return {x:q.x,y:q.y-14*r.k}; };
@@ -145,7 +134,7 @@ function pondBattle(c){ const {L,svg,B,area,scale,seats,offs,P}=c, mine=P.roster
     const seatsR=[r.L,r.R];
     for(const s of seatsR){ const m=s.mv; m.y=Math.sin(clock*2.4+(s===r.L?0:2))*1.4; m.x=0; m.r=0; if(s.hurt>0){ s.hurt-=dt; m.x=-9*r.k*Math.sin(Math.PI*Math.max(0,s.hurt)/.34); m.r=(s===r.L?1:1)*-14*Math.sin(Math.PI*Math.max(0,s.hurt)/.34); } }
     r.t-=dt;
-    if(r.st==="rest"&&r.t<=0){ r.solo=false; r.tries=0; if(c.callUp(r.L)){ r.st="gather"; r.t=15; r.ask=1.2; } else r.t=1.5; }
+    if(r.st==="rest"&&r.t<=0&&!r.L.who&&!r.R.who){ r.solo=false; r.tries=0; if(c.callUp(r.L)){ r.st="gather"; r.t=22; r.ask=1.2; } else r.t=1.5; }
     else if(r.st==="gather"){
       if(!r.L.who){ r.st="rest"; r.t=1; } /* it swam off */
       else { if(!r.R.who&&(r.ask-=dt)<=0){ r.ask=1.2; if(!c.callUp(r.R)&&++r.tries>=(mine>1?7:1)) r.solo=true; }
@@ -168,10 +157,10 @@ function pondBattle(c){ const {L,svg,B,area,scale,seats,offs,P}=c, mine=P.roster
     else if(r.st==="win"){ const T=2.6-r.t, w=r.win, l=r.lose; if(on(w)){ w.mv.y-=Math.abs(Math.sin(T*6))*9*Math.max(0,1-T/2); wep(w,-34+Math.sin(T*10)*10); }
       if(l&&on(l)){ const k=Math.min(1,T/.3)*(T>1.9?Math.max(0,1-(T-1.9)/.4):1); l.mv.r+=-26*k; l.mv.y+=5*k; wep(l,70*k); if(!r.gg&&T>1.1){ r.gg=1; say(r,"Good game!",l===r.L?-r.rx*.5:r.rx*.5); } }
       if(r.t<=0){ r.st="away"; r.t=.5; r.gg=0; } }
-    else if(r.st==="away"){ const k=Math.max(0,r.t/.5); seatsR.forEach(s=>{ if(on(s)) wep(s,-60*(1-k),k); }); if(r.t<=0){ seatsR.forEach(s=>{ if(s.who){ arm(s,false); if(on(s)) s.who.sit=0; } s.hurt=0; }); r.barrel.setAttribute("display","none"); r.st="rest"; r.t=4+Math.random()*4; } }
+    else if(r.st==="away"){ const k=Math.max(0,r.t/.5); seatsR.forEach(s=>{ if(on(s)) wep(s,-60*(1-k),k); }); if(r.t<=0){ seatsR.forEach(s=>{ if(s.who){ arm(s,false); if(on(s)) s.who.sit=0; } s.hurt=0; }); r.barrel.setAttribute("display","none"); r.st="rest"; r.t=1.5+Math.random()*2; } }
     for(const b of r.bits){ b.t+=dt; b.vy+=b.grav*dt; b.x+=b.vx*dt; b.y+=b.vy*dt; b.rot+=b.vr*dt; if(b.t>=b.life){ b.g.remove(); b.dead=true; } else { b.g.setAttribute("transform",`translate(${b.x.toFixed(1)} ${b.y.toFixed(1)}) rotate(${b.rot.toFixed(0)}) scale(${(r.k*.9).toFixed(2)})`); if(b.t>b.life*.7) b.g.setAttribute("opacity",((b.life-b.t)/(b.life*.3)).toFixed(2)); } }
     if(r.bits.some(b=>b.dead)) r.bits=r.bits.filter(b=>!b.dead); } }
-  /* When you open the pond, the first ring already has its ducks in it. */
+  /* When you open the pond, two ducks are already in the cove. */
   const free=P.swim.filter(d=>!d.seat&&d.e.battle), r0=rings[0]; const sit=(s,d)=>{ d.seat=s; s.who=d; d.wait=0; c.settle(d,s); };
   if(free.length){ sit(r0.L,free[0]); if(free[1]) sit(r0.R,free[1]); else { r0.solo=true; r0.barrel.removeAttribute("display"); } r0.st="gather"; r0.t=10; r0.ask=1.2; r0.tries=0;
     if(reduce){ [r0.L,r0.R].forEach(s=>arm(s,true)); } } /* less motion: they stand ready, weapons out, and nothing moves */

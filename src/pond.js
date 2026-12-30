@@ -10,7 +10,8 @@
    Saved in S.own as pd_* ids, so save codes and old saves keep working with no change.
    Hook for later (shiny ducks, night ducks): push a function onto POND_EXTRA that returns more ducks for the pond,
    like ()=>[{key:"shiny_normal",name:"Shiny Normal Duck",tier:"Shiny",art:()=>shinyArt("normal")}].
-   - Battle ducks (battle.js) pull out silly weapons in the battle rings. No battle ducks, no rings: the pond stays as it was. */
+   - Your first battle duck (battle.js) makes the pond bigger: a Battle Cove opens in the back, where battle ducks pull out silly
+     weapons. L.cove holds its shape. Without a battle duck there's no cove and the pond stays as it was. */
 const POND_EXTRA=[];
 /* Shiny ducks you caught swim too, sparkles and all (read straight from the save, so nothing new is written). */
 if(typeof shinyArt==="function") POND_EXTRA.push(()=>WORLDS.flatMap(w=>{ const f=(S.flags&&S.flags[w.id])||{}; return (Array.isArray(f._sh)?f._sh:[]).filter(id=>DUCK[id]&&DUCK[id].world===w.id)
@@ -61,17 +62,17 @@ function lilyAt(x,y,s,flower,flip){ const a=.32, ex=(22*Math.cos(a)).toFixed(1),
 function dockGeo(L){ const {x0,y0,x1,y1}=L, s=L.small?.55:1, y=lerp(y0,y1,L.small?.52:.6), len=(x1-x0)*(L.small?.36:.38), d=32*s, face=8*s, sx=x0-14*s;
   return {s,y,len,d,face,sx,ex:sx+len,front:y+d+face}; }
 function fountGeo(L){ return {cx:(L.x0+L.x1)/2, cy:lerp(L.y0,L.y1,L.small?.5:.44), s:L.small?.5:1}; }
-function houseGeo(L){ const s=L.small?.36:(L.H<520?.86:1); return {s,x:L.x1-(L.small?30:74*s),y:L.y0+(L.small?3:2)}; }
+function houseGeo(L){ const s=L.small?.36:((L.h0||L.H)<520?.86:1); return {s,x:L.x1-(L.small?30:74*s),y:L.y0+(L.small?3:2)}; }
 /* The floating island hangs over the water on the left (over the middle in the tiny home card). x,y is the middle of its grassy top. */
 const ISL={rx:92,ry:20,deep:62};
 function islandGeo(L){ const {x0,y0,x1,small,solo}=L, ww=x1-x0;
   if(solo) return {s:.66,x:(x0+x1)/2,y:y0+30};
   if(small) return {s:.46,x:x0+ww*.71,y:y0+25};
-  const s=L.H<520?.86:1; return {s,x:Math.max(x0+97*s,x0+ww*.2),y:y0+(L.H<520?10:20)}; }
+  const s=(L.h0||L.H)<520?.86:1; return {s,x:Math.max(x0+97*s,x0+ww*.2),y:y0+((L.h0||L.H)<520?10:20)}; }
 /* Wheezy's throne stands on a purple stone step on the right bank. x,y is the middle of its foot. */
 function throneGeo(L){ const {x0,y0,x1,y1,small,solo}=L;
   if(solo) return {s:.84,x:(x0+x1)/2,y:y1-12};
-  const s=small?.46:(L.H<520?.86:1); return {s,x:x1-32*s,y:lerp(y0,y1,small?.84:.64)}; }
+  const s=small?.46:((L.h0||L.H)<520?.86:1); return {s,x:x1-32*s,y:lerp(y0,y1,small?.84:.64)}; }
 function lilySpots(L){ const {x0,y0,x1,y1,small}=L, out=[];
   const spots=small?[[.12,.2,.55,1,0],[.86,.4,.5,0,1],[.58,.84,.48,1,1]]:[[.1,.3,1,1,0],[.86,.3,.85,0,1],[.18,.88,.9,0,0],[.8,.76,1,1,1],[.5,.94,.8,1,0],[.42,.14,.7,0,1]];
   spots.forEach(([fx,fy,sc,f,fl],i)=>{ const x=lerp(x0+24,x1-24,fx), y=lerp(y0+16,y1-16,fy); out.push({x,y,sc,f,fl});
@@ -120,12 +121,13 @@ function reedsAt(x,y,s,flip){ return `<g transform="translate(${x.toFixed(1)} ${
 /* The still parts: grass, water and the decorations you bought. Ducks swim on top. */
 function pondBack(L,props){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0, r=Math.min(ww,wh)*(small?.32:.2);
   let s=`<rect width="${W}" height="${H}" fill="${G("#8fd46b")}"/>`;
-  if(!small){ s+=`<rect width="${W}" height="${(y0*.62).toFixed(1)}" fill="#bfe6ff"/>`;
-    const rr=seeded(7); for(let x=-10;x<W+20;x+=34) s+=`<circle cx="${x}" cy="${(y0*.62).toFixed(1)}" r="${(20+rr()*10).toFixed(1)}" fill="${G("#5fbf45")}" ${O2}/>`;
-    s+=`<rect y="${(y0*.62).toFixed(1)}" width="${W}" height="${(H-y0*.62).toFixed(1)}" fill="${G("#8fd46b")}"/>`;
+  if(L.cove) s+=coveLand(L);
+  if(!small){ if(!L.cove) s+=`<rect width="${W}" height="${(y0*.62).toFixed(1)}" fill="#bfe6ff"/>`;
+    const rr=seeded(7); if(!L.cove) for(let x=-10;x<W+20;x+=34) s+=`<circle cx="${x}" cy="${(y0*.62).toFixed(1)}" r="${(20+rr()*10).toFixed(1)}" fill="${G("#5fbf45")}" ${O2}/>`;
+    if(!L.cove) s+=`<rect y="${(y0*.62).toFixed(1)}" width="${W}" height="${(H-y0*.62).toFixed(1)}" fill="${G("#8fd46b")}"/>`;
     const rf=seeded(3); for(let i=0;i<10;i++) s+=`<circle cx="${(rf()*W).toFixed(0)}" cy="${(y0*.7+rf()*(y0*.25)).toFixed(0)}" r="3" fill="${["#fff","#ffe066","#ffb3d1"][i%3]}" ${N}/>`; }
-  s+=`<rect x="${x0-6}" y="${y0-4}" width="${ww+12}" height="${wh+10}" rx="${(r+6).toFixed(1)}" fill="#d9c08f" ${O}/>`;
-  s+=`<rect x="${x0}" y="${y0}" width="${ww}" height="${wh}" rx="${r.toFixed(1)}" fill="${G("#4fb3ff")}" ${O}/>`;
+  if(L.cove) s+=coveWater(L,r); else s+=`<rect x="${x0-6}" y="${y0-4}" width="${ww+12}" height="${wh+10}" rx="${(r+6).toFixed(1)}" fill="#d9c08f" ${O}/>`;
+  if(!L.cove) s+=`<rect x="${x0}" y="${y0}" width="${ww}" height="${wh}" rx="${r.toFixed(1)}" fill="${G("#4fb3ff")}" ${O}/>`;
   s+=`<rect x="${x0+10}" y="${y0+8}" width="${ww-20}" height="${(wh*.4).toFixed(1)}" rx="${(r*.8).toFixed(1)}" fill="#fff" opacity=".12" ${N}/>`;
   const rw=seeded(11); for(let i=0;i<(small?4:9);i++){ const x=lerp(x0+30,x1-60,rw()), y=lerp(y0+30,y1-20,rw()); s+=`<path class="pwave" d="M${x.toFixed(0)} ${y.toFixed(0)} q8 -5 16 0 t16 0" fill="none" stroke="#fff" stroke-opacity=".55" stroke-width="2.2" stroke-linecap="round" ${N}/>`; }
   if(!small){ s+=reedsAt(x0+6,y1+2,.9)+reedsAt(x1-4,y1+4,.8,true); }
@@ -142,13 +144,13 @@ function pondBack(L,props){ const {W,H,x0,y0,x1,y1,small}=L, ww=x1-x0, wh=y1-y0,
   if(hasDecor("pd_island")){ const g=islandGeo(L), y=g.y+ISL.ry*g.s; put(y,at(g,islandBack())+guest(g,-2,-24,.6,1),"isl"); put(y+.2,at(g,islandFront()),"isl"); }
   return s; }
 /* The places ducks can't swim into, padded for a duck's size (sc). Ellipses have e:1. */
-function pondBlocks(L,sc,soft){ const B=[], px=34*sc;
+function pondBlocks(L,sc){ const B=[], px=34*sc;
   if(hasDecor("pd_dock")){ const g=dockGeo(L); B.push({x0:-99,x1:g.ex+px,y0:g.y-16*sc,y1:g.front+10*g.s}); }
   if(hasDecor("pd_fountain")){ const f=fountGeo(L); B.push({e:1,x:f.cx,y:f.cy+4*f.s,rx:50*f.s+px,ry:16*f.s+14*sc}); }
   if(hasDecor("pd_house")){ const h=houseGeo(L); B.push({x0:h.x-28*h.s-px,x1:h.x+12*h.s+px,y0:-99,y1:h.y+44*h.s+14*sc}); }
   if(hasDecor("pd_island")){ const g=islandGeo(L), k=g.s; B.push({x0:g.x-ISL.rx*k-px*.7,x1:g.x+ISL.rx*k+px*.7,y0:-99,y1:g.y+(ISL.deep*.5)*k+30*sc},{x0:g.x-ISL.rx*.55*k-px*.6,x1:g.x+ISL.rx*.55*k+px*.6,y0:-99,y1:g.y+(ISL.deep+8)*k+34*sc}); }
   if(hasDecor("pd_throne")){ const g=throneGeo(L); B.push({x0:g.x-46*g.s-px,x1:9999,y0:g.y-46*g.s,y1:g.y+20*g.s+30*sc}); }
-  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>(soft||B).push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
+  if(hasDecor("pd_lily")) lilySpots(L).forEach(p=>B.push({e:1,x:p.x,y:p.y,rx:24*p.sc+px*.8,ry:13*p.sc+12*sc}));
   return B; }
 function inBlock(B,x,y){ return B.some(b=>b.e?((x-b.x)/b.rx)**2+((y-b.y)/b.ry)**2<1:x>b.x0&&x<b.x1&&y>b.y0&&y<b.y1); }
 
@@ -195,7 +197,8 @@ function makePond(svg,L,opt={}){
     for(const d of can){ const t=t0;
       if(inBlock(B,t.x,t.y)||!clear(d,t)) continue; d.mode="go"; d.wait=0; d.t=t; d.sy=null; return; } }
   function onArrive(d){ if(d.mode==="go"&&d.via){ d.t=d.via; d.via=null; return true; }
-    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); if(!s.wet) d.el.classList.add("ondock"); d.sy=s.air;
+    if(d.mode==="go"&&d.seat){ const s=d.seat, q=s.at(); if(s.path){ d.mode="path"; d.path=s.path.slice(); d.from=sizeAt(d.y); return true; } /* the Battle Cove: swim up the channel */
+      d.el.classList.add("ondock"); d.sy=s.air;
       jump(d,q.x,q.y,()=>settle(d,s),{high:s.high,to:s}); return true; }
     if(d.mode==="go"){ d.el.classList.add("ondock"); d.sy=dock.front+.5;
       jump(d,d.x,dock.y+dock.d*.66,()=>{ d.mode="sit"; d.sit=3+Math.random()*3; }); return true; }
@@ -214,7 +217,7 @@ function makePond(svg,L,opt={}){
   const moveIsland=()=>{ const y=bobY().toFixed(2), a=swing().toFixed(2); isl.forEach(e=>e.setAttribute("transform",`translate(0 ${y})`)); hams.forEach(e=>e.setAttribute("transform",`rotate(${a} 0 -36)`)); };
   const inSeat=(d,s)=>{ const q=s.at(); d.x=q.x; d.y=q.y; d.rot=q.r; d.ps=s.size; d.face=s.face; place(d); };
   function settle(d,s){ d.mode="seat"; d.sy=s.lay; d.sit=s.stay[0]+Math.random()*s.stay[1]; inSeat(d,s); if(s.id==="hammock"&&zz) zz.removeAttribute("display"); }
-  function leaveSeat(d){ const s=d.seat, to=s.off.find(o=>!inBlock(B,o.x,o.y))||s.off[0]; d.sy=s.air; d.rot=0; if(s.id==="hammock"&&zz) zz.setAttribute("display","none");
+  function leaveSeat(d){ const s=d.seat; if(s.path){ d.mode="path"; d.out=true; d.rot=0; d.path=s.path.slice(0,-1).reverse(); return; } const to=s.off.find(o=>!inBlock(B,o.x,o.y))||s.off[0]; d.sy=s.air; d.rot=0; if(s.id==="hammock"&&zz) zz.setAttribute("display","none");
     jump(d,to.x,to.y,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.ps=0; d.seat=null; s.who=null; s.wait=s.rest+Math.random()*4; d.t=next(d); place(d); },{high:s.high,from:s.size}); }
   /* Keep at least one duck swimming (unless you only have one). */
   const roomUp=()=>P.swim.length===1?!P.swim[0].seat:P.swim.filter(d=>!d.seat).length>1;
@@ -229,11 +232,8 @@ function makePond(svg,L,opt={}){
   seats.slice().reverse().forEach(s=>{ s.wait=s.rest+Math.random()*3; if(s.id==="grass"||!roomUp()) return;
     const free=P.swim.filter(d=>!d.seat), d=(s.id==="throne"&&free.find(x=>x.e.key==="you"))||free.find(x=>x.e.key!=="you")||free[0]; if(!d) return;
     d.seat=s; s.who=d; d.wait=0; d.el.classList.add("ondock"); settle(d,s); });
-  /* The battle rings, only in the big pond and only once you have a battle duck. */
-  const nBattle=roster.filter(e=>e.battle).length; let battle=null;
-  if(opt.tap&&nBattle){ const soft=[], solid=pondBlocks(L,scale,soft).concat(hasDecor("pd_fountain")?[{x0:fountGeo(L).cx-32,x1:fountGeo(L).cx+32,y0:fountGeo(L).cy-66,y1:fountGeo(L).cy}]:[]), offs=seats.flatMap(s=>s.off).concat(dock?[{x:lerp(dock.sx+dock.len*.4,dock.ex-14*dock.s,.5),y:dock.front+10*dock.s+16*scale+2}]:[]);
-    battle=pondBattle({L,svg,layer,props,B,solid,soft,offs,area,scale,seats,P,callUp,settle});
-    P.swim.forEach(d=>{ if(!d.mode&&!d.seat&&inBlock(B,d.x,d.y)){ const p=pick(); d.x=p.x; d.y=p.y; } if(!d.mode&&!d.seat){ d.t=next(d); place(d); } }); P.battle=battle; }
+  /* The Battle Cove, only in the big pond and only once you have a battle duck. */
+  const nBattle=roster.filter(e=>e.battle).length, battle=opt.tap&&nBattle&&L.cove?pondBattle({L,svg,layer,props,area,scale,seats,P,callUp,settle}):null; P.battle=battle;
   if(isl.length) moveIsland(); sortAll(); flush();
   let last=performance.now(), sortT=0, swapT=opt.swap||6.5, hopT=dock?4+Math.random()*4:0;
   function step(now){ if(P.stopped) return; if(!svg.isConnected||(opt.alive&&!opt.alive())){ P.stopped=true; return; }
@@ -241,13 +241,17 @@ function makePond(svg,L,opt={}){
     if(!document.hidden&&!reduce){
       clock+=dt; push=Math.max(0,push-dt*.45); if(isl.length) moveIsland();
       if(battle) battle.tick(dt,clock);
-      seats.forEach(s=>{ if(!s.who&&!s.wet&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
+      seats.forEach(s=>{ if(!s.who&&!s.path&&(s.wait-=dt)<=0) s.wait=callUp(s)?0:1.2; });
       for(const d of P.swim){
         if(d.mode==="jump"){ const j=d.j; j.t=Math.min(1,j.t+dt/(j.high?.95:.55));
           if(j.to){ const q=j.to.at(); j.tx=q.x; j.ty=q.y; d.rot=q.r*j.t; d.ps=lerp(sizeAt(j.fy),j.to.size,j.t); } else if(j.from) d.ps=lerp(j.from,sizeAt(j.ty),j.t);
           d.x=lerp(j.fx,j.tx,j.t); d.y=lerp(j.fy,j.ty,j.t); place(d,(j.high||28*scale)*4*j.t*(1-j.t)); if(j.t>=1){ d.mode=null; j.then&&j.then(); } continue; }
         if(d.hop!=null&&!d.el.classList.contains("ondock")){ d.hop=Math.min(1,d.hop+dt/.45); place(d,22*sizeAt(d.y)*Math.sin(Math.PI*d.hop)); if(d.hop>=1) d.hop=null; }
-        if(d.mode==="seat"){ inSeat(d,d.seat); if((!d.held||d.seat.wet)&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
+        /* Up or down the channel to the Battle Cove. Fighters look a little bigger there, so you can see the battle. */
+        if(d.mode==="path"){ const s=d.seat, t=d.path[0], dx=t.x-d.x, dy=t.y-d.y, dist=Math.hypot(dx,dy), m=Math.min(dist,(d.out?46:58)*dt); if(dist>.01){ d.x+=dx/dist*m; d.y+=dy/dist*m; } if(Math.abs(dx)>4) d.face=dx>0?1:-1;
+          const a=s.path[0].y, b=s.path[s.path.length-1].y; d.ps=lerp(sizeAt(a),s.size,Math.max(0,Math.min(1,(a-d.y)/(a-b)))); place(d);
+          if(dist-m<1.5){ d.path.shift(); if(!d.path.length){ if(d.out){ d.out=false; d.mode=null; d.ps=0; d.seat=null; d.sy=null; s.who=null; d.t=next(d); } else settle(d,s); } } continue; }
+        if(d.mode==="seat"){ inSeat(d,d.seat); if((!d.held||d.seat.path)&&(d.sit-=dt)<=0) leaveSeat(d); continue; }
         if(d.mode==="sit"){ if(d.held) continue; d.sit-=dt; if(d.sit<=0) jump(d,d.x,dock.front+10*dock.s+16*scale+2,()=>{ d.el.classList.remove("ondock"); d.sy=null; d.mode=null; d.t=next(d); try{ pop(); }catch(e){} }); continue; }
         if(d.held) continue;
         if(d.wait>0){ d.wait-=dt; continue; }
@@ -262,7 +266,7 @@ function makePond(svg,L,opt={}){
     requestAnimationFrame(step); }
   /* One duck dives under, the next one in line pops up somewhere else. */
   function swap(){ let can=P.swim.filter(d=>!d.held&&!d.mode&&d.e.key!=="you"), at=0; if(!can.length) return;
-    /* Keep up to four battle ducks swimming, so the rings always have somebody to call. A battle duck only swaps with another one. */
+    /* Keep up to four battle ducks swimming, so the Battle Cove always has somebody to call. A battle duck only swaps with another one. */
     if(nBattle){ const next=P.queue.findIndex(e=>e.battle), now=P.swim.filter(d=>d.e.battle).length;
       if(now<Math.min(4,nBattle)&&next>=0){ at=next; can=can.filter(d=>!d.e.battle); }
       else if(next>=0&&can.some(d=>d.e.battle)&&Math.random()<.4){ at=next; can=can.filter(d=>d.e.battle); }
@@ -305,8 +309,11 @@ function openPond(msg){
 function drawPond(){ const st=$("pondStage"), svg=$("pondSvg"); if(!st||!svg) return;
   if(pondNow) pondNow.stopped=true;
   const r=st.getBoundingClientRect(), w=Math.max(200,r.width||390), h=Math.max(200,r.height||600);
-  const port=h>=w, W=port?400:Math.round(460*w/h), H=port?Math.round(400*h/w):460, L=pondLayout(W,H,false);
-  svg.setAttribute("viewBox",`0 0 ${W} ${H}`); svg.setAttribute("preserveAspectRatio","xMidYMid slice");
+  /* With a battle duck you see a bit more: the same pond, plus the Battle Cove (E tall) behind it. */
+  const cove=typeof battleGot==="function"&&battleGot().length>0, port=h>=w, E=!cove?0:port?128:108, base=port?400:460, all=port?440:425+E;
+  const W=port?(cove?all:base):Math.round((cove?all:base)*w/h), H=port?Math.round(W*h/w)-E:(cove?all-E:base), L=pondLayout(W,H,false);
+  if(cove){ L.h0=port?Math.round(base*h/w):base; L.cove=coveGeo(L,E); }
+  svg.setAttribute("viewBox",`0 ${-E} ${W} ${H+E}`); svg.setAttribute("preserveAspectRatio","xMidYMid slice");
   svg.innerHTML=pondFrame(); svg.querySelector(".pback").innerHTML=pondBack(L,(L.props=[]));
   const wArea=(L.x1-L.x0)*(L.y1-L.y0), max=Math.max(8,Math.min(port?12:14,Math.round(wArea/15000)));
   pondNow=makePond(svg,L,{tap:true,max,scale:port?.62:.66,alive:()=>!!$("pondScr")});
