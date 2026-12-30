@@ -20,7 +20,7 @@
   {id:"dz_night",name:"Overnight Duck",tier:"Rare",area:"dock",c:{body:"#8fb4ff",wing:"#6a92ea",beak:"#ffb35c"},acc:"dznight",hint:"Overnight delivery means sleeping in the truck. Shhh"},
   {id:"dz_tucker",name:"Tucker the Toucan",tier:"Legendary",area:"sort",helper:true,art:()=>toyTucker(true),hint:"Find every duck here to get all the parcels, then tap Tucker"}],
  areas:{
- sort:{full:true,name:"Sorting Floor",pos:[1,1],bg:["#bdebe6","#d9cfe8"],exits:{left:"wrap",right:"dock",up:"drone"},doors:{wrap:"left",dock:"right",drone:"up"},draw:F=>`
+ sort:{full:true,name:"Sorting Room",pos:[1,1],bg:["#bdebe6","#d9cfe8"],exits:{left:"wrap",right:"dock",up:"drone"},doors:{wrap:"left",dock:"right",drone:"up"},draw:F=>`
   ${asWall("#8fdcd4","#d8f5f0",200)}
   <g ${N} fill="#ffffff" opacity=".22">${Array.from({length:12},(_,i)=>`<rect x="${-390+i*100}" y="-900" width="50" height="1100"/>`).join("")}</g>
   ${THUMB?"":`${[[-96,24,-1],[-186,28,1]].map(([y,d,dir],j)=>`${mvRow(dir,146,d,y,[0,1,2,3].map(i=>dzBox(0,0,34-i%3*4,22+i%2*6,DZ.box[(i+j*2)%6])))}${dzBelt(-400,800,y,9,dir)}`).join("")}
@@ -58,7 +58,7 @@
    <g transform="translate(132 200)"><path d="M-18 0 H18 V-6 Q18 -10 10 -10 L-10 -10 Q-18 -10 -18 -4 Z" fill="${G(DZ.teal)}" ${O2}/><circle cx="-2" cy="-14" r="11" fill="none" stroke="${DZ.pink}" stroke-width="7"/><circle cx="-2" cy="-14" r="4" fill="#fff6e2"/></g>
    <g transform="translate(240 198) rotate(-24)"><path d="M0 0 L22 -5 M0 0 L22 5" stroke="#c9d3df" stroke-width="3.6" stroke-linecap="round"/><circle cx="-6" cy="-5" r="5" fill="none" stroke="#7a5bd0" stroke-width="3.4"/><circle cx="-6" cy="5" r="5" fill="none" stroke="#7a5bd0" stroke-width="3.4"/></g></g>
   ${dzPile(84,284,[[-34,0,42,30,4],[14,0,46,36,1]])}<g ${N}><path d="M250 280 q18 -22 36 -4 t34 -6" fill="none" stroke="#ff6fa6" stroke-width="6" stroke-linecap="round"/><path d="M270 292 q14 10 28 0" fill="none" stroke="#ffcb2f" stroke-width="5" stroke-linecap="round"/></g>
-  ${door("sort","Go to the Sorting Floor",wSign(352,300,"SORTING","right"))}
+  ${door("sort","Go to the Sorting Room",wSign(352,300,"SORTING","right"))}
   ${dzPile(92,440,[[-30,0,54,42,2],[34,0,48,50,5],[0,-46,36,28,0]])}${dzPile(300,480,[[0,0,70,52,3]])}<g ${N}>${[[200,360,"#7a5bd0"],[250,392,"#ff9a3d"],[160,500,"#2fb8b0"],[60,350,"#e0484f"]].map(([x,y,c],i)=>`<path d="M${x} ${y} q12 -16 24 0 t24 0" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" transform="rotate(${i*23} ${x} ${y})"/>`).join("")}</g>`; }},
  aisles:{full:true,name:"Everything Aisles",pos:[0,0],bg:["#ffe9b8","#d9cfe8"],exits:{down:"wrap"},doors:{wrap:"down"},draw:F=>{ const rows=[196,146,96,46,-4,-54,-104,-154,-204,-254,-304]; return `
   ${asWall("#ffd98a","#ffeec2",200)}
@@ -90,7 +90,7 @@
   ${mvPath([[214,54],[268,40],[330,58],[300,82],[226,86],[150,72],[214,54]],15,0,place("dz_drone",0,0,.5,{noShadow:true}))}
   ${mvPath([[96,100],[84,112],[100,124],[86,138],[98,124],[86,112],[96,100]],14,0,place("dz_para",0,0,.44,{noShadow:true}),null,"ease-in-out")}
   ${dzPile(220,272,[[0,0,40,30,3],[-6,-30,26,20,0]])}
-  ${door("sort","Go down to the Sorting Floor",wSign(128,336,"SORTING","down"))}
+  ${door("sort","Go down to the Sorting Room",wSign(128,336,"SORTING","down"))}
   ${door("chute","Go to the Chute Room",wSign(352,302,"CHUTES","right"))}
   <g ${N}><g transform="translate(290 420)"><ellipse rx="70" ry="24" fill="${G("#5b6b8c")}" ${O}/><ellipse rx="58" ry="18" fill="none" stroke="#fff27a" stroke-width="3" stroke-dasharray="11 6"/>${asTxt(0,7,"2",20,"#ffffff")}</g><g transform="translate(290 398)">${dzDrone(.9,"#7a5bd0")}</g></g>${dzPile(80,450,[[-24,0,50,38,2],[28,0,44,46,5],[-14,-38,34,26,4]])}`},
  chute:{full:true,name:"Chute Room",pos:[2,0],bg:["#cdb6f4","#b9c9e2"],exits:{left:"drone",down:"dock"},doors:{drone:"left",dock:"down"},draw:F=>{ const tube=(d,c,w=30)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="${w+3.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${mix(c,.55,"#ffffff")}" stroke-width="${w*.5}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 ${-w*.1})"/>`; return `
@@ -128,7 +128,7 @@
   <g ${N}><path d="M92 182 V262" stroke="${INK}" stroke-opacity=".3" stroke-width="8"/><path d="M92 182 V262" stroke="#8a94a8" stroke-width="6"/><path d="M96 262 V232 H116 L122 210 H146 V262 Z" fill="${G("#ffcb2f")}" ${O}/><path d="M118 210 V190 H150 V212" fill="none" stroke="#5b6b80" stroke-width="4"/><circle cx="106" cy="264" r="9" fill="${G("#2b3242")}" ${O2}/><circle cx="140" cy="264" r="9" fill="${G("#2b3242")}" ${O2}/><circle cx="106" cy="264" r="3.4" fill="#dfe6ef"/><circle cx="140" cy="264" r="3.4" fill="#dfe6ef"/></g>
   ${hwGate("duckazon","right")}
   <g ${N}>${[[214,270],[240,276]].map(([x,y])=>`<path d="M${x-9} ${y} H${x+9} M${x-6} ${y} L${x} ${y-24} L${x+6} ${y} Z" fill="${G("#ff8a3d")}" ${O2}/><path d="M${x-3.6} ${y-10} H${x+3.6}" stroke="#ffffff" stroke-width="4"/>`).join("")}</g>
-  ${door("sort","Back inside to the Sorting Floor",wSign(42,332,"SORTING","left"))}
+  ${door("sort","Back inside to the Sorting Room",wSign(42,332,"SORTING","left"))}
   ${dzPile(300,480,[[-26,0,56,44,1],[34,0,46,36,4],[0,-44,40,30,2]])}<g ${N}><g transform="translate(110 470)"><path d="M-60 0 H60 V-6 H-60 Z" fill="${G("#c98a4f")}" ${O2}/></g></g>${dzPile(110,464,[[-30,0,50,38,5],[24,0,44,32,3]])}`}
  },
  taps:{dzbub:()=>{ const F=S.F; if(F.dzwrap){ toast("All popped! What a satisfying sound."); return; }

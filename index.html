@@ -6581,7 +6581,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   {id:"dz_night",name:"Overnight Duck",tier:"Rare",area:"dock",c:{body:"#8fb4ff",wing:"#6a92ea",beak:"#ffb35c"},acc:"dznight",hint:"Overnight delivery means sleeping in the truck. Shhh"},
   {id:"dz_tucker",name:"Tucker the Toucan",tier:"Legendary",area:"sort",helper:true,art:()=>toyTucker(true),hint:"Find every duck here to get all the parcels, then tap Tucker"}],
  areas:{
- sort:{full:true,name:"Sorting Floor",pos:[1,1],bg:["#bdebe6","#d9cfe8"],exits:{left:"wrap",right:"dock",up:"drone"},doors:{wrap:"left",dock:"right",drone:"up"},draw:F=>`
+ sort:{full:true,name:"Sorting Room",pos:[1,1],bg:["#bdebe6","#d9cfe8"],exits:{left:"wrap",right:"dock",up:"drone"},doors:{wrap:"left",dock:"right",drone:"up"},draw:F=>`
   ${asWall("#8fdcd4","#d8f5f0",200)}
   <g ${N} fill="#ffffff" opacity=".22">${Array.from({length:12},(_,i)=>`<rect x="${-390+i*100}" y="-900" width="50" height="1100"/>`).join("")}</g>
   ${THUMB?"":`${[[-96,24,-1],[-186,28,1]].map(([y,d,dir],j)=>`${mvRow(dir,146,d,y,[0,1,2,3].map(i=>dzBox(0,0,34-i%3*4,22+i%2*6,DZ.box[(i+j*2)%6])))}${dzBelt(-400,800,y,9,dir)}`).join("")}
@@ -6619,7 +6619,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
    <g transform="translate(132 200)"><path d="M-18 0 H18 V-6 Q18 -10 10 -10 L-10 -10 Q-18 -10 -18 -4 Z" fill="${G(DZ.teal)}" ${O2}/><circle cx="-2" cy="-14" r="11" fill="none" stroke="${DZ.pink}" stroke-width="7"/><circle cx="-2" cy="-14" r="4" fill="#fff6e2"/></g>
    <g transform="translate(240 198) rotate(-24)"><path d="M0 0 L22 -5 M0 0 L22 5" stroke="#c9d3df" stroke-width="3.6" stroke-linecap="round"/><circle cx="-6" cy="-5" r="5" fill="none" stroke="#7a5bd0" stroke-width="3.4"/><circle cx="-6" cy="5" r="5" fill="none" stroke="#7a5bd0" stroke-width="3.4"/></g></g>
   ${dzPile(84,284,[[-34,0,42,30,4],[14,0,46,36,1]])}<g ${N}><path d="M250 280 q18 -22 36 -4 t34 -6" fill="none" stroke="#ff6fa6" stroke-width="6" stroke-linecap="round"/><path d="M270 292 q14 10 28 0" fill="none" stroke="#ffcb2f" stroke-width="5" stroke-linecap="round"/></g>
-  ${door("sort","Go to the Sorting Floor",wSign(352,300,"SORTING","right"))}
+  ${door("sort","Go to the Sorting Room",wSign(352,300,"SORTING","right"))}
   ${dzPile(92,440,[[-30,0,54,42,2],[34,0,48,50,5],[0,-46,36,28,0]])}${dzPile(300,480,[[0,0,70,52,3]])}<g ${N}>${[[200,360,"#7a5bd0"],[250,392,"#ff9a3d"],[160,500,"#2fb8b0"],[60,350,"#e0484f"]].map(([x,y,c],i)=>`<path d="M${x} ${y} q12 -16 24 0 t24 0" fill="none" stroke="${c}" stroke-width="6" stroke-linecap="round" transform="rotate(${i*23} ${x} ${y})"/>`).join("")}</g>`; }},
  aisles:{full:true,name:"Everything Aisles",pos:[0,0],bg:["#ffe9b8","#d9cfe8"],exits:{down:"wrap"},doors:{wrap:"down"},draw:F=>{ const rows=[196,146,96,46,-4,-54,-104,-154,-204,-254,-304]; return `
   ${asWall("#ffd98a","#ffeec2",200)}
@@ -6651,7 +6651,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${mvPath([[214,54],[268,40],[330,58],[300,82],[226,86],[150,72],[214,54]],15,0,place("dz_drone",0,0,.5,{noShadow:true}))}
   ${mvPath([[96,100],[84,112],[100,124],[86,138],[98,124],[86,112],[96,100]],14,0,place("dz_para",0,0,.44,{noShadow:true}),null,"ease-in-out")}
   ${dzPile(220,272,[[0,0,40,30,3],[-6,-30,26,20,0]])}
-  ${door("sort","Go down to the Sorting Floor",wSign(128,336,"SORTING","down"))}
+  ${door("sort","Go down to the Sorting Room",wSign(128,336,"SORTING","down"))}
   ${door("chute","Go to the Chute Room",wSign(352,302,"CHUTES","right"))}
   <g ${N}><g transform="translate(290 420)"><ellipse rx="70" ry="24" fill="${G("#5b6b8c")}" ${O}/><ellipse rx="58" ry="18" fill="none" stroke="#fff27a" stroke-width="3" stroke-dasharray="11 6"/>${asTxt(0,7,"2",20,"#ffffff")}</g><g transform="translate(290 398)">${dzDrone(.9,"#7a5bd0")}</g></g>${dzPile(80,450,[[-24,0,50,38,2],[28,0,44,46,5],[-14,-38,34,26,4]])}`},
  chute:{full:true,name:"Chute Room",pos:[2,0],bg:["#cdb6f4","#b9c9e2"],exits:{left:"drone",down:"dock"},doors:{drone:"left",dock:"down"},draw:F=>{ const tube=(d,c,w=30)=>`<path d="${d}" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="${w+3.6}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${c}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="${mix(c,.55,"#ffffff")}" stroke-width="${w*.5}" stroke-linecap="round" stroke-linejoin="round" transform="translate(0 ${-w*.1})"/>`; return `
@@ -6689,7 +6689,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   <g ${N}><path d="M92 182 V262" stroke="${INK}" stroke-opacity=".3" stroke-width="8"/><path d="M92 182 V262" stroke="#8a94a8" stroke-width="6"/><path d="M96 262 V232 H116 L122 210 H146 V262 Z" fill="${G("#ffcb2f")}" ${O}/><path d="M118 210 V190 H150 V212" fill="none" stroke="#5b6b80" stroke-width="4"/><circle cx="106" cy="264" r="9" fill="${G("#2b3242")}" ${O2}/><circle cx="140" cy="264" r="9" fill="${G("#2b3242")}" ${O2}/><circle cx="106" cy="264" r="3.4" fill="#dfe6ef"/><circle cx="140" cy="264" r="3.4" fill="#dfe6ef"/></g>
   ${hwGate("duckazon","right")}
   <g ${N}>${[[214,270],[240,276]].map(([x,y])=>`<path d="M${x-9} ${y} H${x+9} M${x-6} ${y} L${x} ${y-24} L${x+6} ${y} Z" fill="${G("#ff8a3d")}" ${O2}/><path d="M${x-3.6} ${y-10} H${x+3.6}" stroke="#ffffff" stroke-width="4"/>`).join("")}</g>
-  ${door("sort","Back inside to the Sorting Floor",wSign(42,332,"SORTING","left"))}
+  ${door("sort","Back inside to the Sorting Room",wSign(42,332,"SORTING","left"))}
   ${dzPile(300,480,[[-26,0,56,44,1],[34,0,46,36,4],[0,-44,40,30,2]])}<g ${N}><g transform="translate(110 470)"><path d="M-60 0 H60 V-6 H-60 Z" fill="${G("#c98a4f")}" ${O2}/></g></g>${dzPile(110,464,[[-30,0,50,38,5],[24,0,44,32,3]])}`}
  },
  taps:{dzbub:()=>{ const F=S.F; if(F.dzwrap){ toast("All popped! What a satisfying sound."); return; }
@@ -6736,7 +6736,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   <g ${N}><path d="M58 240 L52 276 M112 240 L118 276" stroke="${RBC.deep}" stroke-width="7" stroke-linecap="round"/><path d="M40 236 H130 L124 246 H46 Z" fill="${G(RBC.gold)}" ${O}/><rect x="98" y="229" width="22" height="8" rx="1" fill="#ffffff" ${O2}/></g>
   ${door("vault","Go down to the Big Vault",`<g><ellipse cx="304" cy="272" rx="46" ry="16" fill="${G("#5b638f")}" ${O}/><ellipse cx="304" cy="272" rx="36" ry="11" fill="${LG("#1f2560","#4a4f9c")}"/><path d="M282 267 H326 M286 273 H322 M292 279 H316" stroke="#ffcb2f" stroke-width="3" stroke-linecap="round"/><rect x="254" y="246" width="100" height="50" fill="transparent"/>${tagAt(304,294,"VAULT ↓")}</g>`)}
   ${door("yard","Go out to the Robot Truck Yard",wSign(46,312,"TRUCKS","left"))}
-  ${door("office","Go to LawyerBot's Office",wSign(366,252,"LAWYER","right"))}
+  ${door("office","Go to the Law Office",wSign(366,252,"LAWYER","right"))}
   <g ${N}>${rbMark(200,420,4.4,"#e6cf9a")}</g>${rbBot(64,470,1.1,"#8fe0c8","mail",1)}${rbSack(110,472,.9,"m","#d9e2f2")}${rbSack(342,466,1.1)}`},
  tubes:{full:true,name:"Letter Launcher",pos:[0,0],bg:["#9fd8ea","#d9dff0"],exits:{down:"yard"},doors:{yard:"down"},draw:F=>{ const A="M-60 40 H120 Q146 40 146 66 V84 Q146 104 170 104 H250 Q276 104 276 78 V56 Q276 34 300 34 H470", B="M206 -900 V-90 Q206 -60 236 -60 H470", C="M60 -900 V-150 Q60 -124 90 -124 H320 V-900"; return `
   ${rbWall("#58b4d0","#b4e4f0",200,"#1f5a70")}
@@ -6776,7 +6776,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${rbBot(340,276,.9,"#8fe0c8","mail",1)}${rbSack(302,276,.8,"m","#d9e2f2")}
   ${door("lobby","Go inside to the Robo Lobby",wSign(238,306,"LOBBY","right"))}
   <g ${N}><g transform="translate(120 480)"><path d="M-70 0 V-44 H20 V0 Z" fill="${G(RBC.navy)}" ${O}/>${rbMark(-26,-22,1.1)}<path d="M20 0 V-34 H44 Q58 -32 60 -14 L66 -10 V0 Z" fill="${G(RBC.navy)}" ${O}/><path d="M26 -30 H42 Q50 -28 52 -14 H26 Z" fill="#1f2748"/><circle cx="34" cy="-21" r="3" fill="${RBC.cyan}"/><circle cx="43" cy="-21" r="3" fill="${RBC.cyan}"/><circle cx="-44" cy="2" r="11" fill="#2b3242"/><circle cx="40" cy="2" r="11" fill="#2b3242"/><circle cx="-44" cy="2" r="4" fill="${RBC.gold}"/><circle cx="40" cy="2" r="4" fill="${RBC.gold}"/></g></g>${rbSack(290,400,1.2,"m","#d9e2f2")}${rbSack(332,404,1,"m","#d9e2f2")}`},
- office:{full:true,name:"LawyerBot's Office",pos:[2,1],bg:["#8f7ad0","#c98a5c"],exits:{left:"lobby",down:"coins"},doors:{lobby:"left",coins:"down"},draw:F=>`
+ office:{full:true,name:"Law Office",pos:[2,1],bg:["#8f7ad0","#c98a5c"],exits:{left:"lobby",down:"coins"},doors:{lobby:"left",coins:"down"},draw:F=>`
   ${rbWall("#6f8fc4","#b9d0ee",200,"#1f3f70")}
   ${THUMB?"":`<g ${N}>${[-70,-160,-250].map(y=>scShelf(-60,y-46,520,46,["#a8433f","#2f6a8a","#c9952a","#4f7a4a","#7a5bd0","#8a5a33"])).join("")}</g>`}
   ${asPlanks(198,"#c98a5c","#8a5a38","#5a3418")}${dzWide(190,8,"#5f76a8")}
@@ -6819,7 +6819,7 @@ const WORLDS=[{id:"yard",n:1,name:"The Backyard",start:"yard",
   ${rbGear(182,66,1,"#ff8a5c",7)}${rbGear(214,54,.72,"#8fe36b",5,-1)}
   <g ${N}><rect x="60" y="56" width="100" height="98" rx="10" fill="${G(RBC.navy)}" ${O}/><path d="M78 56 L70 34 H150 L142 56 Z" fill="${G("#7a80cc")}" ${O}/><rect x="70" y="66" width="80" height="26" rx="5" fill="#1f2748"/><circle cx="94" cy="79" r="5" fill="${RBC.lime}"/><circle cx="126" cy="79" r="5" fill="${RBC.lime}"/><path d="M102 85 q8 5 16 0" stroke="${RBC.lime}" stroke-width="2.4" fill="none" stroke-linecap="round"/>${rbLight(74,102,"#ff5c5c",1.2)}${rbLight(86,102,RBC.gold,1.2,.33)}${rbLight(98,102,RBC.lime,1.2,.66)}<rect x="84" y="112" width="52" height="42" fill="#1f2347"/></g>
   <g ${N}>${mvPath([[110,104],[110,118],[110,104],[110,104]],1.4,.3,`<rect x="-6" y="-12" width="12" height="16" fill="#8a97ae"/><rect x="-19" y="0" width="38" height="17" rx="3" fill="${G("#c3cde2")}" ${O2}/>`,[0,.18,.4,1])}</g>
-  ${door("office","Go up to LawyerBot's Office",`<g><rect x="322" y="42" width="68" height="106" rx="6" fill="${G("#8a5a33")}" ${O}/><rect x="329" y="50" width="54" height="98" rx="3" fill="${LG("#8fb0dc","#d3e2f5")}"/>${dzStairs(356,148,54,5,"#e8c48a",12)}${tagAt(356,72,"LAWYER ↑")}</g>`)}
+  ${door("office","Go up to the Law Office",`<g><rect x="322" y="42" width="68" height="106" rx="6" fill="${G("#8a5a33")}" ${O}/><rect x="329" y="50" width="54" height="98" rx="3" fill="${LG("#8fb0dc","#d3e2f5")}"/>${dzStairs(356,148,54,5,"#e8c48a",12)}${tagAt(356,72,"LAWYER ↑")}</g>`)}
   <g><clipPath id="rbcn"><rect x="98" y="120" width="760" height="40"/></clipPath><g clip-path="url(#rbcn)">${mvRow(1,68,49,154,[rbCoin(0,-9,9)],40,800)}</g></g>${dzBelt(60,800,154,11,1,34)}
   ${F.rbpig?place("rb_piggy",276,206,.6,{noShadow:true}):""}
   ${act("rbpig",F.rbpig?"The giant piggy bank rolled over, giggling":"A giant piggy bank",`<g transform="${F.rbpig?"translate(340 244) rotate(14)":"translate(280 236)"}"><rect x="-50" y="-44" width="104" height="80" fill="transparent"/><path d="M-26 26 V36 M22 26 V36" stroke="#e0709a" stroke-width="13" stroke-linecap="round"/><ellipse rx="44" ry="33" fill="${G("#ff9dc0")}" ${O}/><path d="M-32 -24 L-38 -42 L-16 -32 Z" fill="${G("#ff7aa8")}" ${O2}/><path d="M43 -4 q12 -6 10 4 q-6 6 -8 -2" fill="none" stroke="#ff7aa8" stroke-width="4" stroke-linecap="round"/><ellipse cx="-40" cy="2" rx="11" ry="12" fill="${G("#ffb9d2")}" ${O2}/><circle cx="-43" cy="1" r="2.4" fill="#a83a68"/><circle cx="-36" cy="1" r="2.4" fill="#a83a68"/>${F.rbpig?`<path d="M-26 -9 q4 -5 8 0" fill="none" stroke="#1a1a1a" stroke-width="3" stroke-linecap="round"/>`:`<circle cx="-22" cy="-9" r="4" fill="#1a1a1a"/><circle cx="-20.6" cy="-10.6" r="1.4" fill="#ffffff"/>`}<rect x="-6" y="-30" width="24" height="5" rx="2.4" fill="#a83a68"/><ellipse cx="14" cy="-12" rx="14" ry="6" fill="#ffffff" opacity=".35"/></g>`)}
@@ -6964,7 +6964,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 30, 12:20 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 30, 12:22 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
