@@ -1190,7 +1190,7 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.wzbob,.wzsh,.wzspin,.nydrift{animation:none}}
 /* The holiday and special counters on the home screen are buttons: let taps through (.chip switched taps off for the place name in the worlds). */
 .total button.chip{pointer-events:auto}
-@media (max-height:500px){.wzpop{width:92px;height:71px;margin:-6px auto -4px}.wzptitle{font-size:1.1rem}}
+@media (max-height:500px){.wzpop{width:92px;height:71px;margin:-6px auto -4px}.wzptitle{font-size:1.1rem}#done>div:has(.wzpop){width:min(480px,92vw);max-width:none}#done>div:has(.wzpop) .row{flex-wrap:nowrap}}
 
 </style>
 </head>
@@ -6333,7 +6333,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 29, 8:47 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 29, 8:49 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
