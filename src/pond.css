@@ -19,6 +19,10 @@
 .pdive.down{transform:translateY(120px)}
 .pduck.ondock .pripple{display:none}
 .pduck.ondock [clip-path]{clip-path:none}
+.pduck.ondock .pshade{display:none}
+.pzz text{animation:pzz 3s ease-in-out infinite}
+.pzz .pz1{animation-delay:.5s}.pzz .pz2{animation-delay:1s}
+@keyframes pzz{0%,100%{opacity:0;transform:translateY(4px)}45%,70%{opacity:1;transform:none}}
 .pname{animation:pname 1.8s ease-out forwards}
 @keyframes pname{0%{opacity:0;transform:translateY(6px)}12%{opacity:1;transform:none}80%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
 .pspray{animation:pspray 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
@@ -43,4 +47,4 @@
 .pdgrid .sitem b{font-size:1rem}
 .pdgrid .sbuy{font-size:.9rem;padding:6px 10px;min-height:36px}
 .pdeco .go.ghost{align-self:center}
-@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pname,.pspray,.pwave{animation:none}}
+@media (prefers-reduced-motion:reduce){.pdive,.pmsg{transition:none}.pname,.pspray,.pwave,.pzz text{animation:none}}

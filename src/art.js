@@ -16,6 +16,10 @@ function LG(top,bot){top=top.toLowerCase();bot=bot.toLowerCase();const id="l"+to
   if(!GR.has(id)){GR.set(id,`<linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${top}"/><stop offset="1" stop-color="${bot}"/></linearGradient>`);dirty=true;}
   return `url(#${id})`;}
 function RB(){ if(!GR.has("rainbow")){GR.set("rainbow",`<linearGradient id="rainbow" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff6f91"/><stop offset=".25" stop-color="#ffcb2f"/><stop offset=".5" stop-color="#7fd04e"/><stop offset=".75" stop-color="#4fb3ff"/><stop offset="1" stop-color="#b48cff"/></linearGradient>`);dirty=true;} return "url(#rainbow)"; }
+/* Metal gold for the golden duck: bright and dark bands, like something polished. */
+function GM(){ if(!GR.has("goldm")){GR.set("goldm",`<linearGradient id="goldm" x1=".1" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#fff8cf"/><stop offset=".2" stop-color="#ffdf6b"/><stop offset=".45" stop-color="#e2a31a"/><stop offset=".6" stop-color="#ffe98f"/><stop offset=".78" stop-color="#d08c10"/><stop offset="1" stop-color="#8f5a06"/></linearGradient>`);dirty=true;} return "url(#goldm)"; }
+const DARKRIM=`stroke="#a9b2d6" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"`;
+const GLINT=()=>[[-19,-7,.62],[25,-29,.55],[10,15,.42]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#fffdf0"/>`).join("");
 function flush(){if(dirty){document.getElementById("defs").innerHTML="<defs>"+[...GR.values()].join("")+"</defs>";dirty=false;}}
 const sv=(vb,inner,extra="")=>`<svg viewBox="${vb}" aria-hidden="true" ${extra}>${inner}</svg>`;
 
@@ -52,17 +56,18 @@ const BACK={
 function toyDuck(c,acc="",extra=""){
   const keys=acc?acc.split(" "):[], back=keys.map(k=>BACK[k]?BACK[k]():"").join("");
   const a=keys.map(k=>ACC[k]?ACC[k]():"").join("");
-  const body=c.rainbow?RB():G(c.body), wing=c.rainbow?G("#ffffff"):G(c.wing);
-  return `${back}<path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z" fill="${body}" ${O}/>
+  /* c.gold is shiny metal gold. c.dark is for a black duck: a pale edge and white eyes, so you can see it in the dark. */
+  const body=c.rainbow?RB():c.gold?GM():G(c.body), wing=c.rainbow?G("#ffffff"):G(c.wing), E=c.dark?DARKRIM:O;
+  return `${back}<path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z" fill="${body}" ${E}/>
   <ellipse cx="-8" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/><ellipse cx="7" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/>
-  <ellipse cx="-2" cy="6" rx="25" ry="17" fill="${body}" ${O}/>${c.coat?coatOf(c,"b"):""}
+  <ellipse cx="-2" cy="6" rx="25" ry="17" fill="${body}" ${E}/>${c.coat?coatOf(c,"b"):""}
   <path d="M-16 2 Q-6 -7 8 1 Q4 15 -8 13 Q-18 10 -16 2 Z" fill="${wing}" ${O2}/>
   <ellipse cx="-12" cy="0" rx="6" ry="2.4" fill="#fff" opacity=".45" transform="rotate(-18 -12 0)"/>
-  <circle cx="12" cy="-17" r="15.5" fill="${body}" ${O}/>${c.coat?coatOf(c,"h"):""}
+  <circle cx="12" cy="-17" r="15.5" fill="${body}" ${E}/>${c.coat?coatOf(c,"h"):""}
   <ellipse cx="5" cy="-27" rx="5.5" ry="3" fill="#fff" opacity=".8" transform="rotate(-32 5 -27)"/>
   <ellipse cx="21" cy="-11" rx="3.8" ry="2.3" fill="#ff8fb1" opacity=".75"/>
-  <ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>
-  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>
+  ${c.dark?`<ellipse cx="17" cy="-21" rx="5.2" ry="6.2" fill="#fff"/>`:""}<ellipse cx="17" cy="-21" rx="3.8" ry="4.8" fill="#1a1a1a"/><circle cx="18.4" cy="-23" r="1.7" fill="#fff"/><circle cx="16.2" cy="-18.6" r=".8" fill="#fff"/>
+  <path d="M25 -17 Q37 -17 38 -12 Q37 -7 25 -8 Q23 -12.5 25 -17 Z" fill="${G(c.beak)}" ${O2}/>${c.gold?GLINT():""}
   ${a}${extra}`;
 }
 const GHOST={body:"#c9dcec",wing:"#b6cde2",beak:"#c9dcec"};
