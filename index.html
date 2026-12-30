@@ -1190,6 +1190,7 @@ button.chip:active{transform:translateY(2px);box-shadow:none}
 @media (prefers-reduced-motion:reduce){.wzbob,.wzsh,.wzspin,.nydrift{animation:none}}
 /* The holiday and special counters on the home screen are buttons: let taps through (.chip switched taps off for the place name in the worlds). */
 .total button.chip{pointer-events:auto}
+@media (max-height:500px){.wzpop{width:92px;height:71px;margin:-6px auto -4px}.wzptitle{font-size:1.1rem}}
 
 </style>
 </head>
@@ -6332,7 +6333,7 @@ const swOn=on=>`<span class="swtxt">${on?"On":"Off"}</span><span class="sw" aria
 function soundRow(){ return `${S.sound?SND_ON:SND_OFF}<span class="setlbl"><b>Sound</b></span>${swOn(S.sound)}`; }
 /* Which copy of the game this is: build.py stamps the day and time (Eastern) each time it builds index.html.
    It shows at the bottom of Settings, so we can tell whether a phone has the newest version yet. */
-const BUILD="Dec 29, 8:44 PM".replace(/^\/\*.*$/,"test copy");
+const BUILD="Dec 29, 8:47 PM".replace(/^\/\*.*$/,"test copy");
 function openSettings(){
   openSheet(`<div class="setmenu">
     <h4 class="sethead">My game</h4>
@@ -8912,10 +8913,13 @@ const nyAt=()=>nyTall()?[252,-62,1.05]:[232,58,.62];
 { let was=null; addEventListener("resize",()=>{ const t=nyTall(); if(was!==null&&was!==t&&S.screen==="world"&&S.world==="mall") rerender(); was=t; }); was=nyTall(); }
 { const scene0=sceneSVG; sceneSVG=function(id){ let s=scene0(id); if(THUMB) return s; const out=[], wid=S.world;
     if(wid==="mall"){ for(const [k,[a,x,y]] of Object.entries(NYSPOTS)) if(a===id) out.push(T(k,x,y));
-      if(id==="hall"){ const [x,y,z]=nyAt(), d=H("newyear",x,y,z); if(d) out.push(`<g class="nydrift"><g transform="translate(${x} ${y}) scale(${z})" ${N}>${newYearTrail()}</g>${d}</g>`); } }
+      if(id==="hall"){ const [x,y,z]=nyAt(), d=H("newyear",x,y,z).replace(/<ellipse class="shadow"[^>]*>/,""); if(d) out.push(`<g class="nydrift"><g transform="translate(${x} ${y}) scale(${z})" ${N}>${newYearTrail()}</g>${d}</g>`); } }
     if(wzHunting()&&wzOn()) for(const x of WZGENS) if(x.w===wid&&x.area===id&&!S.found.has(x.id))
       out.push(place(x.id,x.x,x.y,x.s,{noShadow:!!x.front})+(x.front?`<g ${N} transform="translate(${x.x} ${x.y}) scale(${x.s})">${x.front}</g>`:""));
     if(!out.length) return s; const i=s.lastIndexOf("</svg>"); s=s.slice(0,i)+out.join("")+s.slice(i); flush(); return s; }; }
+
+/* At night the Mall gets dim, but paper lanterns and the New Year's Eve Duck glow: they sit on top of the night tint. */
+{ const nl0=nightLayer; nightLayer=function(el,aid){ const r=nl0(el,aid); if(S.world==="mall"){ const svg=el.querySelector("svg"), fx=svg&&svg.querySelector(".nightfx"); if(fx) svg.querySelectorAll(".nydrift,.token").forEach(n=>{ if(!n.closest("defs")) svg.appendChild(n); }); } return r; }; }
 
 /* ---------- Catching them ---------- */
 { const catch0=catchDuck; catchDuck=function(el){ const id=el&&el.dataset&&el.dataset.duck, d=id&&DUCK[id]; if(!d||!(d.militia||d.general)) return catch0(el);

@@ -234,10 +234,13 @@ const nyAt=()=>nyTall()?[252,-62,1.05]:[232,58,.62];
 { let was=null; addEventListener("resize",()=>{ const t=nyTall(); if(was!==null&&was!==t&&S.screen==="world"&&S.world==="mall") rerender(); was=t; }); was=nyTall(); }
 { const scene0=sceneSVG; sceneSVG=function(id){ let s=scene0(id); if(THUMB) return s; const out=[], wid=S.world;
     if(wid==="mall"){ for(const [k,[a,x,y]] of Object.entries(NYSPOTS)) if(a===id) out.push(T(k,x,y));
-      if(id==="hall"){ const [x,y,z]=nyAt(), d=H("newyear",x,y,z); if(d) out.push(`<g class="nydrift"><g transform="translate(${x} ${y}) scale(${z})" ${N}>${newYearTrail()}</g>${d}</g>`); } }
+      if(id==="hall"){ const [x,y,z]=nyAt(), d=H("newyear",x,y,z).replace(/<ellipse class="shadow"[^>]*>/,""); if(d) out.push(`<g class="nydrift"><g transform="translate(${x} ${y}) scale(${z})" ${N}>${newYearTrail()}</g>${d}</g>`); } }
     if(wzHunting()&&wzOn()) for(const x of WZGENS) if(x.w===wid&&x.area===id&&!S.found.has(x.id))
       out.push(place(x.id,x.x,x.y,x.s,{noShadow:!!x.front})+(x.front?`<g ${N} transform="translate(${x.x} ${x.y}) scale(${x.s})">${x.front}</g>`:""));
     if(!out.length) return s; const i=s.lastIndexOf("</svg>"); s=s.slice(0,i)+out.join("")+s.slice(i); flush(); return s; }; }
+
+/* At night the Mall gets dim, but paper lanterns and the New Year's Eve Duck glow: they sit on top of the night tint. */
+{ const nl0=nightLayer; nightLayer=function(el,aid){ const r=nl0(el,aid); if(S.world==="mall"){ const svg=el.querySelector("svg"), fx=svg&&svg.querySelector(".nightfx"); if(fx) svg.querySelectorAll(".nydrift,.token").forEach(n=>{ if(!n.closest("defs")) svg.appendChild(n); }); } return r; }; }
 
 /* ---------- Catching them ---------- */
 { const catch0=catchDuck; catchDuck=function(el){ const id=el&&el.dataset&&el.dataset.duck, d=id&&DUCK[id]; if(!d||!(d.militia||d.general)) return catch0(el);

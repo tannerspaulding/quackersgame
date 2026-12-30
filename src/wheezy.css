@@ -45,3 +45,4 @@
 @media (prefers-reduced-motion:reduce){.wzbob,.wzsh,.wzspin,.nydrift{animation:none}}
 /* The holiday and special counters on the home screen are buttons: let taps through (.chip switched taps off for the place name in the worlds). */
 .total button.chip{pointer-events:auto}
+@media (max-height:500px){.wzpop{width:92px;height:71px;margin:-6px auto -4px}.wzptitle{font-size:1.1rem}}
