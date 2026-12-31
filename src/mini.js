@@ -8,9 +8,12 @@ const PP=`<svg width="20" height="20" viewBox="-11 -11 22 22" aria-hidden="true"
 const ppText=n=>`${n} Pond Point${n===1?"":"s"}`;
 const COLORS={yellow:YEL,blue:{body:"#6fc3ff",wing:"#3f9be0",beak:"#ff8a3d"},pink:{body:"#ff9ec7",wing:"#ff6fa6",beak:"#ff8a3d"},green:{body:"#8fe07a",wing:"#5fbf45",beak:"#ff8a3d"},
  black:{body:"#20202c",wing:"#34344a",beak:"#ff8a3d",dark:true},golden:{body:"#f2b91d",wing:"#d99512",beak:"#ff8a3d",gold:true},
- bombbot:{body:"#454d60",wing:"#7a869c",beak:"#ffcb2f",dark:true,coat:"bombbot",over:"bombbot"}};
+ red:{body:"#f2473f",wing:"#c92b35",beak:"#ffb02e"},orange:{body:"#ff9130",wing:"#e8661a",beak:"#ffd84a"},purple:{body:"#ab82f0",wing:"#8557d6",beak:"#ff9f43"},white:{body:"#ffffff",wing:"#d6e1ee",beak:"#ff9f43",pale:true},
+ bombbot:{body:"#454d60",wing:"#7a869c",beak:"#ffcb2f",dark:true,coat:"bombbot",over:"bombbot"},
+ dino:{body:"#57b894",wing:"#3a9673",beak:"#46a583",coat:"dino",under:"dino",over:"dino"},
+ sketch:{body:"#ffffff",wing:"#ffffff",beak:"#ff9f43",over:"sketch",sketch:true}};
 /* The words for a color in "Your duck is ... now." */
-const colorSay=c=>c==="bombbot"?"a bomb robot":c;
+const colorSay=c=>({bombbot:"a bomb robot",dino:"a dinosaur",sketch:"a pencil sketch"})[c]||c;
 const youDuck=()=>toyDuck(COLORS[S.color]||YEL,S.hat||"");
 /* Kingsley runs the shop: a duck with a crown, a scepter and a royal red cape. Save up 1,000 Pond Points and he joins you. */
 function toyKingsley(){ return `<path d="M-14 -24 Q-40 -6 -36 24 Q-14 30 4 22 Q-2 0 -2 -20 Z" fill="${G("#d8344f")}" ${O}/><path d="M-36 24 Q-14 30 4 22" fill="none" stroke="#fff" stroke-width="4"/>`
@@ -25,12 +28,21 @@ const SHOP=[
  {id:"d_hero",kind:"duck",name:"Super Duck",cost:100,tier:"Shop",c:{body:"#4f8fff",wing:"#2f6ad8",beak:"#ffcb2f"},acc:"cape mask"},
  {id:"d_lava",kind:"duck",name:"Lava Duck",cost:100,tier:"Shop",c:{body:"#ff7a3d",wing:"#d8344f",beak:"#ffcb2f"},acc:"flame"},
  {id:"d_kingsley",kind:"duck",name:"Kingsley",cost:1000,tier:"Shop",art:()=>toyKingsley(),boss:true},
+ /* The normal yellow duck: free and always yours. It is saved as no color at all, so old saves are already wearing it. */
+ {id:"c_yellow",kind:"color",name:"Yellow duck",cost:0,color:"yellow",free:true},
  {id:"c_blue",kind:"color",name:"Blue duck",cost:40,color:"blue"},
  {id:"c_pink",kind:"color",name:"Pink duck",cost:40,color:"pink"},
  {id:"c_green",kind:"color",name:"Green duck",cost:40,color:"green"},
  {id:"c_black",kind:"color",name:"Black duck",cost:40,color:"black",...WZSHOP},
  {id:"c_golden",kind:"color",name:"Golden duck",cost:60,color:"golden",...WZSHOP},
  {id:"c_bombbot",kind:"color",name:"Bomb robot duck",cost:60,color:"bombbot",from:"2026-12-30"}, /* set from to the day it goes live */
+ /* set from to the day they go live */
+ {id:"c_red",kind:"color",name:"Red duck",cost:40,color:"red",from:"2026-12-31"},
+ {id:"c_orange",kind:"color",name:"Orange duck",cost:40,color:"orange",from:"2026-12-31"},
+ {id:"c_purple",kind:"color",name:"Purple duck",cost:40,color:"purple",from:"2026-12-31"},
+ {id:"c_white",kind:"color",name:"White duck",cost:40,color:"white",from:"2026-12-31"},
+ {id:"c_dino",kind:"color",name:"Dinosaur duck",cost:60,color:"dino",from:"2026-12-31"},
+ {id:"c_sketch",kind:"color",name:"Sketch duck",cost:60,color:"sketch",from:"2026-12-31"},
  {id:"h_bowtie",kind:"hat",name:"Bow tie",cost:20,acc:"bowtie"},
  {id:"h_earmuff",kind:"hat",name:"Earmuffs",cost:25,acc:"earmuff"},
  {id:"h_tophat",kind:"hat",name:"Top hat",cost:30,acc:"tophat"},
@@ -71,11 +83,11 @@ const starWon=m=>(mgOf(m.id).stars[LV]|0)>0;
 function shopArt(i){ return i.kind==="duck"?(i.art?i.art():toyDuck(i.c,i.acc)):i.kind==="color"?toyDuck(COLORS[i.color],S.hat||""):i.kind==="hat"?toyDuck(YEL,i.acc):`<g transform="translate(2 -4)">${toyDuck(YEL)}</g>${spark(-28,-30,1.1)}${spark(34,-38,.8)}${spark(-34,10,.7)}`; }
 function openShop(msg){
   shopMarkSeen(); const dot=document.querySelector("#hShop .dot"); if(dot) dot.remove();
-  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k&&shopLive(i)).sort((a,b)=>shopNew(b)-shopNew(a)).map(i=>{
-    const got=i.kind!=="hint"&&own(i.id), on=(i.kind==="hat"&&S.hat===i.acc)||(i.kind==="color"&&S.color===i.color), afford=S.pts>=i.cost;
-    const lab=i.kind==="hint"?(afford?"Buy":"Need more"):got?(i.kind==="duck"?"Yours!":on?"Take off":"Wear"):afford?"Buy":"Need more";
+  const sec=(k,title)=>`<h4 class="shoph">${title}</h4><div class="shopgrid">${SHOP.filter(i=>i.kind===k&&shopLive(i)).sort((a,b)=>!!b.free-!!a.free||shopNew(b)-shopNew(a)).map(i=>{
+    const got=i.free||(i.kind!=="hint"&&own(i.id)), on=(i.kind==="hat"&&S.hat===i.acc)||(i.kind==="color"&&(S.color||"yellow")===i.color), afford=S.pts>=i.cost;
+    const lab=i.kind==="hint"?(afford?"Buy":"Need more"):got?(i.kind==="duck"?"Yours!":on?(i.free?"Wearing":"Take off"):"Wear"):afford?"Buy":"Need more";
     return `<div class="sitem${got?" got":""}${on?" on":""}">${shopNew(i)?`<span class="snew">New!</span>`:""}<svg viewBox="${i.vb||"-42 -50 86 80"}" aria-hidden="true">${shopArt(i)}</svg><b>${i.name}</b>
-      ${i.kind==="hint"?`<small>You have ${S.spark}</small>`:""}<button type="button" class="sbuy" data-shop="${i.id}"${(!got&&!afford)||(got&&i.kind==="duck")?" disabled":""}>${got?"":`${PP}${i.cost} `}${lab}</button></div>`;}).join("")}</div>`;
+      ${i.kind==="hint"?`<small>You have ${S.spark}</small>`:""}<button type="button" class="sbuy" data-shop="${i.id}"${(!got&&!afford)||(got&&i.kind==="duck")||(on&&i.free)?" disabled":""}>${got?"":`${PP}${i.cost} `}${lab}</button></div>`;}).join("")}</div>`;
   openSheet(`<div class="shoptop"><svg viewBox="-40 -52 84 82" aria-hidden="true"><g class="bob">${youDuck()}</g></svg><div><span class="ppill">${PP}${S.pts}</span><small>Earn Pond Points in mini games.</small></div>
     <button type="button" class="go small" id="shGames">Play</button></div>${msg?`<p class="shopmsg">${msg}</p>`:""}
     <div class="king"><svg viewBox="-44 -54 88 86" aria-hidden="true"><g class="bob">${toyKingsley()}</g></svg><p><b>Kingsley:</b> ${S.screen==="world"&&S.world==="studio"?"Welcome to my art counter! French Foxter picked out the painter things.":own("d_kingsley")?"Thank you for choosing me! The shop is still open, of course.":"Welcome to my shop! Exclusive ducks are 100 Pond Points each. Save up 1,000 and I'll join you myself."}</p></div>
@@ -84,8 +96,9 @@ function openShop(msg){
   $("sheet").querySelectorAll("[data-shop]").forEach(b=>b.addEventListener("click",()=>buy(b.dataset.shop)));
 }
 function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
-  if(i.kind==="hat"&&own(id)){ S.hat=S.hat===i.acc?"":i.acc; save(); pop(); openShop(S.hat?`Your duck is wearing the ${i.name}.`:"Hat off!"); return; }
-  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); openShop(S.color?`Your duck is ${colorSay(i.color)} now.`:"Back to yellow!"); return; }
+  if(i.kind==="hat"&&own(id)){ S.hat=S.hat===i.acc?"":i.acc; save(); pop(); refreshHome(); openShop(S.hat?`Your duck is wearing the ${i.name}.`:"Hat off!"); return; }
+  if(i.free){ S.color=""; save(); pop(); refreshHome(); openShop("Your duck is yellow now."); return; }
+  if(i.kind==="color"&&own(id)){ S.color=S.color===i.color?"":i.color; save(); pop(); refreshHome(); openShop(S.color?`Your duck is ${colorSay(i.color)} now.`:"Back to yellow!"); return; }
   if(i.kind==="duck"&&own(id)) return;
   if(S.pts<i.cost){ blip(); openShop(`You need ${i.cost-S.pts} more Pond Points for that.`); return; }
   S.pts-=i.cost;

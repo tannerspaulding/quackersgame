@@ -19,6 +19,8 @@ function RB(){ if(!GR.has("rainbow")){GR.set("rainbow",`<linearGradient id="rain
 /* Metal gold for the golden duck: bright and dark bands, like something polished. */
 function GM(){ if(!GR.has("goldm")){GR.set("goldm",`<linearGradient id="goldm" x1=".1" y1="0" x2=".75" y2="1"><stop offset="0" stop-color="#fff8cf"/><stop offset=".2" stop-color="#ffdf6b"/><stop offset=".45" stop-color="#e2a31a"/><stop offset=".6" stop-color="#ffe98f"/><stop offset=".78" stop-color="#d08c10"/><stop offset="1" stop-color="#8f5a06"/></linearGradient>`);dirty=true;} return "url(#goldm)"; }
 const DARKRIM=`stroke="#a9b2d6" stroke-opacity=".85" stroke-width="1.5" stroke-linejoin="round"`;
+/* A slightly firmer edge for a white duck, so it shows on white cards. */
+const PALERIM=`stroke="${INK}" stroke-opacity=".42" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"`;
 const GLINT=()=>[[-19,-7,.62],[25,-29,.55],[10,15,.42]].map(([x,y,k])=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 -10 L2 -2 L10 0 L2 2 L0 10 L-2 2 L-10 0 L-2 -2 Z" fill="#fffdf0"/>`).join("");
 function flush(){if(dirty){document.getElementById("defs").innerHTML="<defs>"+[...GR.values()].join("")+"</defs>";dirty=false;}}
 const sv=(vb,inner,extra="")=>`<svg viewBox="${vb}" aria-hidden="true" ${extra}>${inner}</svg>`;
@@ -59,12 +61,23 @@ const OVER={
   bombbot:()=>`<circle cx="17" cy="-21" r="7" fill="#1b1e2a" stroke="#aeb9cc" stroke-width="2.2"/><circle cx="17" cy="-21" r="4.4" fill="#ff3b30"/><circle cx="18.6" cy="-22.8" r="1.5" fill="#fff"/><circle cx="17" cy="-21" r="6" fill="#ff3b30" opacity=".22"/>
    <circle cx="3" cy="-13" r="3.2" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2"/><path d="M1.4 -14.6 L4.6 -11.4" stroke="#2a3040" stroke-width="1.3" stroke-linecap="round"/>
    <rect x="-35.5" y="-26" width="7.4" height="6" rx="1.6" fill="#aeb9cc" stroke="#2a3040" stroke-width="1.2" transform="rotate(-14 -32 -23)"/><path d="M-32.6 -26 Q-34 -36 -26 -37 Q-20 -38 -21 -44" fill="none" stroke="#d8b27c" stroke-width="2.8" stroke-linecap="round"/><g class="bfuse">${spark(-21,-47,.95,"#ffb627")}<circle cx="-21" cy="-47" r="2.6" fill="#fff6c9"/></g>`};
+/* Things a skin draws behind the duck (OVER is in front). The dinosaur has its own thick tail and a row of soft back plates. */
+const UNDER={
+  dino:()=>`<path d="M-12 18 Q-36 20 -40 0 Q-41 -10 -36 -18 Q-33 -6 -25 -5 Q-18 -5 -12 -8 Z" fill="${G("#57b894")}" ${O}/>${[[-37.5,-9,4.6,-74],[-29,-7,5.6,-26],[-19,-12,7.4,-20],[-8,-17,8,-34],[-4,-29,7,-52],[4,-35,6,-20]].map(([x,y,r,a])=>`<path transform="translate(${x} ${y}) rotate(${a})" d="M${-r*.85} ${r*.7} Q${-r*.7} ${-r*.5} 0 ${-r*1.25} Q${r*.7} ${-r*.5} ${r*.85} ${r*.7} Z" fill="${G("#ff9f43")}" ${O2}/>`).join("")}`};
+Object.assign(OVER,{
+  dino:()=>`<path d="M22 -19 Q31 -23 38 -20 Q43 -17 42 -11 Q40 -5 31 -4.6 Q24 -5 21 -9 Q19.6 -14 22 -19 Z" fill="${G("#57b894")}" ${O}/><path d="M24 -11.4 Q33 -8.4 41.4 -12" fill="none" stroke="#1d5a48" stroke-width="1.5" stroke-linecap="round"/><path d="M28 -10.4 l1.7 3.6 l1.9 -3.3 Z M35 -10 l1.8 3.3 l1.8 -4 Z" fill="#fff"/><ellipse cx="38" cy="-16.4" rx="1.2" ry="1.5" fill="#1d5a48"/><ellipse cx="33.6" cy="-17.2" rx="1.1" ry="1.4" fill="#1d5a48"/>
+   <path d="M15 5 Q23 4 25 9" fill="none" stroke="#1d5a48" stroke-opacity=".45" stroke-width="6.4" stroke-linecap="round"/><path d="M15 5 Q23 4 25 9" fill="none" stroke="#46a583" stroke-width="5" stroke-linecap="round"/><path d="M23.4 10.6 l-.6 3.4 M26.6 10 l1.2 3.2" stroke="#fff6e0" stroke-width="1.9" stroke-linecap="round"/>
+   ${[-12,-8.4,-4.8,3,6.6,10.2].map(x=>`<path d="M${x-1.4} 23.6 h2.8 l-.6 2.8 h-1.2 Z" fill="#fff6e0" stroke="#1d5a48" stroke-opacity=".4" stroke-width=".6"/>`).join("")}`,
+  /* Loose pencil lines: a second go around the outline, and shading under the wing and chin. sketchify() (sketchart.js) does the rest. */
+  sketch:()=>`<g fill="none" stroke="#3d3a36" stroke-linecap="round" stroke-linejoin="round"><path d="M-27.4 4 Q-26 -10 -8 -11.4 M23.6 3 Q25.4 21 1 24 Q-20 25.4 -26 14" stroke-width="1.1" stroke-opacity=".8"/><path d="M-3.6 -20 Q-1 -34 14 -33.4 Q29.6 -31 28 -14.4" stroke-width="1.1" stroke-opacity=".8"/><path d="M-32.6 -23.4 Q-37.4 -9 -19 1.4" stroke-width="1" stroke-opacity=".8"/><path d="M-20 14 l5 5 M-15 14.6 l5.4 5.6 M-9 15.4 l4.4 5.2 M-3 15 l4 5 M3 13.6 l4.4 5.2 M9 11 l4.6 5.2 M14 7.6 l4.4 5" stroke-width="1.2" stroke-opacity=".6"/><path d="M1 -10 l4.6 5 M6 -7.6 l3.6 4 M-1.4 -15.6 l4 4.4" stroke-width="1.1" stroke-opacity=".6"/></g>`});
 function toyDuck(c,acc="",extra=""){
+  /* A sketch duck is a pencil drawing, and so is everything it wears. */
+  if(c.sketch) return sketchify(toyDuck({...c,sketch:false},acc,extra));
   const keys=acc?acc.split(" "):[], back=keys.map(k=>BACK[k]?BACK[k]():"").join("");
   const a=keys.map(k=>ACC[k]?ACC[k]():"").join("");
   /* c.gold is shiny metal gold. c.dark is for a black duck: a pale edge and white eyes, so you can see it in the dark. */
-  const body=c.rainbow?RB():c.gold?GM():G(c.body), wing=c.rainbow?G("#ffffff"):G(c.wing), E=c.dark?DARKRIM:O;
-  return `${back}<path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z" fill="${body}" ${E}/>
+  const body=c.rainbow?RB():c.gold?GM():G(c.body), wing=c.rainbow?G("#ffffff"):G(c.wing), E=c.dark?DARKRIM:c.pale?PALERIM:O;
+  return `${back}${c.under&&UNDER[c.under]?UNDER[c.under]():`<path d="M-20 0 Q-36 -10 -32 -22 Q-24 -12 -12 -10 Z" fill="${body}" ${E}/>`}
   <ellipse cx="-8" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/><ellipse cx="7" cy="22" rx="6" ry="3.4" fill="${G(c.beak)}" ${O2}/>
   <ellipse cx="-2" cy="6" rx="25" ry="17" fill="${body}" ${E}/>${c.coat?coatOf(c,"b"):""}
   <path d="M-16 2 Q-6 -7 8 1 Q4 15 -8 13 Q-18 10 -16 2 Z" fill="${wing}" ${O2}/>
