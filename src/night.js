@@ -130,6 +130,7 @@ function nightSkyArt(wid,aid,scene){
     out+=`<g class="nff" style="animation-delay:-${(rnd()*5).toFixed(2)}s;animation-duration:${(4+rnd()*3).toFixed(2)}s"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${nightGlow(0,0,9,"#d6ff8a")}<circle r="1.8" fill="#f4ffc2"/></g></g>`; }
   if(mode==="sea") for(let i=0;i<22;i++){ const x=-200+rnd()*800, y=-300+rnd()*560;
     out+=`<g class="nsp" style="animation-delay:-${(rnd()*6).toFixed(2)}s"><g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${nightGlow(0,0,6,"#9fe7ff")}<circle r="1.3" fill="#e6fbff"/></g></g>`; }
+  if(wid==="school"&&aid==="playground"&&BL_WAYS.block) out+=`<g class="nglow">${nightGlow(212,261,30,"#9fe7ff")}</g>`; /* the odd block glows a little in the dark (blocklands.js) */
   nightDucksOf(wid).filter(d=>d.area===aid&&!S.found.has(d.id)).forEach(d=>{ const [gx,gy,c,r]=d.glow, s=d.s*(d.flip?-1:1);
     out+=`<g class="nglow">${nightGlow((d.x+gx*s).toFixed(1),(d.y+gy*d.s).toFixed(1),(r*d.s*1.4).toFixed(1),c)}</g>`; });
   return out;

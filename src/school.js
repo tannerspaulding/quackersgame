@@ -109,6 +109,7 @@
   ${F.scpizza?`<g ${N}><path d="M264 232 L272 192 H320 L328 232 Z" fill="${G("#e8c98e")}" ${O}/><path d="M276 200 H316" stroke="#c9a66a" stroke-width="2"/><circle cx="296" cy="228" r="0"/></g>`:""}
   ${F.scpizza?place("sc_pizza",296,226,.36,{noShadow:true}):""}
   ${act("scpizza","A big pizza box",F.scpizza?`<g ${N}><rect x="262" y="230" width="68" height="10" rx="2" fill="${G("#f3e2b8")}" ${O2}/><path d="M270 230 Q296 222 322 230" fill="none" stroke="#ffd25c" stroke-width="4"/></g>`:`<g><rect x="256" y="200" width="80" height="44" fill="transparent"/><rect x="262" y="220" width="68" height="18" rx="2" fill="${G("#f3e2b8")}" ${O}/><rect x="262" y="214" width="68" height="8" rx="2" fill="${G("#e8c98e")}" ${O2}/>${tagAt(296,232,"PIZZA","#e0483a")}<path d="M284 210 q4 -6 0 -12 M298 210 q4 -6 0 -12 M312 210 q4 -6 0 -12" fill="none" stroke="#c9b9a8" stroke-width="2" stroke-linecap="round"/></g>`)}
+  ${blPixel(352,214,.8)}
   ${door("hall","Back up to the Front Hall",wSign(56,224,"HALL","up"))}`},
  playground:{name:"Playground",pos:[2,1],bg:["#8fd3ff","#e8c98e"],get exits(){ return cyOpen()?{left:"hall",right:"courtyard:yard"}:{left:"hall"}; },doors:{hall:"left","courtyard:yard":"right"},draw:F=>`
   ${scUp("playground")}${scDown("playground")}
@@ -128,7 +129,9 @@
   ${place("sc_slide",292,146,.3,{noShadow:true})}
   <g ${N}><path d="M276 142 Q286 162 312 166" fill="none" stroke="${INK}" stroke-opacity=".3" stroke-width="26" stroke-linecap="round"/><path d="M276 142 Q286 162 312 166" fill="none" stroke="#ff7a2e" stroke-width="23" stroke-linecap="round"/><path d="M280 140 Q290 156 312 160" fill="none" stroke="#ffb36b" stroke-width="4" opacity=".7" stroke-linecap="round"/></g>
   ${cyGate("school","right")}
+  ${blOddBlock(212,258,.8)}
   ${door("hall","Back inside to the Front Hall",wSign(56,262,"HALL","left"))}
   <g ${N}>${wTuft(190,232)}${wTuft(30,290)}${flower(170,282,"#ffffff")}${flower(240,290,"#ff8fb1")}</g>`}
  },
+ taps:{blodd:a=>blTap.blodd(a),blpix:a=>blTap.blpix(a),bldoor:a=>blTap.bldoor(a)}, /* the secret ways into Blocklands (blocklands.js) */
  msg:{sccubby:"Zzzip! Something was packed in with the pencils.",sccase:"You peek behind the trophy case. Somebody is standing guard!",scdesk:"You roll the teacher's chair away.",scvolcano:"FOOOSH! The volcano bubbles over!",scbooks:"You pull out a book. Someone is reading back there!",scnook:"You lift the blanket. Shh! Somebody is reading by flashlight.",scpizza:"You open the pizza box. Extra cheese!"}}

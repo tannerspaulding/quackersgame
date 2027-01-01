@@ -110,7 +110,7 @@ function buy(id){ const i=SHOP.find(x=>x.id===id); if(!i||!shopLive(i)) return;
 }
 /* Special ducks are the ones outside the worlds: mini game stars, shop ducks and the friend duck. */
 /* A secret mini game (like Wild Goose Chase) only counts once you can find it. */
-const miniShown=m=>!m.secret||(typeof gooseOpen==="function"&&gooseOpen());
+const miniShown=m=>!m.secret||(m.open?m.open():typeof gooseOpen==="function"&&gooseOpen()); /* open = its own "has it been found yet?" (Blocklands) */
 function specCount(){ return [MINI.filter(m=>miniShown(m)&&starWon(m)).length+SHOP.filter(i=>i.kind==="duck"&&own(i.id)).length+(S.buddy?1:0)+SPEC.filter(sp=>S.found.has(sp.id)).length, MINI.filter(miniShown).length+Object.keys(SHOPDUCK).length+1+SPEC.length]; }
 const SPECSTAR=`<svg width="22" height="22" viewBox="-12 -12 24 24" aria-hidden="true"><path d="M0 -10 L2.9 -3.6 L9.6 -3.1 L4.5 1.4 L6 8.2 L0 4.6 L-6 8.2 L-4.5 1.4 L-9.6 -3.1 L-2.9 -3.6 Z" fill="#FFB8DC" stroke="#173A5E" stroke-width="2" stroke-linejoin="round"/><circle cx="7" cy="-8" r="1.6" fill="#fff"/></svg>`;
 function openSpecial(){
